@@ -49,7 +49,7 @@ run for the actual deployed result; build success alone is insufficient.
 
 ## Verified deployment
 
-New canonical Pages URL (post-rename deployment verification pending): https://visionxaiorg.github.io/OpenDatasets/
+Canonical Pages URL: https://ibluebird.github.io/OpenDatasets/
 
 First successful run: https://github.com/VisionXAIOrg/OpenDatasets/actions/runs/40918880920
 
