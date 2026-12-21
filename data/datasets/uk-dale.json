@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uk-dale",
+  "slug": "uk-dale",
+  "name": "UK-DALE",
+  "description": "Whole-home and appliance-level British electricity measurements for disaggregation and appliance-use research.",
+  "homepage_url": "https://jack-kelly.com/data/",
+  "publisher": {
+    "name": "UK-DALE research team",
+    "type": "academic"
+  },
+  "modalities": [
+    "time-series",
+    "sensor"
+  ],
+  "tasks": [
+    "energy-disaggregation"
+  ],
+  "tags": [
+    "energy",
+    "smart-meters"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Official dataset release",
+      "url": "https://jack-kelly.com/data/",
+      "type": "official_website"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://doi.org/10.1038/sdata.2015.7",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  }
+}

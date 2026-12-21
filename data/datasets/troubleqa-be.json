@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "troubleqa-be",
+  "slug": "troubleqa-be",
+  "name": "TroubleQA-BE",
+  "description": "Manually curated Bangla and English question-answer pairs for everyday technical troubleshooting.",
+  "homepage_url": "https://data.mendeley.com/datasets/wph6tzxc73/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "bangla",
+    "research-corpus"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Mendeley Data author release",
+      "url": "https://data.mendeley.com/datasets/wph6tzxc73/3",
+      "type": "archive"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.17632/wph6tzxc73.3",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Dataset title and declared license checked against the author-deposited Mendeley Data version and dataset DOI metadata. Raw files were not redistributed or inspected."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ],
+  "citation": {
+    "paper_title": "TroubleQA-BE: A Bilingual Troubleshooting Question Answering Dataset for Bangla and English",
+    "paper_url": "https://doi.org/10.17632/wph6tzxc73.3",
+    "doi": "10.17632/wph6tzxc73.3",
+    "authors": [
+      "Hanif, Abu ",
+      "Rahman, Mushfiqur"
+    ]
+  },
+  "dates": {
+    "published": "2026-12-04"
+  }
+}

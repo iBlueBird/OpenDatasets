@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "banglaplagpair-1k",
+  "slug": "banglaplagpair-1k",
+  "name": "BanglaPlagPair-1K",
+  "description": "Controlled Bangla text pairs for studying semantic equivalence and evaluating plagiarism detection.",
+  "homepage_url": "https://data.mendeley.com/datasets/ws5c8ppx5m/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "paraphrase-detection",
+    "semantic-similarity"
+  ],
+  "tags": [
+    "bangla",
+    "research-corpus"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY-SA 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Mendeley Data author release",
+      "url": "https://data.mendeley.com/datasets/ws5c8ppx5m/1",
+      "type": "archive"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.17632/ws5c8ppx5m.1",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Dataset title and declared license checked against the author-deposited Mendeley Data version and dataset DOI metadata. Raw files were not redistributed or inspected."
+  },
+  "languages": [
+    "bn"
+  ],
+  "citation": {
+    "paper_title": "BanglaPlagPair-1K: A controlled Bangla text-pair dataset for plagiarism-oriented transformations and semantic non-equivalence",
+    "paper_url": "https://doi.org/10.17632/ws5c8ppx5m.1",
+    "doi": "10.17632/ws5c8ppx5m.1",
+    "authors": [
+      "Pallas, Emon Hossain",
+      "Akter, Habiba ",
+      "Bhuiyan, Md. Masum"
+    ]
+  },
+  "dates": {
+    "published": "2026-08-24"
+  }
+}

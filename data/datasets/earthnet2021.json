@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "earthnet2021",
+  "slug": "earthnet2021",
+  "name": "EarthNet2021",
+  "description": "Satellite-image sequences paired with weather inputs in spatial-temporal minicubes for Earth surface forecasting research.",
+  "homepage_url": "https://www.earthnet.tech/resources/datasets/earthnet2021",
+  "publisher": {
+    "name": "Max Planck Institute for Biogeochemistry and collaborators",
+    "type": "academic"
+  },
+  "modalities": [
+    "vision",
+    "time-series"
+  ],
+  "tasks": [
+    "forecasting",
+    "remote-sensing"
+  ],
+  "tags": [
+    "remote-sensing",
+    "sentinel-2"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "EarthNet2021 is the noncommercial benchmark release; do not treat later formats of these minicubes as separate datasets.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Official dataset release",
+      "url": "https://www.earthnet.tech/resources/datasets/earthnet2021",
+      "type": "official_website"
+    },
+    {
+      "title": "CVPRW benchmark supplementary material",
+      "url": "https://openaccess.thecvf.com/content/CVPR2021W/EarthVision/supplemental/Requena-Mesa_EarthNet2021_A_Large-Scale_CVPRW_2021_supplemental.pdf",
+      "type": "documentation"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  }
+}

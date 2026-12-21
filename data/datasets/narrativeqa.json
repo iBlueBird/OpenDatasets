@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "narrativeqa",
+  "slug": "narrativeqa",
+  "name": "NarrativeQA",
+  "description": "Questions and answers over book and movie narratives, with pointers to the original texts, for long-context comprehension research.",
+  "homepage_url": "https://github.com/google-deepmind/narrativeqa",
+  "publisher": {
+    "name": "Google DeepMind",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "tags": [
+    "long-context",
+    "reading-comprehension"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "commercial_use": "allowed",
+    "notes": "Apache 2.0 covers the released benchmark material; linked books and scripts have their own source terms.",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/google-deepmind/narrativeqa",
+      "type": "repository"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/1712.07040",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "en"
+  ]
+}

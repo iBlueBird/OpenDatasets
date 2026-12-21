@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dailydialogue-bn",
+  "slug": "dailydialogue-bn",
+  "name": "DailyDialogue_bn",
+  "description": "A Bengali adaptation of DailyDialog for dialogue generation evaluation, cataloged as one translated release.",
+  "homepage_url": "https://huggingface.co/datasets/csebuetnlp/dailydialogue_bn",
+  "publisher": {
+    "name": "BUET CSE NLP Group",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dialogue-generation"
+  ],
+  "tags": [
+    "bangla",
+    "dialogue"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/csebuetnlp/dailydialogue_bn",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Author project documentation",
+      "url": "https://github.com/csebuetnlp/BanglaNLG",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}

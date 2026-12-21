@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "id": "chesapeake-land-cover",
+  "slug": "chesapeake-land-cover",
+  "name": "Chesapeake Land Cover",
+  "description": "One-meter land-cover labels, aerial imagery and auxiliary layers in the Chesapeake watershed for semantic segmentation research.",
+  "homepage_url": "https://lila.science/datasets/chesapeakelandcover",
+  "publisher": {
+    "name": "Chesapeake Conservancy and partners",
+    "type": "academic"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "semantic-segmentation",
+    "land-cover-mapping"
+  ],
+  "tags": [
+    "remote-sensing",
+    "land-cover"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CDLA Permissive 1.0",
+    "commercial_use": "allowed",
+    "notes": "The release card identifies CDLA Permissive 1.0; included Landsat/NAIP imagery is public domain and building footprints carry ODbL terms.",
+    "spdx_id": "CDLA-Permissive-1.0",
+    "url": "https://cdla.dev/permissive-1-0/"
+  },
+  "source_references": [
+    {
+      "title": "Official dataset release",
+      "url": "https://lila.science/datasets/chesapeakelandcover",
+      "type": "official_website"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  }
+}

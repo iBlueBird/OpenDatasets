@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "banglanmt",
+  "slug": "banglanmt",
+  "name": "BanglaNMT",
+  "description": "A large Bangla-English parallel text corpus assembled for machine translation research.",
+  "homepage_url": "https://huggingface.co/datasets/csebuetnlp/BanglaNMT",
+  "publisher": {
+    "name": "BUET CSE NLP Group",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "machine-translation"
+  ],
+  "tags": [
+    "bangla",
+    "parallel-corpus"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "The author dataset card declares non-commercial, share-alike terms. Check rights for any upstream materials reused separately.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/csebuetnlp/BanglaNMT",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Author project documentation",
+      "url": "https://github.com/csebuetnlp/banglanmt",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ]
+}

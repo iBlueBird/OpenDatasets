@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "id": "kingfisher-bangla-text-normalization",
+  "slug": "kingfisher-bangla-text-normalization",
+  "name": "Kingfisher Bangla Text Normalization",
+  "description": "Bangla semiotic tokens labeled across nine classes for evaluating text normalization in speech and text pipelines.",
+  "homepage_url": "https://github.com/Rajan-sust/BanglaTextNorm",
+  "publisher": {
+    "name": "Shahjalal University of Science and Technology research team",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-normalization"
+  ],
+  "tags": [
+    "bangla",
+    "text-normalization"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC 4.0",
+    "commercial_use": "forbidden",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/Rajan-sust/BanglaTextNorm",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}

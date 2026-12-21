@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "id": "opensentinelmap",
+  "slug": "opensentinelmap",
+  "name": "OpenSentinelMap",
+  "description": "Sentinel-2 image sequences paired with OpenStreetMap-derived labels for studying land-use and land-cover segmentation.",
+  "homepage_url": "https://visionsystemsinc.github.io/open-sentinel-map/",
+  "publisher": {
+    "name": "Vision Systems Inc. and collaborators",
+    "type": "industry"
+  },
+  "modalities": [
+    "vision",
+    "time-series"
+  ],
+  "tasks": [
+    "semantic-segmentation",
+    "land-cover-mapping"
+  ],
+  "tags": [
+    "remote-sensing",
+    "sentinel-2"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "commercial_use": "allowed",
+    "notes": "The authors declare MIT for the release; underlying OpenStreetMap data is subject to ODbL and attribution obligations.",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit"
+  },
+  "source_references": [
+    {
+      "title": "Official dataset release",
+      "url": "https://visionsystemsinc.github.io/open-sentinel-map/",
+      "type": "official_website"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://ieeexplore.ieee.org/document/9856983/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-22",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  }
+}
