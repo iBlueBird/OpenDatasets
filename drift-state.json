@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-20T10:19:24Z",
-  "cursor_index": 15,
+  "last_run_at": "2026-12-21T12:11:28Z",
+  "cursor_index": 30,
   "total_targets": 93,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
@@ -242,6 +242,268 @@
         "title": "BUS-BRA: A Breast Ultrasound Dataset for Assessing Computer-aided Diagnosis Systems",
         "license": "cc-by-4.0",
         "doi": "10.5281/zenodo.8231412",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "caravan-hydrology::zenodo::7540792": {
+      "dataset_id": "caravan-hydrology",
+      "provider": "zenodo",
+      "provider_id": "7540792",
+      "last_checked_at": "2026-12-21T12:11:28Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1038/s41597-023-01975-w', remote='10.5281/zenodo.7540792'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2024-07-12T20:04:37.746004+00:00",
+        "title": "Caravan - A global community dataset for large-sample hydrology",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.7540792",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "clotho::zenodo::4783391": {
+      "dataset_id": "clotho",
+      "provider": "zenodo",
+      "provider_id": "4783391",
+      "last_checked_at": "2026-12-21T12:11:28Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-4.0', remote='other-at'",
+        "DOI differs: local='10.1109/icassp40776.2020.9052990', remote='10.5281/zenodo.4783391'"
+      ],
+      "snapshot": {
+        "revision": "2.1",
+        "last_modified": "2021-05-30T02:20:54.275726+00:00",
+        "title": "Clotho dataset",
+        "license": "other-at",
+        "doi": "10.5281/zenodo.4783391",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "cnn-dailymail::huggingface::abisee/cnn_dailymail": {
+      "dataset_id": "cnn-dailymail",
+      "provider": "huggingface",
+      "provider_id": "abisee/cnn_dailymail",
+      "last_checked_at": "2026-12-21T12:11:28Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+        "last_modified": "2024-01-18T15:31:34.000Z",
+        "title": "CNN / Daily Mail",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "cofly-weeddb::zenodo::6697343": {
+      "dataset_id": "cofly-weeddb",
+      "provider": "zenodo",
+      "provider_id": "6697343",
+      "last_checked_at": "2026-12-21T12:11:28Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2022-06-23T13:51:55.208002+00:00",
+        "title": "CoFly-WeedDB: A UAV image dataset for weed detection and species identification",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.6697343",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "ct-rate::huggingface::ibrahimhamamci/CT-RATE": {
+      "dataset_id": "ct-rate",
+      "provider": "huggingface",
+      "provider_id": "ibrahimhamamci/CT-RATE",
+      "last_checked_at": "2026-12-21T12:11:29Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "cvefixes::zenodo::4476564": {
+      "dataset_id": "cvefixes",
+      "provider": "zenodo",
+      "provider_id": "4476564",
+      "last_checked_at": "2026-12-21T12:11:29Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1145/3475960.3475985', remote='10.5281/zenodo.4476564'"
+      ],
+      "snapshot": {
+        "revision": "v1.0.0",
+        "last_modified": "2022-09-10T11:20:07.186554+00:00",
+        "title": "CVEfixes Dataset: Automatically Collected Vulnerabilities and Their Fixes from Open-Source Software",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.4476564",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "daps::zenodo::4660670": {
+      "dataset_id": "daps",
+      "provider": "zenodo",
+      "provider_id": "4660670",
+      "last_checked_at": "2026-12-21T12:11:29Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-4.0', remote='cc-by-nc-4.0'",
+        "DOI differs: local='10.1109/lsp.2014.2379648', remote='10.5281/zenodo.4660670'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2021-04-09T00:27:24.838652+00:00",
+        "title": "DAPS (Device and Produced Speech) Dataset",
+        "license": "cc-by-nc-4.0",
+        "doi": "10.5281/zenodo.4660670",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "demand-noise::zenodo::1227121": {
+      "dataset_id": "demand-noise",
+      "provider": "zenodo",
+      "provider_id": "1227121",
+      "last_checked_at": "2026-12-21T12:11:29Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-SA-3.0', remote='cc-by-4.0'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2024-08-02T17:16:41.704421+00:00",
+        "title": "DEMAND: a collection of multi-channel recordings of acoustic noise in diverse environments",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.1227121",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "docbank::huggingface::liminghao1630/DocBank": {
+      "dataset_id": "docbank",
+      "provider": "huggingface",
+      "provider_id": "liminghao1630/DocBank",
+      "last_checked_at": "2026-12-21T12:11:30Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "783cc7351436c27c64e4f2910c667d50d8e53070",
+        "last_modified": "2025-08-25T04:01:52.000Z",
+        "title": "liminghao1630/DocBank",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "dolma::huggingface::allenai/dolma": {
+      "dataset_id": "dolma",
+      "provider": "huggingface",
+      "provider_id": "allenai/dolma",
+      "last_checked_at": "2026-12-21T12:11:30Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "7f48140530a023e9ea4c5cfb141160922727d4d3",
+        "last_modified": "2024-04-17T02:57:00.000Z",
+        "title": "Dolma",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "esc-50::huggingface::ashraq/esc50": {
+      "dataset_id": "esc-50",
+      "provider": "huggingface",
+      "provider_id": "ashraq/esc50",
+      "last_checked_at": "2026-12-21T12:11:30Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "e3e2a63ffff66b9a9735524551e3818e96af03ee",
+        "last_modified": "2023-01-07T08:35:28.000Z",
+        "title": "ashraq/esc50",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "fineweb::huggingface::HuggingFaceFW/fineweb": {
+      "dataset_id": "fineweb",
+      "provider": "huggingface",
+      "provider_id": "HuggingFaceFW/fineweb",
+      "last_checked_at": "2026-12-21T12:11:30Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "fineweb-2::huggingface::HuggingFaceFW/fineweb-2": {
+      "dataset_id": "fineweb-2",
+      "provider": "huggingface",
+      "provider_id": "HuggingFaceFW/fineweb-2",
+      "last_checked_at": "2026-12-21T12:11:30Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "fleurs::huggingface::google/fleurs": {
+      "dataset_id": "fleurs",
+      "provider": "huggingface",
+      "provider_id": "google/fleurs",
+      "last_checked_at": "2026-12-21T12:11:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "last_modified": "2026-05-15T09:35:34.000Z",
+        "title": "The Cross-lingual TRansfer Evaluation of Multilingual Encoders for Speech (XTREME-S) benchmark is a benchmark designed to evaluate speech representations across languages, tasks, domains and data regimes. It covers 102 languages from 10+ language families, 3 different domains and 4 task families: speech recognition, translation, classification and retrieval.",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "fsdd::zenodo::1342401": {
+      "dataset_id": "fsdd",
+      "provider": "zenodo",
+      "provider_id": "1342401",
+      "last_checked_at": "2026-12-21T12:11:31Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-SA-4.0', remote='other-open'"
+      ],
+      "snapshot": {
+        "revision": "v1.0.8",
+        "last_modified": "2020-01-25T19:22:50.450622+00:00",
+        "title": "Jakobovski/free-spoken-digit-dataset: v1.0.8",
+        "license": "other-open",
+        "doi": "10.5281/zenodo.1342401",
         "disabled": false,
         "private": false
       }
