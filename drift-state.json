@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-21T12:11:28Z",
-  "cursor_index": 30,
+  "last_run_at": "2026-12-22T11:57:36Z",
+  "cursor_index": 45,
   "total_targets": 93,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
@@ -504,6 +504,260 @@
         "title": "Jakobovski/free-spoken-digit-dataset: v1.0.8",
         "license": "other-open",
         "doi": "10.5281/zenodo.1342401",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "fuss::zenodo::3710392": {
+      "dataset_id": "fuss",
+      "provider": "zenodo",
+      "provider_id": "3710392",
+      "last_checked_at": "2026-12-22T11:57:36Z",
+      "last_probe_outcome": "temporarily_unavailable",
+      "last_outcome": "temporarily_unavailable",
+      "changes": [],
+      "snapshot": null
+    },
+    "gaia::huggingface::gaia-benchmark/GAIA": {
+      "dataset_id": "gaia",
+      "provider": "huggingface",
+      "provider_id": "gaia-benchmark/GAIA",
+      "last_checked_at": "2026-12-22T11:57:36Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "682dd723ee1e1697e00360edccf2366dc8418dd9",
+        "last_modified": "2025-10-28T14:44:54.000Z",
+        "title": "General AI Assistants Benchmark",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "gsm8k::huggingface::openai/gsm8k": {
+      "dataset_id": "gsm8k",
+      "provider": "huggingface",
+      "provider_id": "openai/gsm8k",
+      "last_checked_at": "2026-12-22T11:57:36Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "last_modified": "2026-03-23T10:18:13.000Z",
+        "title": "Grade School Math 8K",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "humanitys-last-exam::huggingface::cais/hle": {
+      "dataset_id": "humanitys-last-exam",
+      "provider": "huggingface",
+      "provider_id": "cais/hle",
+      "last_checked_at": "2026-12-22T11:57:36Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29",
+        "last_modified": "2026-01-20T22:42:17.000Z",
+        "title": "cais/hle",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "indiccorp::huggingface::ai4bharat/IndicCorpV2": {
+      "dataset_id": "indiccorp",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/IndicCorpV2",
+      "last_checked_at": "2026-12-22T11:57:36Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "2d7285e6ce14fdb3fb2449c9f89427b9f582ac3f",
+        "last_modified": "2025-03-10T16:15:11.000Z",
+        "title": "ai4bharat/IndicCorpV2",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "indicnlg-suite::huggingface::ai4bharat/IndicNLG-Suite": {
+      "dataset_id": "indicnlg-suite",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/IndicNLG-Suite",
+      "last_checked_at": "2026-12-22T11:57:37Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "Upstream access restricted or gated (HTTP 401)."
+      ],
+      "snapshot": null
+    },
+    "iot-23::zenodo::4743746": {
+      "dataset_id": "iot-23",
+      "provider": "zenodo",
+      "provider_id": "4743746",
+      "last_checked_at": "2026-12-22T11:57:37Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1.0.0",
+        "last_modified": "2021-09-03T10:36:55.109660+00:00",
+        "title": "IoT-23: A labeled dataset with malicious and benign IoT network traffic",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.4743746",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "kits23::zenodo::7840134": {
+      "dataset_id": "kits23",
+      "provider": "zenodo",
+      "provider_id": "7840134",
+      "last_checked_at": "2026-12-22T11:57:37Z",
+      "last_probe_outcome": "temporarily_unavailable",
+      "last_outcome": "temporarily_unavailable",
+      "changes": [],
+      "snapshot": null
+    },
+    "libero::huggingface::yifengzhu-hf/LIBERO-datasets": {
+      "dataset_id": "libero",
+      "provider": "huggingface",
+      "provider_id": "yifengzhu-hf/LIBERO-datasets",
+      "last_checked_at": "2026-12-22T11:57:39Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='MIT', remote='apache-2.0'"
+      ],
+      "snapshot": {
+        "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+        "last_modified": "2025-05-18T17:02:51.000Z",
+        "title": "yifengzhu-hf/LIBERO-datasets",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "longvideobench::huggingface::longvideobench/LongVideoBench": {
+      "dataset_id": "longvideobench",
+      "provider": "huggingface",
+      "provider_id": "longvideobench/LongVideoBench",
+      "last_checked_at": "2026-12-22T11:57:39Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "60d1c89c1919a198b73be39c2babb213b29d6a5c",
+        "last_modified": "2024-10-14T05:43:04.000Z",
+        "title": "longvideobench",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "m6doc::huggingface::hiuyi/M6Doc": {
+      "dataset_id": "m6doc",
+      "provider": "huggingface",
+      "provider_id": "hiuyi/M6Doc",
+      "last_checked_at": "2026-12-22T11:57:40Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1f188a81929f6c407b6006f9e469748e287cea0e",
+        "last_modified": "2026-09-14T12:54:34.000Z",
+        "title": "hiuyi/M6Doc",
+        "license": "cc-by-nc-nd-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "maniskill-3-demos::huggingface::haosulab/ManiSkill_Demonstrations": {
+      "dataset_id": "maniskill-3-demos",
+      "provider": "huggingface",
+      "provider_id": "haosulab/ManiSkill_Demonstrations",
+      "last_checked_at": "2026-12-22T11:57:40Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "d674485bbffdd533914e52d272fdda34c0515608",
+        "last_modified": "2025-07-06T18:30:34.000Z",
+        "title": "haosulab/ManiSkill_Demonstrations",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "masakhaner2::huggingface::masakhane/masakhaner2": {
+      "dataset_id": "masakhaner2",
+      "provider": "huggingface",
+      "provider_id": "masakhane/masakhaner2",
+      "last_checked_at": "2026-12-22T11:57:40Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-NC-4.0', remote='afl-3.0'"
+      ],
+      "snapshot": {
+        "revision": "60512e89e68841b6b5ed1be59caf97b169f0d27a",
+        "last_modified": "2023-09-11T18:00:07.000Z",
+        "title": "masakhaner2.0",
+        "license": "afl-3.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "medleydb::zenodo::165889": {
+      "dataset_id": "medleydb",
+      "provider": "zenodo",
+      "provider_id": "165889",
+      "last_checked_at": "2026-12-22T11:57:41Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-NC-SA-4.0', remote='cc-zero'"
+      ],
+      "snapshot": {
+        "revision": "2024-08-04T02:05:18.697604+00:00",
+        "last_modified": "2024-08-04T02:05:18.697604+00:00",
+        "title": "FIGURES 91 – 96. Strongylophthalmyia morphological features. 98. S. oxybeles, n in World review of the genus Strongylophthalmyia Heller (Diptera: Strongylophthalmyiidae). Part I: Introduction, morphology, species groups, and review of the Strongylophthalmyia punctata subgroup",
+        "license": "cc-zero",
+        "doi": "10.5281/zenodo.165889",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "medreason::huggingface::UCSC-VLAA/MedReason": {
+      "dataset_id": "medreason",
+      "provider": "huggingface",
+      "provider_id": "UCSC-VLAA/MedReason",
+      "last_checked_at": "2026-12-22T11:57:41Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "7fc0ddb80653c839be359ac4496ec6ee00bdd52f",
+        "last_modified": "2025-05-27T20:39:33.000Z",
+        "title": "UCSC-VLAA/MedReason",
+        "license": "apache-2.0",
+        "doi": null,
         "disabled": false,
         "private": false
       }
