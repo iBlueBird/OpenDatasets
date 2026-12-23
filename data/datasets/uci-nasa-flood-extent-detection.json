@@ -54,7 +54,7 @@
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets AI-assisted source review",
-    "verified_date": "2026-12-24",
+    "verified_date": "2026-12-23",
     "notes": "UCI record and both DataCite dataset registrations checked; original dataset registration states CC BY 4.0. Raw raster archives not inspected."
   },
   "citation": {
