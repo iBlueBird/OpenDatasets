@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-parkinson-replicated-acoustic-features",
+  "slug": "uci-parkinson-replicated-acoustic-features",
+  "name": "Parkinson Dataset with replicated acoustic features",
+  "description": "Acoustic measurements from repeated sustained-vowel recordings of participants with and without Parkinson disease. Replicates from one participant should stay in the same evaluation partition.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/489/parkinson+dataset+with+replicated+acoustic+features",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "clinical-risk-prediction",
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "parkinson-disease",
+    "acoustic-features",
+    "medical-data"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The stated copyright license does not waive applicable privacy or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/489/parkinson+dataset+with+replicated+acoustic+features",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5701F",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Parkinson Dataset with replicated acoustic features",
+    "paper_url": "https://doi.org/10.24432/C5701F",
+    "doi": "10.24432/C5701F"
+  },
+  "dates": {
+    "published": "2016"
+  }
+}

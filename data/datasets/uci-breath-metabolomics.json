@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-breath-metabolomics",
+  "slug": "uci-breath-metabolomics",
+  "name": "Breath Metabolomics",
+  "description": "Repeated breath-metabolomic experiments from a small participant cohort, with exhalation parameters and chemical signal intensities, for studying measurement reproducibility and phenotyping.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/548/breath+metabolomics",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "metabolomics",
+    "breath-analysis",
+    "repeated-measures"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The stated copyright license does not waive applicable privacy or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/548/breath+metabolomics",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C50319",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Breath Metabolomics",
+    "paper_url": "https://doi.org/10.24432/C50319",
+    "doi": "10.24432/C50319"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-smartphone-crowd-anomaly",
+  "slug": "uci-smartphone-crowd-anomaly",
+  "name": "Smartphone Dataset for Anomaly Detection in Crowds",
+  "description": "Smartphone motion-sensor time series collected for studying anomalous crowd behavior, supporting sensor-based activity and anomaly classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/613/smartphone+dataset+for+anomaly+detection+in+crowds",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series",
+    "sensor"
+  ],
+  "tasks": [
+    "anomaly-detection",
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "crowd-behavior",
+    "smartphone-sensors"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/613/smartphone+dataset+for+anomaly+detection+in+crowds",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5Q90H",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Smartphone Dataset for Anomaly Detection in Crowds",
+    "paper_url": "https://doi.org/10.24432/C5Q90H",
+    "doi": "10.24432/C5Q90H"
+  },
+  "dates": {
+    "published": "2018"
+  }
+}

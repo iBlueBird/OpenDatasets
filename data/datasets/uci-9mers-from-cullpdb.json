@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-9mers-from-cullpdb",
+  "slug": "uci-9mers-from-cullpdb",
+  "name": "9mers from cullpdb",
+  "description": "Nine-residue protein fragments extracted from a structurally filtered CullPDB protein collection, with secondary structure and backbone attributes for protein-structure modeling.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/866/9mers+from+cullpdb",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "other"
+  ],
+  "tasks": [
+    "classification",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "protein-structure",
+    "bioinformatics"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/866/9mers+from+cullpdb",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C58024",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "9mers from cullpdb",
+    "paper_url": "https://doi.org/10.24432/C58024",
+    "doi": "10.24432/C58024"
+  },
+  "dates": {
+    "published": "2021"
+  }
+}

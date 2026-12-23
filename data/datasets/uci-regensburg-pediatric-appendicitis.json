@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-regensburg-pediatric-appendicitis",
+  "slug": "uci-regensburg-pediatric-appendicitis",
+  "name": "Regensburg Pediatric Appendicitis Dataset",
+  "description": "Pediatric suspected-appendicitis cohort from Regensburg, Germany, combining ultrasound views with clinical and laboratory attributes and diagnosis, management, and severity targets.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision",
+    "tabular",
+    "multimodal"
+  ],
+  "tasks": [
+    "classification",
+    "medical-image-classification"
+  ],
+  "tags": [
+    "uci",
+    "ultrasound",
+    "appendicitis",
+    "pediatric"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "status": "verified_non_commercial",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Original Zenodo DataCite registration states CC BY-NC 4.0; privacy obligations remain applicable."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/938/regensburg+pediatric+appendicitis",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.5281/zenodo.7669442",
+      "type": "archive"
+    },
+    {
+      "title": "Original Zenodo dataset release",
+      "url": "https://zenodo.org/records/7669442",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI record cross-checked with the original Zenodo DataCite data citation and noncommercial license. Raw patient records and images not inspected."
+  },
+  "citation": {
+    "paper_title": "Regensburg Pediatric Appendicitis Dataset",
+    "paper_url": "https://doi.org/10.5281/zenodo.7669442",
+    "doi": "10.5281/zenodo.7669442"
+  },
+  "dates": {
+    "published": "2023"
+  }
+}

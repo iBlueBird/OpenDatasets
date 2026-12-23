@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-ckd-risk-prediction-bangladesh",
+  "slug": "uci-ckd-risk-prediction-bangladesh",
+  "name": "Risk Factor Prediction of Chronic Kidney Disease",
+  "description": "Clinical measurements from a chronic kidney disease study conducted at Enam Medical College in Savar, Bangladesh, supporting exploratory risk-factor and prediction research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/857/risk+factor+prediction+of+chronic+kidney+disease",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "regression",
+    "clinical-risk-prediction"
+  ],
+  "tags": [
+    "uci",
+    "bangladesh",
+    "nephrology",
+    "clinical-data"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The stated copyright license does not waive applicable privacy or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/857/risk+factor+prediction+of+chronic+kidney+disease",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5WP64",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-24",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Risk Factor Prediction of Chronic Kidney Disease",
+    "paper_url": "https://doi.org/10.24432/C5WP64",
+    "doi": "10.24432/C5WP64"
+  },
+  "dates": {
+    "published": "2020"
+  }
+}
