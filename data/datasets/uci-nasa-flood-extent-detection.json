@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-nasa-flood-extent-detection",
+  "slug": "uci-nasa-flood-extent-detection",
+  "name": "NASA Flood Extent Detection",
+  "description": "Dual-polarized Sentinel-1 SAR imagery with aligned raster water masks, covering flood events in the United States and Bangladesh, for satellite-based water mapping and flood segmentation.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/770/nasa+flood+extent+detection",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision",
+    "sensor"
+  ],
+  "tasks": [
+    "flood-detection",
+    "semantic-segmentation",
+    "remote-sensing"
+  ],
+  "tags": [
+    "uci",
+    "sar",
+    "sentinel-1",
+    "bangladesh",
+    "flood-mapping"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Original dataset registration (DOI 10.34911/rdnt.ebk43x) states CC BY 4.0; UCI points to that release. Attribution and upstream imagery conditions apply."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/770/nasa+flood+extent+detection",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C50P62",
+      "type": "archive"
+    },
+    {
+      "title": "Original NASA flood dataset DOI and license",
+      "url": "https://doi.org/10.34911/rdnt.ebk43x",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "UCI record and both DataCite dataset registrations checked; original dataset registration states CC BY 4.0. Raw raster archives not inspected."
+  },
+  "citation": {
+    "paper_title": "NASA Flood Extent Detection",
+    "paper_url": "https://doi.org/10.24432/C50P62",
+    "doi": "10.24432/C50P62"
+  },
+  "dates": {
+    "published": "2022"
+  }
+}

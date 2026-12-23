@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-influenza-outbreak-twitter",
+  "slug": "uci-influenza-outbreak-twitter",
+  "name": "Influenza Outbreak Event Prediction via Twitter",
+  "description": "State-by-week aggregate keyword counts derived from US tweets, paired with the following week influenza outbreak indicator based on CDC activity levels, for spatiotemporal outbreak forecasting.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/861/influenza+outbreak+event+prediction+via+twitter",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "event-detection"
+  ],
+  "tags": [
+    "uci",
+    "epidemiology",
+    "social-media",
+    "influenza"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. This record describes aggregate keyword counts, not access to individual tweet text."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/861/influenza+outbreak+event+prediction+via+twitter",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5CP7V",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Influenza Outbreak Event Prediction via Twitter",
+    "paper_url": "https://doi.org/10.24432/C5CP7V",
+    "doi": "10.24432/C5CP7V"
+  },
+  "dates": {
+    "published": "2015"
+  }
+}

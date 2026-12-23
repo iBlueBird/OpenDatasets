@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-indoor-channel-measurements",
+  "slug": "uci-indoor-channel-measurements",
+  "name": "2.4 GHZ Indoor Channel Measurements",
+  "description": "Radio-frequency transmission measurements from repeated 2.4 GHz indoor channel sweeps, for wireless channel characterization and classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/480/2+4+ghz+indoor+channel+measurements",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "wireless",
+    "signal-processing"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/480/2+4+ghz+indoor+channel+measurements",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5T60D",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "2.4 GHZ Indoor Channel Measurements",
+    "paper_url": "https://doi.org/10.24432/C5T60D",
+    "doi": "10.24432/C5T60D"
+  },
+  "dates": {
+    "published": "2016"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-horton-general-hospital",
+  "slug": "uci-horton-general-hospital",
+  "name": "Horton General Hospital",
+  "description": "Monthly aggregate emergency and critical-care transfer counts at Horton General Hospital in the UK, intended for multivariate time-series and causal-discovery research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/549/horton+general+hospital",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series",
+    "tabular"
+  ],
+  "tasks": [
+    "causal-discovery"
+  ],
+  "tags": [
+    "uci",
+    "hospital",
+    "aggregate-data",
+    "healthcare"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/549/horton+general+hospital",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5G321",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Horton General Hospital",
+    "paper_url": "https://doi.org/10.24432/C5G321",
+    "doi": "10.24432/C5G321"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

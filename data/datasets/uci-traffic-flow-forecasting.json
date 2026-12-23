@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-traffic-flow-forecasting",
+  "slug": "uci-traffic-flow-forecasting",
+  "name": "Traffic Flow Forecasting",
+  "description": "Historical traffic volumes and temporal covariates from neighboring measurement locations for forecasting future spatiotemporal traffic flow.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/608/traffic+flow+forecasting",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series",
+    "tabular"
+  ],
+  "tasks": [
+    "time-series-forecasting",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "transportation",
+    "traffic-flow"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/608/traffic+flow+forecasting",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C57897",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Traffic Flow Forecasting",
+    "paper_url": "https://doi.org/10.24432/C57897",
+    "doi": "10.24432/C57897"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-hungarian-chickenpox-cases",
+  "slug": "uci-hungarian-chickenpox-cases",
+  "name": "Hungarian Chickenpox Cases",
+  "description": "Weekly county-level chickenpox counts in Hungary between 2005 and 2015, with an adjacency network of counties, for spatiotemporal forecasting.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/580/hungarian+chickenpox+cases",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series",
+    "graph"
+  ],
+  "tasks": [
+    "time-series-forecasting",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "epidemiology",
+    "spatiotemporal",
+    "hungary"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/580/hungarian+chickenpox+cases",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5103B",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Hungarian Chickenpox Cases",
+    "paper_url": "https://doi.org/10.24432/C5103B",
+    "doi": "10.24432/C5103B"
+  },
+  "dates": {
+    "published": "2021"
+  }
+}
