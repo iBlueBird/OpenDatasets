@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-internet-firewall-data",
+  "slug": "uci-internet-firewall-data",
+  "name": "Internet Firewall Data",
+  "description": "University firewall traffic-record features and action labels for studying defensive network-log classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/542/internet+firewall+data",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "cybersecurity",
+    "firewall",
+    "network-logs"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI landing page declares CC BY 4.0. Attribution is required; the publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/542/internet+firewall+data",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5131M",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license checked; matching DataCite dataset DOI and registration verified. Raw files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Internet Firewall Data",
+    "paper_url": "https://doi.org/10.24432/C5131M",
+    "doi": "10.24432/C5131M"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}
