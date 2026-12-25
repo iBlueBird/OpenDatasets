@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-lsvt-voice-rehabilitation",
+  "slug": "uci-lsvt-voice-rehabilitation",
+  "name": "LSVT Voice Rehabilitation",
+  "description": "Feature vectors extracted from participant phonations, with acceptable versus unacceptable voice quality labels for rehabilitation research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/282/lsvt+voice+rehabilitation",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "voice-rehabilitation",
+    "speech-features",
+    "clinical-ml"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI landing page declares CC BY 4.0. Attribution is required; the publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights. Check the source documentation for participant or platform restrictions before use or redistribution."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/282/lsvt+voice+rehabilitation",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C52S4Z",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license checked; matching DataCite dataset DOI and registration verified. Raw files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "LSVT Voice Rehabilitation",
+    "paper_url": "https://doi.org/10.24432/C52S4Z",
+    "doi": "10.24432/C52S4Z"
+  },
+  "dates": {
+    "published": "2014"
+  }
+}
