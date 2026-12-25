@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-parkinsons-disease-classification",
+  "slug": "uci-parkinsons-disease-classification",
+  "name": "Parkinson's Disease Classification",
+  "description": "Acoustic-feature measurements from a Parkinson's disease speech study, with repeated recordings for disease classification research; evaluation should account for participant grouping.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/470/parkinson+s+disease+classification",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "parkinsons-disease",
+    "acoustic-features",
+    "clinical-data"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/470/parkinson+s+disease+classification",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5MS4X",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Parkinson's Disease Classification",
+    "paper_url": "https://doi.org/10.24432/C5MS4X",
+    "doi": "10.24432/C5MS4X"
+  },
+  "dates": {
+    "published": "2018"
+  }
+}
