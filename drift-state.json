@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-24T11:49:50Z",
-  "cursor_index": 75,
+  "last_run_at": "2026-12-25T11:43:42Z",
+  "cursor_index": 90,
   "total_targets": 94,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
@@ -1295,6 +1295,276 @@
         "title": "x-humanoid-robomind/RoboMIND",
         "license": "apache-2.0",
         "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "rvl-cdip::huggingface::aharley/rvl_cdip": {
+      "dataset_id": "rvl-cdip",
+      "provider": "huggingface",
+      "provider_id": "aharley/rvl_cdip",
+      "last_checked_at": "2026-12-25T11:43:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "03f14a4ad0a32413eff51ca10f9f511545f2bd5b",
+        "last_modified": "2024-09-10T13:49:12.000Z",
+        "title": "RVL-CDIP",
+        "license": "other",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "sa-co::huggingface::facebook/SACo-Gold": {
+      "dataset_id": "sa-co",
+      "provider": "huggingface",
+      "provider_id": "facebook/SACo-Gold",
+      "last_checked_at": "2026-12-25T11:43:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "4c3fefec0bf7549dd04fd83f0ac00f6f26b750f1",
+        "last_modified": "2025-11-17T17:53:28.000Z",
+        "title": "facebook/SACo-Gold",
+        "license": "other",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "sa-co::huggingface::facebook/SACo-Silver": {
+      "dataset_id": "sa-co",
+      "provider": "huggingface",
+      "provider_id": "facebook/SACo-Silver",
+      "last_checked_at": "2026-12-25T11:43:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "43d5b00b1462317fd6fae2c662bcb9931458c4c0",
+        "last_modified": "2025-11-17T17:53:40.000Z",
+        "title": "facebook/SACo-Silver",
+        "license": "other",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "sa-co::huggingface::facebook/SACo-VEval": {
+      "dataset_id": "sa-co",
+      "provider": "huggingface",
+      "provider_id": "facebook/SACo-VEval",
+      "last_checked_at": "2026-12-25T11:43:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "7b0c8e6837a2e596431c6dfcf3f3d03028311591",
+        "last_modified": "2025-11-17T17:53:51.000Z",
+        "title": "SACo-VEval",
+        "license": "other",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "samsum::huggingface::samsum": {
+      "dataset_id": "samsum",
+      "provider": "huggingface",
+      "provider_id": "samsum",
+      "last_checked_at": "2026-12-25T11:43:42Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "Upstream access restricted or gated (HTTP 401)."
+      ],
+      "snapshot": null
+    },
+    "sciconbench::huggingface::hayoungjung/SciConBench": {
+      "dataset_id": "sciconbench",
+      "provider": "huggingface",
+      "provider_id": "hayoungjung/SciConBench",
+      "last_checked_at": "2026-12-25T11:43:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "6a86bdf5c0d60eaff9fd3b6a6fb1a907b9efee5e",
+        "last_modified": "2026-12-01T16:59:14.000Z",
+        "title": "hayoungjung/SciConBench",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "screenspot-pro::huggingface::likaixin/ScreenSpot-Pro": {
+      "dataset_id": "screenspot-pro",
+      "provider": "huggingface",
+      "provider_id": "likaixin/ScreenSpot-Pro",
+      "last_checked_at": "2026-12-25T11:43:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "210e78d3844251110bff86c95835ebd37a6930fa",
+        "last_modified": "2026-03-18T12:37:25.000Z",
+        "title": "SS-Pro",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "sonyc-ust::zenodo::3966543": {
+      "dataset_id": "sonyc-ust",
+      "provider": "zenodo",
+      "provider_id": "3966543",
+      "last_checked_at": "2026-12-25T11:43:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "2.3.0",
+        "last_modified": "2020-09-14T12:59:30.966720+00:00",
+        "title": "SONYC Urban Sound Tagging (SONYC-UST): a multilabel dataset from an urban acoustic sensor network",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.3966543",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "tau-urban-acoustic-scenes-2020::zenodo::3819968": {
+      "dataset_id": "tau-urban-acoustic-scenes-2020",
+      "provider": "zenodo",
+      "provider_id": "3819968",
+      "last_checked_at": "2026-12-25T11:43:44Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-4.0', remote='other-nc'"
+      ],
+      "snapshot": {
+        "revision": "2020-05-13T20:20:42.112669+00:00",
+        "last_modified": "2020-05-13T20:20:42.112669+00:00",
+        "title": "TAU Urban Acoustic Scenes 2020 Mobile, Development dataset",
+        "license": "other-nc",
+        "doi": "10.5281/zenodo.3819968",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "totalsegmentator-ct::zenodo::6802614": {
+      "dataset_id": "totalsegmentator-ct",
+      "provider": "zenodo",
+      "provider_id": "6802614",
+      "last_checked_at": "2026-12-25T11:43:44Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1148/ryai.230024', remote='10.5281/zenodo.6802614'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2023-10-03T13:29:52.209806+00:00",
+        "title": "Dataset with segmentations of 104 important anatomical structures in 1204 CT images",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.6802614",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "uci-regensburg-pediatric-appendicitis::zenodo::7669442": {
+      "dataset_id": "uci-regensburg-pediatric-appendicitis",
+      "provider": "zenodo",
+      "provider_id": "7669442",
+      "last_checked_at": "2026-12-25T11:43:44Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1.01",
+        "last_modified": "2023-03-09T09:11:41.154257+00:00",
+        "title": "Regensburg Pediatric Appendicitis Dataset",
+        "license": "cc-by-nc-4.0",
+        "doi": "10.5281/zenodo.7669442",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "ultrachat-200k::huggingface::HuggingFaceH4/ultrachat_200k": {
+      "dataset_id": "ultrachat-200k",
+      "provider": "huggingface",
+      "provider_id": "HuggingFaceH4/ultrachat_200k",
+      "last_checked_at": "2026-12-25T11:43:44Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+        "last_modified": "2024-10-16T11:52:27.000Z",
+        "title": "UltraChat 200k",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "voicebench::huggingface::hlt-lab/voicebench": {
+      "dataset_id": "voicebench",
+      "provider": "huggingface",
+      "provider_id": "hlt-lab/voicebench",
+      "last_checked_at": "2026-12-25T11:43:44Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b02edcef1330480be3a11bd6f7434ac32f05ad08",
+        "last_modified": "2025-04-19T16:49:38.000Z",
+        "title": "hlt-lab/voicebench",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "wavcaps::huggingface::cvssp/WavCaps": {
+      "dataset_id": "wavcaps",
+      "provider": "huggingface",
+      "provider_id": "cvssp/WavCaps",
+      "last_checked_at": "2026-12-25T11:43:45Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "0930ec11ded28fa0eaa910fde2f6fc3538acbeac",
+        "last_modified": "2023-07-06T13:28:10.000Z",
+        "title": "cvssp/WavCaps",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "we3ds::zenodo::7457983": {
+      "dataset_id": "we3ds",
+      "provider": "zenodo",
+      "provider_id": "7457983",
+      "last_checked_at": "2026-12-25T11:43:45Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.3390/s23052821', remote='10.5281/zenodo.7457983'"
+      ],
+      "snapshot": {
+        "revision": "2023-03-10T14:31:00.087816+00:00",
+        "last_modified": "2023-03-10T14:31:00.087816+00:00",
+        "title": "WE3DS: An RGB-D image dataset for semantic segmentation in agriculture",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.7457983",
         "disabled": false,
         "private": false
       }
