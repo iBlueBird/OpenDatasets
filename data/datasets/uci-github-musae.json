@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-github-musae",
+  "slug": "uci-github-musae",
+  "name": "GitHub MUSAE",
+  "description": "A social graph of GitHub users containing edges, user-level attributes and a binary prediction target, useful for graph representation learning.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/588/github+musae",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "graph",
+    "tabular"
+  ],
+  "tasks": [
+    "node-classification"
+  ],
+  "tags": [
+    "uci",
+    "graph-learning",
+    "social-network",
+    "github"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/588/github+musae",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5Z02B",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "GitHub MUSAE",
+    "paper_url": "https://doi.org/10.24432/C5Z02B",
+    "doi": "10.24432/C5Z02B"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

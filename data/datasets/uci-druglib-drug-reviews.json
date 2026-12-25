@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-druglib-drug-reviews",
+  "slug": "uci-druglib-drug-reviews",
+  "name": "Drug Reviews (Druglib.com)",
+  "description": "Patient-authored drug reviews with benefit, side-effect and overall ratings, for review mining and sentiment or rating prediction.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/461/drug+review+dataset+druglib+com",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp",
+    "tabular"
+  ],
+  "tasks": [
+    "sentiment-analysis",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "drug-reviews",
+    "patient-reported-outcomes",
+    "health-nlp"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/461/drug+review+dataset+druglib+com",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C55G6J",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Drug Reviews (Druglib.com)",
+    "paper_url": "https://doi.org/10.24432/C55G6J",
+    "doi": "10.24432/C55G6J"
+  },
+  "dates": {
+    "published": "2018"
+  },
+  "languages": [
+    "en"
+  ]
+}

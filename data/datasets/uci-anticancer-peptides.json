@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-anticancer-peptides",
+  "slug": "uci-anticancer-peptides",
+  "name": "Anticancer peptides",
+  "description": "Experimentally annotated peptide sequences associated with anticancer activity against breast and lung cancer cells; supports retrospective sequence classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/589/anticancer+peptides",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "protein-sequence-analysis"
+  ],
+  "tags": [
+    "uci",
+    "peptides",
+    "biomedicine",
+    "cancer"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/589/anticancer+peptides",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5T90F",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Anticancer peptides",
+    "paper_url": "https://doi.org/10.24432/C5T90F",
+    "doi": "10.24432/C5T90F"
+  },
+  "dates": {
+    "published": "2019"
+  }
+}
