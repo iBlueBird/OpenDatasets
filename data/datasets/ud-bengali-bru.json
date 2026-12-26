@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ud-bengali-bru",
+  "slug": "ud-bengali-bru",
+  "name": "UD Bengali BRU",
+  "description": "A manually annotated Bangla treebank with lemmas, parts of speech and Universal Dependencies syntax.",
+  "homepage_url": "https://universaldependencies.org/treebanks/bn_bru/",
+  "publisher": {
+    "name": "Begum Rokeya University Semantics Lab",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dependency-parsing",
+    "pos-tagging"
+  ],
+  "tags": [
+    "bangla",
+    "treebank"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY-SA 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://universaldependencies.org/treebanks/bn_bru/",
+      "type": "official_website"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}

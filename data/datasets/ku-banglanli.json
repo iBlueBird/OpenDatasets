@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ku-banglanli",
+  "slug": "ku-banglanli",
+  "name": "KU-BanglaNLI",
+  "description": "Bangla sentence pairs with manually constructed entailment, contradiction and neutral hypotheses and similarity scores.",
+  "homepage_url": "https://data.mendeley.com/datasets/2n68h6svd7/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "natural-language-inference",
+    "semantic-similarity"
+  ],
+  "tags": [
+    "bangla",
+    "research-corpus"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Mendeley Data author release",
+      "url": "https://data.mendeley.com/datasets/2n68h6svd7/1",
+      "type": "archive"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.17632/2n68h6svd7.1",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Dataset title and declared license checked against the author-deposited Mendeley Data version and dataset DOI metadata. Raw files were not redistributed or inspected."
+  },
+  "languages": [
+    "bn"
+  ],
+  "citation": {
+    "paper_title": "KU-BanglaNLI:  A Bangla Natural Language Inference dataset",
+    "paper_url": "https://doi.org/10.17632/2n68h6svd7.1",
+    "doi": "10.17632/2n68h6svd7.1",
+    "authors": [
+      "Ahmed, Rana",
+      "Nahid, Abdullah-Al"
+    ]
+  },
+  "dates": {
+    "published": "2026-12-14"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ideal-household-energy",
+  "slug": "ideal-household-energy",
+  "name": "IDEAL Household Energy Dataset",
+  "description": "Household electricity and environmental measurements from 255 homes for research on domestic demand and energy use.",
+  "homepage_url": "https://www.research.ed.ac.uk/en/datasets/ideal-household-energy-dataset/",
+  "publisher": {
+    "name": "University of Edinburgh",
+    "type": "academic"
+  },
+  "modalities": [
+    "time-series",
+    "sensor"
+  ],
+  "tasks": [
+    "energy-modeling",
+    "forecasting"
+  ],
+  "tags": [
+    "energy",
+    "households"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Official dataset release",
+      "url": "https://www.research.ed.ac.uk/en/datasets/ideal-household-energy-dataset/",
+      "type": "official_website"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.7488/ds/2836",
+      "type": "archive"
+    },
+    {
+      "title": "DataCite metadata and rights declaration",
+      "url": "https://api.datacite.org/dois/10.7488/ds/2836",
+      "type": "documentation"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "doi": "10.7488/ds/2836",
+    "paper_title": "IDEAL Household Energy Dataset",
+    "paper_url": "https://doi.org/10.7488/ds/2836"
+  }
+}

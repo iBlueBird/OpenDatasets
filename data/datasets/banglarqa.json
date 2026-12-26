@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "id": "banglarqa",
+  "slug": "banglarqa",
+  "name": "BanglaRQA",
+  "description": "Bangla passages with annotated questions and diverse answer types for reading comprehension evaluation.",
+  "homepage_url": "https://github.com/sartajekram419/BanglaRQA",
+  "publisher": {
+    "name": "Ekram et al.",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "tags": [
+    "bangla",
+    "reading-comprehension"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "The authors declare this license in the BanglaRQA dataset loader on Hugging Face.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/sartajekram419/BanglaRQA",
+      "type": "repository"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://aclanthology.org/2022.findings-emnlp.186/",
+      "type": "original_paper"
+    },
+    {
+      "title": "Author dataset loader and license declaration",
+      "url": "https://huggingface.co/datasets/sartajekram/BanglaRQA/blob/main/BanglaRQA.py",
+      "type": "documentation"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}

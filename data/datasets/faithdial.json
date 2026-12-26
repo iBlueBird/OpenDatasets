@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "faithdial",
+  "slug": "faithdial",
+  "name": "FaithDial",
+  "description": "Dialogue responses edited to improve factual grounding in provided knowledge for conversational evaluation.",
+  "homepage_url": "https://github.com/McGill-NLP/FaithDial",
+  "publisher": {
+    "name": "McGill NLP and collaborators",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dialogue-generation",
+    "dialogue-evaluation"
+  ],
+  "tags": [
+    "grounded-dialogue",
+    "factuality"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "commercial_use": "allowed",
+    "notes": "The authors release this dataset under MIT; the upstream Wizard of Wikipedia materials retain their applicable terms.",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/McGill-NLP/FaithDial",
+      "type": "repository"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/2204.10757",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "en"
+  ]
+}
