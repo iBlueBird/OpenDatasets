@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-sirtuin6-small-molecules",
+  "slug": "uci-sirtuin6-small-molecules",
+  "name": "Sirtuin6 Small Molecules",
+  "description": "Molecular descriptors for 100 compounds grouped by binding-free-energy estimates in a Sirtuin6 inhibitor screening study.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/748/sirtuin6+small+molecules-1",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "molecular-descriptors",
+    "drug-discovery",
+    "sirtuin6"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/748/sirtuin6+small+molecules-1",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C56C9Z",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Sirtuin6 Small Molecules",
+    "paper_url": "https://doi.org/10.24432/C56C9Z",
+    "doi": "10.24432/C56C9Z"
+  },
+  "dates": {
+    "published": "2016"
+  },
+  "sample_count": {
+    "total": 100,
+    "unit": "molecules",
+    "status": "verified"
+  }
+}

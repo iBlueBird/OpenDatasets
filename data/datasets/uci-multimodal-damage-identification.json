@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-multimodal-damage-identification",
+  "slug": "uci-multimodal-damage-identification",
+  "name": "Multimodal Damage Identification for Humanitarian Computing",
+  "description": "Captioned social-media imagery grouped into damage and non-damage categories, enabling research on multimodal disaster-response classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/456/multimodal+damage+identification+for+humanitarian+computing",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-classification",
+    "text-classification",
+    "multimodal-classification"
+  ],
+  "tags": [
+    "uci",
+    "disaster-response",
+    "social-media",
+    "damage-assessment"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/456/multimodal+damage+identification+for+humanitarian+computing",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C52P6P",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Multimodal Damage Identification for Humanitarian Computing",
+    "paper_url": "https://doi.org/10.24432/C52P6P",
+    "doi": "10.24432/C52P6P"
+  },
+  "dates": {
+    "published": "2018"
+  },
+  "languages": [
+    "und"
+  ],
+  "sample_count": {
+    "total": 5879,
+    "unit": "image-text pairs",
+    "status": "verified"
+  }
+}

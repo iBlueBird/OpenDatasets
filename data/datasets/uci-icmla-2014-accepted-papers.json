@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-icmla-2014-accepted-papers",
+  "slug": "uci-icmla-2014-accepted-papers",
+  "name": "ICMLA 2014 Accepted Papers Data Set",
+  "description": "Titles, abstracts, keywords and session metadata for accepted papers at the 2014 ICMLA conference, for academic document organization and text mining.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/434/icmla+2014+accepted+papers+data+set",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "academic-papers",
+    "scientific-text",
+    "text-mining"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/434/icmla+2014+accepted+papers+data+set",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5XK6D",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "ICMLA 2014 Accepted Papers Data Set",
+    "paper_url": "https://doi.org/10.24432/C5XK6D",
+    "doi": "10.24432/C5XK6D"
+  },
+  "dates": {
+    "published": "2017"
+  },
+  "languages": [
+    "en"
+  ]
+}

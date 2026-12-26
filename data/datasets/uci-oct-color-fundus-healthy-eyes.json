@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-oct-color-fundus-healthy-eyes",
+  "slug": "uci-oct-color-fundus-healthy-eyes",
+  "name": "OCT data & Color Fundus Images of Left & Right Eyes",
+  "description": "Paired OCT measurements and color fundus photographs of left and right eyes from healthy participants, for ocular imaging method development.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/430/oct+data+color+fundus+images+of+left+right+eyes",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "medical-image-analysis"
+  ],
+  "tags": [
+    "uci",
+    "ophthalmology",
+    "oct",
+    "fundus-imaging"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/430/oct+data+color+fundus+images+of+left+right+eyes",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5KP5Z",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "OCT data &amp; Color Fundus Images of Left &amp; Right Eyes",
+    "paper_url": "https://doi.org/10.24432/C5KP5Z",
+    "doi": "10.24432/C5KP5Z"
+  },
+  "dates": {
+    "published": "2014"
+  },
+  "sample_count": {
+    "total": 50,
+    "unit": "participants",
+    "status": "verified"
+  }
+}

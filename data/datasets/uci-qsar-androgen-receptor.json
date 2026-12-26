@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-qsar-androgen-receptor",
+  "slug": "uci-qsar-androgen-receptor",
+  "name": "QSAR androgen receptor",
+  "description": "Binary molecular fingerprints with androgen-receptor binding labels, for retrospective ligand-binding classification experiments.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/509/qsar+androgen+receptor",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "qsar",
+    "receptor-binding",
+    "molecular-fingerprints"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/509/qsar+androgen+receptor",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C53317",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "QSAR androgen receptor",
+    "paper_url": "https://doi.org/10.24432/C53317",
+    "doi": "10.24432/C53317"
+  },
+  "dates": {
+    "published": "2019"
+  },
+  "sample_count": {
+    "total": 1687,
+    "unit": "chemicals",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-rt-iot2022",
+  "slug": "uci-rt-iot2022",
+  "name": "RT-IoT2022",
+  "description": "Network traffic collected in a real-time Internet of Things environment, including benign and adversarial activity, for defensive intrusion detection experiments.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/942/rt-iot2022",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "intrusion-detection"
+  ],
+  "tags": [
+    "uci",
+    "cybersecurity",
+    "iot",
+    "network-traffic"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The dataset landing page declares CC BY 4.0. Attribution is required; the copyright license does not waive privacy, platform or research ethics obligations."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/942/rt-iot2022",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5P338",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license statement checked; matching DataCite dataset DOI and registration verified. Raw dataset files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "RT-IoT2022",
+    "paper_url": "https://doi.org/10.24432/C5P338",
+    "doi": "10.24432/C5P338"
+  },
+  "dates": {
+    "published": "2023"
+  }
+}
