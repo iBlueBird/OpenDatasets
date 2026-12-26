@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "xl-sum",
+  "slug": "xl-sum",
+  "name": "XL-Sum",
+  "description": "Article-summary pairs from BBC news in 44 languages, including Bangla, for multilingual summarization research.",
+  "homepage_url": "https://huggingface.co/datasets/csebuetnlp/xlsum",
+  "publisher": {
+    "name": "BUET CSE NLP Group",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "summarization"
+  ],
+  "tags": [
+    "multilingual",
+    "bangla"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "The authors declare non-commercial share-alike research terms; source news reproduction is subject to upstream rights.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/csebuetnlp/xlsum",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://aclanthology.org/2021.findings-acl.413/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn",
+    "mul"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "helpsteer2",
+  "slug": "helpsteer2",
+  "name": "HelpSteer2",
+  "description": "Human annotation of assistant responses across helpfulness, correctness and other evaluation dimensions.",
+  "homepage_url": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+  "publisher": {
+    "name": "NVIDIA",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "preference-modeling",
+    "text-evaluation"
+  ],
+  "tags": [
+    "human-feedback",
+    "llm-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/2406.08673",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "en"
+  ]
+}

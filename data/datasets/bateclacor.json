@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "bateclacor",
+  "slug": "bateclacor",
+  "name": "BaTEClaCor",
+  "description": "Bangla text errors collected from public comments and annotated with error classes and corrections.",
+  "homepage_url": "https://github.com/SyedT1/BaTEClaCor",
+  "publisher": {
+    "name": "Oshin et al.",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "grammatical-error-correction",
+    "text-classification"
+  ],
+  "tags": [
+    "bangla",
+    "error-correction"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC 4.0",
+    "commercial_use": "forbidden",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/SyedT1/BaTEClaCor",
+      "type": "repository"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://aclanthology.org/2023.banglalp-1.14/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}
