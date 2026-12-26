@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "arena-human-preference-55k",
+  "slug": "arena-human-preference-55k",
+  "name": "Arena Human Preference 55K",
+  "description": "User preferences over paired model responses for research on ranking, reward modeling and language model evaluation.",
+  "homepage_url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+  "publisher": {
+    "name": "LMArena",
+    "type": "community"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "preference-modeling",
+    "benchmarking"
+  ],
+  "tags": [
+    "human-preferences",
+    "llm-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/lmarena-ai/arena-human-preference-55k",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/2403.04132",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "mul"
+  ]
+}

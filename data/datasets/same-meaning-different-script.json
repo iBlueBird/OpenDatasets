@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "same-meaning-different-script",
+  "slug": "same-meaning-different-script",
+  "name": "Same Meaning, Different Script",
+  "description": "Semantically parallel Romanized Bangla and Bangla-script sentences annotated for multi-label classification and comparison of confidence across scripts.",
+  "homepage_url": "https://data.mendeley.com/datasets/bf8n4x69pn/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "bangla",
+    "research-corpus"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Mendeley Data author release",
+      "url": "https://data.mendeley.com/datasets/bf8n4x69pn/1",
+      "type": "archive"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.17632/bf8n4x69pn.1",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Dataset title and declared license checked against the author-deposited Mendeley Data version and dataset DOI metadata. Raw files were not redistributed or inspected."
+  },
+  "languages": [
+    "bn"
+  ],
+  "citation": {
+    "paper_title": "Same Meaning, Different Script — Parallel Banglish/Bangla Dataset v4",
+    "paper_url": "https://doi.org/10.17632/bf8n4x69pn.1",
+    "doi": "10.17632/bf8n4x69pn.1",
+    "authors": [
+      "Yeas, Md",
+      "MOWMITA, Rownok Jahan"
+    ]
+  },
+  "dates": {
+    "published": "2026-12-02"
+  }
+}

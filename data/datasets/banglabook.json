@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "banglabook",
+  "slug": "banglabook",
+  "name": "BanglaBook",
+  "description": "Annotated online book reviews for sentiment classification, including a large subset written entirely in Bangla.",
+  "homepage_url": "https://github.com/mohsinulkabir14/BanglaBook",
+  "publisher": {
+    "name": "Kabir et al.",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "tags": [
+    "bangla",
+    "book-reviews"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "CC BY-NC-SA 4.0",
+    "commercial_use": "forbidden",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://github.com/mohsinulkabir14/BanglaBook",
+      "type": "repository"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://aclanthology.org/2023.findings-acl.80/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}

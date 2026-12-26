@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "id": "google-ifeval",
+  "slug": "google-ifeval",
+  "name": "Instruction-Following Evaluation (IFEval)",
+  "description": "English prompts with objectively checkable instructions for measuring whether language-model outputs obey defined constraints.",
+  "homepage_url": "https://huggingface.co/datasets/google/IFEval",
+  "publisher": {
+    "name": "Google Research",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "instruction-following",
+    "benchmarking"
+  ],
+  "tags": [
+    "instruction-following",
+    "llm-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/google/IFEval",
+      "type": "dataset_card"
+    },
+    {
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/2311.07911",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "en"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uddipok",
+  "slug": "uddipok",
+  "name": "UDDIPOK",
+  "description": "Crowdsourced Bangla reading-comprehension questions and answers built from Bangla news articles, textbooks and exams.",
+  "homepage_url": "https://data.mendeley.com/datasets/s9pb3h2cjy/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "industry"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "tags": [
+    "bangla",
+    "research-corpus"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Mendeley Data author release",
+      "url": "https://data.mendeley.com/datasets/s9pb3h2cjy/3",
+      "type": "archive"
+    },
+    {
+      "title": "Dataset DOI registration",
+      "url": "https://doi.org/10.17632/s9pb3h2cjy.3",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Dataset title and declared license checked against the author-deposited Mendeley Data version and dataset DOI metadata. Raw files were not redistributed or inspected."
+  },
+  "languages": [
+    "bn"
+  ],
+  "citation": {
+    "paper_title": "UDDIPOK:  Reading Comprehension Based Question Answering Dataset in Bangla Language",
+    "paper_url": "https://doi.org/10.17632/s9pb3h2cjy.3",
+    "doi": "10.17632/s9pb3h2cjy.3",
+    "authors": [
+      "Aurpa, Tanjim Taharat",
+      "Rifat, Richita Khandakar ",
+      "Ahmed, Md Shoaib ",
+      "Anwar, Md Musfique",
+      "Ali, A. B. M. Shawkat "
+    ]
+  },
+  "dates": {
+    "published": "2022-12-02"
+  }
+}

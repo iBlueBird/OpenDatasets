@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "id": "banglagec",
+  "slug": "banglagec",
+  "name": "BanglaGEC",
+  "description": "Erroneous and corrected Bangla sentence pairs covering ten grammatical error categories.",
+  "homepage_url": "https://huggingface.co/datasets/nahid-hub/BanglaGEC",
+  "publisher": {
+    "name": "BanglaGEC authors",
+    "type": "academic"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "grammatical-error-correction"
+  ],
+  "tags": [
+    "bangla",
+    "error-correction"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "CC BY 4.0",
+    "commercial_use": "allowed",
+    "notes": "License declared by the linked data publisher; check original source terms before reuse.",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "source_references": [
+    {
+      "title": "Original dataset release",
+      "url": "https://huggingface.co/datasets/nahid-hub/BanglaGEC",
+      "type": "dataset_card"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-21",
+    "notes": "Publisher documentation checked for dataset identity, task and license. Raw files were not downloaded or independently inspected."
+  },
+  "languages": [
+    "bn"
+  ]
+}
