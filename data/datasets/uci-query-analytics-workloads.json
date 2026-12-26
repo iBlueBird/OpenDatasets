@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-query-analytics-workloads",
+  "slug": "uci-query-analytics-workloads",
+  "name": "Query Analytics Workloads Dataset",
+  "description": "Synthetic range and radius queries derived from an observed data distribution, with aggregate query outputs such as counts, sums and averages, for exploratory database workload modeling.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/493/query+analytics+workloads+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "regression",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "database",
+    "query-processing"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/493/query+analytics+workloads+dataset",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C50W4C",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-23",
+    "notes": "Official UCI dataset metadata, stated license, and DataCite dataset registration checked. Raw data files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Query Analytics Workloads Dataset",
+    "paper_url": "https://doi.org/10.24432/C50W4C",
+    "doi": "10.24432/C50W4C"
+  },
+  "dates": {
+    "published": "2018"
+  }
+}

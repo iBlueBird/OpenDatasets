@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-newspaper-magazine-image-segmentation",
+  "slug": "uci-newspaper-magazine-image-segmentation",
+  "name": "Newspaper and magazine images segmentation dataset",
+  "description": "Scanned Russian newspaper and magazine pages with pixel-level ground truth masks for document image segmentation.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/306/newspaper+and+magazine+images+segmentation+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "semantic-segmentation"
+  ],
+  "tags": [
+    "uci",
+    "document-analysis",
+    "layout-segmentation",
+    "scanned-pages"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI landing page declares CC BY 4.0. Attribution is required; the publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights. Scanned publications may contain third-party copyrighted material; check rights before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/306/newspaper+and+magazine+images+segmentation+dataset",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5N60V",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license checked; matching DataCite dataset DOI and registration verified. Raw files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Newspaper and magazine images segmentation dataset",
+    "paper_url": "https://doi.org/10.24432/C5N60V",
+    "doi": "10.24432/C5N60V"
+  },
+  "dates": {
+    "published": "2012"
+  }
+}

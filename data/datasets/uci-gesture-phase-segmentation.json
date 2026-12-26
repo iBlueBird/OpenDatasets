@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-gesture-phase-segmentation",
+  "slug": "uci-gesture-phase-segmentation",
+  "name": "Gesture Phase Segmentation",
+  "description": "Time-ordered features extracted from seven videos of human gesticulation for studying gesture phase segmentation.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/302/gesture+phase+segmentation",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series",
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "gesture-analysis",
+    "video-features",
+    "temporal-modeling"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI landing page declares CC BY 4.0. Attribution is required; the publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights. Check the source documentation for participant or platform restrictions before use or redistribution."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/302/gesture+phase+segmentation",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5Z32C",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-25",
+    "notes": "Official UCI metadata and dataset-specific license checked; matching DataCite dataset DOI and registration verified. Raw files were not downloaded or independently inspected."
+  },
+  "citation": {
+    "paper_title": "Gesture Phase Segmentation",
+    "paper_url": "https://doi.org/10.24432/C5Z32C",
+    "doi": "10.24432/C5Z32C"
+  },
+  "dates": {
+    "published": "2013"
+  }
+}
