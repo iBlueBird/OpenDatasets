@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-25T11:43:42Z",
-  "cursor_index": 90,
+  "last_run_at": "2026-12-26T11:12:37Z",
+  "cursor_index": 11,
   "total_targets": 94,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
       "dataset_id": "3d-adam",
       "provider": "huggingface",
       "provider_id": "pmchard/3D-ADAM",
-      "last_checked_at": "2026-12-20T10:19:24Z",
+      "last_checked_at": "2026-12-26T11:12:37Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -18,9 +18,9 @@
       "dataset_id": "ag-news",
       "provider": "huggingface",
       "provider_id": "fancyzhx/ag_news",
-      "last_checked_at": "2026-12-20T10:19:24Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:37Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
@@ -36,7 +36,7 @@
       "dataset_id": "agibot-world-2026",
       "provider": "huggingface",
       "provider_id": "agibot-world/AgiBotWorld2026",
-      "last_checked_at": "2026-12-20T10:19:24Z",
+      "last_checked_at": "2026-12-26T11:12:38Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -46,9 +46,9 @@
       "dataset_id": "ai2-arc",
       "provider": "huggingface",
       "provider_id": "allenai/ai2_arc",
-      "last_checked_at": "2026-12-20T10:19:25Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:38Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "210d026faf9955653af8916fad021475a3f00453",
@@ -64,7 +64,7 @@
       "dataset_id": "apistox",
       "provider": "zenodo",
       "provider_id": "11062076",
-      "last_checked_at": "2026-12-20T10:19:25Z",
+      "last_checked_at": "2026-12-26T11:12:38Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -74,9 +74,9 @@
       "dataset_id": "bangla-nlp-corpus",
       "provider": "huggingface",
       "provider_id": "irfanhossainsust/bangla-nlp-corpus",
-      "last_checked_at": "2026-12-20T10:19:25Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:39Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "ee1889d462d388a0d32327aea89456c15b5d6d22",
@@ -92,9 +92,9 @@
       "dataset_id": "banhate",
       "provider": "huggingface",
       "provider_id": "aplycaebous/BanHate",
-      "last_checked_at": "2026-12-20T10:19:25Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:39Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "503d5b470857d75e6566682ea09321ce67aa62b0",
@@ -110,9 +110,9 @@
       "dataset_id": "banth",
       "provider": "huggingface",
       "provider_id": "aplycaebous/BanTH",
-      "last_checked_at": "2026-12-20T10:19:25Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:39Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "f7cec5b84505793ddc7bb31289ae33cad7cedb79",
@@ -128,9 +128,9 @@
       "dataset_id": "bc5cdr",
       "provider": "huggingface",
       "provider_id": "tner/bc5cdr",
-      "last_checked_at": "2026-12-20T10:19:26Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:39Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "f68cdc7db924369241e7868656f583072acd4e90",
@@ -146,7 +146,7 @@
       "dataset_id": "behavior-1k-2026-demos",
       "provider": "huggingface",
       "provider_id": "behavior-1k/2026-challenge-demos",
-      "last_checked_at": "2026-12-20T10:19:26Z",
+      "last_checked_at": "2026-12-26T11:12:39Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -156,9 +156,9 @@
       "dataset_id": "berlin-emodb-2",
       "provider": "zenodo",
       "provider_id": "16273947",
-      "last_checked_at": "2026-12-20T10:19:26Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-26T11:12:40Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "2025-07-21T14:04:12.912095+00:00",
@@ -1565,6 +1565,82 @@
         "title": "WE3DS: An RGB-D image dataset for semantic segmentation in agriculture",
         "license": "cc-by-4.0",
         "doi": "10.5281/zenodo.7457983",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "wikilingua::huggingface::GEM/wiki_lingua": {
+      "dataset_id": "wikilingua",
+      "provider": "huggingface",
+      "provider_id": "GEM/wiki_lingua",
+      "last_checked_at": "2026-12-26T11:12:37Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "af5d0f00b59a6933165c97b384f50d8b563c314d",
+        "last_modified": "2023-02-16T09:23:29.000Z",
+        "title": "wiki_lingua",
+        "license": "cc-by-nc-sa-3.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "wikitext-103::huggingface::Salesforce/wikitext": {
+      "dataset_id": "wikitext-103",
+      "provider": "huggingface",
+      "provider_id": "Salesforce/wikitext",
+      "last_checked_at": "2026-12-26T11:12:37Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-SA-3.0', remote='cc-by-sa-3.0, gfdl'"
+      ],
+      "snapshot": {
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "last_modified": "2024-01-04T16:49:18.000Z",
+        "title": "WikiText",
+        "license": "cc-by-sa-3.0, gfdl",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "winoground::huggingface::facebook/winoground": {
+      "dataset_id": "winoground",
+      "provider": "huggingface",
+      "provider_id": "facebook/winoground",
+      "last_checked_at": "2026-12-26T11:12:37Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b400e173549071916ad1b3d449293bc8d8b4b763",
+        "last_modified": "2024-10-22T16:34:52.000Z",
+        "title": "Winoground",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "worldcereal-reference-data::zenodo::18769612": {
+      "dataset_id": "worldcereal-reference-data",
+      "provider": "zenodo",
+      "provider_id": "18769612",
+      "last_checked_at": "2026-12-26T11:12:37Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.5194/essd-15-5491-2023', remote='10.5281/zenodo.18769612'"
+      ],
+      "snapshot": {
+        "revision": "1.1.0",
+        "last_modified": "2026-02-26T08:09:11.163972+00:00",
+        "title": "WorldCereal harmonized reference datasets - extended and updated",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.18769612",
         "disabled": false,
         "private": false
       }
