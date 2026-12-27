@@ -1,0 +1,254 @@
+{
+  "version": "1.0",
+  "last_run_at": "2026-12-27T11:21:40Z",
+  "cursor_index": 15,
+  "total_targets": 112,
+  "records": {
+    "3d-adam::huggingface::pmchard/3D-ADAM": {
+      "dataset_id": "3d-adam",
+      "provider": "huggingface",
+      "provider_id": "pmchard/3D-ADAM",
+      "last_checked_at": "2026-12-27T11:21:40Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "ag-news::huggingface::fancyzhx/ag_news": {
+      "dataset_id": "ag-news",
+      "provider": "huggingface",
+      "provider_id": "fancyzhx/ag_news",
+      "last_checked_at": "2026-12-27T11:21:40Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+        "last_modified": "2024-03-07T12:02:37.000Z",
+        "title": "AG’s News Corpus",
+        "license": "unknown",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "agibot-world-2026::huggingface::agibot-world/AgiBotWorld2026": {
+      "dataset_id": "agibot-world-2026",
+      "provider": "huggingface",
+      "provider_id": "agibot-world/AgiBotWorld2026",
+      "last_checked_at": "2026-12-27T11:21:40Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "ai2-arc::huggingface::allenai/ai2_arc": {
+      "dataset_id": "ai2-arc",
+      "provider": "huggingface",
+      "provider_id": "allenai/ai2_arc",
+      "last_checked_at": "2026-12-27T11:21:40Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "last_modified": "2023-12-21T15:09:48.000Z",
+        "title": "Ai2Arc",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "apistox::zenodo::11062076": {
+      "dataset_id": "apistox",
+      "provider": "zenodo",
+      "provider_id": "11062076",
+      "last_checked_at": "2026-12-27T11:21:41Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "arena-human-preference-55k::huggingface::lmarena-ai/arena-human-preference-55k": {
+      "dataset_id": "arena-human-preference-55k",
+      "provider": "huggingface",
+      "provider_id": "lmarena-ai/arena-human-preference-55k",
+      "last_checked_at": "2026-12-27T11:21:41Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "18c298340948c0e7f7727399fd459cca6ce0ca6f",
+        "last_modified": "2024-05-17T03:04:04.000Z",
+        "title": "LMSYS Chatbot Arena Human Preference Predictions",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "aya-dataset::huggingface::CohereLabs/aya_dataset": {
+      "dataset_id": "aya-dataset",
+      "provider": "huggingface",
+      "provider_id": "CohereLabs/aya_dataset",
+      "last_checked_at": "2026-12-27T11:21:41Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+        "last_modified": "2025-04-15T08:51:55.000Z",
+        "title": "Aya Dataset",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "bangla-nlp-corpus::huggingface::irfanhossainsust/bangla-nlp-corpus": {
+      "dataset_id": "bangla-nlp-corpus",
+      "provider": "huggingface",
+      "provider_id": "irfanhossainsust/bangla-nlp-corpus",
+      "last_checked_at": "2026-12-27T11:21:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "ee1889d462d388a0d32327aea89456c15b5d6d22",
+        "last_modified": "2026-10-03T09:27:08.000Z",
+        "title": "Bangla NLP Corpus",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banglagec::huggingface::nahid-hub/BanglaGEC": {
+      "dataset_id": "banglagec",
+      "provider": "huggingface",
+      "provider_id": "nahid-hub/BanglaGEC",
+      "last_checked_at": "2026-12-27T11:21:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "7008452c0161b69b8228deca3b6ffd040e7926e6",
+        "last_modified": "2026-12-15T18:09:04.000Z",
+        "title": "BanglaGEC: A Large-Scale Parallel Corpus for Bangla Grammatical Error Correction",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banglanmt::huggingface::csebuetnlp/BanglaNMT": {
+      "dataset_id": "banglanmt",
+      "provider": "huggingface",
+      "provider_id": "csebuetnlp/BanglaNMT",
+      "last_checked_at": "2026-12-27T11:21:42Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "bb866b91ea96935b3f2ba1746fd62d0c136015e8",
+        "last_modified": "2023-02-24T14:46:55.000Z",
+        "title": "BanglaNMT",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banglaparaphrase::huggingface::csebuetnlp/BanglaParaphrase": {
+      "dataset_id": "banglaparaphrase",
+      "provider": "huggingface",
+      "provider_id": "csebuetnlp/BanglaParaphrase",
+      "last_checked_at": "2026-12-27T11:21:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "55a7cf0a0b66ce56ba9c35e5a56bf52c88adfd30",
+        "last_modified": "2022-11-14T15:39:43.000Z",
+        "title": "BanglaParaphrase",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banglarqa::huggingface::sartajekram/BanglaRQA": {
+      "dataset_id": "banglarqa",
+      "provider": "huggingface",
+      "provider_id": "sartajekram/BanglaRQA",
+      "last_checked_at": "2026-12-27T11:21:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f55f490265170e69073ae2d62c9c79ff405be6e6",
+        "last_modified": "2023-05-06T19:04:32.000Z",
+        "title": "sartajekram/BanglaRQA",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banglasec::huggingface::mehedihasanbijoy/BanglaSEC": {
+      "dataset_id": "banglasec",
+      "provider": "huggingface",
+      "provider_id": "mehedihasanbijoy/BanglaSEC",
+      "last_checked_at": "2026-12-27T11:21:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "78e287a8f3752c21fa769b8535875eabb39359fc",
+        "last_modified": "2026-09-12T17:43:20.000Z",
+        "title": "BanglaSEC",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banhate::huggingface::aplycaebous/BanHate": {
+      "dataset_id": "banhate",
+      "provider": "huggingface",
+      "provider_id": "aplycaebous/BanHate",
+      "last_checked_at": "2026-12-27T11:21:43Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "503d5b470857d75e6566682ea09321ce67aa62b0",
+        "last_modified": "2025-11-14T09:07:20.000Z",
+        "title": "aplycaebous/BanHate",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banspeech::huggingface::SUST-CSE-Speech/banspeech": {
+      "dataset_id": "banspeech",
+      "provider": "huggingface",
+      "provider_id": "SUST-CSE-Speech/banspeech",
+      "last_checked_at": "2026-12-27T11:21:44Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "8d45376b583245a19f13000ea371c54657d4ad66",
+        "last_modified": "2026-11-15T19:01:38.000Z",
+        "title": "SUST-CSE-Speech/banspeech",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    }
+  }
+}
