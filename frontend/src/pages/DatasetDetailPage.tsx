@@ -472,7 +472,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <span className="text-slate-500 font-medium">Commercial Usability:</span>
                         <span className="font-semibold">
                           {dataset.license.commercial_use === 'allowed' ? (
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="text-emerald-700 dark:text-emerald-400">
                               Permitted under declared terms
                             </span>
                           ) : dataset.license.commercial_use === 'forbidden' ? (
@@ -567,7 +567,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
                     <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 block mb-0.5">Audit Status</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 capitalize">
+                      <span className="font-semibold text-emerald-700 dark:text-emerald-400 capitalize">
                         {dataset.verification.status}
                       </span>
                     </div>
@@ -755,7 +755,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     {copiedId ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied ID!</span>
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">Copied ID!</span>
                       </>
                     ) : (
                       <>
@@ -782,7 +782,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     {copiedSlug ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied Slug!</span>
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">Copied Slug!</span>
                       </>
                     ) : (
                       <>
@@ -889,7 +889,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <span key={split} className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{`${split}:`}</span>{' '}
                           {count !== undefined && count !== null ? (
-                            <span>{count.toLocaleString()} {dataset.sample_count?.unit ? <span className="text-2xs text-slate-500">{dataset.sample_count.unit}</span> : null}</span>
+                            <span>{count.toLocaleString()} {dataset.sample_count?.unit ? <span className="text-2xs text-slate-600 dark:text-slate-400">{dataset.sample_count.unit}</span> : null}</span>
                           ) : (
                             <span className="italic text-slate-600 dark:text-slate-400">Unspecified</span>
                           )}
