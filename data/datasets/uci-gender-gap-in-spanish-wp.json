@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-gender-gap-in-spanish-wp",
+  "slug": "uci-gender-gap-in-spanish-wp",
+  "name": "Gender Gap in Spanish WP",
+  "description": "Structured observations for studying gender gaps in Spanish Wikipedia.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/852/gender+gap+in+spanish+wp",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "wikipedia",
+    "gender-gap",
+    "social-computing"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/852/gender+gap+in+spanish+wp",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5XP52",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-27",
+    "notes": "UCI dataset API metadata and dataset-specific landing page checked; matching title, DOI and DataCite dataset registration verified. Raw files, experimental results and third-party rights were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Gender Gap in Spanish WP",
+    "paper_url": "https://doi.org/10.24432/C5XP52",
+    "doi": "10.24432/C5XP52"
+  },
+  "dates": {
+    "published": "2021"
+  }
+}
