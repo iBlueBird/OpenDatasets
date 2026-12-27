@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import type { DatasetMetadata } from '../types/dataset'
 import {
   fetchCatalog,
+  fetchCatalogCount,
   getDatasetBySlug,
   clearCatalogCache,
   isValidDatasetRecord,
@@ -335,4 +336,32 @@ describe('getDatasetBySlug Lookup Behavior', () => {
       'Failed to load dataset catalog: HTTP 500 (Internal Server Error)',
     )
   })
+})
+
+describe('Compact catalog count', () => {
+  beforeEach(() => {
+    clearCatalogCache()
+    vi.restoreAllMocks()
+  })
+
+  afterEach(() => {
+    clearCatalogCache()
+    vi.unstubAllGlobals()
+  })
+
+  it('fetches the summary instead of the entire catalog', async () => {
+    const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ dataset_count: 1350 }) })
+    vi.stubGlobal('fetch', request)
+    await expect(fetchCatalogCount()).resolves.toBe(1350)
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(request.mock.calls[0][0]).toMatch(/data\/catalog-summary\.json$/)
+  })
+
+  it.each([null, {}, { dataset_count: -1 }, { dataset_count: 1.5 }, { dataset_count: '1350' }])(
+    'rejects malformed summaries: %j',
+    async (payload) => {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => payload }))
+      await expect(fetchCatalogCount()).rejects.toThrow('Invalid catalog summary')
+    },
+  )
 })

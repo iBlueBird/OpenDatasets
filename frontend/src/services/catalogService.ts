@@ -183,6 +183,25 @@ export async function fetchCatalog(
 }
 
 /**
+ * Retrieve the small generated count without transferring the full dataset catalog.
+ * The count is derived from the exact same validated records at build time.
+ */
+export async function fetchCatalogCount(): Promise<number> {
+  if (catalogCache !== null) return catalogCache.length
+  const response = await fetch(`${import.meta.env.BASE_URL}data/catalog-summary.json`, {
+    headers: { Accept: 'application/json' },
+  })
+  if (!response.ok) throw new Error('Failed to load catalog summary')
+  const data: unknown = await response.json()
+  if (typeof data !== 'object' || data === null || !('dataset_count' in data) ||
+      typeof data.dataset_count !== 'number' || !Number.isSafeInteger(data.dataset_count) ||
+      data.dataset_count < 0) {
+    throw new Error('Invalid catalog summary')
+  }
+  return data.dataset_count
+}
+
+/**
  * Find a dataset in the catalog by its URL slug.
  * Returns null if the slug is empty or dataset is not found in the catalog.
  * Propagates fetch errors so callers can distinguish loading errors from 404 (not found).

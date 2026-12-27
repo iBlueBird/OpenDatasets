@@ -647,16 +647,17 @@ This report documents the reproducible catalog quality, source reliability, and 
 """
 
     if pilot_summary:
-        doc += f"""- **Live Source-Link Verification Pilot:** **{pilot_summary.get('pilot_urls_checked', 50)}** unique URLs tested across 6 categories (covering **{pilot_summary.get('covered_references', 99)}** catalog references across **{pilot_summary.get('covered_datasets', 44)}** datasets)
-- **Remaining Unchecked URLs:** **{pilot_summary.get('unchecked_unique_urls', 1782)}** unique URLs ({pilot_summary.get('unchecked_references', 3649)} references) awaiting future verification batches
-- **Pilot HTTP Status Breakdown:** {pilot_summary.get('classifications', {}).get('reachable', 33)} reachable, {pilot_summary.get('classifications', {}).get('redirected', 11)} redirected (all traced to active destinations), {pilot_summary.get('classifications', {}).get('not_found', 4)} not found, {pilot_summary.get('classifications', {}).get('forbidden', 1)} forbidden (anti-bot WAF), {pilot_summary.get('classifications', {}).get('timeout', 1)} timeout
-- **Pilot Conclusiveness:** {pilot_summary.get('conclusive_count', 47)} conclusive, {pilot_summary.get('inconclusive_count', 3)} inconclusive (1 Kaggle unauthenticated session required, 1 anti-bot WAF 403, 1 server connection timeout)
+        classifications = pilot_summary.get("classifications", {})
+        breakdown = pilot_summary.get("pilot_findings_breakdown", {})
+        doc += f"""- **Live Source-Link Verification Pilot:** **{pilot_summary.get('pilot_urls_checked', 0)}** unique URLs tested (covering **{pilot_summary.get('covered_references', 0)}** catalog references across **{pilot_summary.get('covered_datasets', 0)}** datasets)
+- **Remaining Unchecked URLs:** **{pilot_summary.get('unchecked_unique_urls', 0)}** unique URLs ({pilot_summary.get('unchecked_references', 0)} references)
+- **Pilot classification breakdown:** {", ".join(f"{key}: {value}" for key, value in sorted(classifications.items())) or "Not recorded"}
+- **Pilot Conclusiveness:** {pilot_summary.get('conclusive_count', 0)} conclusive, {pilot_summary.get('inconclusive_count', 0)} inconclusive
 - **Pilot Findings Categorization:**
-  - Reachable or Cleanly Redirected: {pilot_summary.get('pilot_findings_breakdown', {}).get('reachable_or_redirected_urls', 44)} URLs
-  - Confirmed Dead: {pilot_summary.get('pilot_findings_breakdown', {}).get('confirmed_dead_urls', 1)} URL (erroneous citation DOI; corrected to De Gruyter)
-  - Obsolete but Replaceable: {pilot_summary.get('pilot_findings_breakdown', {}).get('obsolete_replaceable_urls', 2)} URLs (Agriculture-Vision and ADNI subpaths; updated)
-  - Authenticated or Bot-Restricted: {pilot_summary.get('pilot_findings_breakdown', {}).get('authenticated_or_bot_restricted_urls', 2)} URLs (Kaggle session required and Wuhan Univ WAF)
-  - Temporary Network Failures: {pilot_summary.get('pilot_findings_breakdown', {}).get('temporary_network_failures', 1)} URL (MIT CSAIL server timeout)
+  - Reachable or Cleanly Redirected: {breakdown.get('reachable_or_redirected_urls', 0)} URLs
+  - Conclusive Not Found responses: {breakdown.get('confirmed_dead_urls', 0)} URLs (verify the publisher before changing a record)
+  - Authenticated or Bot-Restricted: {breakdown.get('authenticated_or_bot_restricted_urls', 0)} URLs (access not independently verified)
+  - Temporary Network Failures: {breakdown.get('temporary_network_failures', 0)} URLs
 """
     else:
         doc += f"""- **Unique Source URLs Discovered:** {len({r['url'] for r in link_results})}

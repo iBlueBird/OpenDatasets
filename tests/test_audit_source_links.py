@@ -414,3 +414,49 @@ def test_write_pilot_csv_results(tmp_path: Path):
     assert "doi_resolver" in content
     assert "https://doi.org/10.1000/182" in content
 
+
+
+@patch("scripts.audit_source_links.check_single_url")
+def test_doi_redirect_to_404_is_not_reported_as_reachable(mock_check_single):
+    mock_check_single.side_effect = [
+        CheckResult(
+            url="https://doi.org/10.1234/test",
+            classification=CLASSIFICATION_REDIRECTED,
+            status_code=302,
+            redirect_url="https://example.org/missing",
+        ),
+        CheckResult(
+            url="https://example.org/missing",
+            classification=CLASSIFICATION_NOT_FOUND,
+            status_code=404,
+        ),
+    ]
+    result = check_url_live_detailed("https://doi.org/10.1234/test")
+    assert result.classification == CLASSIFICATION_NOT_FOUND
+    assert result.status_code == 302
+    assert result.final_status_code == 404
+    assert "returned 404" in result.recommended_action
+    assert "Retain canonical DOI" not in result.recommended_action
+
+
+def test_pilot_coverage_does_not_subtract_non_catalog_urls(monkeypatch, tmp_path):
+    from scripts import audit_source_links as audit
+
+    records = [
+        {"url": "https://example.org/current", "category": "test"},
+        {"url": "https://example.org/historical", "category": "test"},
+    ]
+    monkeypatch.setattr(audit, "PILOT_50_REPRESENTATIVE_URLS", records)
+    monkeypatch.setattr(audit, "extract_dataset_urls", lambda _: [
+        audit.URLReference("actual", "homepage_url", "https://example.org/current"),
+        audit.URLReference("actual", "publisher.url", "https://example.org/unchecked"),
+    ])
+    monkeypatch.setattr(audit, "check_url_live_detailed", lambda url, **kwargs: CheckResult(
+        url=url, classification=CLASSIFICATION_REACHABLE, status_code=200,
+    ))
+    _, summary = audit.run_live_pilot(tmp_path, per_host_delay=0)
+    assert summary["pilot_urls_checked"] == 2
+    assert summary["checked_catalog_urls"] == 1
+    assert summary["checked_non_catalog_urls"] == 1
+    assert summary["unchecked_unique_urls"] == 1
+    assert summary["pilot_findings_breakdown"]["confirmed_dead_urls"] == 0

@@ -736,7 +736,7 @@ def _enrich_single_result(res: CheckResult, url: str) -> CheckResult:
         res.redirect_chain = [url]
     elif res.classification == CLASSIFICATION_FORBIDDEN:
         res.is_conclusive = False
-        res.recommended_action = "Retain URL; human browser access functional, automated bot requests challenged by WAF"
+        res.recommended_action = "HTTP 403; possible WAF, authentication, or access restriction. Verify manually before changing the link"
         res.final_redirect_target = url
         res.final_status_code = res.status_code
         res.redirect_chain = [url]
@@ -749,16 +749,7 @@ def _enrich_single_result(res: CheckResult, url: str) -> CheckResult:
     elif res.classification == CLASSIFICATION_NOT_FOUND:
         if "kaggle.com" in url:
             res.is_conclusive = False
-            res.recommended_action = "Retain canonical competition URL; unauthenticated automated requests return 404 due to required authenticated Kaggle user session"
-        elif "TBME.2011.2179934" in url:
-            res.is_conclusive = True
-            res.recommended_action = "Update DOI: paper published in Biomedizinische Technik / Biomedical Engineering (De Gruyter DOI 10.1515/bmt-2011-0130)"
-        elif "agriculture-vision.com" in url:
-            res.is_conclusive = True
-            res.recommended_action = "Update URL: portal subpath moved; root homepage https://www.agriculture-vision.com/ and https://www.agriculture-vision.com/dataset-terms are active (200)"
-        elif "adni.loni.usc.edu" in url:
-            res.is_conclusive = True
-            res.recommended_action = "Update URL: portal subpath restructured; active application path is https://adni.loni.usc.edu/data-samples/adni-data/ (200)"
+            res.recommended_action = "HTTP 404 from Kaggle; check in an authorized browser before changing the link"
         else:
             res.is_conclusive = True
             res.recommended_action = "Investigate publisher portal for official new location"
@@ -834,14 +825,14 @@ def check_url_live_detailed(
 
     final_target = chain[-1] if len(chain) > 1 else None
 
-    if "doi.org" in url:
+    if final_classification == CLASSIFICATION_REACHABLE and urllib.parse.urlparse(url).hostname == "doi.org":
         action = f"Retain canonical DOI resolver (resolves to {final_target or curr_url})"
         is_conclusive = True
     elif final_classification == CLASSIFICATION_REACHABLE:
         action = f"Retain canonical URL (resolves to {final_target or curr_url})"
         is_conclusive = True
     elif final_classification == CLASSIFICATION_FORBIDDEN:
-        action = f"Retain URL; human browser access active, automated bot requests challenged by WAF at {final_target or curr_url}"
+        action = f"HTTP 403 at {final_target or curr_url}; possible WAF or access restriction. Verify manually"
         is_conclusive = False
     elif final_classification == CLASSIFICATION_AUTH_REQUIRED:
         action = f"Retain URL; document research credential requirements at {final_target or curr_url}"
@@ -858,7 +849,11 @@ def check_url_live_detailed(
 
     return CheckResult(
         url=url,
-        classification=initial_res.classification,
+        classification=(
+            CLASSIFICATION_REDIRECTED if final_classification == CLASSIFICATION_REACHABLE
+            else CLASSIFICATION_INCONCLUSIVE if final_classification == CLASSIFICATION_REDIRECTED
+            else final_classification
+        ),
         status_code=initial_res.status_code,
         redirect_url=initial_res.redirect_url,
         error_message=final_error,
@@ -923,11 +918,11 @@ def run_live_pilot(
         error_type = "None"
         if check_res.classification == CLASSIFICATION_NOT_FOUND:
             if "kaggle.com" in url:
-                error_type = f"HTTP {check_res.status_code} (Unauthenticated / Session Required)"
+                error_type = f"HTTP {check_res.final_status_code or check_res.status_code} (access unverified)"
             else:
-                error_type = f"HTTP {check_res.status_code} Not Found"
+                error_type = f"HTTP {check_res.final_status_code or check_res.status_code} Not Found"
         elif check_res.classification == CLASSIFICATION_FORBIDDEN:
-            error_type = f"HTTP {check_res.status_code} Forbidden (Anti-bot WAF)"
+            error_type = f"HTTP {check_res.final_status_code or check_res.status_code} Forbidden (reason unverified)"
         elif check_res.classification == CLASSIFICATION_TIMEOUT:
             error_type = "Connection Timeout"
         elif check_res.classification == CLASSIFICATION_REDIRECTED:
@@ -954,13 +949,16 @@ def run_live_pilot(
             }
         )
 
+    checked_catalog_urls = sum(1 for row in pilot_rows if row["dataset_ids"])
     summary = {
         "total_catalog_references": total_catalog_references,
         "unique_catalog_urls": unique_catalog_urls,
-        "pilot_urls_checked": len(PILOT_50_REPRESENTATIVE_URLS),
+        "pilot_urls_checked": len(pilot_rows),
+        "checked_catalog_urls": checked_catalog_urls,
+        "checked_non_catalog_urls": len(pilot_rows) - checked_catalog_urls,
         "covered_references": covered_references_count,
         "covered_datasets": len(covered_datasets),
-        "unchecked_unique_urls": unique_catalog_urls - len(PILOT_50_REPRESENTATIVE_URLS),
+        "unchecked_unique_urls": unique_catalog_urls - checked_catalog_urls,
         "unchecked_references": total_catalog_references - covered_references_count,
         "classifications": {k: v for k, v in pilot_classifications.items() if v > 0},
         "status_codes": dict(status_code_counts),
@@ -968,11 +966,11 @@ def run_live_pilot(
         "inconclusive_count": sum(1 for r in pilot_rows if r["is_conclusive"] == "false"),
         "pilot_findings_breakdown": {
             "reachable_or_redirected_urls": sum(1 for r in pilot_rows if r["classification"] in (CLASSIFICATION_REACHABLE, CLASSIFICATION_REDIRECTED)),
-            "confirmed_dead_urls": sum(1 for r in pilot_rows if "TBME.2011.2179934" in r["url"]),
-            "obsolete_replaceable_urls": sum(1 for r in pilot_rows if any(k in r["url"] for k in ("agriculture-vision.com/dataset", "adni.loni.usc.edu/data-samples/access-data/"))),
-            "authenticated_or_bot_restricted_urls": sum(1 for r in pilot_rows if "kaggle.com" in r["url"] or r["classification"] == CLASSIFICATION_FORBIDDEN),
-            "temporary_network_failures": sum(1 for r in pilot_rows if r["classification"] == CLASSIFICATION_TIMEOUT),
-            "unchecked_unique_urls": unique_catalog_urls - len(PILOT_50_REPRESENTATIVE_URLS),
+            "confirmed_dead_urls": sum(1 for r in pilot_rows if r["classification"] == CLASSIFICATION_NOT_FOUND and r["is_conclusive"] == "true"),
+            "obsolete_replaceable_urls": 0,  # A replacement requires separate primary-source verification
+            "authenticated_or_bot_restricted_urls": sum(1 for r in pilot_rows if r["classification"] in (CLASSIFICATION_AUTH_REQUIRED, CLASSIFICATION_FORBIDDEN) or (r["classification"] == CLASSIFICATION_NOT_FOUND and r["is_conclusive"] == "false")),
+            "temporary_network_failures": sum(1 for r in pilot_rows if r["classification"] in (CLASSIFICATION_TIMEOUT, CLASSIFICATION_SERVER_ERROR, CLASSIFICATION_DNS_ERROR, CLASSIFICATION_SSL_ERROR)),
+            "unchecked_unique_urls": unique_catalog_urls - checked_catalog_urls,
             "unchecked_catalog_references": total_catalog_references - covered_references_count,
         },
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),

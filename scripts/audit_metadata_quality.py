@@ -6,7 +6,7 @@ Analyzes all dataset metadata records in data/datasets/ for:
   2. Licensing & Access Clarity (open, non-commercial, gated, DUA, commercial-use)
   3. Scientific Metadata Consistency (sample units, split integrity, duplicates, DOIs)
   4. Multi-Dimensional Research Readiness Framework (source, access, license, task, scale, citation)
-  5. Category-Level Disaggregations across the six OpenDatasets research domains
+  5. Category-Level Disaggregations across OpenDatasets research domains
   6. Actionable Prioritized Manual Review Candidates with primary-source evidence requirements
 
 Generates deterministic audit deliverables:
@@ -47,6 +47,7 @@ RESEARCH_CATEGORIES = [
     "tabular-time-series",
     "multimodal-generative",
     "evaluation-benchmarks",
+    "graph",
 ]
 
 BENCHMARK_TAGS = {
@@ -116,7 +117,7 @@ HETEROGENEOUS_SPLIT_TERMS = {
 
 
 def derive_dataset_categories(dataset: dict[str, Any]) -> list[str]:
-    """Determine which of the six research discovery categories a dataset matches."""
+    """Determine which research discovery categories a dataset matches."""
     matched = []
     modalities = dataset.get("modalities", []) or []
     tags = dataset.get("tags", []) or []
@@ -126,10 +127,20 @@ def derive_dataset_categories(dataset: dict[str, Any]) -> list[str]:
         matched.append("computer-vision")
     if "nlp" in modalities:
         matched.append("natural-language-processing")
-    if "audio" in modalities:
+    if (
+        "audio" in modalities
+        or any(isinstance(t, str) and any(term in t for term in ("music", "audio", "midi")) for t in tasks)
+        or any(t in ("music", "midi", "symbolic-music") for t in tags)
+    ):
         matched.append("audio-speech")
     if "tabular" in modalities or "time-series" in modalities:
         matched.append("tabular-time-series")
+    if (
+        "graph" in modalities
+        or any(isinstance(t, str) and ("graph" in t or t in ("node-classification", "link-prediction")) for t in tasks)
+        or any(t in ("graph", "knowledge-graph", "gnn", "network") for t in tags)
+    ):
+        matched.append("graph")
     if "multimodal" in modalities:
         matched.append("multimodal-generative")
 
@@ -666,6 +677,7 @@ def audit_catalog_metadata_quality(
     commercial_use_counts = Counter()
     access_requirement_counts = Counter()
     consistency_flag_counts = Counter()
+    licensing_flag_counts = Counter()
 
     optional_field_presence = {
         "size": 0,
@@ -736,6 +748,7 @@ def audit_catalog_metadata_quality(
         license_status_counts[lic["status"]] += 1
         commercial_use_counts[lic["commercial_use"]] += 1
         access_requirement_counts[lic["access_requirement"]] += 1
+        licensing_flag_counts.update(lic["flags"])
 
         # 3. Scientific Consistency
         cons = evaluate_scientific_consistency(d)
@@ -771,7 +784,12 @@ def audit_catalog_metadata_quality(
         per_dataset_records.append(ds_record)
 
         # Classify into Prioritized Manual Review Buckets
-        if "license_unspecified_by_source" in all_flags or "license_unknown" in all_flags or "non_commercial_status_with_unforbidden_commercial_use" in all_flags:
+        if {
+            "license_unspecified_by_source", "license_unknown",
+            "non_commercial_status_with_unforbidden_commercial_use",
+            "unspecified_license_with_allowed_commercial_use",
+            "commercial_allowed_contradicts_non_commercial_note",
+        }.intersection(all_flags):
             prioritized_reviews["priority_1_licensing_clarity"].append({
                 "id": did,
                 "name": name,
@@ -866,7 +884,7 @@ def audit_catalog_metadata_quality(
         "optional_field_coverage": {
             field_name: {
                 "present_count": count,
-                "percentage": round((count / total_datasets) * 100, 1),
+                "percentage": round((count / total_datasets) * 100, 1) if total_datasets else 0.0,
             }
             for field_name, count in optional_field_presence.items()
         },
@@ -877,10 +895,11 @@ def audit_catalog_metadata_quality(
             "unspecified_by_source_count": license_status_counts["unspecified_by_source"],
             "unknown_license_count": license_status_counts["unknown"],
             "proprietary_count": license_status_counts["proprietary"],
-            "custom_permissive_non_commercial_count": consistency_flag_counts["custom_permissive_non_commercial"],
+            "custom_permissive_non_commercial_count": licensing_flag_counts["custom_permissive_non_commercial"],
+            "flags_breakdown": dict(licensing_flag_counts),
         },
         "scientific_consistency_summary": {
-            "total_flagged_datasets": sum(1 for r in per_dataset_records if len(r.get("flags", [])) > 0),
+            "total_flagged_datasets": sum(1 for r in per_dataset_records if any(flag in consistency_flag_counts for flag in r.get("flags", []))),
             "flags_breakdown": dict(consistency_flag_counts),
             "partition_split_count_mismatches_count": consistency_flag_counts["partition_split_count_mismatch"],
             "benchmark_subsets_count": consistency_flag_counts["benchmark_subset_partition"],
@@ -927,15 +946,16 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
     denom_dist = {int(k): v for k, v in comp_breakdown.get("denominator_distribution", {}).items()}
     exact_avg = comp_breakdown.get("exact_average_pct", meta.get("catalog_average_documentation_completeness_pct", 0.0))
 
-    denom_13 = denom_dist.get(13, 324)
-    denom_14 = denom_dist.get(14, 300)
-    denom_15 = denom_dist.get(15, 1)
+    denom_13 = denom_dist.get(13, 0)
+    denom_14 = denom_dist.get(14, 0)
+    denom_15 = denom_dist.get(15, 0)
 
-    c0 = cat_dist.get(0, len(zero_cat_ids) if zero_cat_ids else 7)
-    c1 = cat_dist.get(1, 272)
-    c2 = cat_dist.get(2, 269)
-    c3 = cat_dist.get(3, 59)
-    c4 = cat_dist.get(4, 18)
+    category_lines = [
+        f"- **{n} categories:** {count} datasets." for n, count in sorted(cat_dist.items())
+    ]
+    if zero_cat_ids:
+        category_lines.append(f"- Unclassified IDs: {', '.join(f'`{x}`' for x in zero_cat_ids)}.")
+    category_lines.append(f"- Total category assignments: **{total_cat_assignments:,}** across **{total}** records.")
 
     p1 = reviews["priority_1_licensing_clarity"]
     p2 = reviews["priority_2_split_arithmetic_mismatches"]
@@ -949,7 +969,7 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
     unspec_forbidden = sum(1 for item in unspec_items if item.get("commercial_use") == "forbidden")
     unspec_comm_note = f"`unknown` ({unspec_unknown})"
     if unspec_forbidden:
-        unspec_comm_note += f" or `forbidden` ({unspec_forbidden}, e.g. `deeppcb`)"
+        unspec_comm_note += f" or `forbidden` ({unspec_forbidden})"
 
     dates_published_note = (
         f"Complete across all {total} catalog records"
@@ -973,12 +993,12 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         f"This audit establishes a rigorous, evidence-based quality baseline across all {total} datasets in the OpenDatasets catalog. The evaluation assesses metadata documentation completeness, licensing clarity, scientific arithmetic consistency, and research readiness without fabricating claims, assigning arbitrary weighted scores, or confusing metadata completeness with scientific dataset validity.",
         "",
         "### Key Catalog Highlights",
-        f"- **100% Core Schema Compliance:** All {total} datasets strictly adhere to `dataset.v1.schema.json` with valid unique IDs, slugs, names, descriptions, homepages, publishers, modalities, tasks, tags, licenses, source references, and verification blocks.",
+        "- **Scope:** Documentation and consistency heuristics only. Run the separate schema/ratchet validator for schema compliance and ID/slug uniqueness.",
         f"- **Catalog Documentation Completeness:** Average of **{meta['catalog_average_documentation_completeness_pct']}%** across applicable core and optional metadata attributes.",
         f"- **Licensing Transparency:** {lic['status_breakdown'].get('verified_open', 0)} verified open datasets, {lic['status_breakdown'].get('verified_non_commercial', 0)} verified non-commercial, {lic['status_breakdown'].get('custom_permissive', 0)} custom permissive, and {lic['status_breakdown'].get('public_domain', 0)} public domain datasets. Only {lic['unspecified_by_source_count']} datasets are unspecified by source and {lic['unknown_license_count']} {'is' if lic['unknown_license_count'] == 1 else 'are'} unknown from source.",
-        f"- **Access Requirements:** {lic['access_requirements'].get('open', 0)} datasets offer open/direct download, while **{lic['access_requirements'].get('registration_required', 0) + lic['access_requirements'].get('credentialed_or_dua', 0)}** datasets require user registration, formal data use agreements (DUAs), or institutional credentialing (e.g. ADNI, PhysioNet, MIMIC).",
-        f"- **Academic Citation Coverage:** **{opt['citation']['present_count']} / {total} ({opt['citation']['percentage']}%)** include structured academic citations. Datasets without citations represent authoritative government or institutional repositories (e.g. NOAA, NASA, Canadian Open Government).",
-        f"- **Zero Critical Fatalities:** Zero malformed DOIs, zero unbalanced BibTeX braces, and zero broken JSON syntax across the catalog.",
+        f"- **Access Requirements:** {lic['access_requirements'].get('open', 0)} datasets have no detected access restriction in metadata notes, while **{lic['access_requirements'].get('registration_required', 0) + lic['access_requirements'].get('credentialed_or_dua', 0)}** datasets have registration or credential/DUA indicators in notes. These heuristics do not verify live access.",
+        f"- **Academic Citation Coverage:** **{opt['citation']['present_count']} / {total} ({opt['citation']['percentage']}%)** include a structured citation block; missing citations require source review.",
+        f"- **Scientific consistency flags:** {sci['total_flagged_datasets']} records have at least one scientific metadata flag; licensing flags are counted separately.",
         "",
         "---",
         "",
@@ -991,9 +1011,9 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         "| :--- | :--- | :--- | :--- |",
         f"| **Published Milestone Date** (`dates.published`) | {opt['dates_published']['present_count']} | {opt['dates_published']['percentage']}% | {dates_published_note} |",
         f"| **Academic Citation** (`citation`) | {opt['citation']['present_count']} | {opt['citation']['percentage']}% | Comprehensive for benchmark datasets |",
-        f"| **Sample Count Breakdown** (`sample_count`) | {opt['sample_count']['present_count']} | {opt['sample_count']['percentage']}% | 41 missing, 25 documented as unknown |",
+        f"| **Sample Count Breakdown** (`sample_count`) | {opt['sample_count']['present_count']} | {opt['sample_count']['percentage']}% | Presence only, not necessarily exact counts |",
         f"| **Publisher URL** (`publisher.url`) | {opt['publisher_url']['present_count']} | {opt['publisher_url']['percentage']}% | Institutional/lab homepage provided |",
-        f"| **Physical Storage Size** (`size`) | {opt['size']['present_count']} | {opt['size']['percentage']}% | 199 with exact bytes, 94 documented as unknown |",
+        f"| **Physical Storage Size** (`size`) | {opt['size']['present_count']} | {opt['size']['percentage']}% | Presence only, not necessarily exact sizes |",
         f"| **Provenance & Lineage** (`provenance`) | {opt['provenance']['present_count']} | {opt['provenance']['percentage']}% | Documented collection & curation protocols |",
         f"| **Updated Milestone Date** (`dates.last_updated`) | {opt['dates_last_updated']['present_count']} | {opt['dates_last_updated']['percentage']}% | Historical revisions or dataset maintenance dates |",
         f"| **Geographic Coverage** (`geographic_coverage`) | {opt['geographic_coverage']['present_count']} | {opt['geographic_coverage']['percentage']}% | Applicable to remote sensing, climate, transit |",
@@ -1033,13 +1053,8 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
     lines.extend([
         "",
         "### Multi-Category Accounting Breakdown",
-        f"The sum of category totals is **{total_cat_assignments:,}**, which exceeds {total} because OpenDatasets allows multi-category discovery membership:",
-        f"- **0 Categories ({c0} datasets):** Highly specialized point cloud and physiological sensor records ({', '.join(f'`{x}`' for x in zero_cat_ids) if zero_cat_ids else '`bonnbeetclouds3d`, `semantic-kitti`, `semanticposs`, `h3d-honda`, `behavioral-neural-measures-auditory-distracti`, `eeg-based-lie-detection-using-14`, `raw-preprocessed-eeg-ils-screened-verbal`'}). In the web portal, these appear under search and 'All Categories'.",
-        f"- **1 Category:** {c1} datasets (single-domain records).",
-        f"- **2 Categories:** {c2} datasets (e.g., computer vision benchmarks matching both `computer-vision` and `evaluation-benchmarks`).",
-        f"- **3 Categories:** {c3} datasets (e.g., multimodal generative benchmarks).",
-        f"- **4 Categories:** {c4} datasets (complex multi-modal evaluation suites).",
-        f"- **Total Category Assignments:** `({c1} × 1) + ({c2} × 2) + ({c3} × 3) + ({c4} × 4) = {c1} + {c2 * 2} + {c3 * 3} + {c4 * 4} = {total_cat_assignments:,}` across exactly {total} unique dataset records.",
+        "Records may belong to multiple categories; these totals are not distinct dataset counts.",
+        *category_lines,
         "",
         "---",
         "",
@@ -1047,7 +1062,7 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         "",
         f"1. **Physical Storage Size (`size`):** {total - opt['size']['present_count']} datasets lack a `size` block. When physical size is known from publisher documentation, it provides valuable guidance for local compute provisioning.",
         f"2. **Data Provenance & Lineage (`provenance`):** {total - opt['provenance']['present_count']} datasets lack explicit `provenance` blocks detailing collection instrumentation, annotation guidelines, and raw data lineage.",
-        f"3. **Explicit Sub-Split Details:** While {opt['sample_count']['present_count']} datasets document sample counts, 74 datasets feature split descriptions that mix sample counts with non-partition quantities (e.g. class counts, patient counts, hours of video), creating ambiguities in automated evaluation frameworks.",
+        f"3. **Explicit Sub-Split Details:** While {opt['sample_count']['present_count']} datasets document sample counts, {sci['heterogeneous_splits_structure_count']} datasets feature split descriptions that mix sample counts with non-partition quantities (e.g. class counts, patient counts, hours of video), creating ambiguities in automated evaluation frameworks.",
         f"4. **Publisher URLs:** {total - opt['publisher_url']['present_count']} datasets specify a publisher name and type (e.g., academic, government) but omit an institutional landing page URL.",
         "",
         "---",
@@ -1055,12 +1070,12 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         "## 4. Licensing and Access Documentation Gaps",
         "",
         "### Licensing Classification Breakdown",
-        f"- **Verified Open:** {lic['status_breakdown'].get('verified_open', 0)} datasets ({round(lic['status_breakdown'].get('verified_open', 0)/meta['total_datasets_audited']*100, 1)}%)",
-        f"- **Verified Non-Commercial:** {lic['status_breakdown'].get('verified_non_commercial', 0)} datasets ({round(lic['status_breakdown'].get('verified_non_commercial', 0)/meta['total_datasets_audited']*100, 1)}%)",
-        f"- **Custom Permissive:** {lic['status_breakdown'].get('custom_permissive', 0)} datasets ({round(lic['status_breakdown'].get('custom_permissive', 0)/meta['total_datasets_audited']*100, 1)}%)",
-        f"- **Public Domain:** {lic['status_breakdown'].get('public_domain', 0)} datasets ({round(lic['status_breakdown'].get('public_domain', 0)/meta['total_datasets_audited']*100, 1)}%)",
-        f"- **Unspecified by Source:** {lic['unspecified_by_source_count']} datasets ({round(lic['unspecified_by_source_count']/meta['total_datasets_audited']*100, 1)}%)",
-        f"- **Proprietary:** {lic['proprietary_count']} datasets (`adni`, `khatt`)",
+        f"- **Verified Open:** {lic['status_breakdown'].get('verified_open', 0)} datasets ({round(lic['status_breakdown'].get('verified_open', 0)/max(total, 1)*100, 1)}%)",
+        f"- **Verified Non-Commercial:** {lic['status_breakdown'].get('verified_non_commercial', 0)} datasets ({round(lic['status_breakdown'].get('verified_non_commercial', 0)/max(total, 1)*100, 1)}%)",
+        f"- **Custom Permissive:** {lic['status_breakdown'].get('custom_permissive', 0)} datasets ({round(lic['status_breakdown'].get('custom_permissive', 0)/max(total, 1)*100, 1)}%)",
+        f"- **Public Domain:** {lic['status_breakdown'].get('public_domain', 0)} datasets ({round(lic['status_breakdown'].get('public_domain', 0)/max(total, 1)*100, 1)}%)",
+        f"- **Unspecified by Source:** {lic['unspecified_by_source_count']} datasets ({round(lic['unspecified_by_source_count']/max(total, 1)*100, 1)}%)",
+        f"- **Proprietary:** {lic['proprietary_count']} datasets",
         f"- **Unknown:** {lic['unknown_license_count']} dataset{'s' if lic['unknown_license_count'] != 1 else ''}",
         "",
         "### Commercial Use Permissions",
@@ -1069,48 +1084,29 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         f"- **Unknown / Ambiguous:** {lic['commercial_use_breakdown'].get('unknown', 0)} datasets",
         "",
         "### Key Licensing Observations & False-Positive Analysis",
-        f"1. **Custom Permissive Non-Commercial Research Licenses ({len(p4)} datasets):** {len(p4)} datasets marked `custom_permissive` document strict non-commercial research terms in their notes (e.g. Waymo Open Dataset, ApolloScape, levelXData, Matterport HM3D). These are **not curatorial errors**; they accurately reflect custom publisher terms that are permissive for academic research but forbid commercial redistribution. They remain categorized for potential future alignment under a unified non-commercial rubric.",
-        f"2. **Unspecified by Source ({lic['unspecified_by_source_count']} datasets):** Datasets originating from academic repositories where authors did not attach a formal license text. Commercial use is conservatively recorded as {unspec_comm_note}. In accordance with catalog governance principles, OpenDatasets does not infer permissive rights from public availability.",
-        "3. **Consistency Discrepancy Flag (`lfw`):** In `lfw`, the license status was historically marked `verified_non_commercial` while `commercial_use` was `unknown`. Primary-source review against UMass Technical Report 07-49 and web archives established that no formal research use agreement was published, resolving this to `unspecified_by_source`.",
+        f"1. **Custom Permissive Non-Commercial Research Licenses ({len(p4)} datasets):** Declared commercial restrictions should be verified against the publisher's terms; do not infer redistribution rights.",
+        f"2. **Unspecified by Source ({lic['unspecified_by_source_count']} datasets):** Commercial use is recorded as {unspec_comm_note}. Public availability is not evidence of a license grant.",
+        f"3. **Licensing review candidates:** {len(p1)} records have ambiguous or conflicting licensing metadata.",
         "",
         "---",
         "",
         "## 5. Scientific Metadata Consistency & False-Positive Review",
         "",
         "### 1. Partition Split Arithmetic: In-Depth Breakdown",
-        "A catalog-wide census identified exactly 17 dataset records where partition splits do not sum to declared total sample counts. Each candidate is assigned to exactly one mutually exclusive primary classification with 100% accounting:",
+        f"Current scan flagged {len(p2)} partition discrepancies, {sci['benchmark_subsets_count']} benchmark subset indicators, {sci['multi_task_or_overlapping_splits_count']} overlapping or multi-version indicators, and {sci['split_unit_or_hierarchy_mismatches_count']} unit/version indicators.",
         "",
-        "- **Resolved False Positive (1 dataset):** `infographicvqa` question splits (`train_questions: 23,946`, `val_questions: 2,801`, `test_questions: 3,288`) sum to **exactly 30,035 questions**, matching `total: 30,035` perfectly. The initial script had flagged it due to image count sub-splits (`total_images: 5,485`) present in the same dictionary.",
-        "- **Category A: Unverified Partition Split Discrepancies (11 datasets):** Standard partition splits (`train`, `val`/`dev`, `test`) have numeric differences from the declared total. In strict accordance with Task 40C requirements, all explanations are marked unverified, requiring manual review against original publications, with zero speculative exclusion claims:",
-        "  - `chexpert`: Train (223,414) + Val (200) + Test (500) = 224,114 vs 224,316 declared total (diff: 202). *Unverified; requires manual review against original paper (Irvin et al., 2019).* ",
-        "  - `doclaynet`: Train (69,103) + Val (6,480) + Test (4,994) = 80,577 vs declared total of 80,863 (diff: 286). *Unverified; requires manual review against original publication (Pfitzmann et al., 2022).* ",
-        "  - `fgvc-aircraft`: Train (3,334) + Val (3,333) + Test (3,333) = 10,000 benchmark images vs 10,200 declared total (diff: 200). *Unverified; requires manual review against original publication (Maji et al., 2013). Benchmark split contains 10,000 images across 100 aircraft models; delta of 200 relative to declared total is unverified.* ",
-        "  - `hotpotqa`: Train (90,447) + Dev Distractor (7,405) + Test (7,405) = 105,257 questions (if dev fullwiki mode of 7,405 is also summed: 112,662 vs 112,779 declared total; diff: 117). *Unverified; requires manual review against original publication (Yang et al., 2018). Residual 117 question delta relative to declared total is unverified.* ",
-        "  - `inaturalist-2021`: Train (2,686,843) + Val (100,000) = 2,786,843 images vs declared total of 2,729,500 (diff: 57,343; species: 10,000 is category taxonomy count). *Unverified; requires manual review against CVPR 2021 competition release and benchmark documentation.* ",
-        "  - `medmcqa`: Train (182,822) + Dev (4,183) + Test (6,184) = 193,189 vs 194,289 declared total (diff: 1,100). *Unverified; requires manual review against original publication (Pal et al., 2022).* ",
-        "  - `mura`: Train (36,808) + Valid (3,197) = 40,005 vs 40,561 declared total radiographs (diff: 556). *Unverified; requires manual review against original publication (Rajpurkar et al., 2017).* ",
-        "  - `pascal-voc`: Train (5,717) + Val (5,823) = 11,540 vs 11,530 declared total (diff: 10). *Unverified; requires manual review against VOC 2012 development kit documentation (Everingham et al.).* ",
-        "  - `quac`: Train (83,568) + Val (7,354) + Test (7,354) = 98,276 vs 98,407 declared total (diff: 131). *Unverified; requires manual review against original publication (Choi et al., 2018).* ",
-        "  - `sroie`: Train (626) + Test (361) = 987 vs 1,000 declared total (diff: 13). *Unverified; requires manual review against ICDAR 2019 Competition on SROIE task documentation.* ",
-        "  - `whu-building`: Train (4,736) + Val (1,036) + Test (2,416) = 8,188 vs 8,189 declared total (diff: 1). *Unverified; requires manual review against original publication (Ji et al., 2018).* ",
-        "- **Category B: Partitioned Benchmark Subsets of Larger Repositories (2 datasets):**",
-        "  - `unsw-nb15`: Declared total is 2,540,044 raw network flows; splits represent the official 257,673 benchmark flow subset (train: 175,341, test: 82,332).",
-        "  - `ms-coco`: Declared total is 330,000 images across the full multi-year collection; splits represent the 2017 challenge partition (train: 118,287, val: 5,000, test: 40,670 = 163,957).",
-        "- **Category C: Multi-Task / Multi-Version Overlaps (2 datasets):**",
-        "  - `isic-2018`: Multi-task challenge with overlapping image sets across Task 1 (3,694), Task 2 (2,594), and Task 3 (11,720); summing all splits double-counts images.",
-        "  - `waymo-open-perception`: Core release (798 train + 202 val + 150 test = 1,150 segments) plus expanded release bringing the total to 2,030 segments.",
-        "- **Category D: Unit or Version Mismatches (2 datasets):**",
-        "  - `ava-action`: Declared total is 1,620,000 atomic action labels; splits represent 430 video clips (`train_clips: 235`, `val_clips: 64`, `test_clips: 131`).",
-        "  - `pubmed-200k-rct`: Declared total is 195,654 abstracts (from PubMed 200k RCT), while split dictionary records sentence counts from the 20k version (`train: 180,000`, `dev: 28,712`, `test: 28,978` = 237,690 sentences).",
+        *[
+            f"- `{record['id']}`: {'; '.join(record.get('issues', []))}. Unverified; check the original source."
+            for record in audit_data["datasets"]
+            if "partition_split_count_mismatch" in record["flags"]
+        ],
         "",
         "> [!IMPORTANT]",
-        f"> None of these cases are confirmed source errors. In accordance with {meta['audit_task']} change control, **no metadata was modified**. Primary-source citations from benchmark publications are required before applying any adjustments.",
+        "> These are review candidates, not confirmed publisher errors. No corrections are inferred from arithmetic alone.",
         "",
         f"### 2. Shared URL Multi-Role References ({len(p3)} datasets)",
-        f"The {len(p3)} datasets flagged for duplicate URLs represent legitimate semantic multi-role reuse rather than broken duplicate links, distinguishing dataset landing page, dataset DOI, original research publication, and repository mirror without modifying catalog metadata:",
-        "- `fmow`: Two distinct archive flavors (fMoW-full ~3.5 TB multispectral TIFF vs fMoW-rgb ~200 GB JPEG) using the same SpaceNet portal landing page as their HTTP resolver with distinct S3 bucket paths in notes.",
-        "- `cebs-database`, `mit-bih-atrial-fibrillation`, `mit-bih-noise-stress-test`: PhysioNet dataset DOI shared as both repository URL and canonical citation for historic pre-DOI conference papers.",
-        "- *(Note on Iris):* Previously flagged in Task 40 when the original Fisher (1936) paper linked to the UCI repository landing page. Corrected in Task 41 to resolve directly to the publication DOI (`10.1111/j.1469-1809.1936.tb02137.x`), successfully clearing the duplicate-reference flag.",
+        "Shared URLs can be legitimate multi-role references; they are not proof of broken or duplicate data.",
+        *[f"- `{item['id']}`" for item in p3],
         "",
         "---",
         "",
@@ -1135,15 +1131,15 @@ def generate_markdown_summary(audit_data: dict[str, Any]) -> str:
         "",
         "| Readiness Dimension | High | Medium / Explicit | Low / Ambiguous | Authoritative / N/A |",
         "| :--- | :--- | :--- | :--- | :--- |",
-        f"| **Source Traceability** | {readiness['dimension_distributions']['source_traceability'].get('High', 0)} | {readiness['dimension_distributions']['source_traceability'].get('Medium', 0)} | {readiness['dimension_distributions']['source_traceability'].get('Low', 0)} | — |",
-        f"| **Access Clarity** | {readiness['dimension_distributions']['access_clarity'].get('Explicit_Open', 0)} (Open) | {readiness['dimension_distributions']['access_clarity'].get('Explicit_Gated', 0)} (Gated) | {readiness['dimension_distributions']['access_clarity'].get('Ambiguous', 0)} | — |",
-        f"| **License Clarity** | {readiness['dimension_distributions']['license_clarity'].get('High', 0)} | {readiness['dimension_distributions']['license_clarity'].get('Medium', 0)} | {readiness['dimension_distributions']['license_clarity'].get('Low', 0)} | — |",
-        f"| **Task & Modality Clarity** | {readiness['dimension_distributions']['task_and_modality_clarity'].get('High', 0)} | {readiness['dimension_distributions']['task_and_modality_clarity'].get('Medium', 0)} | {readiness['dimension_distributions']['task_and_modality_clarity'].get('Low', 0)} | — |",
-        f"| **Scale Documentation** | {readiness['dimension_distributions']['dataset_scale_documentation'].get('High', 0)} | {readiness['dimension_distributions']['dataset_scale_documentation'].get('Medium', 0)} | {readiness['dimension_distributions']['dataset_scale_documentation'].get('Low', 0)} | — |",
-        f"| **Citation Completeness** | {readiness['dimension_distributions']['citation_completeness'].get('High', 0)} | {readiness['dimension_distributions']['citation_completeness'].get('Medium', 0)} | {readiness['dimension_distributions']['citation_completeness'].get('Low', 0)} | {readiness['dimension_distributions']['citation_completeness'].get('Authoritative_Non_Academic', 0)} |",
+        f"| **Source Traceability** | {readiness['dimension_distributions'].get('source_traceability', {}).get('High', 0)} | {readiness['dimension_distributions'].get('source_traceability', {}).get('Medium', 0)} | {readiness['dimension_distributions'].get('source_traceability', {}).get('Low', 0)} | — |",
+        f"| **Access Clarity** | {readiness['dimension_distributions'].get('access_clarity', {}).get('Explicit_Open', 0)} (Open) | {readiness['dimension_distributions'].get('access_clarity', {}).get('Explicit_Gated', 0)} (Gated) | {readiness['dimension_distributions'].get('access_clarity', {}).get('Ambiguous', 0)} | — |",
+        f"| **License Clarity** | {readiness['dimension_distributions'].get('license_clarity', {}).get('High', 0)} | {readiness['dimension_distributions'].get('license_clarity', {}).get('Medium', 0)} | {readiness['dimension_distributions'].get('license_clarity', {}).get('Low', 0)} | — |",
+        f"| **Task & Modality Clarity** | {readiness['dimension_distributions'].get('task_and_modality_clarity', {}).get('High', 0)} | {readiness['dimension_distributions'].get('task_and_modality_clarity', {}).get('Medium', 0)} | {readiness['dimension_distributions'].get('task_and_modality_clarity', {}).get('Low', 0)} | — |",
+        f"| **Scale Documentation** | {readiness['dimension_distributions'].get('dataset_scale_documentation', {}).get('High', 0)} | {readiness['dimension_distributions'].get('dataset_scale_documentation', {}).get('Medium', 0)} | {readiness['dimension_distributions'].get('dataset_scale_documentation', {}).get('Low', 0)} | — |",
+        f"| **Citation Completeness** | {readiness['dimension_distributions'].get('citation_completeness', {}).get('High', 0)} | {readiness['dimension_distributions'].get('citation_completeness', {}).get('Medium', 0)} | {readiness['dimension_distributions'].get('citation_completeness', {}).get('Low', 0)} | {readiness['dimension_distributions'].get('citation_completeness', {}).get('Authoritative_Non_Academic', 0)} |",
         "",
         "### Catalog Readiness Tiers",
-        f"- **Ready for Evaluation ({readiness['tier_distribution'].get('Ready for Evaluation', 0)} datasets):** Full provenance, verifiable license, unambiguous task/modality classifications, and documented sample scale. Ready for immediate experimental benchmarking.",
+        f"- **Ready for Evaluation ({readiness['tier_distribution'].get('Ready for Evaluation', 0)} datasets):** Documentation meets the audit heuristic; inspect source terms, data quality and experimental fit independently.",
         f"- **Documented with Caveats ({readiness['tier_distribution'].get('Documented with Caveats', 0)} datasets):** Traceable source documentation with explicit task definitions, but subject to operational caveats (e.g. credentialed/DUA access requirements, custom license clauses, or absent byte-size statistics).",
         f"- **Needs Information Review ({readiness['tier_distribution'].get('Needs Information Review', 0)} datasets):** Unspecified license from source, or mathematical partition split count discrepancy requiring primary source verification.",
         "",

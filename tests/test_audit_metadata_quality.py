@@ -770,3 +770,48 @@ def test_audit_metadata_quality_provenance_and_dynamic_counts():
 
 
 
+
+
+def test_dynamic_report_has_no_historical_claims(minimal_dataset):
+    """A small subset must never inherit earlier catalog totals or dataset examples."""
+    record = copy.deepcopy(minimal_dataset)
+    record["modalities"] = ["graph"]
+    record["tasks"] = ["node-classification"]
+    record["tags"] = ["graph"]
+    record["license"] = {
+        "status": "custom_permissive",
+        "name": "Restricted research terms",
+        "commercial_use": "forbidden",
+    }
+    report = audit_catalog_metadata_quality([record])
+    assert report["category_summaries"]["graph"]["total_datasets"] == 1
+    assert report["licensing_summary"]["custom_permissive_non_commercial_count"] == 1
+    assert report["licensing_summary"]["flags_breakdown"]["custom_permissive_non_commercial"] == 1
+    md = generate_markdown_summary(report)
+    assert "**1 categories:** 1 datasets." in md
+    assert "17 dataset records" not in md
+    assert "`chexpert`:" not in md
+    assert "100% Core Schema Compliance" not in md
+    assert "Zero Critical Fatalities" not in md
+    assert "41 missing" not in md
+
+
+def test_license_conflict_is_in_review_queue(minimal_dataset):
+    record = copy.deepcopy(minimal_dataset)
+    record["license"] = {
+        "status": "verified_open",
+        "name": "Contradictory license",
+        "commercial_use": "allowed",
+        "notes": "Commercial use prohibited.",
+    }
+    result = audit_catalog_metadata_quality([record])
+    assert result["licensing_summary"]["flags_breakdown"]["commercial_allowed_contradicts_non_commercial_note"] == 1
+    assert [item["id"] for item in result["prioritized_manual_reviews"]["priority_1_licensing_clarity"]] == [record["id"]]
+    assert result["scientific_consistency_summary"]["total_flagged_datasets"] == 0
+
+
+def test_missing_raw_audio_does_not_hide_acoustic_category(minimal_dataset):
+    record = copy.deepcopy(minimal_dataset)
+    record["modalities"] = ["tabular"]
+    record["tasks"] = ["audio-classification"]
+    assert "audio-speech" in derive_dataset_categories(record)
