@@ -282,7 +282,7 @@ jobs:
           DEPLOY_BASE: /${{ github.event.repository.name }}/
         run: npm run build
 
-      - name: Prepare Pages SPA routing entries
+      - name: Prepare crawlable Pages routes and sitemap
         run: python3 scripts/prepare_pages.py
 
       - name: Strict production catalog integrity verification

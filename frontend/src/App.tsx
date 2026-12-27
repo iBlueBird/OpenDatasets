@@ -1,6 +1,7 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { PageMetadata } from './components/PageMetadata'
 import { HomePage } from './pages/HomePage'
 import { ExplorePage } from './pages/ExplorePage'
 import { DatasetsPage } from './pages/DatasetsPage'
@@ -40,6 +41,7 @@ export const DatasetsRouteDispatcher: React.FC<DatasetsRouteDispatcherProps> = (
 export const App: React.FC = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
+      <PageMetadata />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
