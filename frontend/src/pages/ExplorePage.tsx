@@ -149,6 +149,16 @@ export const ExplorePage: React.FC = () => {
           </div>
         </div>
 
+        <section aria-labelledby="research-collections-heading" className="p-5 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/40 mb-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+          <div>
+            <h2 id="research-collections-heading" className="text-base font-bold text-slate-900 dark:text-white">Explore by research area</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">Curated starting points with dataset-specific rationale and evaluation considerations.</p>
+          </div>
+          <Link to="/collections" className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline shrink-0 self-start sm:self-auto">
+            Research Collections <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </section>
+
         {/* Loading state */}
         {loading && (
           <div className="py-20 flex flex-col items-center justify-center text-center">
