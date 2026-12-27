@@ -12,6 +12,7 @@ of the underlying datasets.
 | Homepage unnecessarily downloads the entire catalog | Live catalog HTTP 200: 4,437,760 decoded bytes, 932,248 compressed bytes (one measured request, not a performance benchmark). Home only needs the record count. Generate a 28-byte summary from the same schema-validated catalog; use it on Home, keep the full catalog for search/details. Remove stale date on the count and announce updates politely. |
 | Audit reports contain historical assumptions | Small or updated scans repeated fixed November counts and dataset examples; a report inferred schema compliance and zero critical findings without running schema validation. Current report derives counts from scan results, separates documentation heuristics from evidence, includes Graph and acoustic-feature category matching, and counts license conflicts separately. |
 | Source-link pilot overstates verified results | Redirect to 403/503 could be counted as successful (especially DOI redirects); historical URLs outside the current catalog incorrectly reduced unchecked URL counts. Report the terminal result, unknown reasons for 403, and actual covered catalog URLs. Do not claim browser access or replacement URLs without independent verification. |
+| Accessibility in detail, compare and submission | Automated WCAG A/AA checks found low-contrast secondary text (2.51–2.63:1), a citation-copy accessible-name mismatch, and a non-focusable scrollable code block. Improve foreground contrast, match accessible names to visible labels, and provide keyboard focus for citation and comparison scroll regions. |
 | Old maintainer URL | Footer links directly to the current `by-naim` profile. |
 | Crawlability gaps | Live home/detail HTML identical application shells, graph category returns HTTP 404 although browser fallback renders the category, sitemap and robots files 404. Addressed in the separate SEO phase, not this change. |
 
@@ -64,7 +65,12 @@ python scripts/audit_semantic_duplicates.py --audit-date 2026-12-27 --output-jso
 python scripts/audit_source_links.py --pilot --pilot-csv /tmp/od-links.csv --pilot-json /tmp/od-links.json
 ```
 
-The local browser smoke test, lint, test and production-build results are
-reported in the pull request. Search-engine indexing, all source-term
+Actual Chromium tested the live home, explore, CV and graph categories, MNIST
+canonical and legacy routes, compare, about, submit and unknown slug at
+1440px and 360px. Twenty route visits had no horizontal overflow or page
+exceptions; graph direct entry returned HTTP 404 and unknown slug correctly
+returned HTTP 404. The local build verified home summary-only fetching,
+keyboard skip link, search, detail navigation and compare at 360px.
+Lint, test and production-build results are reported in the pull request. Search-engine indexing, all source-term
 interpretations, and all external link availability are not asserted by a
 passing local build.

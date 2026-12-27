@@ -506,7 +506,7 @@ export const SubmitDatasetPage: React.FC = () => {
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Optional Citations & Access Details
               </h2>
-              <span className="text-xs text-slate-400">Optional</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400">Optional</span>
             </div>
 
             {/* DOI & License Grid */}
@@ -637,7 +637,7 @@ export const SubmitDatasetPage: React.FC = () => {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition-colors"
             >
-              <BookOpen className="w-4 h-4 text-slate-400" />
+              <BookOpen className="w-4 h-4 text-slate-600 dark:text-slate-400" />
               <span>Contribution Guidelines</span>
             </a>
           </div>

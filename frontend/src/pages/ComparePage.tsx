@@ -176,7 +176,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
             title="Metadata has not been verified"
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
           >
-            <HelpCircle className="w-3 h-3 text-slate-400 shrink-0" />
+            <HelpCircle className="w-3 h-3 text-slate-600 dark:text-slate-400 shrink-0" />
             <span>Not reviewed</span>
           </span>
         )
@@ -267,14 +267,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
           >
             Explore
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
           <Link
             to="/datasets"
             className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
           >
             Datasets
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
           <span className="font-semibold text-slate-900 dark:text-white">
             Compare Datasets
           </span>
@@ -310,7 +310,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-3.5 h-3.5 text-slate-400" />
+                    <Share2 className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                     <span>Share Comparison</span>
                   </>
                 )}
@@ -402,7 +402,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
         {/* Full Comparison Table Matrix (>= 2 datasets) */}
         {datasets.length >= MIN_COMPARE_COUNT && (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Dataset comparison table">
               <table className="w-full text-left border-collapse text-sm">
                 {/* Table Header: Datasets Overview */}
                 <thead>
@@ -435,7 +435,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                               type="button"
                               onClick={() => handleRemoveDataset(dataset.slug)}
                               aria-label={`Remove ${dataset.name} from comparison`}
-                              className="p-1 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                              className="p-1 text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                             >
                               <X className="w-4 h-4" />
                             </button>
@@ -527,7 +527,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             ))}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -569,11 +569,11 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                       >
                         {dataset.dates?.published ? (
                           <div className="flex items-center gap-1.5">
-                            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                            <Calendar className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                             <span>{dataset.dates.published}</span>
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -618,7 +618,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -651,14 +651,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                                 <span className="font-semibold text-slate-900 dark:text-slate-100 font-mono">
                                   {count.toLocaleString('en-US')}{' '}
                                   {dataset.sample_count?.unit && (
-                                    <span className="font-normal text-slate-400 font-sans text-3xs">{dataset.sample_count.unit}</span>
+                                    <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-3xs">{dataset.sample_count.unit}</span>
                                   )}
                                 </span>
                               </div>
                             ))}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Not documented in catalog</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented in catalog</span>
                         )}
                       </td>
                     ))}
@@ -694,14 +694,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                                       ? item.value.toLocaleString('en-US')
                                       : 'Unspecified'}{' '}
                                     {item.unit && (
-                                      <span className="font-normal text-slate-400 font-sans text-3xs">{item.unit}</span>
+                                      <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-3xs">{item.unit}</span>
                                     )}
                                   </span>
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <span className="text-slate-400 italic">None declared</span>
+                            <span className="text-slate-600 dark:text-slate-400 italic">None declared</span>
                           )}
                         </td>
                       );
@@ -724,7 +724,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                         {dataset.size?.amount !== undefined ? (
                           <div>
                             <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                              <HardDrive className="w-3.5 h-3.5 text-slate-400" />
+                              <HardDrive className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                               <span>
                                 {dataset.size.amount} {dataset.size.unit || 'MB'}
                               </span>
@@ -742,7 +742,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -819,11 +819,11 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                           <p>{dataset.license.notes}</p>
                         ) : dataset.license?.status === 'unspecified_by_source' ||
                           dataset.license?.status === 'unknown' ? (
-                          <p className="italic text-slate-400">
+                          <p className="italic text-slate-600 dark:text-slate-400">
                             The upstream source does not declare a standardized license. Review terms before use.
                           </p>
                         ) : (
-                          <span className="text-slate-400 italic">None declared</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">None declared</span>
                         )}
 
                         {dataset.license?.url && (
@@ -886,7 +886,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -920,7 +920,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             <ExternalLink className="w-3 h-3 shrink-0" />
                           </a>
                         ) : (
-                          <span className="text-slate-400 italic font-sans">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic font-sans">Unspecified</span>
                         )}
                       </td>
                     ))}
@@ -950,7 +950,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             <ExternalLink className="w-3 h-3 shrink-0" />
                           </a>
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified</span>
                         )}
                       </td>
                     ))}
