@@ -1,0 +1,70 @@
+{
+  "siteUrl": "https://ibluebird.github.io/OpenDatasets/",
+  "name": "OpenDatasets",
+  "routes": {
+    "": {
+      "title": "OpenDatasets — Machine Learning Dataset Catalog",
+      "description": "Discover machine learning datasets with structured metadata, source references, and documented license and access information.",
+      "indexable": true
+    },
+    "explore": {
+      "title": "Explore Machine Learning Datasets | OpenDatasets",
+      "description": "Explore dataset categories, sources, tasks, modalities and licensing metadata for machine learning research.",
+      "indexable": true
+    },
+    "datasets": {
+      "title": "Browse All Datasets | OpenDatasets",
+      "description": "Browse the OpenDatasets metadata catalog and discover datasets for AI and machine learning research across supported modalities.",
+      "indexable": true
+    },
+    "about": {
+      "title": "About the Catalog | OpenDatasets",
+      "description": "Learn about the OpenDatasets metadata catalog, its source documentation, verification approach, and limitations.",
+      "indexable": true
+    },
+    "submit": {
+      "title": "Suggest a Dataset | OpenDatasets",
+      "description": "Suggest a new dataset or correction to the OpenDatasets metadata catalog with original publisher references.",
+      "indexable": true
+    },
+    "compare": {
+      "title": "Compare Datasets | OpenDatasets",
+      "description": "Compare documented metadata, modalities, tasks and licensing information across selected datasets.",
+      "indexable": false
+    }
+  },
+  "categories": {
+    "computer-vision": {
+      "name": "Computer Vision",
+      "description": "Discover image classification, object detection, segmentation, and video datasets."
+    },
+    "natural-language-processing": {
+      "name": "Natural Language Processing",
+      "description": "Discover language modeling, question answering, summarization, and multilingual text datasets."
+    },
+    "audio-speech": {
+      "name": "Audio & Speech",
+      "description": "Discover speech recognition, audio classification, and acoustic research datasets."
+    },
+    "tabular-time-series": {
+      "name": "Tabular & Time-Series",
+      "description": "Discover structured data, time series, sensor measurements and forecasting datasets."
+    },
+    "multimodal-generative": {
+      "name": "Multimodal & Generative",
+      "description": "Discover vision-language, generative and multimodal machine learning datasets."
+    },
+    "evaluation-benchmarks": {
+      "name": "Evaluation & Benchmarks",
+      "description": "Discover datasets for standardized model evaluation, benchmarks and research comparisons."
+    },
+    "graph": {
+      "name": "Graph Learning",
+      "description": "Discover graph neural network, citation network, knowledge graph and molecular graph datasets."
+    }
+  },
+  "aliases": {
+    "weatherbench2": "weatherbench-2",
+    "uci-online-shoppers-intention": "online-shoppers-purchasing-intention"
+  }
+}
