@@ -25,6 +25,7 @@ import {
 import { getDatasetBreakdowns, type DatasetMetadata } from '../types/dataset'
 import { getDatasetBySlug, fetchCatalog } from '../services/catalogService'
 import { copyTextToClipboard } from '../utils/clipboard'
+import { isValidHttpUrl } from '../utils/urlUtils'
 import {
   formatCitation,
   downloadCitationFile,
@@ -175,8 +176,8 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
   if (loading) {
     return (
-      <div className="flex-1 py-20 flex flex-col items-center justify-center text-center">
-        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mb-4" />
+      <div role="status" className="flex-1 py-20 flex flex-col items-center justify-center text-center">
+        <Loader2 className="w-8 h-8 text-indigo-600 animate-spin motion-reduce:animate-none mb-4" />
         <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
           Loading dataset details...
         </p>
@@ -206,7 +207,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             </button>
             <Link
               to="/explore"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Catalog</span>
@@ -279,9 +280,9 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
   return (
     <div className="flex-1 py-8 md:py-12">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 mb-6">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 mb-6">
           <Link to="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
             Home
           </Link>
@@ -290,7 +291,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             Explore
           </Link>
           <span>/</span>
-          <span className="text-slate-800 dark:text-slate-200 font-medium truncate min-w-0 max-w-xs">
+          <span aria-current="page" className="text-slate-800 dark:text-slate-200 font-medium truncate min-w-0 max-w-xs">
             {dataset.name}
           </span>
         </nav>
@@ -311,12 +312,12 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             {renderVerificationBadge(dataset.verification.status)}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-4xl break-words font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             {dataset.name}
           </h1>
 
           <div className="mt-3 flex flex-wrap items-center gap-y-2 gap-x-6 text-sm text-slate-600 dark:text-slate-400">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-start min-w-0 break-words gap-1.5">
               <Building2 className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
               <span>
                 {dataset.publisher.name} ({dataset.publisher.type})
@@ -330,22 +331,34 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             )}
           </div>
 
+          <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <div className="min-w-0">
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">License</dt>
+              <dd className="font-semibold break-words text-slate-900 dark:text-white">{dataset.license.name || 'Unspecified'}</dd>
+              <dd className="text-xs text-slate-600 dark:text-slate-400 capitalize">{(dataset.license.status || 'unknown').replace(/_/g, ' ')}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">Commercial use</dt>
+              <dd className="font-semibold text-slate-900 dark:text-white capitalize">{dataset.license.commercial_use || 'Unknown'}</dd>
+            </div>
+          </dl>
+
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
+            {isValidHttpUrl(dataset.homepage_url) ? <a
               href={dataset.homepage_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition-colors"
             >
               <span>Official Website</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            {dataset.citation?.paper_url && (
+            </a> : <span className="text-sm text-slate-600 dark:text-slate-400">Official source URL unavailable</span>}
+            {isValidHttpUrl(dataset.citation?.paper_url) && (
               <a
-                href={dataset.citation.paper_url}
+                href={dataset.citation?.paper_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Research Paper</span>
@@ -356,11 +369,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 break-words">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6 break-words">
           {/* Left Column: Description & Citations */}
-          <div className="md:col-span-2 min-w-0 space-y-8">
+          <div className="min-w-0 space-y-6">
             {/* Description */}
-            <section className="bg-white dark:bg-slate-900/60 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <section className="bg-white dark:bg-slate-900/60 p-4 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
                 Dataset Overview
               </h2>
@@ -370,7 +383,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
               {/* Tasks & Tags */}
               <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
                   Supported Tasks & Tags
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
@@ -394,197 +407,8 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
               </div>
             </section>
 
-            {/* Research Metadata & Provenance Details (Task 25) */}
-            <details
-              open
-              className="group bg-white dark:bg-slate-900/60 p-6 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors"
-            >
-              <summary className="font-bold text-lg text-slate-900 dark:text-white cursor-pointer select-none flex items-center justify-between list-none">
-                <span className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-indigo-500" />
-                  <span>Research &amp; Provenance Details</span>
-                </span>
-                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 group-open:hidden">Show details</span>
-                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 hidden group-open:inline">Hide details</span>
-              </summary>
-
-              <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-5 text-sm">
-                {/* 1. Intended Use & Scope */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                    Intended Use &amp; Domain Scope
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 font-medium block mb-1">Supported ML Tasks</span>
-                      <p className="text-slate-800 dark:text-slate-200 font-medium">
-                        {dataset.tasks && dataset.tasks.length > 0 ? (
-                          dataset.tasks.join(', ')
-                        ) : (
-                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
-                        )}
-                      </p>
-                    </div>
-
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 font-medium block mb-1">Data Modalities</span>
-                      <p className="text-slate-800 dark:text-slate-200 font-medium capitalize">
-                        {dataset.modalities && dataset.modalities.length > 0 ? (
-                          dataset.modalities.join(', ')
-                        ) : (
-                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
-                        )}
-                      </p>
-                    </div>
-
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 font-medium block mb-1">Geographic Coverage</span>
-                      <p className="text-slate-800 dark:text-slate-200">
-                        {dataset.geographic_coverage && dataset.geographic_coverage.length > 0 ? (
-                          dataset.geographic_coverage.join(', ')
-                        ) : (
-                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified by upstream source</span>
-                        )}
-                      </p>
-                    </div>
-
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 font-medium block mb-1">Linguistic Representation</span>
-                      <p className="text-slate-800 dark:text-slate-200">
-                        {dataset.languages && dataset.languages.length > 0 ? (
-                          dataset.languages.join(', ')
-                        ) : (
-                          <span className="text-slate-600 dark:text-slate-400 italic">Language-independent / Unspecified</span>
-                        )}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. Access Requirements & Restrictions */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                    Access Requirements &amp; Known Restrictions
-                  </h3>
-                  <div className="space-y-2 text-xs">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <span className="text-slate-500 font-medium">Commercial Usability:</span>
-                        <span className="font-semibold">
-                          {dataset.license.commercial_use === 'allowed' ? (
-                            <span className="text-emerald-700 dark:text-emerald-400">
-                              Permitted under declared terms
-                            </span>
-                          ) : dataset.license.commercial_use === 'forbidden' ? (
-                            <span className="text-rose-600 dark:text-rose-400">
-                              Non-commercial research only
-                            </span>
-                          ) : (
-                            <span className="text-slate-600 dark:text-slate-400 italic">Unspecified by upstream source</span>
-                          )}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <span className="text-slate-500 font-medium">Access Authorization:</span>
-                        <span className="text-slate-700 dark:text-slate-300">
-                          {dataset.license.status === 'verified_open' || dataset.license.status === 'public_domain'
-                            ? 'Open Access (no login or API key required)'
-                            : dataset.license.status === 'proprietary'
-                              ? 'Restricted Access (requires approval or registration)'
-                              : 'Standard Public Research Access'}
-                        </span>
-                      </div>
-
-                      {dataset.license.notes && (
-                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 leading-relaxed">
-                          <span className="font-medium text-slate-700 dark:text-slate-200">Documented Terms: </span>
-                          {dataset.license.notes}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3. Provenance & Curation Context */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                    Provenance &amp; Methodology
-                  </h3>
-                  <div className="space-y-2 text-xs">
-                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
-                      <div>
-                        <span className="text-slate-500 font-medium block mb-0.5">Collection Methodology</span>
-                        <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                          {dataset.provenance?.collection_method || (
-                            <span className="text-slate-600 dark:text-slate-400 italic">
-                              Upstream source has not published formal data collection protocol details.
-                            </span>
-                          )}
-                        </p>
-                      </div>
-
-                      {dataset.provenance?.curation_notes && (
-                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-                          <span className="text-slate-500 font-medium block mb-0.5">Curation &amp; Annotation</span>
-                          <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                            {dataset.provenance.curation_notes}
-                          </p>
-                        </div>
-                      )}
-
-                      {dataset.provenance?.data_sources && dataset.provenance.data_sources.length > 0 && (
-                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
-                          <span className="text-slate-500 font-medium block mb-0.5">Underlying Data Sources</span>
-                          <p className="text-slate-700 dark:text-slate-300">
-                            {dataset.provenance.data_sources.join(', ')}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Versioning & Audit Timeline */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                    Version &amp; Audit Timeline
-                  </h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 block mb-0.5">Published</span>
-                      <span className="font-semibold text-slate-900 dark:text-white">
-                        {dataset.dates?.published || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 block mb-0.5">Last Updated</span>
-                      <span className="font-semibold text-slate-900 dark:text-white">
-                        {dataset.dates?.last_updated || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 block mb-0.5">Audit Status</span>
-                      <span className="font-semibold text-emerald-700 dark:text-emerald-400 capitalize">
-                        {dataset.verification.status}
-                      </span>
-                    </div>
-
-                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-500 block mb-0.5">Schema Version</span>
-                      <span className="font-semibold text-slate-700 dark:text-slate-300">
-                        v{dataset.schema_version}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </details>
-
             {/* Source References */}
-            <section className="bg-white dark:bg-slate-900/60 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+            <section className="bg-white dark:bg-slate-900/60 p-4 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
                 Source References
               </h2>
@@ -594,11 +418,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     key={idx}
                     className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-sm flex items-start justify-between gap-3"
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-900 dark:text-white">
-                          {ref.title}
-                        </span>
+                    <div className="min-w-0 w-full">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {isValidHttpUrl(ref.url) ? <a href={ref.url} target="_blank" rel="noopener noreferrer" aria-label={`Open link to ${ref.title}`} className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 font-semibold text-indigo-700 dark:text-indigo-300 hover:underline rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500">
+                          <span className="min-w-0 break-words">{ref.title}</span><ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a> : <span className="font-semibold text-slate-900 dark:text-white">{ref.title} (URL unavailable)</span>}
                         <span className="text-[10px] px-1.5 py-0.5 rounded uppercase font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
                           {ref.type.replace(/_/g, ' ')}
                         </span>
@@ -609,25 +433,17 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         </p>
                       )}
                     </div>
-                    <a
-                      href={ref.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 text-indigo-600 dark:text-indigo-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded transition-colors"
-                      aria-label={`Open link to ${ref.title}`}
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
                   </li>
                 ))}
               </ul>
+              {(!dataset.source_references || dataset.source_references.length === 0) && <p className="text-sm text-slate-600 dark:text-slate-400">No source references documented in this record.</p>}
             </section>
 
             {/* Academic Citation Multi-Format */}
             {(() => {
               const activeCitation = dataset ? formatCitation(dataset, citationFormat) : null
               return (
-                <section className="bg-white dark:bg-slate-900/60 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+                <section className="bg-white dark:bg-slate-900/60 p-4 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <FileText className="w-5 h-5 text-indigo-500" />
@@ -636,9 +452,9 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
                     {/* Format Selector Tabs */}
                     <div
-                      role="tablist"
+                      role="group"
                       aria-label="Citation format"
-                      className="inline-flex p-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium self-start sm:self-auto"
+                      className="inline-flex flex-wrap max-w-full p-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-medium self-start sm:self-auto"
                     >
                       {(['bibtex', 'apa', 'ieee'] as const).map((fmt) => {
                         const label = fmt === 'bibtex' ? 'BibTeX' : fmt === 'apa' ? 'APA 7th' : 'IEEE'
@@ -646,14 +462,14 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         return (
                           <button
                             key={fmt}
-                            role="tab"
-                            aria-selected={isActive}
+                            aria-pressed={isActive}
                             type="button"
                             onClick={() => {
                               setCitationFormat(fmt)
                               setCopiedCitation(false)
+                              setCopyCitationError(false)
                             }}
-                            className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
+                            className={`px-3 min-h-[40px] py-1 rounded-md transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                               isActive
                                 ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 font-semibold shadow-xs'
                                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -676,7 +492,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                   {activeCitation?.citationText && (
                     <>
                       {citationFormat === 'bibtex' ? (
-                        <pre tabIndex={0} aria-label="BibTeX citation" className="p-4 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+                        <pre tabIndex={0} aria-label="BibTeX citation" className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-200 dark:border-slate-800">
                           {activeCitation.citationText}
                         </pre>
                       ) : (
@@ -685,12 +501,13 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         </div>
                       )}
 
+                      <p role="status" className="sr-only">{copiedCitation ? 'Citation copied' : copyCitationError ? 'Could not copy citation' : ''}</p>
                       <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5">
                         <button
                           type="button"
                           onClick={() => handleCopyCitation(activeCitation.citationText || '')}
                           aria-label={copiedCitation ? 'Copied!' : copyCitationError ? 'Copy Failed' : `Copy Citation (${citationFormat.toUpperCase()})`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                         >
                           {copiedCitation ? (
                             <>
@@ -716,7 +533,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                             handleDownloadCitation(activeCitation.citationText || '', citationFormat)
                           }
                           aria-label={`Download (.${citationFormat === 'bibtex' ? 'bib' : 'txt'}) ${citationFormat.toUpperCase()} citation file`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                         >
                           <Download className="w-3.5 h-3.5 text-slate-500" />
                           <span>{`Download (.${citationFormat === 'bibtex' ? 'bib' : 'txt'})`}</span>
@@ -728,9 +545,194 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
               )
             })()}
 
+            {/* Research Metadata & Provenance Details (Task 25) */}
+            <details
+              open
+              className="group bg-white dark:bg-slate-900/60 p-4 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 transition-colors"
+            >
+              <summary className="font-bold text-lg text-slate-900 dark:text-white cursor-pointer select-none flex items-center justify-between gap-2 list-none rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500">
+                <span className="flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-indigo-500" />
+                  <span>Research &amp; Provenance Details</span>
+                </span>
+                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 group-open:hidden">Show details</span>
+                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 hidden group-open:inline">Hide details</span>
+              </summary>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-5 text-sm">
+                {/* 1. Intended Use & Scope */}
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Intended Use &amp; Domain Scope
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 font-medium block mb-1">Supported ML Tasks</span>
+                      <p className="text-slate-800 dark:text-slate-200 font-medium">
+                        {dataset.tasks && dataset.tasks.length > 0 ? (
+                          dataset.tasks.join(', ')
+                        ) : (
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 font-medium block mb-1">Data Modalities</span>
+                      <p className="text-slate-800 dark:text-slate-200 font-medium capitalize">
+                        {dataset.modalities && dataset.modalities.length > 0 ? (
+                          dataset.modalities.join(', ')
+                        ) : (
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 font-medium block mb-1">Geographic Coverage</span>
+                      <p className="text-slate-800 dark:text-slate-200">
+                        {dataset.geographic_coverage && dataset.geographic_coverage.length > 0 ? (
+                          dataset.geographic_coverage.join(', ')
+                        ) : (
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented in this record</span>
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 font-medium block mb-1">Linguistic Representation</span>
+                      <p className="text-slate-800 dark:text-slate-200">
+                        {dataset.languages && dataset.languages.length > 0 ? (
+                          dataset.languages.join(', ')
+                        ) : (
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Access Requirements & Restrictions */}
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Access Requirements &amp; Known Restrictions
+                  </h3>
+                  <div className="space-y-2 text-xs">
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">Commercial Usability:</span>
+                        <span className="font-semibold">
+                          {dataset.license.commercial_use === 'allowed' ? (
+                            <span className="text-emerald-700 dark:text-emerald-400">
+                              Permitted under declared terms
+                            </span>
+                          ) : dataset.license.commercial_use === 'forbidden' ? (
+                            <span className="text-rose-600 dark:text-rose-400">
+                              Commercial use not permitted under declared terms
+                            </span>
+                          ) : (
+                            <span className="text-slate-600 dark:text-slate-400 italic">Not documented in this record</span>
+                          )}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">Access Authorization:</span>
+                        <span className="text-slate-700 dark:text-slate-300">
+                          Access requirements are not independently verified. Check the publisher’s access instructions.
+                        </span>
+                      </div>
+
+                      {dataset.license.notes && (
+                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 leading-relaxed">
+                          <span className="font-medium text-slate-700 dark:text-slate-200">Documented Terms: </span>
+                          {dataset.license.notes}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Provenance & Curation Context */}
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Provenance &amp; Methodology
+                  </h3>
+                  <div className="space-y-2 text-xs">
+                    <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
+                      <div>
+                        <span className="text-slate-600 dark:text-slate-400 font-medium block mb-0.5">Collection Methodology</span>
+                        <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                          {dataset.provenance?.collection_method || (
+                            <span className="text-slate-600 dark:text-slate-400 italic">
+                              Collection methodology is not documented in this record.
+                            </span>
+                          )}
+                        </p>
+                      </div>
+
+                      {dataset.provenance?.curation_notes && (
+                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+                          <span className="text-slate-600 dark:text-slate-400 font-medium block mb-0.5">Curation &amp; Annotation</span>
+                          <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                            {dataset.provenance.curation_notes}
+                          </p>
+                        </div>
+                      )}
+
+                      {dataset.provenance?.data_sources && dataset.provenance.data_sources.length > 0 && (
+                        <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+                          <span className="text-slate-600 dark:text-slate-400 font-medium block mb-0.5">Underlying Data Sources</span>
+                          <p className="text-slate-700 dark:text-slate-300">
+                            {dataset.provenance.data_sources.join(', ')}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4. Versioning & Audit Timeline */}
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                    Version &amp; Audit Timeline
+                  </h3>
+                  <div className="grid grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 block mb-0.5">Published</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        {dataset.dates?.published || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 block mb-0.5">Last Updated</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">
+                        {dataset.dates?.last_updated || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 block mb-0.5">Audit Status</span>
+                      <span className={`font-semibold capitalize ${dataset.verification.status === 'verified' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}`}>
+                        {dataset.verification.status}
+                      </span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                      <span className="text-slate-600 dark:text-slate-400 block mb-0.5">Schema Version</span>
+                      <span className="font-semibold text-slate-700 dark:text-slate-300">
+                        v{dataset.schema_version}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
             {/* Collapsible Technical Metadata */}
-            <details className="group bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-xs transition-colors">
-              <summary className="font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none flex items-center justify-between list-none">
+            <details className="group bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-sm transition-colors">
+              <summary className="font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none flex items-center justify-between gap-2 list-none rounded-sm focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500">
                 <span className="flex items-center gap-2">
                   <Terminal className="w-4 h-4 text-slate-600 dark:text-slate-400" />
                   <span>Technical Metadata</span>
@@ -740,9 +742,9 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
               </summary>
               <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-slate-500 font-medium">Dataset ID:</span>
-                    <code className="font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                  <div className="flex flex-wrap min-w-0 items-center gap-2">
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">Dataset ID:</span>
+                    <code className="font-mono min-w-0 break-all text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                       {dataset.id}
                     </code>
                   </div>
@@ -750,7 +752,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     type="button"
                     onClick={() => handleCopyId(dataset.id)}
                     aria-label="Copy dataset ID"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer self-start sm:self-auto focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     {copiedId ? (
                       <>
@@ -767,9 +769,9 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-slate-500 font-medium">URL Slug:</span>
-                    <code className="font-mono text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
+                  <div className="flex flex-wrap min-w-0 items-center gap-2">
+                    <span className="text-slate-600 dark:text-slate-400 font-medium">URL Slug:</span>
+                    <code className="font-mono min-w-0 break-all text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                       {dataset.slug}
                     </code>
                   </div>
@@ -777,7 +779,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     type="button"
                     onClick={() => handleCopySlug(dataset.slug)}
                     aria-label="Copy URL slug"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-2.5 min-h-[44px] py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer self-start sm:self-auto focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     {copiedSlug ? (
                       <>
@@ -797,30 +799,30 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
           </div>
 
           {/* Right Column: Key Specifications & Legal Metadata */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Legal & Licensing Info */}
             <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-4 flex items-center gap-2">
                 <Scale className="w-4 h-4 text-indigo-500" />
                 <span>Licensing & Permissions</span>
               </h2>
               <div className="space-y-3 text-sm">
                 <div>
-                  <span className="text-xs text-slate-500">License Name</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400">License Name</span>
                   <p className="font-semibold text-slate-900 dark:text-white">
                     {dataset.license.name || 'Unspecified License'}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs text-slate-500">License Status</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400">License Status</span>
                   <p className="font-medium text-slate-700 dark:text-slate-300 capitalize">
                     {(dataset.license.status || 'unknown').replace(/_/g, ' ')}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs text-slate-500">Commercial Usage</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400">Commercial Usage</span>
                   <p className="font-medium text-slate-700 dark:text-slate-300 capitalize">
                     {dataset.license.commercial_use
                       ? dataset.license.commercial_use.replace(/_/g, ' ')
@@ -835,11 +837,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 ) : (dataset.license.status === 'unspecified_by_source' ||
                      dataset.license.status === 'unknown') ? (
                   <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed italic">
-                    The upstream source does not declare a standardized open license. Review source terms before production use.
+                    A standardized license is not verified in this catalog record. Review the publisher’s terms before use.
                   </div>
                 ) : null}
 
-                {dataset.license.url && (
+                {isValidHttpUrl(dataset.license.url) && (
                   <div className="pt-2">
                     <a
                       href={dataset.license.url}
@@ -857,7 +859,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
             {/* Dataset Statistics */}
             <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-4 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-indigo-500" />
                 <span>Dataset Specifications</span>
               </h2>
@@ -865,25 +867,25 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
               <div className="space-y-4 text-sm">
                 {/* Sample count */}
                 <div>
-                  <span className="text-xs text-slate-500">Sample Count {dataset.sample_count?.status === 'estimated' ? '(estimated)' : ''}</span>
-                  {dataset.sample_count && dataset.sample_count.total !== undefined ? (
+                  <span className="text-xs text-slate-600 dark:text-slate-400">Sample Count {dataset.sample_count?.status === 'estimated' ? '(estimated)' : dataset.sample_count?.status === 'unknown' ? '(unverified)' : ''}</span>
+                  {dataset.sample_count && typeof dataset.sample_count.total === 'number' && Number.isFinite(dataset.sample_count.total) ? (
                     <div>
                       <p className="text-xl font-extrabold text-slate-900 dark:text-white">
                         {dataset.sample_count.total.toLocaleString()}{' '}
                         <span className="text-xs font-normal text-slate-500">
-                          {dataset.sample_count.unit || 'items'}
+                          {dataset.sample_count.unit || 'unit unspecified'}
                         </span>
                       </p>
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">Unspecified</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 italic">Unspecified</p>
                   )}
                 </div>
 
                 {/* Dataset Splits */}
                 {dataset.sample_count?.splits && Object.keys(dataset.sample_count.splits).length > 0 && (
                   <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
-                    <span className="text-xs font-semibold text-slate-500 block mb-1.5">Dataset Splits</span>
+                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">Dataset Splits</span>
                     <div className="flex flex-wrap gap-2 text-xs text-slate-600 dark:text-slate-400">
                       {Object.entries(dataset.sample_count.splits).map(([split, count]) => (
                         <span key={split} className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
@@ -905,10 +907,10 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                   if (!breakdowns || breakdowns.length === 0) return null;
                   return (
                     <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-xs font-semibold text-slate-500 block mb-1.5">Quantitative Breakdown</span>
+                      <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">Quantitative Breakdown</span>
                       <div className="space-y-1.5">
                         {breakdowns.map((item, idx) => (
-                          <div key={idx} className="flex items-center justify-between text-xs px-2 py-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                          <div key={idx} className="flex flex-wrap items-center justify-between gap-1 text-xs px-2 py-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
                             <span className="text-slate-600 dark:text-slate-400 capitalize">{item.label}</span>
                             <span className="font-semibold text-slate-900 dark:text-white font-mono">
                               {item.value !== undefined && item.value !== null ? item.value.toLocaleString() : 'Unspecified'}{' '}
@@ -925,21 +927,20 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-1.5 mb-1">
                     <HardDrive className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-                    <span className="text-xs text-slate-500">Dataset Size</span>
+                    <span className="text-xs text-slate-600 dark:text-slate-400">Dataset Size</span>
                   </div>
-                  {dataset.size?.amount ? (
+                  {typeof dataset.size?.amount === 'number' && Number.isFinite(dataset.size.amount) ? (
                     <div>
                       <p className="text-base font-bold text-slate-900 dark:text-white">
-                        {dataset.size.amount} {dataset.size.unit}
+                        {dataset.size.amount} {dataset.size.unit || 'unit unspecified'} {dataset.size.status === 'estimated' ? '(estimated)' : dataset.size.status === 'unknown' ? '(unverified)' : ''}
                       </p>
-                      {dataset.size.file_formats && (
-                        <p className="text-xs text-slate-500">
-                          Formats: {dataset.size.file_formats.join(', ')}
-                        </p>
-                      )}
+
                     </div>
                   ) : (
-                    <p className="text-xs text-slate-500 italic">Unspecified</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 italic">Unspecified</p>
+                  )}
+                  {dataset.size?.file_formats && dataset.size.file_formats.length > 0 && (
+                    <p className="text-xs text-slate-600 dark:text-slate-400">Formats: {dataset.size.file_formats.join(', ')}</p>
                   )}
                   {dataset.size?.notes && <p className="mt-2 text-xs text-slate-500 leading-relaxed">{dataset.size.notes}</p>}
                 </div>
@@ -948,7 +949,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
             {/* Verification Audit Trail */}
             <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-500" />
                 <span>Metadata Audit</span>
               </h2>

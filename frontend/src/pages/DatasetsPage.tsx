@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react'
+import React, { useEffect, useState, useMemo, useCallback, useRef, useId } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import {
   Search,
@@ -9,7 +9,7 @@ import {
   Loader2,
   AlertTriangle,
   ChevronRight,
-  Calendar,
+  ChevronDown,
   ArrowUp,
   Bookmark,
   ArrowUpDown,
@@ -49,6 +49,75 @@ import {
 
 const PAGE_SIZE = 24
 
+interface CatalogSelectProps {
+  label: string
+  ariaLabel: string
+  value: string
+  onChange: (value: string) => void
+  children: React.ReactNode
+  icon?: React.ReactNode
+}
+
+/** Native, keyboard-friendly facet control with a persistent visible label. */
+const CatalogSelect: React.FC<CatalogSelectProps> = ({
+  label, ariaLabel, value, onChange, children, icon,
+}) => {
+  const id = useId()
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="block mb-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+        {label}
+      </label>
+      <div className="relative min-w-0">
+        <select
+          id={id}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          aria-label={ariaLabel}
+          className="block w-full min-w-0 min-h-11 truncate appearance-none rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 py-2.5 pl-3 pr-9 text-sm text-slate-800 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+        >
+          {children}
+        </select>
+        <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 dark:text-slate-400" aria-hidden="true">
+          {icon || <ChevronDown className="w-4 h-4" />}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+interface ActiveFilterChipProps {
+  children: React.ReactNode
+  removeLabel: string
+  onRemove: () => void
+  tone?: 'indigo' | 'slate' | 'amber'
+  icon?: React.ReactNode
+}
+
+const ActiveFilterChip: React.FC<ActiveFilterChipProps> = ({
+  children, removeLabel, onRemove, tone = 'indigo', icon,
+}) => {
+  const toneClass = {
+    indigo: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300',
+    slate: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+    amber: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
+  }[tone]
+  return (
+    <span className={`inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-full max-w-full min-w-0 text-xs font-medium ${toneClass}`}>
+      {icon && <span className="shrink-0" aria-hidden="true">{icon}</span>}
+      <span className="min-w-0 wrap-anywhere">{children}</span>
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={removeLabel}
+        className="inline-flex items-center justify-center min-h-8 min-w-8 shrink-0 rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+      >
+        <X className="w-3.5 h-3.5" aria-hidden="true" />
+      </button>
+    </span>
+  )
+}
+
 export interface DatasetsPageProps {
   initialCatalog?: DatasetMetadata[]
 }
@@ -68,6 +137,9 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
   const [loading, setLoading] = useState(() => !initialCatalog)
   const [error, setError] = useState<string | null>(null)
   const [searchParams, setSearchParams] = useSearchParams()
+  const searchInputId = useId()
+  const facetPanelId = useId()
+  const [facetsExpanded, setFacetsExpanded] = useState(false)
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
@@ -270,6 +342,15 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
       (activeFilters.sort && activeFilters.sort !== 'default'),
   )
 
+  const handleToggleSaved = useCallback(() => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev)
+      if (isSavedOnly) next.delete('saved')
+      else next.set('saved', 'true')
+      return next
+    })
+  }, [isSavedOnly, setSearchParams])
+
   const handleResetFilters = useCallback(() => {
     setSearchParams((prev) => {
       const next = serializeFilterParams(
@@ -293,6 +374,10 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
   const activeCategoryName = !isCategoryScoped && activeFilters.category
     ? CATEGORIES.find((c) => c.id === activeFilters.category)?.name
     : null
+
+  const searchLabel = isCategoryScoped
+    ? `Search within ${currentCategory?.name}`
+    : 'Search all datasets'
 
   // Invalid Category State
   if (isCategoryScoped && !isValidCategory) {
@@ -327,10 +412,10 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
   }
 
   return (
-    <div className="flex-1 py-8 md:py-12">
+    <div className="flex-1 py-5 md:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header and Breadcrumbs */}
-        <div className="border-b border-slate-200 dark:border-slate-800 pb-6 mb-8">
+        <div className="border-b border-slate-200 dark:border-slate-800 pb-4 mb-5 md:pb-5 md:mb-6">
           <nav
             className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3"
             aria-label="Breadcrumb"
@@ -416,7 +501,208 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
         {/* Search and Filters Controls */}
         {!loading && !error && (
           <>
-            {/* Category Comparison Selection Toolbar (Non-floating, visible when at least one dataset is selected) */}
+            <section aria-label="Search and filter datasets" className="bg-white dark:bg-slate-900/80 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-5 shadow-xs">
+              {/* Primary controls stay prominent and stack cleanly on small screens. */}
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] items-end gap-3 lg:gap-4">
+                <div className="min-w-0">
+                  <label htmlFor={searchInputId} className="block mb-2 text-sm font-semibold text-slate-900 dark:text-white">
+                    {searchLabel}
+                  </label>
+                  <div className="relative">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-indigo-500 dark:text-indigo-400 pointer-events-none" aria-hidden="true" />
+                    <input
+                      id={searchInputId}
+                      type="text"
+                      inputMode="search"
+                      value={searchInput}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      placeholder="Name, publisher, task, or keyword..."
+                      aria-label={searchLabel}
+                      className="block w-full min-w-0 min-h-12 pl-12 pr-12 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 transition-colors"
+                    />
+                    {searchInput && (
+                      <button
+                        type="button"
+                        onClick={() => handleSearchChange('')}
+                        aria-label="Clear search input"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-h-10 min-w-10 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      >
+                        <X className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleSaved}
+                    aria-pressed={isSavedOnly}
+                    className={`inline-flex items-center justify-center gap-2 min-h-12 flex-1 lg:flex-none px-4 rounded-xl border text-sm font-medium transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                      isSavedOnly
+                        ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 font-semibold'
+                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                    aria-label="Filter saved datasets"
+                    title={isSavedOnly ? 'Show all datasets' : 'Show only saved datasets'}
+                  >
+                    <Bookmark className={`w-4 h-4 shrink-0 ${isSavedOnly ? 'fill-current text-amber-500' : 'text-slate-500 dark:text-slate-400'}`} aria-hidden="true" />
+                    <span>{`Saved (${bookmarkedSlugs.length})`}</span>
+                  </button>
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={handleResetFilters}
+                      className="inline-flex items-center justify-center gap-2 min-h-12 flex-1 lg:flex-none px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    >
+                      <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Reset filters</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Facets have stable labels even after a value is selected. */}
+              <fieldset className="min-w-0 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <legend className="sr-only">Refine dataset results</legend>
+                <div aria-hidden="true" className="hidden md:flex items-center gap-2 mb-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                  <Filter className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>Refine results</span>
+                </div>
+                <button type="button" aria-expanded={facetsExpanded} aria-controls={facetPanelId}
+                  onClick={() => setFacetsExpanded((expanded) => !expanded)}
+                  className="md:hidden flex items-center justify-between gap-2 w-full min-h-11 text-sm font-semibold text-slate-800 dark:text-slate-200 rounded-md focus-visible:ring-2 focus-visible:ring-indigo-500">
+                  <span className="flex items-center gap-2"><Filter className="w-4 h-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" /> Refine results</span>
+                  <ChevronDown aria-hidden="true" className={`w-4 h-4 ${facetsExpanded ? 'rotate-180' : ''}`} />
+                </button>
+                <div id={facetPanelId} className={`${facetsExpanded ? 'grid' : 'hidden'} md:grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 gap-3 mt-2 md:mt-0 ${isCategoryScoped ? 'xl:grid-cols-4' : 'xl:grid-cols-5'}`}>
+                  {!isCategoryScoped && (
+                    <CatalogSelect
+                      label="Category"
+                      ariaLabel="Filter by category"
+                      value={activeFilters.category || ''}
+                      onChange={(value) => updateFilters({ category: (value as CategoryId) || null })}
+                    >
+                      <option value="">All Categories</option>
+                      {CATEGORIES.map((cat) => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+                    </CatalogSelect>
+                  )}
+                  <CatalogSelect
+                    label="Modality"
+                    ariaLabel="Filter by modality"
+                    value={activeFilters.modality}
+                    onChange={(value) => updateFilters({ modality: value })}
+                  >
+                    <option value="">All Modalities</option>
+                    {availableModalities.map((mod) => (
+                      <option key={mod} value={mod}>{mod.charAt(0).toUpperCase() + mod.slice(1)}</option>
+                    ))}
+                  </CatalogSelect>
+                  <CatalogSelect
+                    label="ML task"
+                    ariaLabel="Filter by ML task"
+                    value={activeFilters.task}
+                    onChange={(value) => updateFilters({ task: value })}
+                  >
+                    <option value="">All ML Tasks</option>
+                    {availableTasks.map((task) => <option key={task} value={task}>{task}</option>)}
+                  </CatalogSelect>
+                  <CatalogSelect
+                    label="License"
+                    ariaLabel="Filter by license"
+                    value={activeFilters.license}
+                    onChange={(value) => updateFilters({ license: value as LicenseStatus | '' })}
+                  >
+                    <option value="">All Licenses</option>
+                    {availableLicenses.map((lic) => <option key={lic} value={lic}>{formatLicenseLabel(lic)}</option>)}
+                  </CatalogSelect>
+                  <CatalogSelect
+                    label="Publication year"
+                    ariaLabel="Filter by publication year"
+                    value={activeFilters.year}
+                    onChange={(value) => updateFilters({ year: value })}
+                  >
+                    <option value="">All Years</option>
+                    {availableYears.map((yr) => <option key={yr} value={yr}>{yr}</option>)}
+                  </CatalogSelect>
+                </div>
+              </fieldset>
+
+              {hasActiveFilters && (
+                <div className="flex items-center gap-2 flex-wrap min-w-0 pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 text-xs" role="group" aria-label="Active filters">
+                  <span className="text-slate-600 dark:text-slate-400 font-medium">Active filters:</span>
+                  {isSavedOnly && (
+                    <ActiveFilterChip tone="amber" icon={<Bookmark className="w-3.5 h-3.5 fill-current" />} removeLabel="Remove saved filter" onRemove={handleToggleSaved}>
+                      Saved Datasets
+                    </ActiveFilterChip>
+                  )}
+                  {!isCategoryScoped && activeCategoryName && (
+                    <ActiveFilterChip removeLabel={`Remove ${activeCategoryName} category filter`} onRemove={() => updateFilters({ category: null })}>
+                      Category: {activeCategoryName}
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.searchQuery && (
+                    <ActiveFilterChip tone="slate" removeLabel="Remove search query filter" onRemove={() => handleSearchChange('')}>
+                      Search: &ldquo;{activeFilters.searchQuery}&rdquo;
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.modality && (
+                    <ActiveFilterChip removeLabel="Remove modality filter" onRemove={() => updateFilters({ modality: '' })}>
+                      Modality: {activeFilters.modality}
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.task && (
+                    <ActiveFilterChip removeLabel="Remove task filter" onRemove={() => updateFilters({ task: '' })}>
+                      Task: {activeFilters.task}
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.license && (
+                    <ActiveFilterChip removeLabel="Remove license filter" onRemove={() => updateFilters({ license: '' })}>
+                      License: {formatLicenseLabel(activeFilters.license)}
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.year && (
+                    <ActiveFilterChip removeLabel="Remove year filter" onRemove={() => updateFilters({ year: '' })}>
+                      Year: {activeFilters.year}
+                    </ActiveFilterChip>
+                  )}
+                  {activeFilters.sort && activeFilters.sort !== 'default' && (
+                    <ActiveFilterChip tone="slate" removeLabel="Reset sort order" onRemove={() => updateFilters({ sort: 'default' })}>
+                      {`Sort: ${SORT_OPTIONS.find((o) => o.id === activeFilters.sort)?.label || activeFilters.sort}`}
+                    </ActiveFilterChip>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {/* Sort controls act on the current results; selection remains a separate workflow. */}
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
+              <div className="min-w-0">
+                <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-slate-600 dark:text-slate-400">
+                  Showing{' '}
+                  <span className="font-bold text-slate-900 dark:text-white">{displayedDatasets.length}</span>{' '}
+                  of{' '}
+                  <span className="font-bold text-slate-900 dark:text-white">{filteredDatasets.length}</span>{' '}
+                  {isCategoryScoped ? `${currentCategory?.name} datasets` : 'datasets'}
+                </p>
+                {isCategoryPage && filteredDatasets.length > 0 && (
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                    Select two or three datasets to compare.
+                  </p>
+                )}
+              </div>
+
+              <div className="w-full sm:w-56 shrink-0">
+                <CatalogSelect
+                  label="Sort datasets"
+                  ariaLabel="Sort datasets"
+                  value={activeFilters.sort}
+                  onChange={(value) => updateFilters({ sort: value as SortOption })}
+                  icon={<ArrowUpDown className="w-4 h-4" />}
+                >
+                  {SORT_OPTIONS.map((opt) => <option key={opt.id} value={opt.id}>{opt.label}</option>)}
+                </CatalogSelect>
+              </div>
+            </div>
             {isCategoryPage && comparisonSlugs.length > 0 && (
               <CategoryCompareToolbar
                 selectedSlugs={comparisonSlugs}
@@ -426,341 +712,9 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
               />
             )}
 
-            <div className="bg-white dark:bg-slate-900/80 rounded-xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 mb-8 shadow-xs">
-              <div className="flex flex-col md:flex-row gap-3 flex-wrap">
-                {/* Search Input */}
-                <div className="relative flex-1 min-w-[200px]">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={searchInput}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                    placeholder={
-                      isCategoryScoped
-                        ? `Search within ${currentCategory?.name}...`
-                        : 'Search by dataset name, description, publisher, task, or tag...'
-                    }
-                    aria-label={
-                      isCategoryScoped
-                        ? `Search within ${currentCategory?.name}`
-                        : 'Search all datasets'
-                    }
-                    className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 transition-colors"
-                  />
-                  {searchInput && (
-                    <button
-                      type="button"
-                      onClick={() => handleSearchChange('')}
-                      aria-label="Clear search input"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded cursor-pointer"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Category Filter Dropdown (only shown on global /datasets) */}
-                {!isCategoryScoped && (
-                  <div className="w-full md:w-48">
-                    <div className="relative">
-                      <select
-                        value={activeFilters.category || ''}
-                        onChange={(e) =>
-                          updateFilters({ category: (e.target.value as CategoryId) || null })
-                        }
-                        aria-label="Filter by category"
-                        className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                      >
-                        <option value="">All Categories</option>
-                        {CATEGORIES.map((cat) => (
-                          <option key={cat.id} value={cat.id}>
-                            {cat.name}
-                          </option>
-                        ))}
-                      </select>
-                      <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                    </div>
-                  </div>
-                )}
-
-                {/* Modality Filter */}
-                <div className="w-full md:w-44">
-                  <div className="relative">
-                    <select
-                      value={activeFilters.modality}
-                      onChange={(e) => updateFilters({ modality: e.target.value })}
-                      aria-label="Filter by modality"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                    >
-                      <option value="">All Modalities</option>
-                      {availableModalities.map((mod) => (
-                        <option key={mod} value={mod}>
-                          {mod.charAt(0).toUpperCase() + mod.slice(1)}
-                        </option>
-                      ))}
-                    </select>
-                    <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Task Filter */}
-                <div className="w-full md:w-44">
-                  <div className="relative">
-                    <select
-                      value={activeFilters.task}
-                      onChange={(e) => updateFilters({ task: e.target.value })}
-                      aria-label="Filter by ML task"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                    >
-                      <option value="">All ML Tasks</option>
-                      {availableTasks.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
-                      ))}
-                    </select>
-                    <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* License Filter */}
-                <div className="w-full md:w-44">
-                  <div className="relative">
-                    <select
-                      value={activeFilters.license}
-                      onChange={(e) =>
-                        updateFilters({ license: e.target.value as LicenseStatus | '' })
-                      }
-                      aria-label="Filter by license"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                    >
-                      <option value="">All Licenses</option>
-                      {availableLicenses.map((lic) => (
-                        <option key={lic} value={lic}>
-                          {formatLicenseLabel(lic)}
-                        </option>
-                      ))}
-                    </select>
-                    <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Published Year Filter */}
-                <div className="w-full md:w-36">
-                  <div className="relative">
-                    <select
-                      value={activeFilters.year}
-                      onChange={(e) => updateFilters({ year: e.target.value })}
-                      aria-label="Filter by publication year"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                    >
-                      <option value="">All Years</option>
-                      {availableYears.map((yr) => (
-                        <option key={yr} value={yr}>
-                          {yr}
-                        </option>
-                      ))}
-                    </select>
-                    <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Sort Order Dropdown */}
-                <div className="w-full md:w-48">
-                  <div className="relative">
-                    <select
-                      value={activeFilters.sort}
-                      onChange={(e) => updateFilters({ sort: e.target.value as SortOption })}
-                      aria-label="Sort datasets"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-700 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 appearance-none pr-8 cursor-pointer"
-                    >
-                      {SORT_OPTIONS.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                    <ArrowUpDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-                  </div>
-                </div>
-
-                {/* Saved Datasets Filter Toggle */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchParams((prev) => {
-                      const next = new URLSearchParams(prev)
-                      if (isSavedOnly) {
-                        next.delete('saved')
-                      } else {
-                        next.set('saved', 'true')
-                      }
-                      return next
-                    })
-                  }}
-                  aria-pressed={isSavedOnly}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border text-sm font-medium transition-colors shrink-0 cursor-pointer ${
-                    isSavedOnly
-                      ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300 font-semibold'
-                      : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                  aria-label="Filter saved datasets"
-                  title={isSavedOnly ? 'Show all datasets' : 'Show only saved datasets'}
-                >
-                  <Bookmark className={`w-3.5 h-3.5 ${isSavedOnly ? 'fill-current text-amber-500' : 'text-slate-400'}`} />
-                  <span>{`Saved (${bookmarkedSlugs.length})`}</span>
-                </button>
-
-                {/* Reset Filters Button */}
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reset</span>
-                  </button>
-                )}
-              </div>
-
-              {/* Active Filter Chips */}
-              {hasActiveFilters && (
-                <div className="flex items-center gap-2 flex-wrap pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-                  <span className="text-slate-500 font-medium">Active filters:</span>
-                  {isSavedOnly && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
-                      <Bookmark className="w-3 h-3 fill-current" />
-                      Saved Datasets
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchParams((prev) => {
-                            const next = new URLSearchParams(prev)
-                            next.delete('saved')
-                            return next
-                          })
-                        }}
-                        aria-label="Remove saved filter"
-                        className="hover:text-amber-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {!isCategoryScoped && activeCategoryName && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
-                      Category: {activeCategoryName}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ category: null })}
-                        aria-label={`Remove ${activeCategoryName} category filter`}
-                        className="hover:text-indigo-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.searchQuery && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                      Search: &ldquo;{activeFilters.searchQuery}&rdquo;
-                      <button
-                        type="button"
-                        onClick={() => handleSearchChange('')}
-                        aria-label="Remove search query filter"
-                        className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.modality && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
-                      Modality: {activeFilters.modality}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ modality: '' })}
-                        aria-label="Remove modality filter"
-                        className="hover:text-indigo-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.task && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
-                      Task: {activeFilters.task}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ task: '' })}
-                        aria-label="Remove task filter"
-                        className="hover:text-indigo-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.license && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
-                      License: {formatLicenseLabel(activeFilters.license)}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ license: '' })}
-                        aria-label="Remove license filter"
-                        className="hover:text-indigo-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.year && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300">
-                      Year: {activeFilters.year}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ year: '' })}
-                        aria-label="Remove year filter"
-                        className="hover:text-indigo-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {activeFilters.sort && activeFilters.sort !== 'default' && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                      {`Sort: ${SORT_OPTIONS.find((o) => o.id === activeFilters.sort)?.label || activeFilters.sort}`}
-                      <button
-                        type="button"
-                        onClick={() => updateFilters({ sort: 'default' })}
-                        aria-label="Reset sort order"
-                        className="hover:text-slate-950 dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Results Count Header */}
-            <div className="flex items-center justify-between mb-4">
-              <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-slate-600 dark:text-slate-400">
-                Showing{' '}
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {displayedDatasets.length}
-                </span>{' '}
-                of{' '}
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {filteredDatasets.length}
-                </span>{' '}
-                {isCategoryScoped ? `${currentCategory?.name} datasets` : 'datasets'}
-              </p>
-            </div>
-
             {/* Empty State */}
             {filteredDatasets.length === 0 && (
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-12 text-center my-6">
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 p-8 sm:p-12 text-center my-6">
                 {isSavedOnly ? (
                   <>
                     <Bookmark className="w-10 h-10 text-amber-500 dark:text-amber-400 mx-auto mb-3 opacity-90" />
@@ -822,11 +776,11 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
 
             {/* Load More Button */}
             {displayedDatasets.length < filteredDatasets.length && (
-              <div className="mt-10 flex flex-col items-center justify-center">
+              <div className="mt-8 sm:mt-10 flex flex-col items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-slate-800 dark:text-slate-200 text-sm font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 w-full sm:w-auto min-h-12 px-6 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 text-slate-800 dark:text-slate-200 text-sm font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <span>Load More Datasets</span>
                   <span className="text-xs text-slate-500 dark:text-slate-400">

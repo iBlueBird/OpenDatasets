@@ -42,7 +42,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
   const [catalog, setCatalog] = useState<DatasetMetadata[]>(() => initialCatalog || [])
   const [loading, setLoading] = useState(() => !initialCatalog)
   const [error, setError] = useState<string | null>(null)
-  const [copiedShareLink, setCopiedShareLink] = useState(false)
+  const [shareStatus, setShareStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
 
   // Load catalog
   useEffect(() => {
@@ -127,11 +127,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
   const handleShare = useCallback(async () => {
     if (typeof window === 'undefined') return
     const success = await copyTextToClipboard(window.location.href)
-    if (success) {
-      setCopiedShareLink(true)
-      setTimeout(() => setCopiedShareLink(false), 2500)
-    }
+    setShareStatus(success ? 'copied' : 'failed')
   }, [])
+
+  useEffect(() => {
+    if (shareStatus !== 'copied') return
+    const timer = setTimeout(() => setShareStatus('idle'), 2500)
+    return () => clearTimeout(timer)
+  }, [shareStatus])
 
   const handleRetry = () => {
     setLoading(true)
@@ -210,7 +213,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
   // Loading state
   if (loading) {
     return (
-      <div className="flex-1 py-20 flex flex-col items-center justify-center text-center">
+      <div role="status" className="flex-1 py-20 flex flex-col items-center justify-center text-center">
         <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mb-4" />
         <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
           Loading comparison data...
@@ -223,7 +226,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
   if (error) {
     return (
       <div className="flex-1 py-16 px-4 max-w-3xl mx-auto text-center">
-        <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 p-6 text-center my-8">
+        <div role="alert" className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 p-6 text-center my-8">
           <AlertTriangle className="w-8 h-8 text-rose-500 mx-auto mb-2" />
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             Unable to Load Comparison
@@ -231,18 +234,18 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
           <p className="text-sm text-rose-600 dark:text-rose-400 mt-1 max-w-md mx-auto">
             {error}
           </p>
-          <div className="mt-4 flex items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retry</span>
             </button>
             <Link
               to="/datasets"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Return to Datasets</span>
@@ -258,7 +261,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav
-          className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-4"
+          className="flex items-center gap-2 flex-wrap text-xs text-slate-600 dark:text-slate-400 mb-4"
           aria-label="Breadcrumb"
         >
           <Link
@@ -275,13 +278,13 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
             Datasets
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-          <span className="font-semibold text-slate-900 dark:text-white">
+          <span aria-current="page" className="font-semibold text-slate-900 dark:text-white">
             Compare Datasets
           </span>
         </nav>
 
         {/* Page Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-slate-200 dark:border-slate-800 pb-6 mb-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">
               <Layers className="w-4 h-4" />
@@ -295,18 +298,18 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2.5 flex-wrap lg:justify-end lg:shrink-0">
             {datasets.length >= MIN_COMPARE_COUNT && (
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                 aria-label="Share comparison link"
               >
-                {copiedShareLink ? (
+                {shareStatus === 'copied' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Link Copied!</span>
+                    <span className="text-emerald-700 dark:text-emerald-400">Link Copied!</span>
                   </>
                 ) : (
                   <>
@@ -317,11 +320,12 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
               </button>
             )}
 
-            {datasets.length > 0 && (
+            {activeSlugs.length > 0 && (
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                aria-label="Clear comparison"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
               >
                 <span>Clear</span>
               </button>
@@ -329,13 +333,21 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
 
             <Link
               to="/datasets"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Datasets</span>
             </Link>
           </div>
+          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {shareStatus === 'copied' ? 'Comparison link copied to clipboard.' : ''}
+          </div>
         </div>
+        {shareStatus === 'failed' && (
+          <p role="status" className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            Unable to copy the comparison link. Copy the current address from your browser instead.
+          </p>
+        )}
 
         {/* Missing Slugs Warning */}
         {missingSlugs.length > 0 && (
@@ -348,7 +360,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
               <p className="font-semibold">Dataset not found</p>
               <p className="mt-0.5">
                 The following {missingSlugs.length === 1 ? 'dataset was' : 'datasets were'} not found in the catalog:{' '}
-                <span className="font-mono font-medium">{missingSlugs.join(', ')}</span>.
+                <span className="font-mono font-medium [overflow-wrap:anywhere]">{missingSlugs.join(', ')}</span>.
               </p>
             </div>
           </div>
@@ -372,14 +384,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
             </p>
 
             {datasets.length === 1 && (
-              <div className="mt-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-medium text-indigo-900 dark:text-indigo-200">
+              <div className="mt-6 inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-medium text-indigo-900 dark:text-indigo-200">
                 <span>Selected:</span>
-                <span className="font-bold">{datasets[0].name}</span>
+                <span className="min-w-0 font-bold [overflow-wrap:anywhere]">{datasets[0].name}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveDataset(datasets[0].slug)}
                   aria-label={`Remove ${datasets[0].name}`}
-                  className="hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -390,7 +402,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
               <button
                 type="button"
                 onClick={() => navigate('/datasets')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
               >
                 <span>Browse Dataset Catalog</span>
                 <ArrowRight className="w-4 h-4" />
@@ -401,15 +413,33 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
 
         {/* Full Comparison Table Matrix (>= 2 datasets) */}
         {datasets.length >= MIN_COMPARE_COUNT && (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Dataset comparison table">
-              <table className="w-full text-left border-collapse text-sm">
+          <section aria-labelledby="comparison-matrix-heading" className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+            <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 px-4 py-3 sm:px-5">
+              <h2 id="comparison-matrix-heading" className="text-sm font-bold text-slate-900 dark:text-white">
+                {`${datasets.length} datasets selected`}
+              </h2>
+              <p id="comparison-scroll-help" className="text-xs text-slate-600 dark:text-slate-400">
+                Scroll horizontally to compare columns. Attribute names stay visible.
+              </p>
+            </div>
+            <div
+              className="max-w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500"
+              tabIndex={0}
+              role="region"
+              aria-label="Dataset comparison table"
+              aria-describedby="comparison-scroll-help"
+            >
+              <table
+                className="w-full table-fixed text-left border-collapse text-sm [overflow-wrap:anywhere]"
+                style={{ minWidth: 160 + datasets.length * 224 }}
+              >
+                <caption className="sr-only">Side-by-side comparison of selected dataset metadata</caption>
                 {/* Table Header: Datasets Overview */}
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50">
                     <th
                       scope="col"
-                      className="sticky left-0 z-20 w-52 sm:w-64 min-w-[180px] p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-500"
+                      className="sticky left-0 z-20 w-28 sm:w-40 lg:w-52 p-3 sm:p-5 bg-slate-50 dark:bg-slate-950 border-r border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400"
                     >
                       <span>Attributes</span>
                     </th>
@@ -417,7 +447,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                       <th
                         key={dataset.id}
                         scope="col"
-                        className="w-72 sm:w-80 min-w-[260px] p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800"
                       >
                         <div className="flex flex-col justify-between h-full space-y-3">
                           <div className="flex items-start justify-between gap-2">
@@ -435,32 +465,32 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                               type="button"
                               onClick={() => handleRemoveDataset(dataset.slug)}
                               aria-label={`Remove ${dataset.name} from comparison`}
-                              className="p-1 text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                              className="inline-flex size-11 items-center justify-center text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                             >
                               <X className="w-4 h-4" />
                             </button>
                           </div>
 
                           <div>
-                            <h2 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
                               <Link
                                 to={`/dataset/${dataset.slug}`}
                                 className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                               >
                                 {dataset.name}
                               </Link>
-                            </h2>
-                            <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            </h3>
+                            <div className="flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-400 mt-1">
                               <Building2 className="w-3.5 h-3.5 shrink-0" />
-                              <span className="truncate">{dataset.publisher?.name || 'Unknown Publisher'}</span>
+                              <span className="min-w-0 [overflow-wrap:anywhere]">{dataset.publisher?.name || 'Unknown Publisher'}</span>
                             </div>
                           </div>
 
-                          <div className="pt-2 flex items-center justify-between gap-2">
+                          <div className="pt-2 flex items-center flex-wrap justify-between gap-2">
                             {renderVerificationBadge(dataset.verification?.status)}
                             <Link
                               to={`/dataset/${dataset.slug}`}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                              className="inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                             >
                               <span>View Details</span>
                               <ArrowRight className="w-3 h-3" />
@@ -477,7 +507,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr className="bg-slate-100/60 dark:bg-slate-950/40">
                     <th
                       colSpan={datasets.length + 1}
-                      scope="colgroup"
+                      scope="rowgroup"
                       className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
                     >
                       General Information &amp; Scope
@@ -488,16 +518,16 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Description
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"
                       >
-                        <p className="line-clamp-4">{dataset.description}</p>
+                        <p>{dataset.description}</p>
                       </td>
                     ))}
                   </tr>
@@ -506,14 +536,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Primary Tasks
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {Array.isArray(dataset.tasks) && dataset.tasks.length > 0 ? (
                           <div className="flex flex-wrap gap-1">
@@ -537,17 +567,17 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Publisher
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200"
                       >
                         <div className="font-medium">{dataset.publisher?.name || 'Unknown'}</div>
-                        <div className="text-slate-500 capitalize text-2xs mt-0.5">
+                        <div className="text-slate-600 dark:text-slate-400 capitalize text-xs mt-0.5">
                           {`Type: ${dataset.publisher?.type || 'unknown'}`}
                         </div>
                       </td>
@@ -558,14 +588,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Published Date
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
                       >
                         {dataset.dates?.published ? (
                           <div className="flex items-center gap-1.5">
@@ -579,11 +609,13 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                     ))}
                   </tr>
 
+                </tbody>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {/* SECTION 2: SCALE & SPLITS */}
                   <tr className="bg-slate-100/60 dark:bg-slate-950/40">
                     <th
                       colSpan={datasets.length + 1}
-                      scope="colgroup"
+                      scope="rowgroup"
                       className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
                     >
                       Scale &amp; Dataset Structure
@@ -594,25 +626,25 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Sample Count
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {dataset.sample_count?.total !== undefined ? (
                           <div>
                             <span className="text-base font-bold text-slate-900 dark:text-white">
                               {dataset.sample_count.total.toLocaleString('en-US')}
                             </span>
-                            <span className="text-slate-500 text-xs ml-1">
+                            <span className="text-slate-600 dark:text-slate-400 text-xs ml-1">
                               {dataset.sample_count.unit || 'items'}
                             </span>
                             {dataset.sample_count.status === 'estimated' && (
-                              <span className="block text-2xs text-amber-600 dark:text-amber-400 mt-0.5">
+                              <span className="block text-xs text-amber-700 dark:text-amber-400 mt-0.5">
                                 (estimated)
                               </span>
                             )}
@@ -628,14 +660,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Dataset Splits
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {dataset.sample_count?.splits &&
                         Object.keys(dataset.sample_count.splits).length > 0 ? (
@@ -643,7 +675,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             {Object.entries(dataset.sample_count.splits).map(([split, count]) => (
                               <div
                                 key={split}
-                                className="flex items-center justify-between gap-2 px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-2xs"
+                                className="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-xs"
                               >
                                 <span className="font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                   {split}
@@ -651,7 +683,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                                 <span className="font-semibold text-slate-900 dark:text-slate-100 font-mono">
                                   {count.toLocaleString('en-US')}{' '}
                                   {dataset.sample_count?.unit && (
-                                    <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-3xs">{dataset.sample_count.unit}</span>
+                                    <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-xs">{dataset.sample_count.unit}</span>
                                   )}
                                 </span>
                               </div>
@@ -668,7 +700,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Quantitative Breakdown
                     </th>
@@ -677,14 +709,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                       return (
                         <td
                           key={dataset.id}
-                          className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                          className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                         >
                           {breakdowns && breakdowns.length > 0 ? (
                             <div className="space-y-1">
                               {breakdowns.map((item, idx) => (
                                 <div
                                   key={idx}
-                                  className="flex items-center justify-between gap-2 px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-2xs"
+                                  className="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-xs"
                                 >
                                   <span className="font-medium text-slate-600 dark:text-slate-400 capitalize">
                                     {item.label}
@@ -694,7 +726,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                                       ? item.value.toLocaleString('en-US')
                                       : 'Unspecified'}{' '}
                                     {item.unit && (
-                                      <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-3xs">{item.unit}</span>
+                                      <span className="font-normal text-slate-600 dark:text-slate-400 font-sans text-xs">{item.unit}</span>
                                     )}
                                   </span>
                                 </div>
@@ -712,14 +744,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Download Size
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {dataset.size?.amount !== undefined ? (
                           <div>
@@ -731,12 +763,12 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             </div>
                             {Array.isArray(dataset.size.file_formats) &&
                               dataset.size.file_formats.length > 0 && (
-                                <div className="text-2xs text-slate-500 mt-1 font-mono">
+                                <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-mono">
                                   Formats: {dataset.size.file_formats.join(', ')}
                                 </div>
                               )}
                             {dataset.size.status === 'estimated' && (
-                              <span className="block text-2xs text-amber-600 dark:text-amber-400 mt-0.5">
+                              <span className="block text-xs text-amber-700 dark:text-amber-400 mt-0.5">
                                 (estimated)
                               </span>
                             )}
@@ -748,11 +780,13 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                     ))}
                   </tr>
 
+                </tbody>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {/* SECTION 3: LEGAL & LICENSING */}
                   <tr className="bg-slate-100/60 dark:bg-slate-950/40">
                     <th
                       colSpan={datasets.length + 1}
-                      scope="colgroup"
+                      scope="rowgroup"
                       className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
                     >
                       Licensing &amp; Commercial Permissions
@@ -763,20 +797,20 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       License Name
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         <div className="font-semibold text-slate-900 dark:text-white">
                           {dataset.license?.name || 'Unspecified'}
                         </div>
                         {dataset.license?.spdx_id && (
-                          <div className="text-2xs text-slate-500 font-mono mt-0.5">
+                          <div className="text-xs text-slate-600 dark:text-slate-400 font-mono mt-0.5">
                             {`SPDX: ${dataset.license.spdx_id}`}
                           </div>
                         )}
@@ -788,14 +822,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Commercial Use
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {renderCommercialBadge(dataset.license?.commercial_use)}
                       </td>
@@ -806,14 +840,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       License Notes
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
                       >
                         {dataset.license?.notes ? (
                           <p>{dataset.license.notes}</p>
@@ -832,7 +866,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                               href={dataset.license.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline text-2xs"
+                              className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline text-xs"
                             >
                               <span>Review License URL</span>
                               <ExternalLink className="w-3 h-3" />
@@ -843,11 +877,13 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                     ))}
                   </tr>
 
+                </tbody>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                   {/* SECTION 4: CITATION & SOURCES */}
                   <tr className="bg-slate-100/60 dark:bg-slate-950/40">
                     <th
                       colSpan={datasets.length + 1}
-                      scope="colgroup"
+                      scope="rowgroup"
                       className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
                     >
                       Academic Citations &amp; Source Links
@@ -858,14 +894,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Cited Paper
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {dataset.citation?.paper_title ? (
                           <div>
@@ -877,7 +913,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                                 href={dataset.citation.paper_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 inline-flex items-center gap-1 text-2xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                                className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                               >
                                 <BookOpen className="w-3 h-3" />
                                 <span>Read Paper</span>
@@ -896,14 +932,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       DOI Link
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs font-mono"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs font-mono"
                       >
                         {dataset.citation?.doi ? (
                           <a
@@ -930,14 +966,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                   <tr>
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 p-4 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500"
+                      className="sticky left-0 z-10 p-3 sm:p-5 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400"
                     >
                       Official Homepage
                     </th>
                     {datasets.map((dataset) => (
                       <td
                         key={dataset.id}
-                        className="p-4 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
+                        className="p-3 sm:p-5 align-top border-r last:border-r-0 border-slate-200 dark:border-slate-800 text-xs"
                       >
                         {dataset.homepage_url ? (
                           <a
@@ -946,7 +982,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline break-all"
                           >
-                            <span className="truncate max-w-[220px]">{dataset.homepage_url}</span>
+                            <span className="min-w-0 [overflow-wrap:anywhere]">{dataset.homepage_url}</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />
                           </a>
                         ) : (
@@ -958,7 +994,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ initialCatalog }) => {
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>

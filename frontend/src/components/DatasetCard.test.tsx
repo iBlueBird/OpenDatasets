@@ -335,10 +335,10 @@ describe('Task 06.3.1: Category Hover Colors & Dataset Reveal Animations', () =>
     // Card has relative container and fixed corner bookmark button
     expect(html).toContain('group relative')
     expect(html).toContain('absolute top-3 right-3')
-    expect(html).toContain('w-8 h-8 rounded-lg')
+    expect(html).toContain('w-11 h-11 rounded-lg')
 
-    // Top badges container reserves right-side padding to prevent overlap with bookmark button
-    expect(html).toContain('pr-10')
+    // Title and publisher reserve space to prevent overlap with bookmark button
+    expect(html).toContain('pr-12')
 
     // Long description retains line-clamp
     expect(html).toContain('line-clamp-3')
@@ -346,7 +346,7 @@ describe('Task 06.3.1: Category Hover Colors & Dataset Reveal Animations', () =>
     // Footer maintains subtle selected compare state and view details link
     expect(html).toContain('Selected</span>')
     expect(html).toContain('View Details</span>')
-    expect(html).toContain('mt-auto min-h-[42px]')
+    expect(html).toContain('mt-auto min-h-[44px]')
   })
 
   // 13. Task 21F: Minimal, non-boxy action styling for Bookmark and Compare
@@ -414,5 +414,22 @@ describe('Task 06.3.1: Category Hover Colors & Dataset Reveal Animations', () =>
     )
     expect(htmlDisabled).toContain('cursor-not-allowed')
     expect(htmlDisabled).toContain('opacity-50')
+  })
+
+  it('puts readable titles above status chips, keeps named but unverified licenses visible, and uses large independent actions', () => {
+    const html = renderToString(
+      <MemoryRouter>
+        <DatasetCard
+          dataset={{ ...mockDataset, license: { status: 'unknown', name: 'Custom terms' } }}
+          onToggleBookmark={() => {}}
+          onToggleSelect={() => {}}
+        />
+      </MemoryRouter>,
+    )
+    expect(html.indexOf('<h3')).toBeLessThan(html.indexOf('Metadata checked'))
+    expect(html).toContain('License unknown · Custom terms')
+    expect(html).toContain('w-11 h-11')
+    expect(html).toContain('min-h-[44px]')
+    expect(html).toContain('focus-visible:ring-indigo-500')
   })
 })

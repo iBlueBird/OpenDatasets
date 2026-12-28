@@ -4,6 +4,7 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { ComparePage } from './ComparePage'
 import type { DatasetMetadata } from '../types/dataset'
 import * as catalogService from '../services/catalogService'
+import { COMPARE_STORAGE_KEY } from '../utils/comparisonUtils'
 
 const mockDatasetA: DatasetMetadata = {
   schema_version: '1.0.0',
@@ -390,4 +391,58 @@ describe('ComparePage component', () => {
     expect(html).toContain('coarse annotations')
     expect(html).toContain('20,000')
   })
+
+  it('labels the focusable horizontal comparison region and matrix for assistive technology', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/compare?datasets=cifar-10,mnist,imagenet-1k']}>
+        <Routes>
+          <Route path="/compare" element={<ComparePage initialCatalog={mockCatalog} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('3 datasets selected')
+    expect(html).toContain('Scroll horizontally to compare columns')
+    expect(html).toContain('tabindex="0"')
+    expect(html).toContain('aria-label="Dataset comparison table"')
+    expect(html).toContain('aria-describedby="comparison-scroll-help"')
+    expect(html).toContain('Side-by-side comparison of selected dataset metadata')
+    expect(html).toContain('scope="row"')
+    expect(html).toContain('scope="col"')
+    expect(html).toContain('aria-current="page"')
+  })
+
+  it('allows stale selections to be cleared even when no requested dataset exists', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/compare?datasets=missing-one,missing-two']}>
+        <Routes>
+          <Route path="/compare" element={<ComparePage initialCatalog={mockCatalog} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Dataset not found')
+    expect(html).toContain('aria-label="Clear comparison"')
+    expect(html).not.toContain('aria-label="Share comparison link"')
+  })
+
+  it('continues to use session-stored comparisons when no URL selection was supplied', () => {
+    const getItem = vi.fn((key: string) => key === COMPARE_STORAGE_KEY
+      ? JSON.stringify(['cifar-10', 'mnist']) : null)
+    vi.stubGlobal('sessionStorage', { getItem })
+    try {
+      const html = renderToString(
+        <MemoryRouter initialEntries={['/compare']}>
+          <Routes>
+            <Route path="/compare" element={<ComparePage initialCatalog={mockCatalog} />} />
+          </Routes>
+        </MemoryRouter>,
+      )
+      expect(html).toContain('2 datasets selected')
+      expect(html).toContain('CIFAR-10')
+      expect(html).toContain('MNIST')
+      expect(getItem).toHaveBeenCalledWith(COMPARE_STORAGE_KEY)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
 })

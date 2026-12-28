@@ -6,8 +6,8 @@ import { GithubIcon } from './icons/GithubIcon'
 export const Footer: React.FC = () => {
   return (
     <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {/* Brand Info */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
@@ -18,7 +18,7 @@ export const Footer: React.FC = () => {
                 OpenDatasets
               </span>
             </div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               An independent open-source catalog for discovering machine learning datasets and inspecting their metadata.
             </p>
           </div>
@@ -37,6 +37,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/explore" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Explore Datasets
+                </Link>
+              </li>
+              <li>
+                <Link to="/datasets?saved=true" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Saved Datasets
                 </Link>
               </li>
               <li>
@@ -103,7 +108,7 @@ export const Footer: React.FC = () => {
                   GitHub Repository
                 </a>
               </li>
-              <li className="text-xs text-slate-500 space-y-1">
+              <li className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
                 <div>
                   Created by{' '}
                   <a

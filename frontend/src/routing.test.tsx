@@ -234,6 +234,15 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
     expect(html).not.toContain('href="/submit"')
   })
 
+  it('provides an existing saved-dataset route and a controlled mobile menu', () => {
+    const html = renderToString(<MemoryRouter basename="/OpenDatasets" initialEntries={['/OpenDatasets/']}><Header /><Footer /></MemoryRouter>)
+    expect(html.match(/href="\/OpenDatasets\/datasets\?saved=true"/g)).toHaveLength(2)
+    expect(html).toContain('aria-label="Saved datasets"')
+    expect(html).toContain('aria-controls="mobile-navigation"')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toMatch(/id="mobile-navigation"[^>]*hidden=""/)
+  })
+
   // 9. Task 11.1: Footer provides a dedicated Contribute section
   it('9. Footer organizes a dedicated Contribute section with submit, guide, and issue links', () => {
     const html = renderToString(

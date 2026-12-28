@@ -395,4 +395,62 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).toContain('coarse annotations')
     expect(html).toContain('20,000')
   })
+
+  it('presents source and citation actions before provenance and exposes citation format selection', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}>
+        <Routes>
+          <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={mockDataset} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html.indexOf('Source References')).toBeLessThan(html.indexOf('Research &amp; Provenance Details'))
+    expect(html.indexOf('Academic Citation')).toBeLessThan(html.indexOf('Research &amp; Provenance Details'))
+    expect(html).toContain('aria-label="Open link to Official Homepage"')
+    expect(html).toContain('role="group" aria-label="Citation format"')
+    expect(html).toContain('aria-pressed="true"')
+    expect(html).toContain('aria-current="page"')
+  })
+
+  it('does not infer anonymous access or usage rights from a license, and shows unknown quantities and known formats', () => {
+    const partial = {
+      ...mockDataset,
+      license: { status: 'verified_open', name: 'MIT' } as const,
+      sample_count: { total: 200, status: 'unknown' } as const,
+      size: { status: 'unknown', file_formats: ['CSV'] } as DatasetMetadata['size'],
+    }
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}>
+        <Routes>
+          <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={partial} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Access requirements are not independently verified')
+    expect(html).not.toContain('no login or API key required')
+    expect(html).toContain('(unverified)')
+    expect(html).toContain('unit unspecified')
+    expect(html.replace(/<!--.*?-->/g, '')).toContain('Formats: CSV')
+  })
+
+  it('renders invalid source URLs as unavailable without dropping their titles', () => {
+    const partial = {
+      ...mockDataset,
+      homepage_url: 'javascript:alert(1)',
+      source_references: [{ ...mockDataset.source_references[0], url: 'https://user:pass@example.com' }],
+      citation: { paper_url: 'https://example.org/a b' },
+    }
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}>
+        <Routes>
+          <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={partial} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Official source URL unavailable')
+    expect(html).toContain('URL unavailable')
+    expect(html).toContain('Official Homepage')
+    expect(html).not.toContain('href="https://user:pass@example.com"')
+    expect(html).not.toContain('href="https://example.org/a b"')
+  })
 })
