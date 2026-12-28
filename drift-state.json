@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-27T11:21:40Z",
-  "cursor_index": 15,
+  "last_run_at": "2026-12-28T13:34:47Z",
+  "cursor_index": 30,
   "total_targets": 112,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
@@ -245,6 +245,261 @@
         "last_modified": "2026-11-15T19:01:38.000Z",
         "title": "SUST-CSE-Speech/banspeech",
         "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "banth::huggingface::aplycaebous/BanTH": {
+      "dataset_id": "banth",
+      "provider": "huggingface",
+      "provider_id": "aplycaebous/BanTH",
+      "last_checked_at": "2026-12-28T13:34:47Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f7cec5b84505793ddc7bb31289ae33cad7cedb79",
+        "last_modified": "2025-03-25T15:50:04.000Z",
+        "title": "aplycaebous/BanTH",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "bc5cdr::huggingface::tner/bc5cdr": {
+      "dataset_id": "bc5cdr",
+      "provider": "huggingface",
+      "provider_id": "tner/bc5cdr",
+      "last_checked_at": "2026-12-28T13:34:47Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f68cdc7db924369241e7868656f583072acd4e90",
+        "last_modified": "2022-07-18T00:43:04.000Z",
+        "title": "BioCreative V CDR",
+        "license": "other",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "behavior-1k-2026-demos::huggingface::behavior-1k/2026-challenge-demos": {
+      "dataset_id": "behavior-1k-2026-demos",
+      "provider": "huggingface",
+      "provider_id": "behavior-1k/2026-challenge-demos",
+      "last_checked_at": "2026-12-28T13:34:47Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "berlin-emodb-2::zenodo::16273947": {
+      "dataset_id": "berlin-emodb-2",
+      "provider": "zenodo",
+      "provider_id": "16273947",
+      "last_checked_at": "2026-12-28T13:34:47Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "2025-07-21T14:04:12.912095+00:00",
+        "last_modified": "2025-07-21T14:04:12.912095+00:00",
+        "title": "Berlin EmoDB 2.0",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.16273947",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "bhasaanuvaad::huggingface::ai4bharat/IndicVoices-ST": {
+      "dataset_id": "bhasaanuvaad",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/IndicVoices-ST",
+      "last_checked_at": "2026-12-28T13:34:48Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1d1774510ffd5097a1e711b6f713677cee6bdc9e",
+        "last_modified": "2025-01-05T05:59:03.000Z",
+        "title": "IndicVoices-ST",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "birdvox-full-night::zenodo::1205569": {
+      "dataset_id": "birdvox-full-night",
+      "provider": "zenodo",
+      "provider_id": "1205569",
+      "last_checked_at": "2026-12-28T13:34:48Z",
+      "last_probe_outcome": "temporarily_unavailable",
+      "last_outcome": "temporarily_unavailable",
+      "changes": [],
+      "snapshot": null
+    },
+    "bpcc::huggingface::ai4bharat/BPCC": {
+      "dataset_id": "bpcc",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/BPCC",
+      "last_checked_at": "2026-12-28T13:34:48Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "5bde309374f21c39e7c3d505f28ae11f58f2a220",
+        "last_modified": "2025-12-26T13:42:26.000Z",
+        "title": "ai4bharat/BPCC",
+        "license": null,
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "bus-bra::zenodo::8231412": {
+      "dataset_id": "bus-bra",
+      "provider": "zenodo",
+      "provider_id": "8231412",
+      "last_checked_at": "2026-12-28T13:34:49Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1002/mp.16812', remote='10.5281/zenodo.8231412'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2024-09-25T00:05:49.314827+00:00",
+        "title": "BUS-BRA: A Breast Ultrasound Dataset for Assessing Computer-aided Diagnosis Systems",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.8231412",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "caravan-hydrology::zenodo::7540792": {
+      "dataset_id": "caravan-hydrology",
+      "provider": "zenodo",
+      "provider_id": "7540792",
+      "last_checked_at": "2026-12-28T13:34:52Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1038/s41597-023-01975-w', remote='10.5281/zenodo.7540792'"
+      ],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2024-07-12T20:04:37.746004+00:00",
+        "title": "Caravan - A global community dataset for large-sample hydrology",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.7540792",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "clotho::zenodo::4783391": {
+      "dataset_id": "clotho",
+      "provider": "zenodo",
+      "provider_id": "4783391",
+      "last_checked_at": "2026-12-28T13:34:53Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='CC-BY-4.0', remote='other-at'",
+        "DOI differs: local='10.1109/icassp40776.2020.9052990', remote='10.5281/zenodo.4783391'"
+      ],
+      "snapshot": {
+        "revision": "2.1",
+        "last_modified": "2021-05-30T02:20:54.275726+00:00",
+        "title": "Clotho dataset",
+        "license": "other-at",
+        "doi": "10.5281/zenodo.4783391",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "cnn-dailymail::huggingface::abisee/cnn_dailymail": {
+      "dataset_id": "cnn-dailymail",
+      "provider": "huggingface",
+      "provider_id": "abisee/cnn_dailymail",
+      "last_checked_at": "2026-12-28T13:34:56Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+        "last_modified": "2024-01-18T15:31:34.000Z",
+        "title": "CNN / Daily Mail",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "cofly-weeddb::zenodo::6697343": {
+      "dataset_id": "cofly-weeddb",
+      "provider": "zenodo",
+      "provider_id": "6697343",
+      "last_checked_at": "2026-12-28T13:34:56Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1.0",
+        "last_modified": "2022-06-23T13:51:55.208002+00:00",
+        "title": "CoFly-WeedDB: A UAV image dataset for weed detection and species identification",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.6697343",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "ct-rate::huggingface::ibrahimhamamci/CT-RATE": {
+      "dataset_id": "ct-rate",
+      "provider": "huggingface",
+      "provider_id": "ibrahimhamamci/CT-RATE",
+      "last_checked_at": "2026-12-28T13:34:57Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "cvefixes::zenodo::4476564": {
+      "dataset_id": "cvefixes",
+      "provider": "zenodo",
+      "provider_id": "4476564",
+      "last_checked_at": "2026-12-28T13:34:57Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "DOI differs: local='10.1145/3475960.3475985', remote='10.5281/zenodo.4476564'"
+      ],
+      "snapshot": {
+        "revision": "v1.0.0",
+        "last_modified": "2022-09-10T11:20:07.186554+00:00",
+        "title": "CVEfixes Dataset: Automatically Collected Vulnerabilities and Their Fixes from Open-Source Software",
+        "license": "cc-by-4.0",
+        "doi": "10.5281/zenodo.4476564",
+        "disabled": false,
+        "private": false
+      }
+    },
+    "dailydialogue-bn::huggingface::csebuetnlp/dailydialogue_bn": {
+      "dataset_id": "dailydialogue-bn",
+      "provider": "huggingface",
+      "provider_id": "csebuetnlp/dailydialogue_bn",
+      "last_checked_at": "2026-12-28T13:34:58Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "27ea717c9e5ff2b930890415817698a93bd82ea8",
+        "last_modified": "2023-07-22T07:41:50.000Z",
+        "title": "csebuetnlp/dailydialogue_bn",
+        "license": "cc-by-nc-sa-4.0",
         "doi": null,
         "disabled": false,
         "private": false
