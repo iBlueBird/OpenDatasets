@@ -143,6 +143,22 @@ describe('Clipboard Utility (copyTextToClipboard)', () => {
     expect(execCommandMock).toHaveBeenCalledWith('copy')
   })
 
+  it('removes the temporary textarea when legacy clipboard throws', async () => {
+    const textArea = { value: '', setAttribute: vi.fn(), style: {}, focus: vi.fn(), select: vi.fn() }
+    const removeChild = vi.fn()
+    Object.defineProperty(globalThis, 'navigator', { value: {}, configurable: true })
+    Object.defineProperty(globalThis, 'document', {
+      value: {
+        execCommand: vi.fn().mockImplementation(() => { throw new Error('Clipboard denied') }),
+        createElement: vi.fn().mockReturnValue(textArea),
+        body: { appendChild: vi.fn(), removeChild },
+      },
+      configurable: true,
+    })
+    expect(await copyTextToClipboard('proposal')).toBe(false)
+    expect(removeChild).toHaveBeenCalledWith(textArea)
+  })
+
   it('returns false when document.execCommand returns false', async () => {
     const execCommandMock = vi.fn().mockReturnValue(false)
     const dummyElement = {

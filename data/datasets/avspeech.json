@@ -51,13 +51,19 @@
       "url": "https://arxiv.org/abs/1804.03619",
       "type": "original_paper",
       "notes": "Published in ACM TOG (SIGGRAPH 2018)."
+    },
+    {
+      "title": "Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation",
+      "url": "https://doi.org/10.48550/arxiv.1804.03619",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against datacite."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against SIGGRAPH 2018 publication and official Google Research download documentation (https://looking-to-listen.github.io/avspeech/download.html). The dataset annotations are officially licensed by Google LLC under CC BY 4.0."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against SIGGRAPH 2018 publication and official Google Research download documentation (https://looking-to-listen.github.io/avspeech/download.html). The dataset annotations are officially licensed by Google LLC under CC BY 4.0. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.48550/arxiv.1804.03619). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 500.0,
@@ -111,7 +117,7 @@
   },
   "citation": {
     "paper_title": "Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation",
-    "paper_url": "https://arxiv.org/abs/1804.03619",
+    "paper_url": "https://doi.org/10.48550/arxiv.1804.03619",
     "authors": [
       "Ariel Ephrat",
       "Inbar Mosseri",
@@ -122,7 +128,7 @@
       "William T. Freeman",
       "Michael Rubinstein"
     ],
-    "doi": "10.1145/3197517.3201334",
-    "bibtex": "@article{ephrat2018looking,\n  title = {Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation},\n  author = {Ephrat, Ariel and Mosseri, Inbar and Lang, Oran and Dekel, Tali and Wilson, Kevin and Hassidim, Avinatan and Freeman, William T. and Rubinstein, Michael},\n  journal = {ACM Transactions on Graphics (TOG)},\n  volume = {37},\n  number = {4},\n  pages = {1--11},\n  year = {2018},\n  doi = {10.1145/3197517.3201334}\n}"
+    "doi": "10.48550/arxiv.1804.03619",
+    "bibtex": "@misc{ephrat2018looking,\n  title={Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation},\n  author={Ephrat, Ariel and Mosseri, Inbar and Lang, Oran and Dekel, Tali and Wilson, Kevin and Hassidim, Avinatan and Freeman, William T. and Rubinstein, Michael},\n  year={2018},\n  publisher={arXiv},\n  doi={10.48550/arxiv.1804.03619},\n  url={https://doi.org/10.48550/arxiv.1804.03619}\n}"
   }
 }

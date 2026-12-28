@@ -1,4 +1,5 @@
 import type { DatasetMetadata } from '../types/dataset'
+import { isValidHttpUrl } from '../utils/urlUtils'
 
 export interface FetchCatalogOptions {
   forceReload?: boolean
@@ -43,7 +44,7 @@ export function isValidDatasetRecord(record: unknown): record is DatasetMetadata
   if (typeof candidate.description !== 'string') {
     return false
   }
-  if (typeof candidate.homepage_url !== 'string') {
+  if (!isValidHttpUrl(candidate.homepage_url)) {
     return false
   }
 
@@ -57,6 +58,10 @@ export function isValidDatasetRecord(record: unknown): record is DatasetMetadata
   }
   const publisher = candidate.publisher as Record<string, unknown>
   if (typeof publisher.name !== 'string' || publisher.name.trim().length === 0) {
+    return false
+  }
+
+  if (publisher.url !== undefined && !isValidHttpUrl(publisher.url)) {
     return false
   }
 
@@ -86,9 +91,46 @@ export function isValidDatasetRecord(record: unknown): record is DatasetMetadata
     return false
   }
 
+  if (license.url !== undefined && !isValidHttpUrl(license.url)) {
+    return false
+  }
+
   // Source references array
   if (!Array.isArray(candidate.source_references)) {
     return false
+  }
+  for (const reference of candidate.source_references) {
+    if (
+      typeof reference !== 'object' ||
+      reference === null ||
+      Array.isArray(reference) ||
+      !isValidHttpUrl(reference.url) ||
+      typeof reference.title !== 'string' ||
+      typeof reference.type !== 'string'
+    ) {
+      return false
+    }
+  }
+
+  // Citation links can also become external hrefs.
+  if (candidate.citation !== undefined) {
+    if (
+      typeof candidate.citation !== 'object' ||
+      candidate.citation === null ||
+      Array.isArray(candidate.citation)
+    ) {
+      return false
+    }
+    const citation = candidate.citation as Record<string, unknown>
+    if (citation.paper_url !== undefined && !isValidHttpUrl(citation.paper_url)) {
+      return false
+    }
+    if (citation.doi !== undefined) {
+      if (typeof citation.doi !== 'string') return false
+      if (citation.doi.startsWith('http') && !isValidHttpUrl(citation.doi)) {
+        return false
+      }
+    }
   }
 
   // Verification object

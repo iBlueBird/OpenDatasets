@@ -460,3 +460,34 @@ def test_pilot_coverage_does_not_subtract_non_catalog_urls(monkeypatch, tmp_path
     assert summary["checked_non_catalog_urls"] == 1
     assert summary["unchecked_unique_urls"] == 1
     assert summary["pilot_findings_breakdown"]["confirmed_dead_urls"] == 0
+
+@pytest.mark.parametrize("target_ip", ["127.0.0.1", "100.64.0.1", "::ffff:100.64.0.1"])
+def test_default_check_single_url_blocks_nonpublic_dns_without_opening_socket(target_ip):
+    # Simulate a public-looking hostname resolving to a non-public address.
+    # No real network connection is attempted.
+    ipv6 = ":" in target_ip
+    family = socket.AF_INET6 if ipv6 else socket.AF_INET
+    address = (target_ip, 80, 0, 0) if ipv6 else (target_ip, 80)
+    with (
+        patch("socket.getaddrinfo", return_value=[(family, socket.SOCK_STREAM, 6, "", address)]),
+        patch("socket.socket") as mocked_socket,
+    ):
+        result = check_single_url("http://rebind.example.org/dataset", retries=0)
+    assert result.classification == CLASSIFICATION_FORBIDDEN
+    assert "SSRF protection blocked target" in result.error_message
+    mocked_socket.assert_not_called()
+
+
+@pytest.mark.parametrize("url", ["https://example.org:bad/path", "http://[invalid]/", "http:///missing"])
+def test_malformed_audit_url_is_inconclusive_without_engine(url):
+    with patch("urllib.request.build_opener") as opener:
+        result = check_single_url(url, retries=0)
+    assert result.classification == "inconclusive"
+    opener.assert_not_called()
+
+
+def test_audit_url_with_embedded_credentials_is_not_requested():
+    with patch("urllib.request.build_opener") as opener:
+        result = check_single_url("https://name:secret@example.org/dataset", retries=0)
+    assert result.classification == CLASSIFICATION_FORBIDDEN
+    opener.assert_not_called()

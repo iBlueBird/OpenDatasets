@@ -511,7 +511,7 @@ def test_report_compactness(minimal_dataset):
 
 
 def test_catalog_split_discrepancy_census():
-    """Verify exact census and mutual exclusivity of the 17 non-matching partition datasets."""
+    """Verify the current unresolved partition census and mutual exclusivity after source-backed corrections."""
     import json
     from pathlib import Path
 
@@ -543,17 +543,22 @@ def test_catalog_split_discrepancy_census():
             cat_d.append(did)
 
     # 1. Exact counts
-    assert len(cat_a) == 11, f"Expected 11 Category A datasets, got {len(cat_a)}: {cat_a}"
+    assert len(cat_a) == 2, f"Expected 2 unresolved Category A datasets, got {len(cat_a)}: {cat_a}"
     assert len(cat_b) == 2, f"Expected 2 Category B datasets, got {len(cat_b)}: {cat_b}"
     assert len(cat_c) == 2, f"Expected 2 Category C datasets, got {len(cat_c)}: {cat_c}"
     assert len(cat_d) == 2, f"Expected 2 Category D datasets, got {len(cat_d)}: {cat_d}"
-    assert len(cat_a) + len(cat_b) + len(cat_c) + len(cat_d) == 17
+    assert len(cat_a) + len(cat_b) + len(cat_c) + len(cat_d) == 8
 
     # 2. Exact membership
-    expected_a = [
+    # Nine formerly mismatched counts are now supported by original publisher
+    # evidence (Dec 28 audit); QuAC and WHU Building intentionally remain unresolved.
+    expected_a = ["quac", "whu-building"]
+    corrected_ids = {
         "chexpert", "doclaynet", "fgvc-aircraft", "hotpotqa", "inaturalist-2021",
-        "medmcqa", "mura", "pascal-voc", "quac", "sroie", "whu-building"
-    ]
+        "medmcqa", "mura", "pascal-voc", "sroie",
+    }
+    assert corrected_ids.issubset({r["id"] for r in records})
+    assert corrected_ids.isdisjoint(cat_a)
     assert sorted(cat_a) == sorted(expected_a)
     assert sorted(cat_b) == ["ms-coco", "unsw-nb15"]
     assert sorted(cat_c) == ["isic-2018", "waymo-open-perception"]
@@ -590,11 +595,8 @@ def test_unverified_partition_split_claims():
     for claim in prohibited_claims:
         assert claim not in md, f"Prohibited speculative claim found in summary: '{claim}'"
 
-    # All 11 Category A candidates must be explicitly noted as Unverified
-    category_a_datasets = [
-        "chexpert", "doclaynet", "fgvc-aircraft", "hotpotqa", "inaturalist-2021",
-        "medmcqa", "mura", "pascal-voc", "quac", "sroie", "whu-building"
-    ]
+    # Remaining Category A candidates must still be reported as Unverified.
+    category_a_datasets = ["quac", "whu-building"]
     for did in category_a_datasets:
         assert f"`{did}`:" in md, f"Dataset `{did}` missing from Category A breakdown"
         # Extract line for dataset

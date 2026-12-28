@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-educational-process-mining-epm-a-learning-analytics-da-346",
+  "slug": "uci-educational-process-mining-epm-a-learning-analytics-da-346",
+  "name": "Educational Process Mining (EPM): A Learning Analytics Data Set",
+  "description": "Logged activities of learners using an educational simulator for educational process mining.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/346/educational+process+mining+epm+a+learning+analytics+data+set",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "regression",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "learning-analytics",
+    "education",
+    "process-mining"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/346/educational+process+mining+epm+a+learning+analytics+data+set",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5NP5K",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-27",
+    "notes": "UCI dataset API metadata and dataset-specific landing page checked; matching title, DOI and DataCite dataset registration verified. Raw files, experimental results and third-party rights were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Educational Process Mining (EPM): A Learning Analytics Data Set",
+    "paper_url": "https://doi.org/10.24432/C5NP5K",
+    "doi": "10.24432/C5NP5K"
+  },
+  "dates": {
+    "published": "2015"
+  }
+}

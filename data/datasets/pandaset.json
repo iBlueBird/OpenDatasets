@@ -45,9 +45,9 @@
     },
     {
       "title": "PandaSet: Advanced Sensor Suite Dataset for Autonomous Driving",
-      "url": "https://doi.org/10.1109/ITSC48978.2021.9564887",
+      "url": "https://doi.org/10.1109/itsc48978.2021.9565009",
       "type": "original_paper",
-      "notes": "Conference paper presented at the 2021 IEEE International Intelligent Transportation Systems Conference (ITSC)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "PandaSet Hugging Face Dataset Mirror",
@@ -66,7 +66,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Scale AI pandaset-devkit repository, IEEE ITSC 2021 proceedings, and active Hugging Face mirror."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Scale AI pandaset-devkit repository, IEEE ITSC 2021 proceedings, and active Hugging Face mirror. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/itsc48978.2021.9565009). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 52.0,
@@ -89,22 +89,23 @@
   },
   "citation": {
     "paper_title": "PandaSet: Advanced Sensor Suite Dataset for Autonomous Driving",
-    "paper_url": "https://doi.org/10.1109/ITSC48978.2021.9564887",
+    "paper_url": "https://doi.org/10.1109/itsc48978.2021.9565009",
     "authors": [
       "Pengchuan Xiao",
       "Zhenlei Shao",
-      "Shaoqing Hao",
-      "Zhaoxin Zhang",
-      "Xinghai Chai",
-      "Jiachen Jiao",
-      "Zuche Peng",
-      "Jiangtao Lu",
-      "Hongwei Fan",
-      "Lichao Huang",
-      "Zhiqiang Shen"
+      "Steven Hao",
+      "Zishuo Zhang",
+      "Xiaolin Chai",
+      "Judy Jiao",
+      "Zesong Li",
+      "Jian Wu",
+      "Kai Sun",
+      "Kun Jiang",
+      "Yunlong Wang",
+      "Diange Yang"
     ],
-    "doi": "10.1109/ITSC48978.2021.9564887",
-    "bibtex": "@inproceedings{xiao2021pandaset,\n  title={PandaSet: Advanced sensor suite dataset for autonomous driving},\n  author={Xiao, Pengchuan and Shao, Zhenlei and Hao, Shaoqing and Zhang, Zhaoxin and Chai, Xinghai and Jiao, Jiachen and Peng, Zuche and Lu, Jiangtao and Fan, Hongwei and Huang, Lichao and others},\n  booktitle={2021 IEEE International Intelligent Transportation Systems Conference (ITSC)},\n  pages={3095--3101},\n  year={2021},\n  organization={IEEE},\n  doi={10.1109/ITSC48978.2021.9564887}\n}"
+    "doi": "10.1109/itsc48978.2021.9565009",
+    "bibtex": "@inproceedings{xiao2021pandaset,\n  title={PandaSet: Advanced Sensor Suite Dataset for Autonomous Driving},\n  author={Pengchuan Xiao and Zhenlei Shao and Steven Hao and Zishuo Zhang and Xiaolin Chai and Judy Jiao and Zesong Li and Jian Wu and Kai Sun and Kun Jiang and Yunlong Wang and Diange Yang},\n  year={2021},\n  booktitle={2021 IEEE International Intelligent Transportation Systems Conference (ITSC)},\n  pages={3095--3101},\n  doi={10.1109/itsc48978.2021.9565009},\n  url={https://doi.org/10.1109/itsc48978.2021.9565009}\n}"
   },
   "provenance": {
     "collection_method": "Dual-LiDAR sensor platform (Hesai mechanical PandarGT and forward solid-state Pandar64) and 6 cameras captured across San Francisco and El Camino Real.",

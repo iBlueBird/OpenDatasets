@@ -112,6 +112,36 @@ describe('Runtime Catalog Validation', () => {
     expect(isValidDatasetRecord({ ...validDataset, source_references: {} })).toBe(false)
   })
 
+  it.each([
+    'javascript:alert(1)',
+    'data:text/html,unsafe',
+    '//example.org/dataset',
+    'https://name:secret@example.org/dataset',
+    'https://example.org:99999/dataset',
+  ])('rejects unsafe external catalog links: %s', (url) => {
+    expect(isValidDatasetRecord({ ...validDataset, homepage_url: url })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, publisher: { ...validDataset.publisher, url },
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, license: { ...validDataset.license, url },
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, source_references: [{ ...validDataset.source_references[0], url }],
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, citation: { paper_url: url },
+    })).toBe(false)
+  })
+
+  it('rejects an unsafe DOI URL and malformed source-reference records', () => {
+    expect(isValidDatasetRecord({
+      ...validDataset, citation: { doi: 'https://name:password@example.org/10.1234/demo' },
+    })).toBe(false)
+    expect(isValidDatasetRecord({ ...validDataset, source_references: [null] })).toBe(false)
+    expect(isValidDatasetRecord({ ...validDataset, source_references: [{ url: 'https://example.org' }] })).toBe(false)
+  })
+
   it('rejects records with invalid license or verification structures', () => {
     expect(isValidDatasetRecord({ ...validDataset, license: null })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, license: { name: 'MIT' } })).toBe(false)

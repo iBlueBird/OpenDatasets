@@ -3,7 +3,7 @@
   "id": "mura",
   "slug": "mura",
   "name": "MURA: Musculoskeletal Radiographs",
-  "description": "MURA is a large dataset of musculoskeletal radiographs consisting of 40,561 multi-view X-ray images from 14,863 studies across 12,173 patients. Each study focuses on one of seven upper extremity body parts (elbow, finger, forearm, hand, humerus, shoulder, wrist) and is labeled by board-certified radiologists as normal or abnormal.",
+  "description": "MURA is a large dataset of musculoskeletal radiographs consisting of 40,561 multi-view X-ray images from 14,863 studies across 12,173 patients. Each study focuses on one of seven upper extremity body parts (elbow, finger, forearm, hand, humerus, shoulder, wrist) and is labeled by board-certified radiologists as normal or abnormal. The 556-image official test set is not publicly readable.",
   "homepage_url": "https://stanfordmlgroup.github.io/competitions/mura/",
   "publisher": {
     "name": "Stanford ML Group, Stanford University",
@@ -48,18 +48,21 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Maintainers",
-    "verified_date": "2026-11-02",
-    "notes": "Verified against MIDL 2018 paper and Stanford ML Group website."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against MIDL 2018 paper and Stanford ML Group website. 2026-12-28 targeted metadata correction: Original paper arXiv:1712.06957v4 section 2.1 documents 556 held-out test images in 207 studies. Official competition portal confirms hidden test access. Corrected published author list."
   },
   "sample_count": {
     "status": "verified",
     "total": 40561,
     "splits": {
       "train": 36808,
-      "valid": 3197
+      "valid": 3197,
+      "test": 556
     },
-    "unit": "radiographs"
+    "unit": "radiographs",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2017-12",
@@ -77,7 +80,8 @@
       "Hershel Mehta",
       "Brandon Yang",
       "Kaylie Zhu",
-      "Dillon Canto",
+      "Dillon Laird",
+      "Robyn L. Ball",
       "Curtis Langlotz",
       "Katie Shpanskaya",
       "Matthew P. Lungren",

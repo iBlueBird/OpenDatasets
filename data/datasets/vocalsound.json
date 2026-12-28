@@ -43,13 +43,19 @@
       "url": "https://arxiv.org/abs/2205.03433",
       "type": "original_paper",
       "notes": "Published in ICASSP 2022."
+    },
+    {
+      "title": "Vocalsound: A Dataset for Improving Human Vocal Sounds Recognition",
+      "url": "https://doi.org/10.1109/icassp43922.2022.9746828",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against ICASSP 2022 paper and MIT CSAIL download portal."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against ICASSP 2022 paper and MIT CSAIL download portal. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icassp43922.2022.9746828). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 4.5,
@@ -89,14 +95,14 @@
     "published": "2022-05-07"
   },
   "citation": {
-    "paper_title": "VocalSound: A Dataset for Improving Human Vocal Sounds Recognition",
-    "paper_url": "https://arxiv.org/abs/2205.03433",
+    "paper_title": "Vocalsound: A Dataset for Improving Human Vocal Sounds Recognition",
+    "paper_url": "https://doi.org/10.1109/icassp43922.2022.9746828",
     "authors": [
       "Yuan Gong",
       "Jin Yu",
       "James Glass"
     ],
-    "doi": "10.1109/ICASSP43922.2022.9746401",
-    "bibtex": "@inproceedings{gong2022vocalsound,\n  title = {{VocalSound}: A Dataset for Improving Human Vocal Sounds Recognition},\n  author = {Gong, Yuan and Yu, Jin and Glass, James},\n  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  year = {2022},\n  pages = {151--155},\n  doi = {10.1109/ICASSP43922.2022.9746401}\n}"
+    "doi": "10.1109/icassp43922.2022.9746828",
+    "bibtex": "@inproceedings{gong2022vocalsound,\n  title={Vocalsound: A Dataset for Improving Human Vocal Sounds Recognition},\n  author={Yuan Gong and Jin Yu and James Glass},\n  year={2022},\n  booktitle={ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  pages={151--155},\n  doi={10.1109/icassp43922.2022.9746828},\n  url={https://doi.org/10.1109/icassp43922.2022.9746828}\n}"
   }
 }

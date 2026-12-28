@@ -3,7 +3,7 @@
   "id": "sroie",
   "slug": "sroie",
   "name": "ICDAR 2019 SROIE: Scanned Receipts Information Extraction & OCR",
-  "description": "A benchmark dataset established for the ICDAR 2019 Robust Reading Challenge on Scanned Receipts Information Extraction and Optical Character Recognition. Organized by CVC UAB and CASIA. Contains 1,000 scanned paper receipt images featuring diverse print quality, receipt geometries, fonts, and artifacts. Evaluates three core tasks: text localization, text recognition, and key information extraction (identifying company name, date, address, and total amount).",
+  "description": "A benchmark dataset established for the ICDAR 2019 Robust Reading Challenge on Scanned Receipts Information Extraction and Optical Character Recognition. Organized by CVC UAB and CASIA. Contains 1,000 scanned paper receipt images featuring diverse print quality, receipt geometries, fonts, and artifacts. Evaluates three core tasks: text localization, text recognition, and key information extraction (identifying company name, date, address, and total amount). The sample counts refer to the original 2019 competition design reported in section II of the organizers’ paper; later repackaged distributions can differ.",
   "homepage_url": "https://rrc.cvc.uab.es/?ch=13",
   "publisher": {
     "name": "Computer Vision Center (CVC) UAB",
@@ -47,13 +47,19 @@
       "url": "https://doi.org/10.1109/ICDAR.2019.00244",
       "type": "original_paper",
       "notes": "Published in 2019 International Conference on Document Analysis and Recognition (ICDAR 2019)."
+    },
+    {
+      "title": "ICDAR2019 SROIE organizers’ paper (author manuscript)",
+      "url": "https://arxiv.org/abs/2103.10213",
+      "type": "documentation",
+      "notes": "Section II establishes original trainval/test split of 600/400."
     }
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Core Team",
-    "verified_date": "2026-10-30",
-    "notes": "Verified against CVC UAB Robust Reading Competition portal and IEEE ICDAR 2019 proceedings (DOI: 10.1109/ICDAR.2019.00244)."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against CVC UAB Robust Reading Competition portal and IEEE ICDAR 2019 proceedings (DOI: 10.1109/ICDAR.2019.00244). 2026-12-28 targeted metadata correction: Original organizers’ paper section II reports 600 trainval and 400 test images; retained original 1,000-image scope without asserting that repackaged releases have identical counts. 2026-12-28 citation-only audit: Correct title and authors of matching DOI. Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 120.0,
@@ -68,17 +74,19 @@
   "sample_count": {
     "total": 1000,
     "splits": {
-      "train": 626,
-      "test": 361
+      "trainval": 600,
+      "test": 400
     },
     "unit": "receipts",
-    "status": "verified"
+    "status": "verified",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2019-09-20"
   },
   "citation": {
-    "paper_title": "ICDAR2019 Competition on Scanned Receipts Information Extraction and Optical Character Recognition",
+    "paper_title": "ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction",
     "paper_url": "https://doi.org/10.1109/ICDAR.2019.00244",
     "authors": [
       "Zheng Huang",
@@ -86,11 +94,11 @@
       "Jianhua He",
       "Xiang Bai",
       "Dimosthenis Karatzas",
-      "Shiguang Shan",
-      "Michael R. Lyu"
+      "Shijian Lu",
+      "C. V. Jawahar"
     ],
     "doi": "10.1109/ICDAR.2019.00244",
-    "bibtex": "@inproceedings{huang2019icdar2019,\n  title={ICDAR2019 competition on scanned receipts information extraction and optical character recognition (SROIE)},\n  author={Huang, Zheng and Chen, Kai and He, Jianhua and Bai, Xiang and Karatzas, Dimosthenis and Shan, Shiguang and Lyu, Michael R},\n  booktitle={2019 International Conference on Document Analysis and Recognition (ICDAR)},\n  pages={1516--1520},\n  year={2019},\n  organization={IEEE},\n  doi={10.1109/ICDAR.2019.00244}\n}"
+    "bibtex": "@inproceedings{huang2019icdar2019,\n  title={ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction},\n  author={Huang, Zheng and Chen, Kai and He, Jianhua and Bai, Xiang and Karatzas, Dimosthenis and Lu, Shijian and Jawahar, C. V.},\n  booktitle={2019 International Conference on Document Analysis and Recognition (ICDAR)},\n  pages={1516--1520},\n  year={2019},\n  organization={IEEE},\n  doi={10.1109/ICDAR.2019.00244}\n}"
   },
   "languages": [
     "en"

@@ -7,7 +7,7 @@ This roadmap clearly separates delivered and verified features from planned futu
 ## 1. Implemented & Available Features
 
 ### Discovery & Catalog Browsing
-- [x] **Six Research Categories**: Organized into Computer Vision, NLP, Audio & Speech, Tabular & Time-Series, Multimodal & Generative, and Evaluation & Benchmarks.
+- [x] **Seven Research Categories**: Organized into Computer Vision, NLP, Audio & Speech, Tabular & Time-Series, Multimodal & Generative, Evaluation & Benchmarks, and Graph Learning.
 - [x] **Full-Text Multi-Field Search**: Real-time matching across dataset names, descriptions, publishers, tasks, and tags.
 - [x] **Faceted Filtering**: Filter by Category, Modality, Primary Task, License Status, and Publication Year.
 - [x] **Lightweight Catalog Sorting**: Order datasets by Default, Name (A–Z / Z–A), Publication Year (Newest / Oldest), and Sample Count (Largest / Smallest) with stable tie-breaking and URL persistence.

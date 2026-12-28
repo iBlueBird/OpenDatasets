@@ -1631,3 +1631,18 @@ class TestEndToEndSimulation25Cycles:
             assert u in state.history
             assert state.history[u]["last_checked_at"] is not None
             assert state.history[u]["cycle_last_checked"] >= 25
+
+
+
+@pytest.mark.parametrize("url", [
+    "http://100.64.0.1/",
+    "http://[::ffff:100.64.0.1]/",
+    "https://example.org:bogus/",
+    "https://example.org:0/",
+    "https://name:secret@example.org/",
+])
+def test_unsafe_monitor_urls_are_rejected_without_dns(url):
+    with patch("socket.getaddrinfo") as mock_dns:
+        safe, _ = is_safe_public_url(url)
+    assert not safe
+    mock_dns.assert_not_called()

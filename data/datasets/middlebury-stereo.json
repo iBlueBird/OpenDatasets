@@ -43,16 +43,16 @@
     },
     {
       "title": "High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth",
-      "url": "https://doi.org/10.1007/978-3-319-11752-2_34",
+      "url": "https://doi.org/10.1007/978-3-319-11752-2_3",
       "type": "original_paper",
-      "notes": "Published in GCPR 2014 proceedings."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against GCPR 2014 publication (DOI: 10.1007/978-3-319-11752-2_34) and Middlebury Vision 2014 portal."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against GCPR 2014 publication (DOI: 10.1007/978-3-319-11752-2_34) and Middlebury Vision 2014 portal. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-319-11752-2_3). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 12.0,
@@ -93,7 +93,7 @@
   },
   "citation": {
     "paper_title": "High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth",
-    "paper_url": "https://doi.org/10.1007/978-3-319-11752-2_34",
+    "paper_url": "https://doi.org/10.1007/978-3-319-11752-2_3",
     "authors": [
       "Daniel Scharstein",
       "Heiko Hirschmüller",
@@ -103,7 +103,7 @@
       "Xi Wang",
       "Porter Westling"
     ],
-    "doi": "10.1007/978-3-319-11752-2_34",
-    "bibtex": "@inproceedings{scharstein2014high,\n  title = {High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth},\n  author = {Scharstein, Daniel and Hirschm{\\\"u}ller, Heiko and Kitajima, York and Krathwohl, Greg and Ne{\\v{s}}i{\\'c}, Nera and Wang, Xi and Westling, Porter},\n  booktitle = {Pattern Recognition (GCPR 2014)},\n  series = {Lecture Notes in Computer Science},\n  volume = {8753},\n  pages = {31--42},\n  year = {2014},\n  publisher = {Springer, Cham},\n  doi = {10.1007/978-3-319-11752-2_34}\n}"
+    "doi": "10.1007/978-3-319-11752-2_3",
+    "bibtex": "@incollection{scharstein2014high,\n  title={High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth},\n  author={Daniel Scharstein and Heiko Hirschmüller and York Kitajima and Greg Krathwohl and Nera Nešić and Xi Wang and Porter Westling},\n  year={2014},\n  booktitle={Lecture Notes in Computer Science},\n  pages={31--42},\n  doi={10.1007/978-3-319-11752-2_3},\n  url={https://doi.org/10.1007/978-3-319-11752-2_3}\n}"
   }
 }

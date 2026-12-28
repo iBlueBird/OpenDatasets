@@ -44,16 +44,16 @@
     },
     {
       "title": "DVQA: Understanding Data Visualizations via Question Answering",
-      "url": "https://doi.org/10.1109/CVPR.2018.00735",
+      "url": "https://doi.org/10.1109/cvpr.2018.00592",
       "type": "original_paper",
-      "notes": "Published in CVPR 2018 proceedings."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against CVPR 2018 proceedings (DOI: 10.1109/CVPR.2018.00735) and official GitHub repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against CVPR 2018 proceedings (DOI: 10.1109/CVPR.2018.00735) and official GitHub repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2018.00592). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 8.5,
@@ -107,14 +107,14 @@
   },
   "citation": {
     "paper_title": "DVQA: Understanding Data Visualizations via Question Answering",
-    "paper_url": "https://doi.org/10.1109/CVPR.2018.00735",
+    "paper_url": "https://doi.org/10.1109/cvpr.2018.00592",
     "authors": [
       "Kushal Kafle",
       "Brian Price",
       "Scott Cohen",
       "Christopher Kanan"
     ],
-    "doi": "10.1109/CVPR.2018.00735",
-    "bibtex": "@inproceedings{kafle2018dvqa,\n  title = {{DVQA}: Understanding Data Visualizations via Question Answering},\n  author = {Kafle, Kushal and Price, Brian and Cohen, Scott and Kanan, Christopher},\n  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages = {7036--7045},\n  year = {2018},\n  doi = {10.1109/CVPR.2018.00735}\n}"
+    "doi": "10.1109/cvpr.2018.00592",
+    "bibtex": "@inproceedings{kafle2018dvqa,\n  title={DVQA: Understanding Data Visualizations via Question Answering},\n  author={Kushal Kafle and Brian Price and Scott Cohen and Christopher Kanan},\n  year={2018},\n  booktitle={2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition},\n  pages={5648--5656},\n  doi={10.1109/cvpr.2018.00592},\n  url={https://doi.org/10.1109/cvpr.2018.00592}\n}"
   }
 }

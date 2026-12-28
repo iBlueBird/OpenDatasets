@@ -27,10 +27,10 @@
   ],
   "license": {
     "status": "custom_permissive",
-    "name": "SuperGLUE Research License Terms",
-    "url": "https://super.gluebenchmark.com/terms",
+    "name": "Underlying task-specific licenses (SuperGLUE FAQ)",
+    "url": "https://super.gluebenchmark.com/faq/",
     "commercial_use": "unknown",
-    "notes": "SuperGLUE benchmark tasks inherit licenses from underlying constituent corpora, freely accessible for research."
+    "notes": "Official FAQ question 6 directs users to original task licenses and describes research use/redistribution as the organizers’ understanding. No blanket commercial grant is established."
   },
   "source_references": [
     {
@@ -48,7 +48,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Editorial Review",
     "verified_date": "2026-11-07",
-    "notes": "Verified against SuperGLUE official portal and NeurIPS 2019 paper."
+    "notes": "Verified against SuperGLUE official portal and NeurIPS 2019 paper. Phase 1 source recheck (2026-12-28): Official FAQ question 6 https://super.gluebenchmark.com/faq/ states that individual task licenses apply."
   },
   "size": {
     "amount": 125.0,

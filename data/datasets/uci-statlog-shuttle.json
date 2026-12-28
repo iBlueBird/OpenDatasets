@@ -41,17 +41,17 @@
       "notes": "UCI Machine Learning Repository dataset 148 landing page."
     },
     {
-      "title": "Machine Learning, Neural and Statistical Classification",
+      "title": "Statlog (Shuttle) dataset citation",
       "url": "https://doi.org/10.24432/C5WS31",
       "type": "documentation",
-      "notes": "Canonical DOI citation and project book."
+      "notes": "UCI publisher explicitly recommends this dataset DOI; not the separate Statlog project book."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against UCI Machine Learning Repository dataset 148 (DOI: 10.24432/C5WS31) and Statlog project documentation."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against UCI Machine Learning Repository dataset 148 (DOI: 10.24432/C5WS31) and Statlog project documentation. 2026-12-28 citation-only audit: Align dataset DOI to actual publisher citation rather than separate book. Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 1.8,
@@ -90,14 +90,9 @@
     "published": "1994-01-01"
   },
   "citation": {
-    "paper_title": "Machine Learning, Neural and Statistical Classification",
+    "paper_title": "Statlog (Shuttle)",
     "paper_url": "https://doi.org/10.24432/C5WS31",
-    "authors": [
-      "D. Michie",
-      "D. J. Spiegelhalter",
-      "C. C. Taylor"
-    ],
     "doi": "10.24432/C5WS31",
-    "bibtex": "@book{michie1994statlog,\n  title = {Machine Learning, Neural and Statistical Classification},\n  author = {Michie, D. and Spiegelhalter, D. J. and Taylor, C. C.},\n  year = {1994},\n  publisher = {Ellis Horwood},\n  address = {Upper Saddle River, NJ, USA}\n}"
+    "bibtex": "@misc{michie1994statlog,\n  title={Statlog (Shuttle)},\n  publisher={UCI Machine Learning Repository},\n  doi={10.24432/C5WS31},\n  url={https://doi.org/10.24432/C5WS31}\n}"
   }
 }

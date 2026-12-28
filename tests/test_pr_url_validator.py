@@ -64,6 +64,8 @@ def test_ssrf_blocks_unsafe_destinations() -> None:
     unsafe_urls = [
         "http://127.0.0.1/data",
         "http://10.0.0.1/secret",
+        "http://100.64.0.1/shared-address-space",
+        "http://[::ffff:100.64.0.1]/mapped-shared-address-space",
         "http://172.16.0.1/internal",
         "http://192.168.1.1/router",
         "http://169.254.169.254/latest/meta-data/",
@@ -84,7 +86,12 @@ def test_ssrf_blocks_unsafe_destinations() -> None:
 
 
 def test_invalid_url_syntax() -> None:
-    for u in ["", "not a url", "https://exa mple.com"]:
+    for u in [
+        "", "not a url", "https://exa mple.com",
+        "https://example.com:abc/path", "https://8.8.8.8:99999/path",
+        "https://example.com:0/path", "\x00https://example.com/path",
+        "https://example.com/path\x7f",
+    ]:
         status, _ = validate_url_security(u)
         assert status == OUTCOME_INVALID_URL
 
@@ -210,3 +217,21 @@ def test_global_url_network_budget_exhaustion() -> None:
     assert report["deferred_count"] >= 2
     assert report["summary"].get(OUTCOME_INCONCLUSIVE, 0) >= 2
     assert report["requests_made"] <= 2
+
+
+
+def test_malformed_port_is_invalid_and_does_not_send_request() -> None:
+    opener = _FakeOpener(lambda req: _FakeResp(200))
+    result = validate_single_url("https://example.org:bogus/path", opener=opener)
+    assert result["outcome"] == OUTCOME_INVALID_URL
+    assert opener.calls == []
+
+
+def test_ssrf_wrapped_urlerror_remains_unsafe() -> None:
+    from scripts.audit_source_links import SSRFSecurityError
+
+    opener = _FakeOpener(lambda req: urllib.error.URLError(SSRFSecurityError("rebinding blocked")))
+    with patch("socket.getaddrinfo", side_effect=_mock_public_dns):
+        result = validate_single_url("https://example.org/path", opener=opener, retry_delay=0)
+    assert result["outcome"] == OUTCOME_UNSAFE_URL
+    assert len(opener.calls) == 1

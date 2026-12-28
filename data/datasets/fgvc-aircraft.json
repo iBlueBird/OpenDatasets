@@ -3,7 +3,7 @@
   "id": "fgvc-aircraft",
   "slug": "fgvc-aircraft",
   "name": "FGVC Aircraft",
-  "description": "FGVC Aircraft (Fine-Grained Visual Classification of Aircraft) is a benchmark dataset of 10,200 aircraft images across 100 model variants (102 images per variant). Aircraft categories are organized in a four-level hierarchy: Model, Variant, Family, and Manufacturer.",
+  "description": "FGVC Aircraft is a fine-grained aircraft visual classification benchmark. The current Oxford VGG distribution describes 10,200 images representing 102 model variants, with 100 images per variant. The original 2013 paper describes 10,000 images across 100 models. The dataset includes hierarchical aircraft model, variant, family, and manufacturer labels.",
   "homepage_url": "https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/",
   "publisher": {
     "name": "Visual Geometry Group (VGG), University of Oxford",
@@ -26,10 +26,10 @@
   ],
   "license": {
     "status": "custom_permissive",
-    "name": "Open Academic Research Use",
+    "name": "FGVC Aircraft non-commercial research terms",
     "url": "https://www.robots.ox.ac.uk/~vgg/data/fgvc-aircraft/",
-    "commercial_use": "unknown",
-    "notes": "Freely available for academic research and evaluation."
+    "commercial_use": "forbidden",
+    "notes": "The Oxford VGG distribution limits use of the photographs to non-commercial research. Photograph copyrights remain with the respective owners, who must be contacted for other uses."
   },
   "source_references": [
     {
@@ -47,19 +47,21 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Maintainers",
-    "verified_date": "2026-11-02",
-    "notes": "Verified against arXiv publication and Oxford VGG distribution."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against arXiv publication and Oxford VGG distribution. 2026-12-28 targeted metadata correction: Oxford VGG Quick start documents 10,200 images, 102 variants and three equal-sized subsets (3,400 each); the original paper describes the earlier 10,000-image benchmark. Publisher explicitly restricts photo use to non-commercial research."
   },
   "sample_count": {
     "status": "verified",
     "total": 10200,
     "splits": {
-      "train": 3334,
-      "val": 3333,
-      "test": 3333
+      "train": 3400,
+      "val": 3400,
+      "test": 3400
     },
-    "unit": "images"
+    "unit": "images",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2013-06",

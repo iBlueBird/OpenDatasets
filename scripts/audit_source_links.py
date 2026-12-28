@@ -139,14 +139,11 @@ def is_ip_restricted(ip_str: str) -> tuple[bool, str]:
     """Check if an IP string is private, loopback, link-local, cloud metadata, or reserved."""
     try:
         ip = ipaddress.ip_address(ip_str)
-        if (
-            ip.is_private
-            or ip.is_loopback
-            or ip.is_link_local
-            or ip.is_reserved
-            or ip.is_multicast
-            or ip.is_unspecified
-        ):
+        # Require globally routable unicast. In particular, shared address
+        # space (100.64.0.0/10) is neither private nor global.
+        if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+            return is_ip_restricted(str(ip.ipv4_mapped))
+        if not ip.is_global or ip.is_multicast or ip.is_reserved:
             return True, f"Restricted IP address: {ip_str}"
         return False, ""
     except ValueError:
@@ -330,12 +327,27 @@ def check_single_url(
             error_message="Offline mode active",
         )
 
-    parsed = urllib.parse.urlparse(url)
-    if parsed.scheme not in ("http", "https"):
+    try:
+        if not isinstance(url, str) or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
+            raise ValueError("URL contains whitespace or control characters")
+        parsed = urllib.parse.urlparse(url)
+        port = parsed.port  # Validate malformed or out-of-range ports.
+        if parsed.scheme not in ("http", "https"):
+            raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
+        if not parsed.hostname or port == 0:
+            raise ValueError("Missing hostname or invalid port")
+    except (ValueError, TypeError) as exc:
         return CheckResult(
             url=url,
             classification=CLASSIFICATION_INCONCLUSIVE,
-            error_message=f"Unsupported URL scheme: {parsed.scheme}",
+            error_message=f"Malformed URL: {exc}",
+        )
+
+    if parsed.username is not None or parsed.password is not None:
+        return CheckResult(
+            url=url,
+            classification=CLASSIFICATION_FORBIDDEN,
+            error_message="URL contains embedded credentials",
         )
 
     if ssl_context is None:
@@ -343,7 +355,7 @@ def check_single_url(
 
     last_error: Exception | None = None
     start_time = time.monotonic()
-    active_opener = opener if opener is not None else urllib.request.build_opener(NoRedirectHandler)
+    active_opener = opener if opener is not None else build_safe_opener(ssl_context=ssl_context)
 
     for attempt in range(retries + 1):
         if attempt > 0:

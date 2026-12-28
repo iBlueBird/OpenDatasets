@@ -42,16 +42,16 @@
     },
     {
       "title": "A Naturalistic Open Source Movie for Optical Flow Evaluation",
-      "url": "https://doi.org/10.1007/978-3-642-33783-3_31",
+      "url": "https://doi.org/10.1007/978-3-642-33783-3_44",
       "type": "original_paper",
-      "notes": "Published in ECCV 2012 proceedings."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against ECCV 2012 publication (DOI: 10.1007/978-3-642-33783-3_31) and MPI Sintel benchmark specifications."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against ECCV 2012 publication (DOI: 10.1007/978-3-642-33783-3_31) and MPI Sintel benchmark specifications. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-642-33783-3_44). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 5.2,
@@ -91,14 +91,14 @@
   },
   "citation": {
     "paper_title": "A Naturalistic Open Source Movie for Optical Flow Evaluation",
-    "paper_url": "https://doi.org/10.1007/978-3-642-33783-3_31",
+    "paper_url": "https://doi.org/10.1007/978-3-642-33783-3_44",
     "authors": [
       "Daniel J. Butler",
       "Jonas Wulff",
       "Garrett B. Stanley",
       "Michael J. Black"
     ],
-    "doi": "10.1007/978-3-642-33783-3_31",
-    "bibtex": "@inproceedings{butler2012sintel,\n  title = {A Naturalistic Open Source Movie for Optical Flow Evaluation},\n  author = {Butler, Daniel J. and Wulff, Jonas and Stanley, Garrett B. and Black, Michael J.},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  pages = {611--625},\n  year = {2012},\n  doi = {10.1007/978-3-642-33783-3_31}\n}"
+    "doi": "10.1007/978-3-642-33783-3_44",
+    "bibtex": "@incollection{butler2012sintel,\n  title={A Naturalistic Open Source Movie for Optical Flow Evaluation},\n  author={Daniel J. Butler and Jonas Wulff and Garrett B. Stanley and Michael J. Black},\n  year={2012},\n  booktitle={Lecture Notes in Computer Science},\n  pages={611--625},\n  doi={10.1007/978-3-642-33783-3_44},\n  url={https://doi.org/10.1007/978-3-642-33783-3_44}\n}"
   }
 }

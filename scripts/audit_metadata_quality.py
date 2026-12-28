@@ -39,34 +39,12 @@ DEFAULT_OUTPUT_JSON = REPO_ROOT / "docs" / "audits" / "task-40" / "metadata-qual
 DEFAULT_OUTPUT_MD = REPO_ROOT / "docs" / "audits" / "task-40" / "metadata-quality-summary.md"
 AUDIT_DATE = "2026-11-15"
 
-# Canonical discovery categories matching frontend/src/utils/datasetFilters.ts
-RESEARCH_CATEGORIES = [
-    "computer-vision",
-    "natural-language-processing",
-    "audio-speech",
-    "tabular-time-series",
-    "multimodal-generative",
-    "evaluation-benchmarks",
-    "graph",
-]
+# Shared categories keep audit output consistent with the frontend.
+if __package__:
+    from .discovery_categories import RESEARCH_CATEGORIES, derive_dataset_categories
+else:
+    from discovery_categories import RESEARCH_CATEGORIES, derive_dataset_categories
 
-BENCHMARK_TAGS = {
-    "benchmark",
-    "evaluation",
-    "leaderboard",
-    "test-suite",
-    "challenge",
-    "reasoning",
-    "qa",
-    "hallucination",
-    "metric",
-    "generalization",
-    "robustness",
-    "safety",
-    "ogb",
-    "ogb-benchmark",
-    "ogb-lsc",
-}
 
 # Regex pattern for standard Digital Object Identifier (DOI)
 DOI_PATTERN = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Za-z0-9]+$")
@@ -115,58 +93,6 @@ HETEROGENEOUS_SPLIT_TERMS = {
     "episodes",
 }
 
-
-def derive_dataset_categories(dataset: dict[str, Any]) -> list[str]:
-    """Determine which research discovery categories a dataset matches."""
-    matched = []
-    modalities = dataset.get("modalities", []) or []
-    tags = dataset.get("tags", []) or []
-    tasks = dataset.get("tasks", []) or []
-
-    if "vision" in modalities or "3d" in modalities:
-        matched.append("computer-vision")
-    if "nlp" in modalities:
-        matched.append("natural-language-processing")
-    if (
-        "audio" in modalities
-        or any(isinstance(t, str) and any(term in t for term in ("music", "audio", "midi")) for t in tasks)
-        or any(t in ("music", "midi", "symbolic-music") for t in tags)
-    ):
-        matched.append("audio-speech")
-    if "tabular" in modalities or "time-series" in modalities:
-        matched.append("tabular-time-series")
-    if (
-        "graph" in modalities
-        or any(isinstance(t, str) and ("graph" in t or t in ("node-classification", "link-prediction")) for t in tasks)
-        or any(t in ("graph", "knowledge-graph", "gnn", "network") for t in tags)
-    ):
-        matched.append("graph")
-    if "multimodal" in modalities:
-        matched.append("multimodal-generative")
-
-    has_bench_tag = any(
-        isinstance(t, str)
-        and (
-            t.lower() in BENCHMARK_TAGS
-            or t.lower().endswith("-benchmark")
-            or t.lower().endswith("-challenge")
-            or t.lower().startswith("benchmark-")
-        )
-        for t in tags
-    )
-    has_bench_task = any(
-        isinstance(t, str)
-        and (
-            t.lower() in ("benchmark", "evaluation")
-            or t.lower().endswith("-benchmark")
-            or t.lower().endswith("-evaluation")
-        )
-        for t in tasks
-    )
-    if has_bench_tag or has_bench_task:
-        matched.append("evaluation-benchmarks")
-
-    return matched
 
 
 def is_geographic_coverage_applicable(dataset: dict[str, Any]) -> bool:

@@ -15,7 +15,7 @@ List checks performed, results, and checks that were not applicable.
 - Sources checked:
 - License/access conditions:
 - Unknown values or limitations:
-- Generated catalog updated:
+- Generated catalog regenerated and verified:
 
 ## UI changes (if applicable)
 
