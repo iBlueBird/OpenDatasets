@@ -45,13 +45,19 @@
       "url": "https://arxiv.org/abs/2001.11482",
       "type": "original_paper",
       "notes": "Published in ICASSP 2020."
+    },
+    {
+      "title": "Continuous Speech Separation: Dataset and Analysis",
+      "url": "https://doi.org/10.1109/icassp40776.2020.9053426",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against ICASSP 2020 publication and official GitHub repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against ICASSP 2020 publication and official GitHub repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icassp40776.2020.9053426). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 4.8,
@@ -90,7 +96,7 @@
   },
   "citation": {
     "paper_title": "Continuous Speech Separation: Dataset and Analysis",
-    "paper_url": "https://arxiv.org/abs/2001.11482",
+    "paper_url": "https://doi.org/10.1109/icassp40776.2020.9053426",
     "authors": [
       "Zhuo Chen",
       "Takuya Yoshioka",
@@ -102,7 +108,7 @@
       "Xiong Xiao",
       "Jinyu Li"
     ],
-    "doi": "10.1109/ICASSP40776.2020.9054452",
-    "bibtex": "@inproceedings{chen2020continuous,\n  title = {Continuous Speech Separation: Dataset and Analysis},\n  author = {Chen, Zhuo and Yoshioka, Takuya and Lu, Liang and Zhou, Tianyan and Meng, Zhong and Luo, Yi and Wu, Jian and Xiao, Xiong and Li, Jinyu},\n  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  year = {2020},\n  pages = {7284--7288},\n  doi = {10.1109/ICASSP40776.2020.9054452}\n}"
+    "doi": "10.1109/icassp40776.2020.9053426",
+    "bibtex": "@inproceedings{chen2020continuous,\n  title={Continuous Speech Separation: Dataset and Analysis},\n  author={Zhuo Chen and Takuya Yoshioka and Liang Lu and Tianyan Zhou and Zhong Meng and Yi Luo and Jian Wu and Xiong Xiao and Jinyu Li},\n  year={2020},\n  booktitle={ICASSP 2020 - 2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  pages={7284--7288},\n  doi={10.1109/icassp40776.2020.9053426},\n  url={https://doi.org/10.1109/icassp40776.2020.9053426}\n}"
   }
 }

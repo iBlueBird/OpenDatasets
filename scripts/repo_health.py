@@ -86,17 +86,11 @@ ENTITY_STEMS = (
     "annotation",
 )
 
-BENCHMARK_TAGS = {
-    "benchmark",
-    "evaluation",
-    "eval",
-    "benchmark-dataset",
-    "gold-standard",
-    "leaderboard",
-    "ogb",
-    "ogb-benchmark",
-    "ogb-lsc",
-}
+if __package__:
+    from .discovery_categories import derive_dataset_categories
+else:
+    from discovery_categories import derive_dataset_categories
+
 
 NON_COMMERCIAL_SPDX_PATTERNS = ("-nc", "nc-", "non-commercial")
 PERMISSIVE_SPDX_PREFIXES = (
@@ -832,42 +826,7 @@ def collect_sample_count_metrics(records: dict[str, dict[str, Any]]) -> tuple[di
 
 def check_frontend_matches_category(dataset: dict[str, Any], category: str) -> bool:
     """Evaluate whether a dataset matches a frontend research discovery category."""
-    modalities = dataset.get("modalities", []) or []
-    tags = dataset.get("tags", []) or []
-    tasks = dataset.get("tasks", []) or []
-
-    if category == "computer-vision":
-        return "vision" in modalities or "3d" in modalities
-    if category == "natural-language-processing":
-        return "nlp" in modalities
-    if category == "audio-speech":
-        return "audio" in modalities
-    if category == "tabular-time-series":
-        return "tabular" in modalities or "time-series" in modalities
-    if category == "multimodal-generative":
-        return "multimodal" in modalities
-    if category == "evaluation-benchmarks":
-        has_tag = any(
-            isinstance(t, str)
-            and (
-                t.lower() in BENCHMARK_TAGS
-                or t.lower().endswith("-benchmark")
-                or t.lower().endswith("-challenge")
-                or t.lower().startswith("benchmark-")
-            )
-            for t in tags
-        )
-        has_task = any(
-            isinstance(t, str)
-            and (
-                t.lower() in ("benchmark", "evaluation")
-                or t.lower().endswith("-benchmark")
-                or t.lower().endswith("-evaluation")
-            )
-            for t in tasks
-        )
-        return has_tag or has_task
-    return False
+    return category in derive_dataset_categories(dataset)
 
 
 def collect_taxonomy_metrics(records: dict[str, dict[str, Any]]) -> tuple[dict[str, Any], list[Finding]]:
@@ -878,15 +837,6 @@ def collect_taxonomy_metrics(records: dict[str, dict[str, Any]]) -> tuple[dict[s
     tag_counts: Counter[str] = Counter()
     modality_counts: Counter[str] = Counter()
     category_counts: Counter[str] = Counter()
-
-    frontend_categories = [
-        "computer-vision",
-        "natural-language-processing",
-        "audio-speech",
-        "tabular-time-series",
-        "multimodal-generative",
-        "evaluation-benchmarks",
-    ]
 
     uncategorized_frontend: list[str] = []
     modality_only_uncategorized: list[str] = []
@@ -906,7 +856,7 @@ def collect_taxonomy_metrics(records: dict[str, dict[str, Any]]) -> tuple[dict[s
             if isinstance(mod, str) and mod.strip():
                 modality_counts[mod.strip()] += 1
 
-        matched_cats = [c for c in frontend_categories if check_frontend_matches_category(record, c)]
+        matched_cats = derive_dataset_categories(record)
         for c in matched_cats:
             category_counts[c] += 1
 
@@ -916,7 +866,7 @@ def collect_taxonomy_metrics(records: dict[str, dict[str, Any]]) -> tuple[dict[s
         # Modality-only check (excluding benchmark tag/task fallback)
         mods = record.get("modalities", []) or []
         mod_matched = any(
-            m in ("vision", "3d", "nlp", "audio", "tabular", "time-series", "multimodal")
+            m in ("vision", "3d", "nlp", "audio", "tabular", "time-series", "multimodal", "graph")
             for m in mods
         )
         if not mod_matched:
@@ -944,7 +894,7 @@ def collect_taxonomy_metrics(records: dict[str, dict[str, Any]]) -> tuple[dict[s
                 severity="warning",
                 status="review_required",
                 title=f"{len(uncategorized_frontend)} dataset(s) uncategorized in frontend discovery filters",
-                description="Datasets that do not match any of the six primary discovery categories in frontend/src/utils/datasetFilters.ts.",
+                description="Datasets that do not match any of the seven discovery categories in frontend/src/utils/datasetFilters.ts.",
                 affected_records=uncategorized_frontend,
                 recommended_action="Assign appropriate modality or benchmark category during Phase 4 taxonomy harmonization.",
             )
@@ -1924,7 +1874,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         f"- **Total Distinct Tags:** {tax['distinct_tags_count']:,}",
         f"- **Singleton Tags (appear once):** {tax['singleton_tags_count']:,} ({round(tax['singleton_tags_count']/max(1, tax['distinct_tags_count'])*100, 1)}%)",
         f"- **Uncategorized Datasets in Frontend Filter:** {tax['uncategorized_datasets_count']} (`{', '.join(tax['uncategorized_datasets']) if tax['uncategorized_datasets'] else 'None'}`)",
-        f"- **Datasets Outside Primary 5 Modality Categories:** {tax['modality_only_uncategorized_count']} records (rely on evaluation-benchmarks tag/task fallback)",
+        f"- **Datasets Outside Primary 6 Modality Categories:** {tax['modality_only_uncategorized_count']} records (may match task/tag-based discovery rules)",
         f"- **Punctuation-Normalized Duplicate Task Candidates:** {tax.get('punctuation_duplicate_tasks_count', len(tax.get('punctuation_duplicate_tasks', [])))} (e.g. `multiclass-classification` vs `multi-class-classification`)",
         f"- **Punctuation-Normalized Duplicate Tag Candidates:** {tax.get('punctuation_duplicate_tags_count', len(tax.get('punctuation_duplicate_tags', [])))} (e.g. `multi-channel-audio` vs `multichannel-audio`)",
         "",

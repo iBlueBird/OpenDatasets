@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { DatasetCard } from './components/DatasetCard'
-import { DatasetsRouteDispatcher } from './App'
+import { DatasetsRouteDispatcher, NotFoundPage } from './App'
 import { DatasetsPage } from './pages/DatasetsPage'
 import { DatasetDetailPage } from './pages/DatasetDetailPage'
 import { SubmitDatasetPage } from './pages/SubmitDatasetPage'
@@ -188,6 +188,19 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
 
     const isFakeValid = await isDatasetSlugAsync('fake-dataset-xyz')
     expect(isFakeValid).toBe(false)
+  })
+
+  it('shows an explicit recovery page for an unknown non-dataset route', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/not-a-real-page']}>
+        <Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Page Not Found')
+    expect(html).toContain('href="/datasets"')
+    expect(html).toContain('Browse All Datasets')
   })
 
   // 7. Direct /submit route renders SubmitDatasetPage

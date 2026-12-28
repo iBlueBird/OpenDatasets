@@ -1,11 +1,11 @@
 {
   "bootstrap_commit": "54a4bf7ccb9ed95b4a8cd686a1d88cb8dcd51baf",
-  "generated_at_commit": "9fc841fddf4154d45e92df54c6b052fec0adfcb9",
+  "generated_at_commit": "5b80c29377ab6fd463d5aa147d8b1c7b23e5b865",
   "schema_version": "1.0",
-  "total_violations": 113,
+  "total_violations": 112,
   "violation_counts_by_rule": {
     "FMT-001": 18,
-    "LANG-002": 70,
+    "LANG-002": 69,
     "SMP-001": 25
   },
   "violations": [
@@ -430,14 +430,6 @@
       "field_path": "languages",
       "file_path": "data/datasets/marmot.json",
       "fingerprint": "LANG-002:marmot:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "medmcqa",
-      "field_path": "languages",
-      "file_path": "data/datasets/medmcqa.json",
-      "fingerprint": "LANG-002:medmcqa:languages",
       "message": "Textual NLP dataset is missing required 'languages' metadata",
       "rule_id": "LANG-002"
     },

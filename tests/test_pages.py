@@ -234,4 +234,41 @@ def test_category_and_alias_registry_keep_frontend_in_sync():
 
     category_ids = set(re.findall(r"^    id: '([^']+)'", filters, flags=re.MULTILINE))
     assert category_ids == set(pages.CATEGORIES)
+    from scripts.discovery_categories import RESEARCH_CATEGORIES
+
+    assert category_ids == set(RESEARCH_CATEGORIES)
     assert all(f"['{old}', '{new}']" in service for old, new in pages.ALIASES.items())
+
+
+def test_supported_aliases_get_entry_points_only_when_target_exists(build):
+    records = [dataset("weatherbench-2"), dataset("online-shoppers-purchasing-intention")]
+    pages.prepare_pages(build, records)
+    for alias, target in pages.ALIASES.items():
+        for prefix in ("dataset", "datasets"):
+            assert read_page(build, prefix + "/" + alias).canonical == [SITE + "dataset/" + target + "/"]
+            assert SITE + prefix + "/" + alias + "/" not in sitemap(build)
+
+
+def test_missing_alias_target_is_not_published(build):
+    pages.prepare_pages(build, [dataset()])
+    for alias in pages.ALIASES:
+        for prefix in ("dataset", "datasets"):
+            assert not (build / prefix / alias / "index.html").exists()
+
+
+@pytest.mark.parametrize("url", [
+    "https://user:pass@example.org", "https://example.org:0",
+    "https://example.org:99999", "https://example.org/a\\b",
+    "https://example.org/a b", "https://example.org/a\x00b",
+    "https:///example.org",
+])
+def test_invalid_source_urls_are_not_linked(build, url):
+    record = dataset()
+    record["homepage_url"] = url
+    record["license"]["url"] = url
+    record["citation"]["paper_url"] = url
+    pages.prepare_pages(build, [record])
+    page = read_page(build, "dataset/mnist")
+    assert url not in page.links
+    for key in ("sameAs", "license", "citation"):
+        assert key not in page.ld[0]

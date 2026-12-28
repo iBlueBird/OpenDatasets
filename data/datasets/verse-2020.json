@@ -42,9 +42,10 @@
       "type": "official_website"
     },
     {
-      "title": "Medical Image Analysis Publication (DOI: 10.1016/j.media.2021.102161)",
-      "url": "https://doi.org/10.1016/j.media.2021.102161",
-      "type": "original_paper"
+      "title": "A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data",
+      "url": "https://doi.org/10.1038/s41597-021-01060-0",
+      "type": "original_paper",
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "VerSe Official GitHub Repository",
@@ -56,7 +57,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against Grand Challenge portal and Liebl et al. (Medical Image Analysis 2021)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Audited against Grand Challenge portal and Liebl et al. (Medical Image Analysis 2021). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1038/s41597-021-01060-0). Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 303,
@@ -74,17 +75,26 @@
   },
   "citation": {
     "paper_title": "A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data",
-    "paper_url": "https://doi.org/10.1016/j.media.2021.102161",
+    "paper_url": "https://doi.org/10.1038/s41597-021-01060-0",
     "authors": [
-      "Christian Liebl",
+      "Hans Liebl",
+      "David Schinz",
       "Anjany Sekuboyina",
-      "Malek El Husseini",
+      "Luca Malagutti",
+      "Maximilian T. Löffler",
       "Amirhossein Bayat",
-      "Maximilian Löffler",
+      "Malek El Husseini",
+      "Giles Tetteh",
+      "Katharina Grau",
+      "Eva Niederreiter",
       "Thomas Baum",
+      "Benedikt Wiestler",
+      "Bjoern Menze",
+      "Rickmer Braren",
+      "Claus Zimmer",
       "Jan S. Kirschke"
     ],
-    "doi": "10.1016/j.media.2021.102161",
-    "bibtex": "@article{liebl2021computed,\n  title={A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data},\n  author={Liebl, Christian and Sekuboyina, Anjany and El Husseini, Malek and Bayat, Amirhossein and L{\\\"o}ffler, Maximilian and Baum, Thomas and Kirschke, Jan S},\n  journal={Medical Image Analysis},\n  volume={73},\n  pages={102161},\n  year={2021},\n  publisher={Elsevier}\n}"
+    "doi": "10.1038/s41597-021-01060-0",
+    "bibtex": "@article{liebl2021computed,\n  title={A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data},\n  author={Hans Liebl and David Schinz and Anjany Sekuboyina and Luca Malagutti and Maximilian T. Löffler and Amirhossein Bayat and Malek El Husseini and Giles Tetteh and Katharina Grau and Eva Niederreiter and Thomas Baum and Benedikt Wiestler and Bjoern Menze and Rickmer Braren and Claus Zimmer and Jan S. Kirschke},\n  year={2021},\n  journal={Scientific Data},\n  doi={10.1038/s41597-021-01060-0},\n  url={https://doi.org/10.1038/s41597-021-01060-0}\n}"
   }
 }

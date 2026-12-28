@@ -217,7 +217,19 @@ def test_generate_evidence_manifest(tmp_path: Path) -> None:
 
     assert manifest["summary"]["total_corrections"] == 51
     assert manifest["summary"]["retained_manual_review"] == 113
-    assert manifest["summary"]["split_discrepancy_records_audited"] == 29
+    # The original archived manifest contained 29 arithmetic discrepancies.
+    # Nine were corrected against authoritative sources in the Dec 28 Phase 1 audit.
+    assert manifest["summary"]["split_discrepancy_records_audited"] == 20
+    expected_remaining = {
+        "ava-action", "betel-leaf-bangladesh", "bracol-coffee-leaf", "btad-beantech-anomaly-detection",
+        "cityscapes", "clotho", "droid-robot-manipulation", "hyperkvasir", "isic-2018", "ithaca365",
+        "kvasir-capsule", "language-table", "mbpp", "ms-coco", "pubmed-200k-rct", "quac",
+        "taiwan-tomato-leaves", "unsw-nb15", "waymo-open-perception", "whu-building",
+    }
+    audit = manifest["split_discrepancy_audit"]
+    assert {entry["dataset_id"] for entry in audit} == expected_remaining
+    assert all(entry["recommended_partition_completeness"] is None for entry in audit)
+    assert all("Cause unverified" in entry["reasoning"] for entry in audit)
     assert len(manifest["corrections"]) == 51
     assert len(manifest["retained_exceptions"]) == 113
 

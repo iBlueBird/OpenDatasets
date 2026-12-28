@@ -83,7 +83,7 @@ Reference guidance:
 - [Google Dataset structured data](https://developers.google.com/search/docs/appearance/structured-data/dataset)
 - [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 - [Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-- [Create robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
+- [Create robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt)
 - [Schema.org Dataset](https://schema.org/Dataset)
 - [Schema.org DataCatalog](https://schema.org/DataCatalog)
 
@@ -106,7 +106,7 @@ run for the actual deployed result; build success alone is insufficient.
 
 Canonical Pages URL: https://ibluebird.github.io/OpenDatasets/
 
-First successful run: https://github.com/VisionXAIOrg/OpenDatasets/actions/runs/40918880920
+Historical first successful run: https://github.com/iBlueBird/OpenDatasets/actions/runs/40918880920
 
 Verified home, category, MNIST search (two results), keyboard detail activation,
 canonical direct entry and reload, legacy entry with query preservation, and the

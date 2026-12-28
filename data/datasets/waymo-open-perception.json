@@ -47,9 +47,9 @@
     },
     {
       "title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
-      "url": "https://doi.org/10.1109/CVPR42600.2020.00253",
+      "url": "https://doi.org/10.1109/cvpr42600.2020.00252",
       "type": "original_paper",
-      "notes": "Foundational conference paper published in the 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "Waymo Open Dataset Devkit",
@@ -62,7 +62,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against official Waymo Open Dataset portal (waymo.com/open) and CVPR 2020 proceedings (DOI: 10.1109/CVPR42600.2020.00253)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against official Waymo Open Dataset portal (waymo.com/open) and CVPR 2020 proceedings (DOI: 10.1109/CVPR42600.2020.00253). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr42600.2020.00252). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 1.9,
@@ -91,7 +91,7 @@
   },
   "citation": {
     "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
-    "paper_url": "https://doi.org/10.1109/CVPR42600.2020.00253",
+    "paper_url": "https://doi.org/10.1109/cvpr42600.2020.00252",
     "authors": [
       "Pei Sun",
       "Henrik Kretzschmar",
@@ -112,15 +112,13 @@
       "Maxim Krivokon",
       "Amy Gao",
       "Aditya Joshi",
-      "Sheng Zhao",
-      "Shuyang Cheng",
       "Yu Zhang",
       "Jonathon Shlens",
       "Zhifeng Chen",
       "Dragomir Anguelov"
     ],
-    "doi": "10.1109/CVPR42600.2020.00253",
-    "bibtex": "@inproceedings{sun2020scalability,\n  title={Scalability in perception for autonomous driving: Waymo open dataset},\n  author={Sun, Pei and Kretzschmar, Henrik and Dotiwalla, Xerxes and Chouard, Aurelien and Patnaik, Vijaysai and Tsui, Paul and Guo, James and Zhou, Yin and Chai, Yuning and Caine, Benjamin and others},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},\n  pages={2446--2454},\n  year={2020},\n  doi={10.1109/CVPR42600.2020.00253}\n}"
+    "doi": "10.1109/cvpr42600.2020.00252",
+    "bibtex": "@inproceedings{sun2020scalability,\n  title={Scalability in Perception for Autonomous Driving: Waymo Open Dataset},\n  author={Pei Sun and Henrik Kretzschmar and Xerxes Dotiwalla and Aurelien Chouard and Vijaysai Patnaik and Paul Tsui and James Guo and Yin Zhou and Yuning Chai and Benjamin Caine and Vijay Vasudevan and Wei Han and Jiquan Ngiam and Hang Zhao and Aleksei Timofeev and Scott Ettinger and Maxim Krivokon and Amy Gao and Aditya Joshi and Yu Zhang and Jonathon Shlens and Zhifeng Chen and Dragomir Anguelov},\n  year={2020},\n  booktitle={2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={2443--2451},\n  doi={10.1109/cvpr42600.2020.00252},\n  url={https://doi.org/10.1109/cvpr42600.2020.00252}\n}"
   },
   "provenance": {
     "collection_method": "Continuous 20-second driving segments recorded at 10 Hz with 5 LiDARs and 5 high-resolution cameras.",

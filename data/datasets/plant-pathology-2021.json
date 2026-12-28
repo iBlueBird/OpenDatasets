@@ -42,8 +42,8 @@
       "type": "repository"
     },
     {
-      "title": "CVPR 2021 FGVC8 Workshop Overview",
-      "url": "https://github.com/visipedia/fgvc8",
+      "title": "CVPR FGVC8 Plant Pathology Challenge 2021",
+      "url": "https://sites.google.com/view/fgvc8/competitions/plantpathologychallenge2021",
       "type": "documentation"
     }
   ],
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against Kaggle FGVC8 competition specifications. Documented expansion and partial source overlap with Plant Pathology 2020."
+    "notes": "Audited against Kaggle FGVC8 competition specifications. Documented expansion and partial source overlap with Plant Pathology 2020. Phase 1 source recheck (2026-12-28): Organizers’ FGVC8 competition page explicitly links the same Kaggle challenge and names the Cornell organizers."
   },
   "sample_count": {
     "total": 18632,

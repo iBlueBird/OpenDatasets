@@ -77,6 +77,12 @@ describe('SubmitDatasetPage: Unit & Integration Tests', () => {
       expect(isValidHttpUrl('ftp://ftp.example.com/dataset')).toBe(false)
       expect(isValidHttpUrl('javascript:alert(1)')).toBe(false)
       expect(isValidHttpUrl('file:///etc/passwd')).toBe(false)
+      expect(isValidHttpUrl('https://name:secret@example.org/dataset')).toBe(false)
+      expect(isValidHttpUrl('https://example.org:99999/dataset')).toBe(false)
+      expect(isValidHttpUrl('https://example.org:0/dataset')).toBe(false)
+      expect(isValidHttpUrl('https:///example.org/dataset')).toBe(false)
+      expect(isValidHttpUrl('https://example.org/unsafe path')).toBe(false)
+      expect(isValidHttpUrl('https://example.org/\u0000dataset')).toBe(false)
     })
   })
 
@@ -341,6 +347,16 @@ describe('SubmitDatasetPage: Unit & Integration Tests', () => {
       // Full field values are still retained for clipboard copy
       expect(result.fieldValues.name).toBe('Bangla Regional Dialect Corpus')
       expect(result.fieldValues.usefulness).toContain('A'.repeat(2500))
+    })
+
+    it('keeps the manual issue URL bounded even when the title alone is oversized', () => {
+      const name = 'বাংলা'.repeat(1000)
+      const result = buildGitHubIssueUrl({ ...sampleData, name })
+      expect(result.isFallback).toBe(true)
+      expect(result.url.length).toBeLessThanOrEqual(DEFAULT_MAX_URL_LENGTH)
+      expect(new URL(result.url).searchParams.get('template')).toBe('dataset_suggestion.yml')
+      expect(new URL(result.url).searchParams.get('title')).toBeNull()
+      expect(result.fieldValues.name).toBe(name)
     })
 
     it('supports custom max URL length threshold for testing', () => {

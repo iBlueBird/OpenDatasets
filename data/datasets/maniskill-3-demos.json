@@ -8,7 +8,7 @@
   "publisher": {
     "name": "UC San Diego (Hao Su Lab)",
     "type": "academic",
-    "url": "https://haosulab.github.io/"
+    "url": "https://github.com/haosulab"
   },
   "modalities": [
     "vision",
@@ -66,7 +66,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against readthedocs documentation, arXiv:2410.07080 paper, and Hugging Face haosulab/ManiSkill_Demonstrations repository. Confirmed 158 task demonstration archives, direct CLI download access, and Apache 2.0 license."
+    "notes": "Verified against readthedocs documentation, arXiv:2410.07080 paper, and Hugging Face haosulab/ManiSkill_Demonstrations repository. Confirmed 158 task demonstration archives, direct CLI download access, and Apache 2.0 license. Phase 1 source recheck (2026-12-28): Official GitHub organization identifies itself as Hao Su Lab, UCSD, and points to its repositories. Replaced the unavailable lab homepage with its organization profile only."
   },
   "size": {
     "status": "unknown",

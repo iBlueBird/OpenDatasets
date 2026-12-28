@@ -74,3 +74,43 @@ def test_verify_catalog_integrity_id_mismatch(tmp_path: Path) -> None:
 
     code = verify_catalog_integrity(datasets_dir, catalog_path)
     assert code != 0
+
+
+def test_same_ids_with_stale_metadata_fails(tmp_path: Path, capsys) -> None:
+    """A matching ID list does not prove the deployed metadata is current."""
+    datasets_dir = tmp_path / "datasets"
+    datasets_dir.mkdir()
+    record = {"id": "dataset-1", "license": {"status": "restricted"}, "tags": ["vision"]}
+    (datasets_dir / "dataset-1.json").write_text(json.dumps(record), encoding="utf-8")
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text(
+        json.dumps([{**record, "license": {"status": "verified_open"}}]), encoding="utf-8"
+    )
+    assert verify_catalog_integrity(datasets_dir, catalog_path) == 1
+    assert "metadata differs" in capsys.readouterr().err
+
+
+def test_non_object_source_is_rejected_without_exception(tmp_path: Path, capsys) -> None:
+    datasets_dir = tmp_path / "datasets"
+    datasets_dir.mkdir()
+    (datasets_dir / "dataset-1.json").write_text("[]", encoding="utf-8")
+    assert verify_catalog_integrity(datasets_dir, tmp_path / "catalog.json") == 1
+    assert "not a JSON object" in capsys.readouterr().err
+
+
+def test_metadata_verification_ignores_object_key_order_not_types(tmp_path: Path) -> None:
+    datasets_dir = tmp_path / "datasets"
+    datasets_dir.mkdir()
+    record = {"id": "dataset-1", "license": {"commercial": True, "code": "test"}}
+    (datasets_dir / "dataset-1.json").write_text(json.dumps(record), encoding="utf-8")
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text(
+        json.dumps([{"license": {"code": "test", "commercial": True}, "id": "dataset-1"}]),
+        encoding="utf-8",
+    )
+    assert verify_catalog_integrity(datasets_dir, catalog_path) == 0
+    catalog_path.write_text(
+        json.dumps([{"license": {"code": "test", "commercial": 1}, "id": "dataset-1"}]),
+        encoding="utf-8",
+    )
+    assert verify_catalog_integrity(datasets_dir, catalog_path) == 1

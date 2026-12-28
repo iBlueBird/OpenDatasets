@@ -2448,6 +2448,27 @@ def validate_all_datasets(
     return len(files), total_passed, evaluated_findings, metrics
 
 
+def resolve_validation_repo_root(explicit_root: Path | None, data_dir: Path) -> Path:
+    """Honor explicit Git context; only infer genuine repositories for custom paths."""
+    if explicit_root is not None:
+        return explicit_root.resolve()
+    if data_dir.resolve() != DEFAULT_DATA_DIR.resolve():
+        candidate = data_dir.resolve()
+        for parent in [candidate, *candidate.parents]:
+            if not (parent / ".git").exists():
+                continue
+            try:
+                result = subprocess.run(
+                    ["git", "rev-parse", "--show-toplevel"], cwd=parent,
+                    capture_output=True, text=True, check=True,
+                )
+            except (OSError, subprocess.CalledProcessError):
+                continue
+            if Path(result.stdout.strip()).resolve() == parent:
+                return parent
+    return REPO_ROOT
+
+
 def main(argv: list[str] | None = None, _test_bootstrap_commit: str | None = None) -> int:
     """CLI entry point for validate_datasets.py."""
     parser = argparse.ArgumentParser(
@@ -2533,19 +2554,12 @@ def main(argv: list[str] | None = None, _test_bootstrap_commit: str | None = Non
     parser.add_argument(
         "--repo-root",
         type=Path,
-        default=REPO_ROOT,
-        help=f"Path to repository root (default: {REPO_ROOT})",
+        default=None,
+        help=f"Explicit Git repository root (default: discover valid custom data repository or {REPO_ROOT})",
     )
 
     args = parser.parse_args(argv)
-
-    effective_repo_root = args.repo_root
-    if args.repo_root == REPO_ROOT and args.data_dir != DEFAULT_DATA_DIR:
-        candidate = args.data_dir.resolve()
-        for parent in [candidate, *candidate.parents]:
-            if (parent / ".git").exists():
-                effective_repo_root = parent
-                break
+    effective_repo_root = resolve_validation_repo_root(args.repo_root, args.data_dir)
 
     target_files = [Path(f) for f in args.files] if args.files else None
 

@@ -42,17 +42,17 @@
       "notes": "Official dataset website."
     },
     {
-      "title": "MedleyDB: A Multitrack Dataset for Annotation-Intensive MIR Research",
-      "url": "https://zenodo.org/record/165889",
+      "title": "Medleydb: A Multitrack Dataset For Annotation-Intensive Mir Research.",
+      "url": "https://doi.org/10.5281/zenodo.1417888",
       "type": "original_paper",
-      "notes": "Published in ISMIR 2014."
+      "notes": "Corrected citation identifier verified against datacite metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against ISMIR 2014 paper and Zenodo deposit (DOI: 10.5281/zenodo.165889). Consists of 122 multitrack songs with 1,675 raw instrument stems, 108 melody-annotated tracks, and 7.2 hours of audio."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against ISMIR 2014 paper and Zenodo deposit (DOI: 10.5281/zenodo.165889). Consists of 122 multitrack songs with 1,675 raw instrument stems, 108 melody-annotated tracks, and 7.2 hours of audio. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.5281/zenodo.1417888). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 31.0,
@@ -93,17 +93,17 @@
     "published": "2014-10"
   },
   "citation": {
-    "paper_title": "MedleyDB: A Multitrack Dataset for Annotation-Intensive MIR Research",
-    "paper_url": "https://zenodo.org/record/165889",
+    "paper_title": "Medleydb: A Multitrack Dataset For Annotation-Intensive Mir Research.",
+    "paper_url": "https://doi.org/10.5281/zenodo.1417888",
     "authors": [
       "Rachel M. Bittner",
       "Justin Salamon",
       "Mike Tierney",
       "Matthias Mauch",
       "Chris Cannam",
-      "Juan P. Bello"
+      "Juan Pablo Bello"
     ],
-    "doi": "10.5281/zenodo.165889",
-    "bibtex": "@inproceedings{bittner2014medleydb,\n  title = {MedleyDB: A Multitrack Dataset for Annotation-Intensive MIR Research},\n  author = {Bittner, Rachel M. and Salamon, Justin and Tierney, Mike and Mauch, Matthias and Cannam, Chris and Bello, Juan P.},\n  booktitle = {Proceedings of the 15th International Society for Music Information Retrieval Conference (ISMIR)},\n  year = {2014},\n  doi = {10.5281/zenodo.165889},\n  pages = {155--160}\n}"
+    "doi": "10.5281/zenodo.1417888",
+    "bibtex": "@misc{bittner2014medleydb,\n  title={Medleydb: A Multitrack Dataset For Annotation-Intensive Mir Research.},\n  author={Bittner, Rachel M. and Salamon, Justin and Tierney, Mike and Mauch, Matthias and Cannam, Chris and Bello, Juan Pablo},\n  year={2014},\n  publisher={Zenodo},\n  doi={10.5281/zenodo.1417888},\n  url={https://doi.org/10.5281/zenodo.1417888}\n}"
   }
 }

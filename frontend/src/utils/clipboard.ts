@@ -31,11 +31,13 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
       textArea.style.opacity = '0'
       textArea.style.pointerEvents = 'none'
       document.body.appendChild(textArea)
-      textArea.focus()
-      textArea.select()
-      const successful = document.execCommand('copy')
-      document.body.removeChild(textArea)
-      return Boolean(successful)
+      try {
+        textArea.focus()
+        textArea.select()
+        return Boolean(document.execCommand('copy'))
+      } finally {
+        document.body.removeChild(textArea)
+      }
     } catch {
       return false
     }

@@ -202,7 +202,7 @@ describe('DatasetsPage Dataset Card Compare Action and Bookmarks', () => {
     expect(html).not.toContain('type="checkbox"')
   })
 
-  it('2. Each of the six category pages displays the Compare action on dataset cards and no header toggle', () => {
+  it('2. Each supported category page displays the Compare action on dataset cards and no header toggle', () => {
     for (const cat of CATEGORIES) {
       const html = renderToString(
         <MemoryRouter initialEntries={[`/datasets/${cat.id}`]}>

@@ -44,16 +44,16 @@
     },
     {
       "title": "WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture",
-      "url": "https://doi.org/10.3390/s23052821",
+      "url": "https://doi.org/10.3390/s23052713",
       "type": "original_paper",
-      "notes": "Published open-access research paper in MDPI Sensors."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "VisionX25 Curation Team",
     "verified_date": "2026-11-08",
-    "notes": "Verified against official Zenodo record 7457983 and MDPI Sensors publication."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against official Zenodo record 7457983 and MDPI Sensors publication. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.3390/s23052713). Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 2568,
@@ -65,7 +65,7 @@
   },
   "citation": {
     "paper_title": "WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture",
-    "paper_url": "https://doi.org/10.3390/s23052821",
+    "paper_url": "https://doi.org/10.3390/s23052713",
     "authors": [
       "Florian Kitzler",
       "Norbert Barta",
@@ -73,7 +73,7 @@
       "Andreas Gronauer",
       "Viktoria Motsch"
     ],
-    "doi": "10.3390/s23052821",
-    "bibtex": "@article{kitzler2023we3ds,\n  title={WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture},\n  author={Kitzler, Florian and Barta, Norbert and Neugschwandtner, Reinhard W and Gronauer, Andreas and Motsch, Viktoria},\n  journal={Sensors},\n  volume={23},\n  number={5},\n  pages={2821},\n  year={2023},\n  publisher={MDPI}\n}"
+    "doi": "10.3390/s23052713",
+    "bibtex": "@article{kitzler2023we3ds,\n  title={WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture},\n  author={Florian Kitzler and Norbert Barta and Reinhard W. Neugschwandtner and Andreas Gronauer and Viktoria Motsch},\n  year={2023},\n  journal={Sensors},\n  pages={2713},\n  doi={10.3390/s23052713},\n  url={https://doi.org/10.3390/s23052713}\n}"
   }
 }

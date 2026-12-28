@@ -3,7 +3,7 @@
   "id": "cse-cic-ids2018",
   "slug": "cse-cic-ids2018",
   "name": "CSE-CIC-IDS2018: Collaborative Network Intrusion Detection Dataset",
-  "description": "CSE-CIC-IDS2018 is a large-scale cybersecurity network intrusion detection dataset generated collaboratively by the Communications Security Establishment (CSE) and the Canadian Institute for Cybersecurity (CIC) at the University of New Brunswick. Captured on an AWS cloud testbed comprising 500 victim machines and 50 attacking machines over 10 days, it captures realistic benign background traffic alongside diverse attack scenarios: Brute Force, Heartbleed, Botnet, DoS, DDoS, Web Attacks, and Network Infiltration. Provided as raw PCAP captures (~400 GB) and extracted CICFlowMeter bidirectional network flow CSVs (~16 million flow records with 80 statistical features).",
+  "description": "CSE-CIC-IDS2018 is a large-scale cybersecurity network intrusion detection dataset generated collaboratively by the Communications Security Establishment (CSE) and the Canadian Institute for Cybersecurity (CIC) at the University of New Brunswick. Captured on an AWS cloud testbed comprising 420 victim machines and 30 victim servers, with 50 attacking machines over 10 days, it captures realistic benign background traffic alongside diverse attack scenarios: Brute Force, Heartbleed, Botnet, DoS, DDoS, Web Attacks, and Network Infiltration. Provided as raw PCAP captures (~400 GB) and extracted CICFlowMeter bidirectional network flow CSVs (~16 million flow records with 80 statistical features).",
   "homepage_url": "https://www.unb.ca/cic/datasets/ids-2018.html",
   "publisher": {
     "name": "Canadian Institute for Cybersecurity (CIC) / University of New Brunswick",
@@ -33,7 +33,7 @@
     "name": "UNB Open Data Terms of Use",
     "url": "https://www.unb.ca/cic/datasets/ids-2018.html",
     "commercial_use": "allowed",
-    "notes": "Freely available for research and commercial exploration with mandatory academic attribution and citation to CIC."
+    "notes": "The official UNB dataset terms allow reuse and redistribution, requiring citation to CSE-CIC-IDS2018 and a link to the AWS registry page. The publisher describes the separate related research paper as methodological background."
   },
   "source_references": [
     {
@@ -47,16 +47,17 @@
       "type": "repository"
     },
     {
-      "title": "Original Research Paper",
+      "title": "Related intrusion detection dataset methodology paper",
       "url": "https://doi.org/10.5220/0006639801080116",
-      "type": "original_paper"
+      "type": "original_paper",
+      "notes": "The official CSE-CIC-IDS2018 portal lists this as research on a similar IDS/IPS dataset and related methods; it is also the CIC-IDS2017 citation."
     }
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Curation Team",
-    "verified_date": "2026-11-19",
-    "notes": "Verified AWS infrastructure, 16.2M network flow records across 14 attack profiles, and UNB Open Data terms."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified AWS infrastructure, 16.2M network flow records across 14 attack profiles, and UNB Open Data terms. 2026-12-28 targeted metadata correction: Official UNB dataset page specifies 420 machines and 30 servers in the victim organization, 50 attacking machines, and explicit citation/link requirements. Clarified that shared DOI with CIC-IDS2017 is a related methods publication, not evidence of identical datasets."
   },
   "sample_count": {
     "total": 16233002,

@@ -77,7 +77,7 @@ export function PageMetadata() {
     const hasStaticMetadata = staticCanonical === canonicalUrl(route) &&
       !!document.head.querySelector('#page-structured-data')
     if (!hasStaticMetadata) {
-      applyMetadata({ route, title: 'Dataset | OpenDatasets', description: 'Dataset metadata and source references.', indexable: true })
+      applyMetadata({ route: null, title: 'Dataset | OpenDatasets', description: 'Dataset metadata and source references.', indexable: false })
     }
     let ignore = false
     getDatasetBySlug(slug).then((record) => {

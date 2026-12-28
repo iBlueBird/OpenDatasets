@@ -65,6 +65,8 @@ describe('page-specific metadata', () => {
       { ...sample, license: { ...sample.license, url: 'javascript:alert(1)' } },
     ]
     for (const record of records) expect(datasetMetadata(record).structuredData).not.toHaveProperty('license')
-    expect(datasetMetadata({ ...sample, homepage_url: 'javascript:alert(1)' }).structuredData).not.toHaveProperty('sameAs')
+    for (const homepage_url of ['javascript:alert(1)', 'https://name:secret@example.org', 'https://example.org:0', 'https://example.org/a b', 'https:///example.org']) {
+      expect(datasetMetadata({ ...sample, homepage_url }).structuredData).not.toHaveProperty('sameAs')
+    }
   })
 })

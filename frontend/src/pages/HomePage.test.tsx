@@ -19,7 +19,7 @@ describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
       </MemoryRouter>,
     )
 
-    expect(html).toContain('Milestone reached: 625 research dataset records · November 2026')
+    expect(html).toContain('625 research dataset records in the catalog')
     expect(html).not.toContain('600 research dataset records')
   })
 
@@ -30,7 +30,7 @@ describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
       </MemoryRouter>,
     )
 
-    expect(html).toContain('Milestone reached: research dataset records · November 2026')
+    expect(html).toContain('Explore research dataset records')
   })
 
   it('preserves existing hero, feature pillars, architecture roadmap, and submit sections', () => {

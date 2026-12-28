@@ -270,7 +270,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             title="Metadata has not been verified"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
           >
-            <HelpCircle className="w-4 h-4 text-slate-400" />
+            <HelpCircle className="w-4 h-4 text-slate-600 dark:text-slate-400" />
             Metadata not reviewed
           </span>
         )
@@ -317,14 +317,14 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
 
           <div className="mt-3 flex flex-wrap items-center gap-y-2 gap-x-6 text-sm text-slate-600 dark:text-slate-400">
             <div className="flex items-center gap-1.5">
-              <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
+              <Building2 className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
               <span>
                 {dataset.publisher.name} ({dataset.publisher.type})
               </span>
             </div>
             {dataset.dates?.published && (
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
+                <Calendar className="w-4 h-4 text-slate-600 dark:text-slate-400 shrink-0" />
                 <span>Published: {dataset.dates.published}</span>
               </div>
             )}
@@ -347,7 +347,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors"
               >
-                <BookOpen className="w-3.5 h-3.5 text-slate-400" />
+                <BookOpen className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                 <span>Research Paper</span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
@@ -404,8 +404,8 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                   <BookOpen className="w-5 h-5 text-indigo-500" />
                   <span>Research &amp; Provenance Details</span>
                 </span>
-                <span className="text-xs font-normal text-slate-400 group-open:hidden">Show details</span>
-                <span className="text-xs font-normal text-slate-400 hidden group-open:inline">Hide details</span>
+                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 group-open:hidden">Show details</span>
+                <span className="text-xs font-normal text-slate-600 dark:text-slate-400 hidden group-open:inline">Hide details</span>
               </summary>
 
               <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-5 text-sm">
@@ -421,7 +421,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         {dataset.tasks && dataset.tasks.length > 0 ? (
                           dataset.tasks.join(', ')
                         ) : (
-                          <span className="text-slate-400 italic">Not documented</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
                         )}
                       </p>
                     </div>
@@ -432,7 +432,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         {dataset.modalities && dataset.modalities.length > 0 ? (
                           dataset.modalities.join(', ')
                         ) : (
-                          <span className="text-slate-400 italic">Not documented</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Not documented</span>
                         )}
                       </p>
                     </div>
@@ -443,7 +443,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         {dataset.geographic_coverage && dataset.geographic_coverage.length > 0 ? (
                           dataset.geographic_coverage.join(', ')
                         ) : (
-                          <span className="text-slate-400 italic">Unspecified by upstream source</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Unspecified by upstream source</span>
                         )}
                       </p>
                     </div>
@@ -454,7 +454,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         {dataset.languages && dataset.languages.length > 0 ? (
                           dataset.languages.join(', ')
                         ) : (
-                          <span className="text-slate-400 italic">Language-independent / Unspecified</span>
+                          <span className="text-slate-600 dark:text-slate-400 italic">Language-independent / Unspecified</span>
                         )}
                       </p>
                     </div>
@@ -472,7 +472,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <span className="text-slate-500 font-medium">Commercial Usability:</span>
                         <span className="font-semibold">
                           {dataset.license.commercial_use === 'allowed' ? (
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="text-emerald-700 dark:text-emerald-400">
                               Permitted under declared terms
                             </span>
                           ) : dataset.license.commercial_use === 'forbidden' ? (
@@ -480,7 +480,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                               Non-commercial research only
                             </span>
                           ) : (
-                            <span className="text-slate-400 italic">Unspecified by upstream source</span>
+                            <span className="text-slate-600 dark:text-slate-400 italic">Unspecified by upstream source</span>
                           )}
                         </span>
                       </div>
@@ -517,7 +517,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <span className="text-slate-500 font-medium block mb-0.5">Collection Methodology</span>
                         <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
                           {dataset.provenance?.collection_method || (
-                            <span className="text-slate-400 italic">
+                            <span className="text-slate-600 dark:text-slate-400 italic">
                               Upstream source has not published formal data collection protocol details.
                             </span>
                           )}
@@ -554,20 +554,20 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 block mb-0.5">Published</span>
                       <span className="font-semibold text-slate-900 dark:text-white">
-                        {dataset.dates?.published || <span className="text-slate-400 font-normal italic">Unspecified</span>}
+                        {dataset.dates?.published || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 block mb-0.5">Last Updated</span>
                       <span className="font-semibold text-slate-900 dark:text-white">
-                        {dataset.dates?.last_updated || <span className="text-slate-400 font-normal italic">Unspecified</span>}
+                        {dataset.dates?.last_updated || <span className="text-slate-600 dark:text-slate-400 font-normal italic">Unspecified</span>}
                       </span>
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <span className="text-slate-500 block mb-0.5">Audit Status</span>
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 capitalize">
+                      <span className="font-semibold text-emerald-700 dark:text-emerald-400 capitalize">
                         {dataset.verification.status}
                       </span>
                     </div>
@@ -676,7 +676,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                   {activeCitation?.citationText && (
                     <>
                       {citationFormat === 'bibtex' ? (
-                        <pre className="p-4 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
+                        <pre tabIndex={0} aria-label="BibTeX citation" className="p-4 rounded-lg bg-slate-950 text-slate-200 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800">
                           {activeCitation.citationText}
                         </pre>
                       ) : (
@@ -689,7 +689,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopyCitation(activeCitation.citationText || '')}
-                          aria-label={`Copy ${citationFormat.toUpperCase()} citation`}
+                          aria-label={copiedCitation ? 'Copied!' : copyCitationError ? 'Copy Failed' : `Copy Citation (${citationFormat.toUpperCase()})`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                         >
                           {copiedCitation ? (
@@ -715,7 +715,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                           onClick={() =>
                             handleDownloadCitation(activeCitation.citationText || '', citationFormat)
                           }
-                          aria-label={`Download ${citationFormat.toUpperCase()} citation file`}
+                          aria-label={`Download (.${citationFormat === 'bibtex' ? 'bib' : 'txt'}) ${citationFormat.toUpperCase()} citation file`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5 text-slate-500" />
@@ -732,11 +732,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             <details className="group bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 p-4 text-xs transition-colors">
               <summary className="font-semibold text-slate-700 dark:text-slate-300 cursor-pointer select-none flex items-center justify-between list-none">
                 <span className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-slate-400" />
+                  <Terminal className="w-4 h-4 text-slate-600 dark:text-slate-400" />
                   <span>Technical Metadata</span>
                 </span>
-                <span className="text-2xs text-slate-400 group-open:hidden">Show details</span>
-                <span className="text-2xs text-slate-400 hidden group-open:inline">Hide details</span>
+                <span className="text-2xs text-slate-600 dark:text-slate-400 group-open:hidden">Show details</span>
+                <span className="text-2xs text-slate-600 dark:text-slate-400 hidden group-open:inline">Hide details</span>
               </summary>
               <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -755,11 +755,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     {copiedId ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied ID!</span>
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">Copied ID!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-slate-400" />
+                        <Copy className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                         <span>Copy ID</span>
                       </>
                     )}
@@ -782,11 +782,11 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     {copiedSlug ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-medium">Copied Slug!</span>
+                        <span className="text-emerald-700 dark:text-emerald-400 font-medium">Copied Slug!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-slate-400" />
+                        <Copy className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                         <span>Copy Slug</span>
                       </>
                     )}
@@ -889,9 +889,9 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                         <span key={split} className="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">
                           <span className="font-medium text-slate-700 dark:text-slate-300">{`${split}:`}</span>{' '}
                           {count !== undefined && count !== null ? (
-                            <span>{count.toLocaleString()} {dataset.sample_count?.unit ? <span className="text-2xs text-slate-500">{dataset.sample_count.unit}</span> : null}</span>
+                            <span>{count.toLocaleString()} {dataset.sample_count?.unit ? <span className="text-2xs text-slate-600 dark:text-slate-400">{dataset.sample_count.unit}</span> : null}</span>
                           ) : (
-                            <span className="italic text-slate-400">Unspecified</span>
+                            <span className="italic text-slate-600 dark:text-slate-400">Unspecified</span>
                           )}
                         </span>
                       ))}
@@ -924,7 +924,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 {/* Size */}
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-1.5 mb-1">
-                    <HardDrive className="w-3.5 h-3.5 text-slate-400" />
+                    <HardDrive className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
                     <span className="text-xs text-slate-500">Dataset Size</span>
                   </div>
                   {dataset.size?.amount ? (

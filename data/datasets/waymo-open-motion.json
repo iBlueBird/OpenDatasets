@@ -46,16 +46,16 @@
     },
     {
       "title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
-      "url": "https://doi.org/10.1109/ICCV48922.2021.00959",
+      "url": "https://doi.org/10.1109/iccv48922.2021.00957",
       "type": "original_paper",
-      "notes": "Primary ICCV 2021 conference publication by Ettinger et al. introducing the dataset format, mining strategy, and baseline interactive metrics."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-10",
-    "notes": "Verified against Waymo Open Dataset motion portal and ICCV 2021 proceedings (DOI: 10.1109/ICCV48922.2021.00959)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Waymo Open Dataset motion portal and ICCV 2021 proceedings (DOI: 10.1109/ICCV48922.2021.00959). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iccv48922.2021.00957). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "file_formats": [
@@ -76,32 +76,28 @@
   },
   "citation": {
     "paper_title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
-    "paper_url": "https://doi.org/10.1109/ICCV48922.2021.00959",
+    "paper_url": "https://doi.org/10.1109/iccv48922.2021.00957",
     "authors": [
       "Scott Ettinger",
-      "Shuning Cheng",
+      "Shuyang Cheng",
       "Benjamin Caine",
       "Chenxi Liu",
       "Hang Zhao",
       "Sabeek Pradhan",
       "Yuning Chai",
       "Ben Sapp",
-      "Charles R. Qi",
+      "Charles Qi",
       "Yin Zhou",
       "Zoey Yang",
-      "Aurélien Chouard",
+      "Aurelien Chouard",
       "Pei Sun",
-      "Hao-Tien Lewis Chiang",
-      "Zihang Shen",
-      "Otis Mavrovic",
-      "Yana Kulizhskaya",
-      "Ying Shen",
       "Jiquan Ngiam",
-      "Zhifeng Chen",
+      "Vijay Vasudevan",
+      "Alexander McCauley",
       "Jonathon Shlens",
       "Dragomir Anguelov"
     ],
-    "doi": "10.1109/ICCV48922.2021.00959"
+    "doi": "10.1109/iccv48922.2021.00957"
   },
   "geographic_coverage": [
     "United States",

@@ -341,7 +341,7 @@ def test_frontend_category_matching():
     tabular_set = create_mock_dataset("tab-set", modalities=["tabular"])
     multi_set = create_mock_dataset("multi-set", modalities=["multimodal"])
     bench_set = create_mock_dataset("bench-set", modalities=["other"], tags=["ogb-benchmark"], tasks=["evaluation"])
-    uncat_set = create_mock_dataset("uncat-set", modalities=["other"], tags=["music"], tasks=["generation"])
+    uncat_set = create_mock_dataset("uncat-set", modalities=["other"], tags=["other"], tasks=["generation"])
 
     assert check_frontend_matches_category(cv_set, "computer-vision") is True
     assert check_frontend_matches_category(nlp_set, "natural-language-processing") is True
@@ -945,3 +945,22 @@ def test_skipped_checks_classification(tmp_path: Path):
     assert report["tests"]["failed"] is None
 
 
+
+
+def test_category_reports_match_graph_audio_and_real_benchmark_rules():
+    """Graph/acoustic metadata previously produced false uncategorized findings."""
+    graph = create_mock_dataset("graph", modalities=["graph"], tags=["network"], tasks=["node-classification"])
+    audio = create_mock_dataset("music", modalities=["other"], tags=["music"], tasks=["generation"])
+    nlp = create_mock_dataset("qa", modalities=["nlp"], tags=["qa"], tasks=["question-answering"])
+    assert check_frontend_matches_category(graph, "graph")
+    assert check_frontend_matches_category(audio, "audio-speech")
+    assert not check_frontend_matches_category(nlp, "evaluation-benchmarks")
+    from scripts.audit_metadata_quality import derive_dataset_categories
+
+    records = {f"{item['id']}.json": item for item in (graph, audio, nlp)}
+    metrics, _ = collect_taxonomy_metrics(records)
+    assert metrics["uncategorized_datasets_count"] == 0
+    assert metrics["modality_only_uncategorized_count"] == 1
+    for item, expected in ((graph, "graph"), (audio, "audio-speech"), (nlp, "natural-language-processing")):
+        assert derive_dataset_categories(item) == [expected]
+        assert metrics["category_distribution"][expected] == 1

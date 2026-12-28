@@ -41,16 +41,16 @@
     },
     {
       "title": "Learning to Detect Salient Objects with Image-Level Supervision",
-      "url": "https://doi.org/10.1109/CVPR.2017.22",
+      "url": "https://doi.org/10.1109/cvpr.2017.404",
       "type": "original_paper",
-      "notes": "Published in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2017)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against CVPR 2017 publication (DOI: 10.1109/CVPR.2017.22) and official DUTS portal. 15,572 total images partitioned into 10,553 training images (DUTS-TR) and 5,019 test images (DUTS-TE)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against CVPR 2017 publication (DOI: 10.1109/CVPR.2017.22) and official DUTS portal. 15,572 total images partitioned into 10,553 training images (DUTS-TR) and 5,019 test images (DUTS-TE). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.404). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 1.4,
@@ -90,7 +90,7 @@
   },
   "citation": {
     "paper_title": "Learning to Detect Salient Objects with Image-Level Supervision",
-    "paper_url": "https://doi.org/10.1109/CVPR.2017.22",
+    "paper_url": "https://doi.org/10.1109/cvpr.2017.404",
     "authors": [
       "Lijun Wang",
       "Huchuan Lu",
@@ -100,7 +100,7 @@
       "Baocai Yin",
       "Xiang Ruan"
     ],
-    "doi": "10.1109/CVPR.2017.22",
-    "bibtex": "@inproceedings{wang2017learning,\n  title = {Learning to Detect Salient Objects with Image-Level Supervision},\n  author = {Wang, Lijun and Lu, Huchuan and Wang, Yifan and Feng, Mengyang and Wang, Dong and Yin, Baocai and Ruan, Xiang},\n  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year = {2017},\n  pages = {136--145},\n  doi = {10.1109/CVPR.2017.22}\n}"
+    "doi": "10.1109/cvpr.2017.404",
+    "bibtex": "@inproceedings{wang2017learning,\n  title={Learning to Detect Salient Objects with Image-Level Supervision},\n  author={Lijun Wang and Huchuan Lu and Yifan Wang and Mengyang Feng and Dong Wang and Baocai Yin and Xiang Ruan},\n  year={2017},\n  booktitle={2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={3796--3805},\n  doi={10.1109/cvpr.2017.404},\n  url={https://doi.org/10.1109/cvpr.2017.404}\n}"
   }
 }

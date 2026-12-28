@@ -7,11 +7,17 @@ import argparse
 import html
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.discovery_categories import derive_dataset_categories  # noqa: E402
+
 SEO = json.loads((REPO_ROOT / "frontend/src/seo/routes.json").read_text(encoding="utf-8"))
 SITE_URL = SEO["siteUrl"]
 SITE_PATH = urlsplit(SITE_URL).path
@@ -28,13 +34,18 @@ def escape(value: object) -> str:
 
 def safe_url(value: object) -> bool:
     """Only link absolute HTTP(S) URLs; never render executable URL schemes."""
-    if not isinstance(value, str):
+    if not isinstance(value, str) or not re.match(r"^https?://[^/?#]", value, flags=re.IGNORECASE):
+        return False
+    if any(char.isspace() or char == "\\" or ord(char) < 32 or ord(char) == 127 for char in value):
         return False
     try:
         url = urlsplit(value)
+        return (
+            url.scheme in {"http", "https"} and bool(url.hostname)
+            and url.username is None and url.password is None and url.port != 0
+        )
     except ValueError:
         return False
-    return url.scheme in {"http", "https"} and bool(url.hostname) and not url.username and not url.password
 
 
 def valid_slug(slug: object) -> bool:
@@ -160,35 +171,8 @@ def category_links() -> str:
 
 
 def category_matches(record: dict, category: str) -> bool:
-    """Mirror the existing frontend category semantics without changing taxonomy."""
-    mods = set(record.get("modalities", []))
-    if category == "computer-vision":
-        return bool(mods & {"vision", "3d"})
-    if category == "natural-language-processing":
-        return "nlp" in mods
-    if category == "audio-speech":
-        return ("audio" in mods
-                or any(any(term in task for term in ("music", "audio", "midi")) for task in record.get("tasks", []))
-                or any(tag in {"music", "midi", "symbolic-music"} for tag in record.get("tags", [])))
-    if category == "tabular-time-series":
-        return bool(mods & {"tabular", "time-series"})
-    if category == "multimodal-generative":
-        return "multimodal" in mods
-    if category == "graph":
-        return ("graph" in mods
-                or any("graph" in task or task in {"node-classification", "link-prediction"}
-                       for task in record.get("tasks", []))
-                or any(tag in {"graph", "knowledge-graph", "gnn", "network"} for tag in record.get("tags", [])))
-    if category == "evaluation-benchmarks":
-        tags = [tag.lower() for tag in record.get("tags", [])]
-        tasks = [task.lower() for task in record.get("tasks", [])]
-        return any(
-            tag in {"benchmark", "evaluation", "eval", "benchmark-dataset", "gold-standard", "leaderboard",
-                    "ogb", "ogb-benchmark", "ogb-lsc"}
-            or tag.endswith(("-benchmark", "-challenge")) or tag.startswith("benchmark-")
-            for tag in tags
-        ) or any(task in {"benchmark", "evaluation"} or task.endswith(("-benchmark", "-evaluation")) for task in tasks)
-    return False
+    """Use the shared offline implementation of frontend category membership."""
+    return category in derive_dataset_categories(record)
 
 
 def static_content(body: str) -> str:

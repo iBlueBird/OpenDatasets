@@ -110,12 +110,15 @@ def validate_url_security(url: str) -> tuple[str, str]:
         return OUTCOME_INVALID_URL, "Empty URL"
 
     raw = url.strip()
-    if any(ch.isspace() for ch in raw):
-        return OUTCOME_INVALID_URL, "URL contains whitespace"
+    if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
+        return OUTCOME_INVALID_URL, "URL contains whitespace or control characters"
 
     try:
         parsed = urllib.parse.urlparse(raw)
-    except Exception as exc:
+        port = parsed.port
+        if port == 0:
+            raise ValueError("Port must be between 1 and 65535")
+    except ValueError as exc:
         return OUTCOME_INVALID_URL, f"Malformed URL: {exc}"
 
     scheme = (parsed.scheme or "").lower()
@@ -150,7 +153,7 @@ def validate_url_security(url: str) -> tuple[str, str]:
         return OUTCOME_UNSAFE_URL, f"Internal single-label hostname '{host_clean}' rejected"
 
     # Resolve DNS and verify all returned IPv4/IPv6 addresses
-    port = parsed.port or (443 if scheme == "https" else 80)
+    port = port or (443 if scheme == "https" else 80)
     try:
         addr_infos = socket.getaddrinfo(host_clean, port, 0, socket.SOCK_STREAM)
     except socket.gaierror as exc:
@@ -365,6 +368,20 @@ def validate_single_url(
                 "error": str(exc),
             }
         except (TimeoutError, socket.timeout, urllib.error.URLError, OSError) as exc:
+            # urllib wraps connection-level OSError subclasses in URLError.
+            # Keep a rebinding block distinct from a transient network failure.
+            reason = getattr(exc, "reason", exc)
+            if isinstance(reason, SSRFSecurityError):
+                return {
+                    "url": url,
+                    "outcome": OUTCOME_UNSAFE_URL,
+                    "status_code": None,
+                    "redirect_chain": redirect_chain,
+                    "final_url": current_url,
+                    "method_used": method_used,
+                    "elapsed_ms": int((time.monotonic() - start) * 1000),
+                    "error": f"SSRF blocked at connection time: {reason}",
+                }
             last_result = {
                 "url": url,
                 "outcome": OUTCOME_TEMP_UNAVAILABLE,

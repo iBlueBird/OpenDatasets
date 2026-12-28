@@ -44,13 +44,19 @@
       "url": "https://arxiv.org/abs/2003.04807",
       "type": "original_paper",
       "notes": "Published in Findings of EMNLP 2020."
+    },
+    {
+      "title": "Efficient Intent Detection with Dual Sentence Encoders",
+      "url": "https://doi.org/10.18653/v1/2020.nlp4convai-1.5",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against Findings of EMNLP 2020 paper and PolyAI GitHub repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Findings of EMNLP 2020 paper and PolyAI GitHub repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/2020.nlp4convai-1.5). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 2.4,
@@ -87,7 +93,7 @@
   },
   "citation": {
     "paper_title": "Efficient Intent Detection with Dual Sentence Encoders",
-    "paper_url": "https://aclanthology.org/2020.findings-emnlp.38/",
+    "paper_url": "https://doi.org/10.18653/v1/2020.nlp4convai-1.5",
     "authors": [
       "Iñigo Casanueva",
       "Tadas Temčinas",
@@ -95,7 +101,7 @@
       "Matthew Henderson",
       "Ivan Vulić"
     ],
-    "doi": "10.18653/v1/2020.findings-emnlp.38",
-    "bibtex": "@inproceedings{casanueva-etal-2020-efficient,\n  title = {Efficient Intent Detection with Dual Sentence Encoders},\n  author = {Casanueva, I{\\~n}igo and Tem{\\v{c}}inas, Tadas and Gerz, Daniela and Henderson, Matthew and Vuli{\\'c}, Ivan},\n  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},\n  year = {2020},\n  pages = {38--45},\n  doi = {10.18653/v1/2020.findings-emnlp.38}\n}"
+    "doi": "10.18653/v1/2020.nlp4convai-1.5",
+    "bibtex": "@inproceedings{casanueva-etal-2020-efficient,\n  title={Efficient Intent Detection with Dual Sentence Encoders},\n  author={Iñigo Casanueva and Tadas Temčinas and Daniela Gerz and Matthew Henderson and Ivan Vulić},\n  year={2020},\n  booktitle={Proceedings of the 2nd Workshop on Natural Language Processing for Conversational AI},\n  pages={38--45},\n  doi={10.18653/v1/2020.nlp4convai-1.5},\n  url={https://doi.org/10.18653/v1/2020.nlp4convai-1.5}\n}"
   }
 }

@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/C28G6P and Schalk et al. (IEEE TBME 2004)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Audited against PhysioNet repository 10.13026/C28G6P and Schalk et al. (IEEE TBME 2004). 2026-12-28 citation-only audit: Official dataset citation is Schalk 2009, not the 2004 BCI2000 paper. The original research publication remains a separate source reference. Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 109,
@@ -62,16 +62,12 @@
     "published": "2004"
   },
   "citation": {
-    "paper_title": "BCI2000: a general-purpose brain-computer interface (BCI) system",
-    "paper_url": "https://doi.org/10.1109/TBME.2004.827072",
+    "paper_title": "EEG Motor Movement/Imagery Dataset (version 1.0.0)",
+    "paper_url": "https://doi.org/10.13026/C28G6P",
     "authors": [
-      "Gerwin Schalk",
-      "Dennis J. McFarland",
-      "Thilo Hinterberger",
-      "Niels Birbaumer",
-      "Jonathan R. Wolpaw"
+      "Gerwin Schalk"
     ],
     "doi": "10.13026/C28G6P",
-    "bibtex": "@article{schalk2004bci2000,\n  title={BCI2000: a general-purpose brain-computer interface (BCI) system},\n  author={Schalk, Gerwin and McFarland, Dennis J and Hinterberger, Thilo and Birbaumer, Niels and Wolpaw, Jonathan R},\n  journal={IEEE Transactions on Biomedical Engineering},\n  volume={51},\n  number={6},\n  pages={1034--1043},\n  year={2004},\n  publisher={IEEE},\n  doi={10.13026/C28G6P}\n}"
+    "bibtex": "@misc{schalk2004bci2000,\n  title={EEG Motor Movement/Imagery Dataset (version 1.0.0)},\n  author={Gerwin Schalk},\n  publisher={PhysioNet},\n  year={2009},\n  doi={10.13026/C28G6P},\n  url={https://doi.org/10.13026/C28G6P}\n}"
   }
 }

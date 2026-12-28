@@ -38,21 +38,22 @@
   },
   "source_references": [
     {
-      "title": "PhysioNet BUT QDB Repository (DOI: 10.13026/kah4-0w24)",
+      "title": "PhysioNet BUT QDB version 1.0.0 repository",
       "url": "https://doi.org/10.13026/kah4-0w24",
       "type": "repository"
     },
     {
-      "title": "Nemcova et al. Scientific Data 2020 Publication",
-      "url": "https://doi.org/10.1038/s41597-020-00717-0",
-      "type": "original_paper"
+      "title": "Real-world 24h+ ECG dataset with quality annotations and motion context",
+      "url": "https://doi.org/10.1038/s41597-026-07905-w",
+      "type": "original_paper",
+      "notes": "Related publication explicitly listed by the PhysioNet dataset page."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/kah4-0w24 and Nemcova et al. (Scientific Data 2020)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Audited against PhysioNet repository 10.13026/kah4-0w24 and Nemcova et al. (Scientific Data 2020). 2026-12-28 citation-only audit: Official PhysioNet dataset citation distinguishes the 2020 data deposit from the linked 2026 Scientific Data article; replaced inconsistent journal citation and suspect article URL. Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 180,
@@ -63,17 +64,17 @@
     "published": "2020"
   },
   "citation": {
-    "paper_title": "Brno University of Technology ECG quality database (BUT QDB)",
-    "paper_url": "https://doi.org/10.1038/s41597-020-00717-0",
+    "paper_title": "Brno University of Technology ECG Quality Database (BUT QDB) (version 1.0.0)",
+    "paper_url": "https://doi.org/10.13026/kah4-0w24",
     "authors": [
       "Andrea Nemcova",
       "Radovan Smisek",
-      "Katerina Opravilova",
+      "Kamila Opravilová",
       "Martin Vitek",
       "Lukas Smital",
-      "Lucie Marsanova"
+      "Lucie Maršánová"
     ],
     "doi": "10.13026/kah4-0w24",
-    "bibtex": "@article{nemcova2020brno,\n  title={Brno University of Technology ECG quality database (BUT QDB)},\n  author={Nemcova, Andrea and Smisek, Radovan and Opravilova, Katerina and Vitek, Martin and Smital, Lukas and Marsanova, Lucie},\n  journal={Scientific Data},\n  volume={7},\n  number={1},\n  pages={381},\n  year={2020},\n  publisher={Nature Publishing Group UK London},\n  doi={10.13026/kah4-0w24}\n}"
+    "bibtex": "@misc{nemcova2020brno,\n  title={Brno University of Technology ECG Quality Database (BUT QDB) (version 1.0.0)},\n  author={Andrea Nemcova and Radovan Smisek and Kamila Opravilová and Martin Vitek and Lukas Smital and Lucie Maršánová},\n  publisher={PhysioNet},\n  year={2020},\n  doi={10.13026/kah4-0w24},\n  url={https://doi.org/10.13026/kah4-0w24}\n}"
   }
 }

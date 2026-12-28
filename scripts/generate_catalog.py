@@ -147,7 +147,7 @@ def generate_catalog_data(
     return catalog, []
 
 
-def write_catalog_atomic(catalog_data: list[dict[str, Any]], output_path: Path) -> None:
+def write_catalog_atomic(catalog_data: list[dict[str, Any]] | dict[str, Any], output_path: Path) -> None:
     """Write catalog JSON atomically to avoid partial or corrupted writes."""
     output_path = output_path.resolve()
     output_dir = output_path.parent
@@ -203,6 +203,11 @@ def main(argv: list[str] | None = None) -> int:
         help=f"Target catalog file path (default: {DEFAULT_OUTPUT_PATH})",
     )
     parser.add_argument(
+        "--summary-output",
+        type=Path,
+        help="Optional compact catalog summary file (default: beside the standard catalog).",
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Suppress informational stdout output.",
@@ -224,8 +229,17 @@ def main(argv: list[str] | None = None) -> int:
         print("\nThe existing catalog (if any) was NOT modified.", file=sys.stderr)
         return 1
 
+    summary_output = args.summary_output
+    if summary_output is None and args.output.resolve() == DEFAULT_OUTPUT_PATH.resolve():
+        summary_output = args.output.with_name("catalog-summary.json")
+    if summary_output is not None and summary_output.resolve() == args.output.resolve():
+        print("Catalog and summary output paths must be distinct.", file=sys.stderr)
+        return 1
+
     try:
         write_catalog_atomic(catalog, args.output)
+        if summary_output is not None:
+            write_catalog_atomic({"dataset_count": len(catalog)}, summary_output)
     except Exception as exc:
         print(f"Error writing catalog to '{args.output}': {exc}", file=sys.stderr)
         return 1

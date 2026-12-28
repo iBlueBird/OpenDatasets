@@ -42,16 +42,16 @@
     },
     {
       "title": "HPatches: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors",
-      "url": "https://doi.org/10.1109/CVPR.2017.549",
+      "url": "https://doi.org/10.1109/cvpr.2017.410",
       "type": "original_paper",
-      "notes": "Published in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2017)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against CVPR 2017 publication (DOI: 10.1109/CVPR.2017.549) and official GitHub repository (hpatches/hpatches-dataset). 116 image sequences: 57 illumination and 59 viewpoint sequences, totaling 696 high-resolution images."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against CVPR 2017 publication (DOI: 10.1109/CVPR.2017.549) and official GitHub repository (hpatches/hpatches-dataset). 116 image sequences: 57 illumination and 59 viewpoint sequences, totaling 696 high-resolution images. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.410). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 4.2,
@@ -97,14 +97,14 @@
   },
   "citation": {
     "paper_title": "HPatches: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors",
-    "paper_url": "https://doi.org/10.1109/CVPR.2017.549",
+    "paper_url": "https://doi.org/10.1109/cvpr.2017.410",
     "authors": [
       "Vassileios Balntas",
       "Karel Lenc",
       "Andrea Vedaldi",
       "Krystian Mikolajczyk"
     ],
-    "doi": "10.1109/CVPR.2017.549",
-    "bibtex": "@inproceedings{balntas2017hpatches,\n  title = {{HPatches}: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors},\n  author = {Balntas, Vassileios and Lenc, Karel and Vedaldi, Andrea and Mikolajczyk, Krystian},\n  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year = {2017},\n  pages = {5173--5182},\n  doi = {10.1109/CVPR.2017.549}\n}"
+    "doi": "10.1109/cvpr.2017.410",
+    "bibtex": "@inproceedings{balntas2017hpatches,\n  title={HPatches: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors},\n  author={Vassileios Balntas and Karel Lenc and Andrea Vedaldi and Krystian Mikolajczyk},\n  year={2017},\n  booktitle={2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={3852--3861},\n  doi={10.1109/cvpr.2017.410},\n  url={https://doi.org/10.1109/cvpr.2017.410}\n}"
   }
 }

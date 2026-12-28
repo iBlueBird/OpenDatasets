@@ -1,5 +1,6 @@
 import type { DatasetMetadata } from '../types/dataset'
 import config from './routes.json'
+import { isValidHttpUrl } from '../utils/urlUtils'
 
 export interface Metadata {
   title: string
@@ -45,16 +46,6 @@ const catalogStructuredData = () => ({
   publisher: { '@type': 'Organization', name: 'BlueBird' },
 })
 
-function isHttpUrl(value?: string): value is string {
-  if (!value) return false
-  try {
-    const url = new URL(value)
-    return ['http:', 'https:'].includes(url.protocol) && !!url.hostname && !url.username && !url.password
-  } catch {
-    return false
-  }
-}
-
 export function datasetMetadata(record: DatasetMetadata): Metadata {
   const route = 'dataset/' + record.slug
   const url = canonicalUrl(route)
@@ -67,7 +58,7 @@ export function datasetMetadata(record: DatasetMetadata): Metadata {
     url,
     includedInDataCatalog: { '@type': 'DataCatalog', '@id': catalogId, name: config.name, url: config.siteUrl },
   }
-  if (isHttpUrl(record.homepage_url)) structuredData.sameAs = record.homepage_url
+  if (isValidHttpUrl(record.homepage_url)) structuredData.sameAs = record.homepage_url
   if (record.publisher.name && record.publisher.type !== 'unknown') {
     structuredData.publisher = {
       '@type': record.publisher.type === 'individual' ? 'Person' : 'Organization',
@@ -75,13 +66,13 @@ export function datasetMetadata(record: DatasetMetadata): Metadata {
     }
   }
   if (record.verification.status === 'verified' && licensesWithKnownTerms.has(record.license.status) &&
-      isHttpUrl(record.license.url)) {
+      isValidHttpUrl(record.license.url)) {
     structuredData.license = record.license.url
   }
   const keywords = [...new Set([...record.tasks, ...record.tags])]
   if (keywords.length) structuredData.keywords = keywords
   const paper = record.citation?.paper_url
-  if (isHttpUrl(paper)) structuredData.citation = paper
+  if (isValidHttpUrl(paper)) structuredData.citation = paper
   // This catalog describes records; it never asserts that it hosts raw data.
   return {
     route,

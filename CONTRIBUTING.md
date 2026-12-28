@@ -13,12 +13,12 @@ Search existing issues and catalog entries before starting. For larger changes, 
 
 ## Local setup
 
-Fork the repository, clone your fork, and create a focused branch. Use Python 3.10+ and a supported Node version compatible with the locked frontend dependencies (Node 22.12+ or 24 recommended).
+Fork the repository, clone your fork, and create a focused branch. Use Python 3.11 or 3.12 for the locked dependencies, Node 24 or later, and npm 10 or later.
 
 From the repository root:
 
 ```bash
-python3 -m pip install -r requirements-dev.txt
+python3 -m pip install -r requirements-lock.txt
 cd frontend
 npm ci
 npm run dev
@@ -34,7 +34,7 @@ The frontend development command regenerates the catalog using Python. See [READ
 4. Include source references and accurate verification information. Preserve explicit unknown or unspecified states when a source does not establish a value. Do not guess a license or verification date.
 5. Do not mark a dataset as open merely because a download link is public. Describe restrictions and access conditions accurately.
 6. Store metadata only. Do not commit raw datasets, credentials, private personal information, or material you lack permission to redistribute.
-7. Regenerate and commit `frontend/public/data/catalog.json` along with the source record.
+7. Regenerate `frontend/public/data/catalog.json` locally to verify the source records. Commit the canonical source JSON only; generated catalog files are ignored and rebuilt by CI.
 
 Metadata verification means checking documented claims against sources. The offline validator checks structure and URL syntax; it does not check live links or audit the underlying dataset's quality, bias, or labels.
 
@@ -43,7 +43,7 @@ Metadata verification means checking documented claims against sources. The offl
 From the repository root:
 
 ```bash
-python3 scripts/validate_datasets.py
+python3 scripts/validate_datasets.py --ratchet --trusted-base origin/main --summary
 python3 scripts/generate_catalog.py
 pytest
 cd frontend

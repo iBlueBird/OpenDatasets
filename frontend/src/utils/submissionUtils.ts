@@ -24,15 +24,7 @@ export const INITIAL_SUBMISSION_FORM: SubmissionFormData = {
   notes: '',
 }
 
-export function isValidHttpUrl(candidate: string): boolean {
-  if (!candidate || typeof candidate !== 'string') return false
-  try {
-    const parsed = new URL(candidate)
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-  } catch {
-    return false
-  }
-}
+export { isValidHttpUrl } from './urlUtils'
 
 export function formatSubmissionMarkdown(data: SubmissionFormData): string {
   const categoryDef = CATEGORIES.find((c) => c.id === data.category)
@@ -147,6 +139,11 @@ export function buildGitHubIssueUrl(
   fallbackParams.set('template', 'dataset_suggestion.yml')
   fallbackParams.set('title', title)
 
+  // A long or multibyte dataset title can exceed the safe limit even without
+  // description fields. Preserve the template and leave the title for manual entry.
+  if (`${baseUrl}?${fallbackParams.toString()}`.length > maxLength) {
+    fallbackParams.delete('title')
+  }
   const fallbackUrl = `${baseUrl}?${fallbackParams.toString()}`
 
   return {

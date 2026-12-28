@@ -50,13 +50,19 @@
       "url": "https://arxiv.org/abs/1804.05053",
       "type": "original_paper",
       "notes": "Published in Interspeech 2018."
+    },
+    {
+      "title": "Voices Obscured in Complex Environmental Settings (VOiCES) Corpus",
+      "url": "https://doi.org/10.21437/interspeech.2018-1454",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against Interspeech 2018 paper, official project site (https://iqtlabs.github.io/voices/), and AWS Open Data registry. Source material consists of 3,903 audio files recorded across 12 microphones per room resulting in 120 hours of audio per channel."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Interspeech 2018 paper, official project site (https://iqtlabs.github.io/voices/), and AWS Open Data registry. Source material consists of 3,903 audio files recorded across 12 microphones per room resulting in 120 hours of audio per channel. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.21437/interspeech.2018-1454). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 26.5,
@@ -105,19 +111,24 @@
   },
   "citation": {
     "paper_title": "Voices Obscured in Complex Environmental Settings (VOiCES) Corpus",
-    "paper_url": "https://arxiv.org/abs/1804.05053",
+    "paper_url": "https://doi.org/10.21437/interspeech.2018-1454",
     "authors": [
       "Colleen Richey",
       "Maria A. Barrios",
-      "Zhe Armstrong",
+      "Zeb Armstrong",
       "Chris Bartels",
       "Horacio Franco",
       "Martin Graciarena",
       "Aaron Lawson",
-      "Manoj Kumar Mahesh",
-      "Andreas Stolcke"
+      "Mahesh Kumar Nandwana",
+      "Allen Stauffer",
+      "Julien van Hout",
+      "Paul Gamble",
+      "Jeffrey Hetherly",
+      "Cory Stephenson",
+      "Karl Ni"
     ],
-    "doi": "10.21437/Interspeech.2018-1768",
-    "bibtex": "@inproceedings{richey2018voices,\n  title = {Voices Obscured in Complex Environmental Settings ({VOiCES}) Corpus},\n  author = {Richey, Colleen and Barrios, Maria A. and Armstrong, Zhe and Bartels, Chris and Franco, Horacio and Graciarena, Martin and Lawson, Aaron and Mahesh, Manoj Kumar and Stolcke, Andreas},\n  booktitle = {Proceedings of Interspeech 2018},\n  year = {2018},\n  pages = {1566--1570},\n  doi = {10.21437/Interspeech.2018-1768}\n}"
+    "doi": "10.21437/interspeech.2018-1454",
+    "bibtex": "@inproceedings{richey2018voices,\n  title={Voices Obscured in Complex Environmental Settings (VOiCES) Corpus},\n  author={Colleen Richey and Maria A. Barrios and Zeb Armstrong and Chris Bartels and Horacio Franco and Martin Graciarena and Aaron Lawson and Mahesh Kumar Nandwana and Allen Stauffer and Julien van Hout and Paul Gamble and Jeffrey Hetherly and Cory Stephenson and Karl Ni},\n  year={2018},\n  booktitle={Interspeech 2018},\n  pages={1566--1570},\n  doi={10.21437/interspeech.2018-1454},\n  url={https://doi.org/10.21437/interspeech.2018-1454}\n}"
   }
 }

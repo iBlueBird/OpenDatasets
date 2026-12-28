@@ -46,13 +46,19 @@
       "url": "https://arxiv.org/abs/2003.12462",
       "type": "original_paper",
       "notes": "Published in ECCV 2020."
+    },
+    {
+      "title": "TextCaps: A Dataset for Image Captioning with Reading Comprehension",
+      "url": "https://doi.org/10.1007/978-3-030-58536-5_44",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against ECCV 2020 publication and official TextCaps website."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against ECCV 2020 publication and official TextCaps website. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-030-58536-5_44). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 7.8,
@@ -90,15 +96,15 @@
     "published": "2020-08-23"
   },
   "citation": {
-    "paper_title": "TextCaps: a Dataset for Image Captioning with Reading Comprehension",
-    "paper_url": "https://arxiv.org/abs/2003.12462",
+    "paper_title": "TextCaps: A Dataset for Image Captioning with Reading Comprehension",
+    "paper_url": "https://doi.org/10.1007/978-3-030-58536-5_44",
     "authors": [
       "Oleksii Sidorov",
       "Ronghang Hu",
       "Marcus Rohrbach",
       "Amanpreet Singh"
     ],
-    "doi": "10.1007/978-3-030-58548-8_44",
-    "bibtex": "@inproceedings{sidorov2020textcaps,\n  title = {{TextCaps}: a Dataset for Image Captioning with Reading Comprehension},\n  author = {Sidorov, Oleksii and Hu, Ronghang and Rohrbach, Marcus and Singh, Amanpreet},\n  booktitle = {European Conference on Computer Vision (ECCV)},\n  year = {2020},\n  pages = {742--758},\n  doi = {10.1007/978-3-030-58548-8_44}\n}"
+    "doi": "10.1007/978-3-030-58536-5_44",
+    "bibtex": "@incollection{sidorov2020textcaps,\n  title={TextCaps: A Dataset for Image Captioning with Reading Comprehension},\n  author={Oleksii Sidorov and Ronghang Hu and Marcus Rohrbach and Amanpreet Singh},\n  year={2020},\n  booktitle={Lecture Notes in Computer Science},\n  pages={742--758},\n  doi={10.1007/978-3-030-58536-5_44},\n  url={https://doi.org/10.1007/978-3-030-58536-5_44}\n}"
   }
 }
