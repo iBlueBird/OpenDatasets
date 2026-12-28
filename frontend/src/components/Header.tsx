@@ -56,7 +56,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -66,13 +66,16 @@ export const Header: React.FC = () => {
             <NavLink to="/datasets" className={navLinkClass}>
               Datasets
             </NavLink>
+            <NavLink to="/collections" className={navLinkClass}>
+              Collections
+            </NavLink>
             <NavLink to="/about" className={navLinkClass}>
               About
             </NavLink>
           </nav>
 
           {/* External links & actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href="https://github.com/iBlueBird/OpenDatasets"
               target="_blank"
@@ -87,7 +90,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex md:hidden">
+          <div className="flex lg:hidden">
             <button
               ref={menuButton}
               type="button"
@@ -105,7 +108,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
           <NavLink
             to="/"
             end
@@ -127,6 +130,13 @@ export const Header: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
           >
             Datasets
+          </NavLink>
+          <NavLink
+            to="/collections"
+            className={mobileNavLinkClass}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Collections
           </NavLink>
           <NavLink
             to="/about"

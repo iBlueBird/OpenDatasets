@@ -272,3 +272,46 @@ def test_invalid_source_urls_are_not_linked(build, url):
     assert url not in page.links
     for key in ("sameAs", "license", "citation"):
         assert key not in page.ld[0]
+
+
+@pytest.mark.parametrize("entries, message", [
+    ([], "Empty or duplicate entries"),
+    ([{"datasetSlug": "mnist"}] * 2, "Empty or duplicate entries"),
+    ([{"datasetSlug": "unavailable"}], "absent datasets"),
+])
+def test_collection_membership_rejects_invalid_entries(build, entries, message):
+    with pytest.raises(ValueError, match=message):
+        pages.prepare_pages(build, [dataset()], [{"slug": "test", "entries": entries}])
+
+
+def test_collection_membership_rejects_duplicate_slugs(build):
+    collection = {"slug": "test", "entries": [{"datasetSlug": "mnist"}]}
+    with pytest.raises(ValueError, match="duplicate collection slug"):
+        pages.prepare_pages(build, [dataset()], [collection, deepcopy(collection)])
+
+
+def test_research_collection_records_exist_in_source_catalog_and_routes(build):
+    records = [json.loads(path.read_text(encoding="utf-8"))
+               for path in (pages.REPO_ROOT / "data" / "datasets").glob("*.json")]
+    indexed = {record["slug"]: record for record in records}
+    collections = json.loads(pages.COLLECTIONS_PATH.read_text(encoding="utf-8"))
+    assert len(collections) == 5
+    assert sum(len(c["entries"]) for c in collections) == 37
+    pages.prepare_pages(build, records, collections)
+    urls = sitemap(build)
+    assert SITE + "collections/" in urls
+    for collection in collections:
+        assert collection["title"] and collection["description"] and collection["researchNotes"]
+        route = "collections/" + collection["slug"]
+        page = read_page(build, route)
+        assert page.canonical == [SITE + route + "/"]
+        assert SITE + route + "/" in urls
+        assert "/OpenDatasets/" + route + "/" in read_page(build, "collections").links
+        for entry in collection["entries"]:
+            record = indexed[entry["datasetSlug"]]
+            assert entry["rationale"]
+            assert record["verification"]["status"] == "verified"
+            assert record["source_references"]
+            assert "/OpenDatasets/dataset/" + record["slug"] + "/" in page.links
+            if collection["slug"] == "bangla-nlp":
+                assert "nlp" in record["modalities"] and "bn" in record["languages"]

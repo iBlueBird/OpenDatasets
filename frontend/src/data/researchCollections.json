@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "computer-vision",
+    "title": "Computer Vision",
+    "description": "Benchmarks for object detection, dense segmentation, scene understanding and tracking, from general images to urban video.",
+    "researchNotes": "Compare models on the published splits and report task-specific metrics. COCO and LVIS share imagery; check image identifiers before combining them. For driving and tracking data, respect sequence boundaries and avoid splitting adjacent frames across training and evaluation. Image and annotation licenses can differ.",
+    "entries": [
+      {"datasetSlug": "pascal-voc", "rationale": "Start with a classic benchmark for object detection and semantic segmentation."},
+      {"datasetSlug": "ms-coco", "rationale": "Evaluate detection, instance segmentation and captioning on common-object imagery."},
+      {"datasetSlug": "lvis", "rationale": "Investigate long-tailed recognition and performance on rare object categories."},
+      {"datasetSlug": "ade20k", "rationale": "Study dense semantic scene parsing and context-sensitive segmentation."},
+      {"datasetSlug": "cityscapes", "rationale": "Compare urban-scene segmentation methods using road-environment images."},
+      {"datasetSlug": "bdd100k", "rationale": "Explore multi-task visual learning in diverse driving and lighting conditions."},
+      {"datasetSlug": "mot17", "rationale": "Evaluate persistent pedestrian tracking under occlusion and crowded conditions."}
+    ]
+  },
+  {
+    "slug": "medical-ai",
+    "title": "Medical AI",
+    "description": "Biomedical imaging and structured clinical benchmarks for methodological research in classification and segmentation.",
+    "researchNotes": "These datasets are research resources, not clinical approvals. Where patient identifiers are available, split by patient rather than image or visit; when possible evaluate across acquisition sites. Preserve access restrictions, subset-specific terms and ethics requirements. Do not treat research benchmark performance as evidence of patient-care readiness.",
+    "entries": [
+      {"datasetSlug": "medmnist-v2", "rationale": "Use low-resolution biomedical subsets for lightweight classification experiments; licenses differ by subset."},
+      {"datasetSlug": "brats-2021", "rationale": "Study 3D multimodal MRI tumor segmentation under the challenge's registration and data-use requirements."},
+      {"datasetSlug": "nih-chestxray14", "rationale": "Explore multi-label chest radiograph classification with report-derived labels."},
+      {"datasetSlug": "chexpert", "rationale": "Investigate uncertainty handling in chest radiograph classification."},
+      {"datasetSlug": "isic-2018", "rationale": "Compare skin lesion segmentation and classification; note that classification training imagery overlaps HAM10000."},
+      {"datasetSlug": "uci-oct-color-fundus-healthy-eyes", "rationale": "Explore paired ocular imaging methods using OCT and fundus images of healthy eyes, not disease labels."},
+      {"datasetSlug": "early-stage-diabetes-bangladesh", "rationale": "Build tabular baselines on symptom survey data from a Bangladesh clinical setting."},
+      {"datasetSlug": "uci-z-alizadeh-sani-cad", "rationale": "Study retrospective coronary artery disease classification using structured clinical attributes."}
+    ]
+  },
+  {
+    "slug": "bangla-nlp",
+    "title": "Bangla NLP",
+    "description": "Bengali-language resources for text classification, linguistic analysis, grammatical correction, reading comprehension and translation.",
+    "researchNotes": "Use source-aware or document-level splits when repeated news, sentences or near-duplicates occur. Compare with simple language-specific baselines and preserve Unicode text. Review license restrictions, personal-information risk and potentially sensitive text before reuse.",
+    "entries": [
+      {"datasetSlug": "bangla-nlp-multi-task", "rationale": "Compare supervised baselines across sentiment, topic and hate-speech classification."},
+      {"datasetSlug": "potrika", "rationale": "Study topic classification on Bangla news and assess imbalance across categories."},
+      {"datasetSlug": "bengali-ner", "rationale": "Evaluate named-entity recognition using token-level labels in Bengali news sentences."},
+      {"datasetSlug": "ud-bengali-bru", "rationale": "Explore dependency parsing and part-of-speech tagging with a manually annotated treebank."},
+      {"datasetSlug": "banglagec", "rationale": "Test grammatical error correction with annotated incorrect and corrected sentence pairs."},
+      {"datasetSlug": "banglarqa", "rationale": "Investigate Bangla reading comprehension across diverse annotated answer types."},
+      {"datasetSlug": "ku-banglanli", "rationale": "Compare entailment, contradiction and neutral sentence-pair predictions."},
+      {"datasetSlug": "banglanmt", "rationale": "Study Bangla–English machine translation with parallel text under the recorded non-commercial terms."}
+    ]
+  },
+  {
+    "slug": "multimodal-ai",
+    "title": "Multimodal AI & Reasoning",
+    "description": "Image-language evaluation resources for visual grounding, document understanding, chart reasoning and general multimodal reasoning.",
+    "researchNotes": "Keep evaluation questions out of training and prompts; inspect overlap with shared image corpora and model pretraining where possible. Use each benchmark's official evaluation protocol. Answer text, annotations, underlying images and source documents may have different reuse terms.",
+    "entries": [
+      {"datasetSlug": "refcoco", "rationale": "Evaluate grounding and referring-expression comprehension over COCO objects."},
+      {"datasetSlug": "textvqa", "rationale": "Study models that must read text inside natural images to answer questions."},
+      {"datasetSlug": "docvqa", "rationale": "Investigate document question answering involving layout, tables and typography."},
+      {"datasetSlug": "chartqa", "rationale": "Evaluate visual and numerical reasoning over chart images."},
+      {"datasetSlug": "vizwiz-vqa", "rationale": "Investigate visual question answering on real-world photos from blind photographers, including unanswerable questions."},
+      {"datasetSlug": "mmmu", "rationale": "Assess domain-specific multimodal reasoning over collegiate exam questions."},
+      {"datasetSlug": "a-okvqa", "rationale": "Study commonsense and knowledge-based visual question answering beyond direct recognition."}
+    ]
+  },
+  {
+    "slug": "climate-earth-observation",
+    "title": "Climate & Earth Observation",
+    "description": "Remote sensing, flood detection, land-cover mapping, weather and hydrological forecasting benchmarks.",
+    "researchNotes": "Use geographic and chronological split strategies when appropriate; neighbouring regions and overlapping time windows can leak information across splits. Examine seasonal and sensor differences. Large datasets may require substantial storage and compute; source-specific access and data licenses still apply.",
+    "entries": [
+      {"datasetSlug": "sen12ms", "rationale": "Investigate optical and radar fusion for land-cover mapping across geographic regions."},
+      {"datasetSlug": "sen12-flood", "rationale": "Study flood-event detection from paired satellite radar and optical imagery."},
+      {"datasetSlug": "reben-bigearthnet-v2", "rationale": "Evaluate remote-sensing classification and segmentation with the revised BigEarthNet release."},
+      {"datasetSlug": "dynamicearthnet", "rationale": "Study changes in Earth surface cover over multi-temporal satellite imagery."},
+      {"datasetSlug": "earthnet2021", "rationale": "Explore Earth-surface forecasting from image sequences and weather inputs."},
+      {"datasetSlug": "weatherbench-2", "rationale": "Compare data-driven global weather forecasts in a standardized evaluation framework."},
+      {"datasetSlug": "camels-gb", "rationale": "Investigate hydrological prediction with catchment attributes and hydrometeorological time series."}
+    ]
+  }
+]

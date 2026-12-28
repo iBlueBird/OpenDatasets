@@ -256,6 +256,13 @@ def prepare_pages(output: Path, records: list[dict], collections: list[dict] | N
         slug = collection.get("slug")
         if not valid_slug(slug) or slug in collection_by_slug:
             raise ValueError(f"Unsafe or duplicate collection slug: {slug!r}")
+        entries = collection.get("entries", [])
+        member_slugs = [entry["datasetSlug"] for entry in entries]
+        if not member_slugs or len(member_slugs) != len(set(member_slugs)):
+            raise ValueError(f"Empty or duplicate entries in collection {slug!r}")
+        missing = set(member_slugs) - set(by_slug)
+        if missing:
+            raise ValueError(f"Collection {slug!r} references absent datasets: {sorted(missing)}")
         collection_by_slug[slug] = collection
 
     sitemap_routes: set[str] = set()

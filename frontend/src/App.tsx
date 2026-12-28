@@ -9,6 +9,8 @@ import { DatasetDetailPage } from './pages/DatasetDetailPage'
 import { AboutPage } from './pages/AboutPage'
 import { SubmitDatasetPage } from './pages/SubmitDatasetPage'
 import { ComparePage } from './pages/ComparePage'
+import { ResearchCollectionsPage } from './pages/ResearchCollectionsPage'
+import { ResearchCollectionDetailPage } from './pages/ResearchCollectionDetailPage'
 import type { DatasetMetadata } from './types/dataset'
 import { isCategoryId } from './utils/datasetFilters'
 
@@ -58,6 +60,8 @@ export const App: React.FC = () => {
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="explore" element={<ExplorePage />} />
+          <Route path="collections" element={<ResearchCollectionsPage />} />
+          <Route path="collections/:slug" element={<ResearchCollectionDetailPage />} />
           <Route path="datasets" element={<DatasetsPage />} />
           <Route path="datasets/:param" element={<DatasetsRouteDispatcher />} />
           <Route path="dataset/:slug" element={<DatasetDetailPage />} />
