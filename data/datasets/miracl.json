@@ -48,17 +48,17 @@
       "notes": "Official project landing page and leaderboard."
     },
     {
-      "title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages (TACL 2023)",
-      "url": "https://doi.org/10.1162/tacl_a_00547",
+      "title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
+      "url": "https://doi.org/10.1162/tacl_a_00595",
       "type": "original_paper",
-      "notes": "Transactions of the Association for Computational Linguistics (TACL 2023)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against TACL 2023 paper and official Hugging Face release."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against TACL 2023 paper and official Hugging Face release. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1162/tacl_a_00595). Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "status": "verified",
@@ -92,18 +92,19 @@
   },
   "citation": {
     "paper_title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
-    "paper_url": "https://doi.org/10.1162/tacl_a_00547",
+    "paper_url": "https://doi.org/10.1162/tacl_a_00595",
     "authors": [
       "Xinyu Zhang",
       "Nandan Thakur",
       "Odunayo Ogundepo",
       "Ehsan Kamalloo",
       "David Alfonso-Hermelo",
-      "Angela Fan",
-      "Colin Raffel",
+      "Xiaoguang Li",
+      "Qun Liu",
+      "Mehdi Rezagholizadeh",
       "Jimmy Lin"
     ],
-    "doi": "10.1162/tacl_a_00547",
-    "bibtex": "@article{zhang2023miracl,\n  title = {MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages},\n  author = {Zhang, Xinyu and Thakur, Nandan and Ogundepo, Odunayo and Kamalloo, Ehsan and Alfonso-Hermelo, David and Fan, Angela and Raffel, Colin and Lin, Jimmy},\n  journal = {Transactions of the Association for Computational Linguistics},\n  volume = {11},\n  pages = {111--128},\n  year = {2023}\n}"
+    "doi": "10.1162/tacl_a_00595",
+    "bibtex": "@article{zhang2023miracl,\n  title={MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages},\n  author={Xinyu Zhang and Nandan Thakur and Odunayo Ogundepo and Ehsan Kamalloo and David Alfonso-Hermelo and Xiaoguang Li and Qun Liu and Mehdi Rezagholizadeh and Jimmy Lin},\n  year={2023},\n  journal={Transactions of the Association for Computational Linguistics},\n  pages={1114--1131},\n  doi={10.1162/tacl_a_00595},\n  url={https://doi.org/10.1162/tacl_a_00595}\n}"
   }
 }

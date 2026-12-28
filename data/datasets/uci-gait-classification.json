@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-gait-classification",
+  "slug": "uci-gait-classification",
+  "name": "Gait Classification",
+  "description": "Human gait observations intended for classification research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/604/gait+classification",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "gait",
+    "human-motion",
+    "classification"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/604/gait+classification",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5D044",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-27",
+    "notes": "UCI dataset API metadata and dataset-specific landing page checked; matching title, DOI and DataCite dataset registration verified. Raw files, experimental results and third-party rights were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Gait Classification",
+    "paper_url": "https://doi.org/10.24432/C5D044",
+    "doi": "10.24432/C5D044"
+  },
+  "dates": {
+    "published": "2020"
+  }
+}

@@ -37,21 +37,21 @@
   },
   "source_references": [
     {
-      "title": "PhysioNet MIMIC-IV-ED v2.2 Repository (DOI: 10.13026/v99p-4334)",
-      "url": "https://doi.org/10.13026/v99p-4334",
+      "title": "PhysioNet MIMIC-IV-ED version 2.2 repository",
+      "url": "https://physionet.org/content/mimic-iv-ed/2.2/",
       "type": "repository"
     },
     {
-      "title": "MIMIC-IV-ED Cohort Descriptor Paper (DOI: 10.1097/CCE.0000000000000843)",
-      "url": "https://doi.org/10.1097/CCE.0000000000000843",
-      "type": "original_paper"
+      "title": "MIMIC-IV-ED version 2.2 dataset DOI",
+      "url": "https://doi.org/10.13026/5ntk-km72",
+      "type": "documentation"
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository DOI 10.13026/v99p-4334 and Xie et al. (CCE 2023)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Audited against PhysioNet repository DOI 10.13026/v99p-4334 and Xie et al. (CCE 2023). 2026-12-28 citation-only audit: Official version 2.2 page identifies the dataset DOI and authors; previous DOI 10.1097/CCE.0000000000000843 resolves to unrelated electrical impedance tomography article. Prior repository DOI not the version 2.2 citation. Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 425087,
@@ -63,20 +63,18 @@
     "last_updated": "2023"
   },
   "citation": {
-    "paper_title": "MIMIC-IV-ED: An Emergency Department Database",
-    "paper_url": "https://doi.org/10.1097/CCE.0000000000000843",
+    "paper_title": "MIMIC-IV-ED (version 2.2)",
+    "paper_url": "https://doi.org/10.13026/5ntk-km72",
     "authors": [
-      "Feng Xie",
-      "Tom J. Pollard",
-      "Alistair E. W. Johnson",
-      "Benjamin Moody",
-      "Peter Szolovits",
+      "Alistair Johnson",
+      "Lucas Bulgarelli",
+      "Tom Pollard",
       "Leo Anthony Celi",
-      "Roger G. Mark",
+      "Roger Mark",
       "Steven Horng"
     ],
-    "doi": "10.1097/CCE.0000000000000843",
-    "bibtex": "@misc{johnson2023mimic_iv_ed,\n  title={MIMIC-IV-ED: Emergency Department Database (version 2.2)},\n  author={Johnson, Alistair EW and Pollard, Tom J and Horng, Steven and Celi, Leo Anthony and Mark, Roger G},\n  year={2023},\n  publisher={PhysioNet},\n  doi={10.13026/v99p-4334}\n}"
+    "doi": "10.13026/5ntk-km72",
+    "bibtex": "@misc{johnson2023mimic_iv_ed,\n  title={MIMIC-IV-ED (version 2.2)},\n  author={Alistair Johnson and Lucas Bulgarelli and Tom Pollard and Leo Anthony Celi and Roger Mark and Steven Horng},\n  publisher={PhysioNet},\n  year={2023},\n  doi={10.13026/5ntk-km72},\n  url={https://doi.org/10.13026/5ntk-km72}\n}"
   },
   "breakdown": [
     {

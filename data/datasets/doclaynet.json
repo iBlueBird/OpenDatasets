@@ -3,7 +3,7 @@
   "id": "doclaynet",
   "slug": "doclaynet",
   "name": "DocLayNet: Human-Annotated Dataset for Document-Layout Analysis",
-  "description": "DocLayNet is a large human-annotated dataset for document layout analysis. It contains 80,863 document pages across six core document categories (Financial Reports, Manuals, Scientific Papers, Laws & Regulations, Patents, and Government Documents) with bounding-box annotations across 11 layout classes.",
+  "description": "DocLayNet is a large human-annotated dataset for document layout analysis. It contains 80,863 document pages across six core document categories (finance, manuals, science, law, patents, and tenders) with bounding-box annotations across 11 layout classes.",
   "homepage_url": "https://github.com/DS4SD/DocLayNet",
   "publisher": {
     "name": "IBM Research Europe",
@@ -48,19 +48,21 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Maintainers",
-    "verified_date": "2026-11-02",
-    "notes": "Verified against ACM KDD 2022 proceedings and IBM Research repository."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against ACM KDD 2022 proceedings and IBM Research repository. 2026-12-28 targeted metadata correction: Current publisher repository README reports 69,375/6,489/4,999 unique page records; original KDD paper confirms Pfitzmann as first author (arXiv:2206.01062)."
   },
   "sample_count": {
     "status": "verified",
     "total": 80863,
     "splits": {
-      "train": 69103,
-      "val": 6480,
-      "test": 4994
+      "train": 69375,
+      "val": 6489,
+      "test": 4999
     },
-    "unit": "pages"
+    "unit": "pages",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2022-08",
@@ -70,12 +72,13 @@
     "paper_title": "DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis",
     "paper_url": "https://doi.org/10.1145/3534678.3539043",
     "authors": [
+      "Birgit Pfitzmann",
       "Christoph Auer",
       "Michele Dolfi",
-      "Ahmed Nassar",
+      "Ahmed S. Nassar",
       "Peter Staar"
     ],
     "doi": "10.1145/3534678.3539043",
-    "bibtex": "@inproceedings{auer2022doclaynet,\n  title = {DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis},\n  author = {Auer, Christoph and Dolfi, Michele and Nassar, Ahmed and Staar, Peter},\n  booktitle = {Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},\n  pages = {3029--3039},\n  year = {2022}\n}"
+    "bibtex": "@inproceedings{pfitzmann2022doclaynet,\n  title = {DocLayNet: A Large Human-Annotated Dataset for Document-Layout Analysis},\n  author = {Pfitzmann, Birgit and Auer, Christoph and Dolfi, Michele and Nassar, Ahmed S. and Staar, Peter},\n  booktitle = {Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},\n  pages = {3029--3039},\n  year = {2022}\n}"
   }
 }

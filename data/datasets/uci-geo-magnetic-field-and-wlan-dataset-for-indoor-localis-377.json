@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-geo-magnetic-field-and-wlan-dataset-for-indoor-localis-377",
+  "slug": "uci-geo-magnetic-field-and-wlan-dataset-for-indoor-localis-377",
+  "name": "Geo-Magnetic field and WLAN dataset for indoor localisation from wristband and smartphone",
+  "description": "WLAN and geomagnetic fingerprints from a smartphone and wristband for indoor localization research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/377/geo+magnetic+field+and+wlan+dataset+for+indoor+localisation+from+wristband+and+smartphone",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "indoor-localization",
+    "wifi",
+    "magnetic-field"
+  ],
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "status": "verified_open",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "UCI dataset landing page states CC BY 4.0; attribution is required. The publisher-stated license does not waive privacy, research ethics, platform terms or third-party rights."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/377/geo+magnetic+field+and+wlan+dataset+for+indoor+localisation+from+wristband+and+smartphone",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset DOI",
+      "url": "https://doi.org/10.24432/C5DW43",
+      "type": "archive"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-27",
+    "notes": "UCI dataset API metadata and dataset-specific landing page checked; matching title, DOI and DataCite dataset registration verified. Raw files, experimental results and third-party rights were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Geo-Magnetic field and WLAN dataset for indoor localisation from wristband and smartphone",
+    "paper_url": "https://doi.org/10.24432/C5DW43",
+    "doi": "10.24432/C5DW43"
+  },
+  "dates": {
+    "published": "2016"
+  }
+}

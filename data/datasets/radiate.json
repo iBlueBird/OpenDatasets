@@ -47,9 +47,9 @@
     },
     {
       "title": "RADIATE: A Radar Dataset for Automotive Perception in Bad Weather",
-      "url": "https://doi.org/10.1109/ICRA48506.2021.9561655",
+      "url": "https://doi.org/10.1109/icra48506.2021.9562089",
       "type": "original_paper",
-      "notes": "Conference paper published in the 2021 IEEE International Conference on Robotics and Automation (ICRA)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "RADIATE SDK Repository",
@@ -62,7 +62,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Heriot-Watt University RADIATE portal and IEEE ICRA 2021 publication (DOI: 10.1109/ICRA48506.2021.9561655)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Heriot-Watt University RADIATE portal and IEEE ICRA 2021 publication (DOI: 10.1109/ICRA48506.2021.9561655). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icra48506.2021.9562089). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 140.0,
@@ -85,7 +85,7 @@
   },
   "citation": {
     "paper_title": "RADIATE: A Radar Dataset for Automotive Perception in Bad Weather",
-    "paper_url": "https://doi.org/10.1109/ICRA48506.2021.9561655",
+    "paper_url": "https://doi.org/10.1109/icra48506.2021.9562089",
     "authors": [
       "Marcel Sheeny",
       "Emanuele De Pellegrin",
@@ -94,8 +94,8 @@
       "Sen Wang",
       "Andrew Wallace"
     ],
-    "doi": "10.1109/ICRA48506.2021.9561655",
-    "bibtex": "@inproceedings{sheeny2021radiate,\n  title={RADIATE: A radar dataset for automotive perception in bad weather},\n  author={Sheeny, Marcel and De Pellegrin, Emanuele and Mukherjee, Saptarshi and Ahrabian, Alireza and Wang, Sen and Wallace, Andrew},\n  booktitle={2021 IEEE International Conference on Robotics and Automation (ICRA)},\n  pages={1--7},\n  year={2021},\n  organization={IEEE},\n  doi={10.1109/ICRA48506.2021.9561655}\n}"
+    "doi": "10.1109/icra48506.2021.9562089",
+    "bibtex": "@inproceedings{sheeny2021radiate,\n  title={RADIATE: A Radar Dataset for Automotive Perception in Bad Weather},\n  author={Marcel Sheeny and Emanuele De Pellegrin and Saptarshi Mukherjee and Alireza Ahrabian and Sen Wang and Andrew Wallace},\n  year={2021},\n  booktitle={2021 IEEE International Conference on Robotics and Automation (ICRA)},\n  pages={1--7},\n  doi={10.1109/icra48506.2021.9562089},\n  url={https://doi.org/10.1109/icra48506.2021.9562089}\n}"
   },
   "breakdown": [
     {

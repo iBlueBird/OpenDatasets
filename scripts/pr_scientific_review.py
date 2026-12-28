@@ -421,7 +421,7 @@ def run_scientific_premerge_review(
             "total_passed": val_passed,
             "fatal_errors": fatal_count,
             "new_violations": new_viol_count,
-            "baseline_violations": int(val_metrics.get("baseline_violations", 0)),
+            "baseline_violations": int(val_metrics.get("grandfathered_violations", 0)),
         },
         "url_validation": url_report,
         "doi_validation": doi_report,

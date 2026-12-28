@@ -173,3 +173,17 @@ def test_review_blocks_same_numeric_uci_record_despite_different_citations(tmp_p
     report = run_scientific_premerge_review(repo, base_sha=base_sha, head_sha=_git(repo, "rev-parse", "HEAD"), skip_network=True)
     assert report["overall_status"] == "blocked"
     assert any(f["category"] == "confirmed_identity_duplicate" for f in report["blocking_findings"])
+
+
+def test_review_reports_actual_grandfathered_count(tmp_path: Path, monkeypatch):
+    """Report the validator's existing grandfathered field, not a fictitious zero."""
+    repo, base_sha = _init_mini_repo(tmp_path)
+    from scripts import pr_scientific_review as review
+
+    monkeypatch.setattr(
+        review, "validate_all_datasets",
+        lambda **kwargs: (1, 1, [], {"fatal_errors": 0, "new_violations": 0, "grandfathered_violations": 3}),
+    )
+    report = run_scientific_premerge_review(repo, base_sha=base_sha, head_sha=base_sha, skip_network=True)
+    assert report["validator_outcome"]["baseline_violations"] == 3
+    assert "3 baseline" in render_markdown_report(report)

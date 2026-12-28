@@ -11,7 +11,7 @@ import {
   FileCheck,
   CheckCircle2,
 } from 'lucide-react'
-import { fetchCatalog } from '../services/catalogService'
+import { fetchCatalogCount } from '../services/catalogService'
 
 export interface HomePageProps {
   initialCount?: number
@@ -25,10 +25,10 @@ export const HomePage: React.FC<HomePageProps> = ({ initialCount }) => {
       return
     }
     let isMounted = true
-    fetchCatalog()
-      .then((catalog) => {
+    fetchCatalogCount()
+      .then((count) => {
         if (isMounted) {
-          setDatasetCount(catalog.length)
+          setDatasetCount(count)
         }
       })
       .catch(() => {
@@ -62,10 +62,10 @@ export const HomePage: React.FC<HomePageProps> = ({ initialCount }) => {
           <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Find machine learning datasets with structured metadata, source references, and documented license information.
           </p>
-          <p className="mt-4 text-sm font-medium text-indigo-700 dark:text-indigo-300">
+          <p role="status" className="mt-4 text-sm font-medium text-indigo-700 dark:text-indigo-300">
             {datasetCount !== null
-              ? `Milestone reached: ${datasetCount} research dataset records · November 2026`
-              : 'Milestone reached: research dataset records · November 2026'}
+              ? `${datasetCount.toLocaleString('en-US')} research dataset records in the catalog`
+              : 'Explore research dataset records'}
           </p>
 
           {/* CTA Buttons */}

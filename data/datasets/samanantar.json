@@ -25,12 +25,12 @@
     "nlp"
   ],
   "license": {
-    "status": "verified_non_commercial",
-    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
-    "spdx_id": "CC-BY-NC-4.0",
-    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "commercial_use": "forbidden",
-    "notes": "Corpus collection released under CC BY-NC 4.0 for non-commercial research use."
+    "status": "custom_permissive",
+    "name": "CC0 1.0 (packaging only) / underlying source rights",
+    "spdx_id": null,
+    "url": "https://github.com/AI4Bharat/indicnlp.ai4bharat.org/blob/master/content/pages/samanantar.md",
+    "commercial_use": "unknown",
+    "notes": "AI4Bharat applies CC0 to the packaging and states it does not own extracted text. The underlying sources carry their own terms; the previous blanket CC BY-NC 4.0 claim is not supported."
   },
   "source_references": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "title": "AI4Bharat IndicTrans GitHub Repository",
-      "url": "https://github.com/AI4Bharat/indic-trans",
+      "url": "https://github.com/AI4Bharat/indicTrans",
       "type": "repository",
       "notes": "Code and data access links for IndicTrans models."
     }
@@ -56,7 +56,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-22",
-    "notes": "Verified against TACL 2022 publication and official AI4Bharat repository."
+    "notes": "Verified against TACL 2022 publication and official AI4Bharat repository. Phase 1 source recheck (2026-12-28): Official AI4Bharat release page archived in its repository defines the scoped CC0 waiver; https://aclanthology.org/2022.tacl-1.9/ confirms the complete author list and DOI."
   },
   "size": {
     "amount": 12.5,
@@ -101,12 +101,21 @@
       "Mayank Jobanputra",
       "Raghavan AK",
       "Ajitesh Sharma",
-      "Sujit Kumar",
+      "Sujit Sahoo",
+      "Harshita Diddee",
+      "Mahalakshmi J",
+      "Divyanshu Kakwani",
+      "Navneet Kumar",
+      "Aswin Pradeep",
+      "Srihari Nagaraj",
+      "Kumar Deepak",
+      "Vivek Raghavan",
+      "Anoop Kunchukuttan",
       "Pratyush Kumar",
-      "Mitesh M. Khapra"
+      "Mitesh Shantadevi Khapra"
     ],
     "doi": "10.1162/tacl_a_00452",
-    "bibtex": "@article{ramesh2022samanantar,\n  title={Samanantar: The largest publicly available parallel corpora collection for 11 indic languages},\n  author={Ramesh, Gowtham and Doddapaneni, Sumanth and Bheemaraj, Aravinth and Jobanputra, Mayank and AK, Raghavan and Sharma, Ajitesh and Kumar, Sujit and Kumar, Pratyush and Khapra, Mitesh M},\n  journal={Transactions of the Association for Computational Linguistics},\n  volume={10},\n  pages={145--162},\n  year={2022},\n  publisher={MIT Press}\n}"
+    "bibtex": "@article{ramesh2022samanantar,\n  title={Samanantar: The Largest Publicly Available Parallel Corpora Collection for 11 Indic Languages},\n  author={Ramesh, Gowtham and Doddapaneni, Sumanth and Bheemaraj, Aravinth and Jobanputra, Mayank and AK, Raghavan and Sharma, Ajitesh and Sahoo, Sujit and Diddee, Harshita and J, Mahalakshmi and Kakwani, Divyanshu and Kumar, Navneet and Pradeep, Aswin and Nagaraj, Srihari and Deepak, Kumar and Raghavan, Vivek and Kunchukuttan, Anoop and Kumar, Pratyush and Khapra, Mitesh Shantadevi},\n  journal={Transactions of the Association for Computational Linguistics},\n  volume={10},\n  pages={145--162},\n  year={2022},\n  doi={10.1162/tacl_a_00452}\n}"
   },
   "provenance": {
     "collection_method": "Extracted through large-scale crawling of bilingual Indian websites, aligned via LASER/LaBSE embeddings, and merged with existing curated repositories.",

@@ -125,13 +125,20 @@ def is_safe_public_url(url: str) -> tuple[bool, str]:
       (is_safe, failure_reason)
     """
     try:
+        if not isinstance(url, str) or any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
+            raise ValueError("URL contains whitespace or control characters")
         parsed = urllib.parse.urlparse(url)
-    except Exception as exc:
+        if parsed.port == 0:
+            raise ValueError("Port must be between 1 and 65535")
+    except ValueError as exc:
         return False, f"Malformed URL: {exc}"
 
     scheme = parsed.scheme.lower()
     if scheme not in ("http", "https"):
         return False, f"Unsupported URL scheme '{scheme}'"
+
+    if parsed.username is not None or parsed.password is not None:
+        return False, "URL contains embedded credentials"
 
     hostname = parsed.hostname
     if not hostname:
@@ -146,14 +153,8 @@ def is_safe_public_url(url: str) -> tuple[bool, str]:
     # Check IP address literal
     try:
         ip = ipaddress.ip_address(hostname_lower)
-        if (
-            ip.is_private
-            or ip.is_loopback
-            or ip.is_link_local
-            or ip.is_reserved
-            or ip.is_multicast
-            or ip.is_unspecified
-        ):
+        restricted, _ = is_ip_restricted(str(ip))
+        if restricted:
             return False, f"Restricted IP literal: {ip}"
         return True, ""
     except ValueError:
@@ -167,19 +168,9 @@ def is_safe_public_url(url: str) -> tuple[bool, str]:
 
         for _, _, _, _, sockaddr in addr_infos:
             ip_str = sockaddr[0]
-            try:
-                ip = ipaddress.ip_address(ip_str)
-                if (
-                    ip.is_private
-                    or ip.is_loopback
-                    or ip.is_link_local
-                    or ip.is_reserved
-                    or ip.is_multicast
-                    or ip.is_unspecified
-                ):
-                    return False, f"Hostname '{hostname_lower}' resolves to restricted IP: {ip_str}"
-            except ValueError:
-                return False, f"Invalid resolved IP format: '{ip_str}'"
+            restricted, _ = is_ip_restricted(ip_str)
+            if restricted:
+                return False, f"Hostname '{hostname_lower}' resolves to restricted IP: {ip_str}"
 
         return True, ""
     except socket.gaierror as exc:

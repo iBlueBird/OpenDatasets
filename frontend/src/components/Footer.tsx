@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
                 <div>
                   Created by{' '}
                   <a
-                    href="https://github.com/naimNB"
+                    href="https://github.com/by-naim"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"

@@ -511,7 +511,7 @@ def test_report_compactness(minimal_dataset):
 
 
 def test_catalog_split_discrepancy_census():
-    """Verify exact census and mutual exclusivity of the 17 non-matching partition datasets."""
+    """Verify the current unresolved partition census and mutual exclusivity after source-backed corrections."""
     import json
     from pathlib import Path
 
@@ -543,17 +543,22 @@ def test_catalog_split_discrepancy_census():
             cat_d.append(did)
 
     # 1. Exact counts
-    assert len(cat_a) == 11, f"Expected 11 Category A datasets, got {len(cat_a)}: {cat_a}"
+    assert len(cat_a) == 2, f"Expected 2 unresolved Category A datasets, got {len(cat_a)}: {cat_a}"
     assert len(cat_b) == 2, f"Expected 2 Category B datasets, got {len(cat_b)}: {cat_b}"
     assert len(cat_c) == 2, f"Expected 2 Category C datasets, got {len(cat_c)}: {cat_c}"
     assert len(cat_d) == 2, f"Expected 2 Category D datasets, got {len(cat_d)}: {cat_d}"
-    assert len(cat_a) + len(cat_b) + len(cat_c) + len(cat_d) == 17
+    assert len(cat_a) + len(cat_b) + len(cat_c) + len(cat_d) == 8
 
     # 2. Exact membership
-    expected_a = [
+    # Nine formerly mismatched counts are now supported by original publisher
+    # evidence (Dec 28 audit); QuAC and WHU Building intentionally remain unresolved.
+    expected_a = ["quac", "whu-building"]
+    corrected_ids = {
         "chexpert", "doclaynet", "fgvc-aircraft", "hotpotqa", "inaturalist-2021",
-        "medmcqa", "mura", "pascal-voc", "quac", "sroie", "whu-building"
-    ]
+        "medmcqa", "mura", "pascal-voc", "sroie",
+    }
+    assert corrected_ids.issubset({r["id"] for r in records})
+    assert corrected_ids.isdisjoint(cat_a)
     assert sorted(cat_a) == sorted(expected_a)
     assert sorted(cat_b) == ["ms-coco", "unsw-nb15"]
     assert sorted(cat_c) == ["isic-2018", "waymo-open-perception"]
@@ -590,11 +595,8 @@ def test_unverified_partition_split_claims():
     for claim in prohibited_claims:
         assert claim not in md, f"Prohibited speculative claim found in summary: '{claim}'"
 
-    # All 11 Category A candidates must be explicitly noted as Unverified
-    category_a_datasets = [
-        "chexpert", "doclaynet", "fgvc-aircraft", "hotpotqa", "inaturalist-2021",
-        "medmcqa", "mura", "pascal-voc", "quac", "sroie", "whu-building"
-    ]
+    # Remaining Category A candidates must still be reported as Unverified.
+    category_a_datasets = ["quac", "whu-building"]
     for did in category_a_datasets:
         assert f"`{did}`:" in md, f"Dataset `{did}` missing from Category A breakdown"
         # Extract line for dataset
@@ -770,3 +772,48 @@ def test_audit_metadata_quality_provenance_and_dynamic_counts():
 
 
 
+
+
+def test_dynamic_report_has_no_historical_claims(minimal_dataset):
+    """A small subset must never inherit earlier catalog totals or dataset examples."""
+    record = copy.deepcopy(minimal_dataset)
+    record["modalities"] = ["graph"]
+    record["tasks"] = ["node-classification"]
+    record["tags"] = ["graph"]
+    record["license"] = {
+        "status": "custom_permissive",
+        "name": "Restricted research terms",
+        "commercial_use": "forbidden",
+    }
+    report = audit_catalog_metadata_quality([record])
+    assert report["category_summaries"]["graph"]["total_datasets"] == 1
+    assert report["licensing_summary"]["custom_permissive_non_commercial_count"] == 1
+    assert report["licensing_summary"]["flags_breakdown"]["custom_permissive_non_commercial"] == 1
+    md = generate_markdown_summary(report)
+    assert "**1 categories:** 1 datasets." in md
+    assert "17 dataset records" not in md
+    assert "`chexpert`:" not in md
+    assert "100% Core Schema Compliance" not in md
+    assert "Zero Critical Fatalities" not in md
+    assert "41 missing" not in md
+
+
+def test_license_conflict_is_in_review_queue(minimal_dataset):
+    record = copy.deepcopy(minimal_dataset)
+    record["license"] = {
+        "status": "verified_open",
+        "name": "Contradictory license",
+        "commercial_use": "allowed",
+        "notes": "Commercial use prohibited.",
+    }
+    result = audit_catalog_metadata_quality([record])
+    assert result["licensing_summary"]["flags_breakdown"]["commercial_allowed_contradicts_non_commercial_note"] == 1
+    assert [item["id"] for item in result["prioritized_manual_reviews"]["priority_1_licensing_clarity"]] == [record["id"]]
+    assert result["scientific_consistency_summary"]["total_flagged_datasets"] == 0
+
+
+def test_missing_raw_audio_does_not_hide_acoustic_category(minimal_dataset):
+    record = copy.deepcopy(minimal_dataset)
+    record["modalities"] = ["tabular"]
+    record["tasks"] = ["audio-classification"]
+    assert "audio-speech" in derive_dataset_categories(record)

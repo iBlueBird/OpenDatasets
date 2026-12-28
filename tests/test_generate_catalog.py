@@ -104,3 +104,24 @@ def test_write_catalog_atomic_cleanup_on_error(tmp_path: Path):
     # Verify no tmp files
     tmp_files = list(output_path.parent.glob(".catalog.*.tmp"))
     assert len(tmp_files) == 0
+
+
+def test_summary_matches_generated_catalog(tmp_path: Path):
+    from scripts.generate_catalog import main
+
+    output = tmp_path / "catalog.json"
+    summary = tmp_path / "catalog-summary.json"
+    assert main(["--output", str(output), "--summary-output", str(summary), "--quiet"]) == 0
+    records = json.loads(output.read_text(encoding="utf-8"))
+    assert json.loads(summary.read_text(encoding="utf-8")) == {"dataset_count": len(records)}
+    assert summary.stat().st_size < 100
+
+
+def test_summary_cannot_overwrite_catalog(tmp_path: Path, monkeypatch):
+    from scripts import generate_catalog
+
+    output = tmp_path / "catalog.json"
+    output.write_text("original", encoding="utf-8")
+    monkeypatch.setattr(generate_catalog, "generate_catalog_data", lambda **_: ([{"id": "a"}], []))
+    assert generate_catalog.main(["--output", str(output), "--summary-output", str(output), "--quiet"]) == 1
+    assert output.read_text(encoding="utf-8") == "original"

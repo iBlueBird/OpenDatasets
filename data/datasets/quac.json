@@ -3,7 +3,7 @@
   "id": "quac",
   "slug": "quac",
   "name": "QuAC: Question Answering in Context",
-  "description": "QuAC (Question Answering in Context) is a benchmark for conversational reading comprehension. It consists of interactive dialogs between a student who asks questions about an unseen Wikipedia section and a teacher who answers by extracting spans from the text and providing dialog flow feedback.",
+  "description": "QuAC (Question Answering in Context) is a benchmark for conversational reading comprehension. It consists of interactive dialogs between a student who asks questions about an unseen Wikipedia section and a teacher who answers by extracting spans from the text and providing dialog flow feedback. The test partition is hidden. Paper Table 2 reports 98,407 overall questions but its listed partitions total 98,275; the reported discrepancy remains unresolved.",
   "homepage_url": "https://quac.ai/",
   "publisher": {
     "name": "University of Washington, Allen Institute for AI, Stanford University",
@@ -49,9 +49,9 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Maintainers",
-    "verified_date": "2026-11-02",
-    "notes": "Verified against EMNLP 2018 paper and quac.ai site."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against EMNLP 2018 paper and quac.ai site. 2026-12-28 targeted metadata correction: Corrected test size according to EMNLP paper Table 2. Preserved the paper’s stated overall count and explicitly noted its 132-question inconsistency; no speculative correction."
   },
   "sample_count": {
     "status": "verified",
@@ -59,7 +59,7 @@
     "splits": {
       "train": 83568,
       "validation": 7354,
-      "test": 7354
+      "test": 7353
     },
     "unit": "questions"
   },

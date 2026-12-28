@@ -43,7 +43,7 @@
     },
     {
       "title": "Laguna et al. Computers in Cardiology 1997 Publication",
-      "url": "https://doi.org/10.1109/CIC.1997.647986",
+      "url": "https://physionet.org/content/qtdb/1.0.0/doc/",
       "type": "original_paper"
     }
   ],
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/C24K53 and Laguna et al. (Computers in Cardiology 1997)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Audited against PhysioNet repository 10.13026/C24K53 and Laguna et al. (Computers in Cardiology 1997). 2026-12-28 citation-only audit: Use publisher-hosted original paper without assigning its dataset DOI to the article. Other record fields were not independently reverified in this citation-only pass."
   },
   "sample_count": {
     "total": 105,
@@ -63,14 +63,13 @@
   },
   "citation": {
     "paper_title": "A Database for Evaluation of Algorithms for Measurement of QT and Other Waveform Intervals in the ECG",
-    "paper_url": "https://doi.org/10.1109/CIC.1997.647986",
+    "paper_url": "https://physionet.org/content/qtdb/1.0.0/doc/",
     "authors": [
       "Pablo Laguna",
       "Roger G. Mark",
       "Ary L. Goldberger",
       "George B. Moody"
     ],
-    "doi": "10.13026/C24K53",
-    "bibtex": "@article{laguna1997database,\n  title={A database for evaluation of algorithms for measurement of QT and other waveform intervals in the ECG},\n  author={Laguna, Pablo and Mark, Roger G and Goldberger, Ary L and Moody, George B},\n  journal={Computers in Cardiology},\n  volume={24},\n  pages={673--676},\n  year={1997},\n  publisher={IEEE},\n  doi={10.13026/C24K53}\n}"
+    "bibtex": "@article{laguna1997database,\n  title={A database for evaluation of algorithms for measurement of QT and other waveform intervals in the ECG},\n  author={Laguna, Pablo and Mark, Roger G and Goldberger, Ary L and Moody, George B},\n  journal={Computers in Cardiology},\n  volume={24},\n  pages={673--676},\n  year={1997},\n  publisher={IEEE},\n  url={https://physionet.org/content/qtdb/1.0.0/doc/}\n}"
   }
 }

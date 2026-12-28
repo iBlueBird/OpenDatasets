@@ -47,13 +47,19 @@
       "url": "https://arxiv.org/abs/2003.14338",
       "type": "original_paper",
       "notes": "Published in IROS 2020."
+    },
+    {
+      "title": "TartanAir: A Dataset to Push the Limits of Visual SLAM",
+      "url": "https://doi.org/10.1109/iros45743.2020.9341801",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against IROS 2020 paper and CMU AirLab dataset repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against IROS 2020 paper and CMU AirLab dataset repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iros45743.2020.9341801). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 3.0,
@@ -90,17 +96,19 @@
   },
   "citation": {
     "paper_title": "TartanAir: A Dataset to Push the Limits of Visual SLAM",
-    "paper_url": "https://arxiv.org/abs/2003.14338",
+    "paper_url": "https://doi.org/10.1109/iros45743.2020.9341801",
     "authors": [
       "Wenshan Wang",
       "Delong Zhu",
-      "Linghao Wang",
+      "Xiangwei Wang",
       "Yaoyu Hu",
       "Yuheng Qiu",
       "Chen Wang",
+      "Yafei Hu",
+      "Ashish Kapoor",
       "Sebastian Scherer"
     ],
-    "doi": "10.1109/IROS45743.2020.9341144",
-    "bibtex": "@inproceedings{wang2020tartanair,\n  title = {{TartanAir}: A Dataset to Push the Limits of Visual {SLAM}},\n  author = {Wang, Wenshan and Zhu, Delong and Wang, Linghao and Hu, Yaoyu and Qiu, Yuheng and Wang, Chen and Scherer, Sebastian},\n  booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  year = {2020},\n  pages = {4909--4916},\n  doi = {10.1109/IROS45743.2020.9341144}\n}"
+    "doi": "10.1109/iros45743.2020.9341801",
+    "bibtex": "@inproceedings{wang2020tartanair,\n  title={TartanAir: A Dataset to Push the Limits of Visual SLAM},\n  author={Wenshan Wang and Delong Zhu and Xiangwei Wang and Yaoyu Hu and Yuheng Qiu and Chen Wang and Yafei Hu and Ashish Kapoor and Sebastian Scherer},\n  year={2020},\n  booktitle={2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},\n  pages={4909--4916},\n  doi={10.1109/iros45743.2020.9341801},\n  url={https://doi.org/10.1109/iros45743.2020.9341801}\n}"
   }
 }

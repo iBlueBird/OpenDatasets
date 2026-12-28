@@ -42,9 +42,9 @@
     },
     {
       "title": "The H3D Dataset for Full-Surround 3D Multi-Object Detection and Tracking in Crowded Urban Scenes",
-      "url": "https://doi.org/10.1109/ICRA.2019.8793914",
+      "url": "https://doi.org/10.1109/icra.2019.8793925",
       "type": "original_paper",
-      "notes": "Conference paper presented at the 2019 International Conference on Robotics and Automation (ICRA)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "H3D arXiv Technical Report",
@@ -57,7 +57,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Honda Research Institute H3D portal and IEEE ICRA 2019 conference proceedings (DOI: 10.1109/ICRA.2019.8793914)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Honda Research Institute H3D portal and IEEE ICRA 2019 conference proceedings (DOI: 10.1109/ICRA.2019.8793914). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icra.2019.8793925). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 50.0,
@@ -80,15 +80,15 @@
   },
   "citation": {
     "paper_title": "The H3D Dataset for Full-Surround 3D Multi-Object Detection and Tracking in Crowded Urban Scenes",
-    "paper_url": "https://doi.org/10.1109/ICRA.2019.8793914",
+    "paper_url": "https://doi.org/10.1109/icra.2019.8793925",
     "authors": [
       "Abhishek Patil",
       "Srikanth Malla",
       "Haiming Gang",
-      "Chiho Choi"
+      "Yi-Ting Chen"
     ],
-    "doi": "10.1109/ICRA.2019.8793914",
-    "bibtex": "@inproceedings{patil2019h3d,\n  title={The H3D dataset for full-surround 3D multi-object detection and tracking in crowded urban scenes},\n  author={Patil, Abhishek and Malla, Srikanth and Gang, Haiming and Choi, Chiho},\n  booktitle={2019 International Conference on Robotics and Automation (ICRA)},\n  pages={9552--9557},\n  year={2019},\n  organization={IEEE},\n  doi={10.1109/ICRA.2019.8793914}\n}"
+    "doi": "10.1109/icra.2019.8793925",
+    "bibtex": "@inproceedings{patil2019h3d,\n  title={The H3D Dataset for Full-Surround 3D Multi-Object Detection and Tracking in Crowded Urban Scenes},\n  author={Abhishek Patil and Srikanth Malla and Haiming Gang and Yi-Ting Chen},\n  year={2019},\n  booktitle={2019 International Conference on Robotics and Automation (ICRA)},\n  pages={9552--9557},\n  doi={10.1109/icra.2019.8793925},\n  url={https://doi.org/10.1109/icra.2019.8793925}\n}"
   },
   "breakdown": [
     {

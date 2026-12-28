@@ -181,13 +181,14 @@ All 8 external GitHub Actions are pinned to verified immutable 40-character comm
 
 ## 6. Production Catalog Integrity Verification
 
-The strict verification script [`scripts/verify_production_catalog.py`](file:///home/mdnaim/My Workspace/OpenDatasets/scripts/verify_production_catalog.py) enforces:
+The strict verification script [`scripts/verify_production_catalog.py`](../../scripts/verify_production_catalog.py) enforces:
 1. **Source ID Uniqueness:** No duplicate IDs across `data/datasets/*.json`.
 2. **Source Count Parity:** Extracted ID count equals source file count.
 3. **Production File Validity:** `frontend/dist/data/catalog.json` exists, is non-empty, and parses as a JSON list.
 4. **Catalog ID Uniqueness:** No duplicate IDs across catalog items.
-5. **Exact Object Count Parity:** Catalog item count equals source file count (exactly 875 records).
+5. **Exact Object Count Parity:** Catalog item count equals source file count (875 was the historical baseline, not a fixed limit).
 6. **Exact 1:1 ID Equality:** Sorted source ID list equals sorted catalog ID list (preventing set-deduplication masking).
+7. **Complete metadata parity:** Every corresponding record has identical JSON values, not just identical IDs.
 
 Executed automatically in CI before Pages artifact packaging.
 
@@ -195,7 +196,7 @@ Executed automatically in CI before Pages artifact packaging.
 
 ## 7. Nightly Heavy Validation Workflow
 
-- **File:** [`.github/workflows/nightly-heavy.yml`](file:///home/mdnaim/My Workspace/OpenDatasets/.github/workflows/nightly-heavy.yml)
+- **File:** [`.github/workflows/nightly-heavy.yml`](../../.github/workflows/nightly-heavy.yml)
 - **Schedule:** Daily at 02:00 UTC (`0 2 * * *`) and manual `workflow_dispatch`.
 - **Pipeline:**
   1. Executes `pytest -m heavy` (including full catalog equivalence test).

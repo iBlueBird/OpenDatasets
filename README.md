@@ -8,7 +8,7 @@ An open-source catalog for discovering machine learning datasets and inspecting 
 
 OpenDatasets is an academic, open-source initiative by [BlueBird](https://github.com/iBlueBird) built for researchers, machine learning engineers, data scientists, and students. The platform provides clean, standardized dataset metadata across multiple modalities with documented access terms and authoritative citations.
 
-The catalog currently provides **1,350 curated research dataset metadata records** across six core machine learning domains (expanding upon the historical 600-dataset milestone established in November 2026). Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
+The catalog currently provides **1,400 curated research dataset metadata records** across seven research categories (expanding upon the historical 600-dataset milestone established in November 2026). Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
 
 > **Note on Data Hosting**: OpenDatasets catalogs structured metadata and links to original publishers and papers. It does not host or redistribute the underlying binary data files.
 
@@ -20,14 +20,15 @@ The catalog currently provides **1,350 curated research dataset metadata records
 
 ## Key Features
 
-### 1. Six Curated Research Categories
-OpenDatasets categorizes all records into six distinct machine learning categories:
+### 1. Seven Curated Research Categories
+OpenDatasets supports seven overlapping research categories based on metadata:
 - **Computer Vision (`computer-vision`)**: Object detection, segmentation, image classification, facial recognition, and medical imaging.
 - **Natural Language Processing (`natural-language-processing`)**: Question answering, summarization, machine translation, sentiment analysis, and reasoning benchmarks.
 - **Audio & Speech (`audio-speech`)**: Speech recognition (ASR), speaker verification, audio classification, and speech translation.
 - **Tabular & Time-Series (`tabular-time-series`)**: Tabular classification, regression, weather forecasting, financial time-series, and sensor benchmarks.
 - **Multimodal & Generative (`multimodal-generative`)**: Vision-language models, image captioning, text-to-image/video, and generative audio.
 - **Evaluation & Benchmarks (`evaluation-benchmarks`)**: Holistic model evaluation suites, safety benchmarks, reasoning diagnostics, and code generation testbeds.
+- **Graph Learning (`graph`)**: Graph neural networks, citation networks, knowledge graphs, and molecular topologies.
 
 ### 2. Dataset Discovery, Search & Filtering
 - **Multi-Field Instant Search**: Full-text searching across dataset titles, descriptions, publisher names, tasks, and tags.
@@ -48,7 +49,7 @@ OpenDatasets categorizes all records into six distinct machine learning categori
 
 ### 5. Academic Citation Export
 - **Multi-Format Support**: Generate standard academic citations in **BibTeX**, **APA 7th edition**, and **IEEE** formats directly on dataset detail pages.
-- **Authoritative Provenance**: Formatted from verified author lists, publication venues, years, and DOIs.
+- **Authoritative Provenance**: Formatted from the catalog’s recorded author lists, publication venues, years, and DOI fields; completeness and verification vary by record.
 - **One-Click Actions**: Copy formatted citation text to the clipboard or download citation files (`.bib` / `.txt`).
 - **Transparent Limitations**: If citation metadata is incomplete, clear limitation notices are displayed rather than inventing missing authors or dates.
 
@@ -86,7 +87,7 @@ Earlier audits and verification manifests are preserved in `docs/`:
   - Lucide React (minimal, accessible icons)
   - Vitest (unit and integration tests)
 - **Data Engineering & Automation**:
-  - Python 3.10+
+  - Python 3.11/3.12 (locked environment; CI uses 3.11)
   - JSON Schema Draft-7 (`jsonschema`)
   - Pytest (validation and automation test suite)
 - **Deployment**:
@@ -117,17 +118,17 @@ Earlier audits and verification manifests are preserved in `docs/`:
 ## Local Development & Testing
 
 ### Prerequisites
-- **Python**: v3.10 or later
-- **Node.js**: v20 or later (v22/v24 recommended)
-- **npm**: v9.0.0 or later
+- **Python**: 3.11 or 3.12 (locked environment; CI uses 3.11)
+- **Node.js**: v24 or later (CI uses 24)
+- **npm**: v10.0.0 or later
 
 ### 1. Python Setup & Metadata Validation
 ```bash
 # Install development dependencies
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-lock.txt
 
 # Run dataset schema validation
-python3 scripts/validate_datasets.py
+python3 scripts/validate_datasets.py --ratchet --trusted-base origin/main --summary
 
 # Run Python automated test suite
 pytest

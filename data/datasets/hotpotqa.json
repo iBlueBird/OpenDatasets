@@ -3,7 +3,7 @@
   "id": "hotpotqa",
   "slug": "hotpotqa",
   "name": "HotpotQA",
-  "description": "HotpotQA is a question answering dataset featuring diverse, multi-hop questions with supporting facts to enable more explainable question answering systems. Models must find and reason over multiple Wikipedia documents to answer questions, rather than relying on single-sentence retrieval.",
+  "description": "HotpotQA is a question answering dataset featuring diverse, multi-hop questions with supporting facts to enable more explainable question answering systems. Models must find and reason over multiple Wikipedia documents to answer questions, rather than relying on single-sentence retrieval. The sample counts reflect the original EMNLP 2018 paper (Table 1), rather than a later downloadable release; the two development contexts represent one set of questions.",
   "homepage_url": "https://hotpotqa.github.io/",
   "publisher": {
     "name": "Carnegie Mellon University, Stanford University, Université de Montréal",
@@ -49,20 +49,22 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Maintainers",
-    "verified_date": "2026-11-02",
-    "notes": "Verified against EMNLP 2018 paper and official HotpotQA distribution."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against EMNLP 2018 paper and official HotpotQA distribution. 2026-12-28 targeted metadata correction: Original EMNLP paper Table 1 gives 18,089 easy + 56,814 medium + 15,661 hard training examples, 7,405 dev and two distinct 7,405-example test partitions. Retained the source-reported collection total; published downloadable training count may differ."
   },
   "sample_count": {
     "status": "verified",
     "total": 112779,
     "splits": {
-      "train": 90447,
-      "dev_distractor": 7405,
-      "dev_fullwiki": 7405,
-      "test": 7405
+      "train": 90564,
+      "dev": 7405,
+      "test_distractor": 7405,
+      "test_fullwiki": 7405
     },
-    "unit": "qa-pairs"
+    "unit": "qa-pairs",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "languages": [
     "en"

@@ -638,7 +638,7 @@ class MigrationPlanningEngine:
         self.proposed_corrections: list[ProposedCorrection] = []
 
     def load_catalog(self) -> None:
-        """Load all 875 dataset JSON files into memory."""
+        """Load current dataset JSON files into memory."""
         self.datasets.clear()
         self.raw_files.clear()
         for f in sorted(self.datasets_dir.glob("*.json")):
@@ -850,7 +850,7 @@ class MigrationPlanningEngine:
             tmp_data_dir = Path(tmpdir) / "data" / "datasets"
             tmp_data_dir.mkdir(parents=True, exist_ok=True)
 
-            # Copy all 875 datasets to isolated workspace
+            # Copy current datasets to an isolated workspace
             for did, fpath in self.raw_files.items():
                 shutil.copy2(fpath, tmp_data_dir / fpath.name)
 
@@ -893,6 +893,7 @@ class MigrationPlanningEngine:
                 sys.executable,
                 str(val_script),
                 "--data-dir", str(tmp_data_dir),
+                "--repo-root", str(REPO_ROOT),
                 "--schema", str(self.schema_file),
                 "--baseline", str(self.baseline_file),
                 "--trusted-base", self.trusted_base,
@@ -907,16 +908,18 @@ class MigrationPlanningEngine:
                 with open(val_json_path, "r", encoding="utf-8") as fp:
                     val_data = json.load(fp)
 
-            metrics = val_data.get("metrics", {})
+            metrics = val_data.get("summary", {}).get("metrics", {})
             resolved_count = applied_count
             remaining_count = len(self.baseline_violations) - resolved_count
 
             return {
-                "simulation_status": "success" if res.returncode == 0 else "failed",
+                "simulation_status": "success" if res.returncode == 0 and metrics else "failed",
                 "applied_corrections": applied_count,
                 "total_datasets_simulated": len(self.datasets),
-                "fatal_errors_count": metrics.get("fatal_errors", 0),
-                "new_violations_count": metrics.get("new_violations", 0),
+                "fatal_errors_count": metrics.get("fatal_errors"),
+                "new_violations_count": metrics.get("new_violations"),
+                "validator_resolved_violations_count": metrics.get("resolved_violations"),
+                "validator_grandfathered_violations_count": metrics.get("grandfathered_violations"),
                 "resolved_violations_count": resolved_count,
                 "remaining_violations_count": remaining_count,
             }
@@ -962,7 +965,7 @@ class MigrationPlanningEngine:
                 "access_result": c.access_result,
             })
 
-        # 3. Split discrepancy audit records (29 records)
+        # 3. Current arithmetic discrepancy audit records (not a partition classification)
         split_audits: list[dict[str, Any]] = []
         for did, ds in sorted(self.datasets.items()):
             sc = ds.get("sample_count", {})
@@ -977,11 +980,11 @@ class MigrationPlanningEngine:
                         "splits_sum": sum(vals),
                         "splits": splits,
                         "current_partition_completeness": sc.get("partition_completeness"),
-                        "recommended_partition_completeness": "partial",
+                        "recommended_partition_completeness": None,
                         "official_source_url": ds.get("homepage_url"),
                         "reasoning": (
                             f"Total ({total}) does not equal sum of splits ({sum(vals)}). "
-                            "Splits represent an annotated, released, or evaluated subset of the broader collection."
+                            "Cause unverified: review publisher evidence for subset coverage, overlap, mixed units, or incorrect counts before recommending a partition classification."
                         ),
                     })
 

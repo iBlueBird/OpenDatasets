@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useId } from 'react'
+import React, { useState, useEffect, useMemo, useId, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   FilePlus2,
@@ -30,7 +30,9 @@ export const SubmitDatasetPage: React.FC = () => {
   const [formData, setFormData] = useState<SubmissionFormData>(INITIAL_SUBMISSION_FORM)
   const [catalog, setCatalog] = useState<DatasetMetadata[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'pending' | 'success' | 'failure'>('idle')
+  const copyRequest = useRef(0)
+  const copied = copyStatus === 'success'
   const [generatedMarkdown, setGeneratedMarkdown] = useState<string | null>(null)
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false)
 
@@ -43,6 +45,7 @@ export const SubmitDatasetPage: React.FC = () => {
   const licenseId = useId()
   const paperUrlId = useId()
   const notesId = useId()
+  const markdownId = useId()
 
   // Load catalog for advisory duplicate detection
   useEffect(() => {
@@ -122,7 +125,8 @@ export const SubmitDatasetPage: React.FC = () => {
     const updated = { ...formData, [name]: value }
     setFormData(updated)
     setGeneratedMarkdown(null)
-    setCopied(false)
+    copyRequest.current += 1
+    setCopyStatus('idle')
 
     if (hasAttemptedSubmit) {
       const err = validateField(name as keyof SubmissionFormData, value)
@@ -138,6 +142,15 @@ export const SubmitDatasetPage: React.FC = () => {
     }
   }
 
+  const copyGeneratedText = async (markdown: string) => {
+    const request = ++copyRequest.current
+    setCopyStatus('pending')
+    const success = await copyTextToClipboard(markdown)
+    if (request === copyRequest.current) {
+      setCopyStatus(success ? 'success' : 'failure')
+    }
+  }
+
   const handleSubmitAndContinue = async (e: React.FormEvent) => {
     e.preventDefault()
     setHasAttemptedSubmit(true)
@@ -149,18 +162,15 @@ export const SubmitDatasetPage: React.FC = () => {
     const md = formatSubmissionMarkdown(formData)
     setGeneratedMarkdown(md)
 
-    const success = await copyTextToClipboard(md)
-    if (success) {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 3000)
-    }
+    const copyPromise = copyGeneratedText(md)
 
     const issueResult = buildGitHubIssueUrl(formData)
 
-    // Attempt to open GitHub in a new tab if supported
+    // Open GitHub while the click still has transient user activation.
     if (typeof window !== 'undefined' && typeof window.open === 'function') {
       window.open(issueResult.url, '_blank', 'noopener,noreferrer')
     }
+    await copyPromise
 
     setTimeout(() => {
       document.getElementById('submission-handoff')?.scrollIntoView({ behavior: 'smooth' })
@@ -177,11 +187,7 @@ export const SubmitDatasetPage: React.FC = () => {
     const md = formatSubmissionMarkdown(formData)
     setGeneratedMarkdown(md)
 
-    const success = await copyTextToClipboard(md)
-    if (success) {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 3000)
-    }
+    await copyGeneratedText(md)
 
     setTimeout(() => {
       document.getElementById('submission-handoff')?.scrollIntoView({ behavior: 'smooth' })
@@ -190,11 +196,7 @@ export const SubmitDatasetPage: React.FC = () => {
 
   const handleCopyAgain = async () => {
     if (!generatedMarkdown) return
-    const success = await copyTextToClipboard(generatedMarkdown)
-    if (success) {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 3000)
-    }
+    await copyGeneratedText(generatedMarkdown)
   }
 
   const githubIssueResult = useMemo(() => {
@@ -506,7 +508,7 @@ export const SubmitDatasetPage: React.FC = () => {
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Optional Citations & Access Details
               </h2>
-              <span className="text-xs text-slate-400">Optional</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400">Optional</span>
             </div>
 
             {/* DOI & License Grid */}
@@ -637,7 +639,7 @@ export const SubmitDatasetPage: React.FC = () => {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition-colors"
             >
-              <BookOpen className="w-4 h-4 text-slate-400" />
+              <BookOpen className="w-4 h-4 text-slate-600 dark:text-slate-400" />
               <span>Contribution Guidelines</span>
             </a>
           </div>
@@ -659,10 +661,19 @@ export const SubmitDatasetPage: React.FC = () => {
                   {copied ? 'Details Copied & Ready for GitHub' : 'Submission Details Ready'}
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 mt-0.5">
-                  Your dataset details have been formatted and copied to your clipboard. Review the next steps below to complete submission on GitHub.
+                  {copied
+                    ? 'Your dataset details have been formatted and copied to your clipboard.'
+                    : 'Your dataset details have been formatted. You can copy the generated markdown below.'}
+                  {' '}Review the next steps below to complete submission on GitHub.
                 </p>
               </div>
             </div>
+
+            {copyStatus === 'failure' && (
+              <p role="alert" className="text-xs text-amber-800 dark:text-amber-200">
+                Clipboard copy failed. Select and manually copy the generated markdown below or try the copy button again.
+              </p>
+            )}
 
             {/* Critical Action Notice: Do not claim submission before GitHub issue is created */}
             <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/80 text-amber-900 dark:text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
@@ -688,7 +699,7 @@ export const SubmitDatasetPage: React.FC = () => {
                   <span>Submission Exceeds Safe URL Limit ({githubIssueResult.urlLength} characters)</span>
                 </div>
                 <p className="text-amber-800 dark:text-amber-300">
-                  To prevent browser or server URL truncation errors (HTTP 414), GitHub form fields cannot be prefilled via the URL. Your full formatted proposal has been copied to your clipboard. Click &ldquo;Open GitHub Issue Form&rdquo; below and paste your submission into the issue form.
+                  To prevent browser or server URL truncation errors (HTTP 414), GitHub form fields cannot be prefilled via the URL. The full formatted proposal is available below. Copy it, click &ldquo;Open GitHub Issue Form&rdquo; below and paste your submission into the issue form.
                 </p>
               </div>
             ) : (
@@ -718,12 +729,12 @@ export const SubmitDatasetPage: React.FC = () => {
                     1
                   </span>
                   <h4 className="font-semibold text-slate-900 dark:text-white mb-1">
-                    {githubIssueResult.isFallback ? 'Details Copied' : 'Details Copied & Prefilled'}
+                    {githubIssueResult.isFallback ? 'Copy Details' : 'Copy Details & Prefill'}
                   </h4>
                   <p className="text-slate-600 dark:text-slate-400 text-xs">
                     {githubIssueResult.isFallback
-                      ? 'The formatted markdown is in your clipboard ready to paste into GitHub.'
-                      : 'Fields are encoded in the URL to prefill GitHub, and copied to clipboard as a backup.'}
+                      ? 'Copy the formatted markdown below to paste into GitHub.'
+                      : 'Fields are encoded in the URL to prefill GitHub. You can also copy the generated markdown as a backup.'}
                   </p>
                 </div>
 
@@ -791,10 +802,11 @@ export const SubmitDatasetPage: React.FC = () => {
 
               {/* Formatted Markdown Preview */}
               <div className="space-y-2 pt-2">
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor={markdownId} className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Generated Submission Markdown:
                 </label>
                 <textarea
+                  id={markdownId}
                   readOnly
                   rows={10}
                   value={generatedMarkdown}
