@@ -965,7 +965,7 @@ class MigrationPlanningEngine:
                 "access_result": c.access_result,
             })
 
-        # 3. Split discrepancy audit records (29 records)
+        # 3. Current arithmetic discrepancy audit records (not a partition classification)
         split_audits: list[dict[str, Any]] = []
         for did, ds in sorted(self.datasets.items()):
             sc = ds.get("sample_count", {})
@@ -980,11 +980,11 @@ class MigrationPlanningEngine:
                         "splits_sum": sum(vals),
                         "splits": splits,
                         "current_partition_completeness": sc.get("partition_completeness"),
-                        "recommended_partition_completeness": "partial",
+                        "recommended_partition_completeness": None,
                         "official_source_url": ds.get("homepage_url"),
                         "reasoning": (
                             f"Total ({total}) does not equal sum of splits ({sum(vals)}). "
-                            "Splits represent an annotated, released, or evaluated subset of the broader collection."
+                            "Cause unverified: review publisher evidence for subset coverage, overlap, mixed units, or incorrect counts before recommending a partition classification."
                         ),
                     })
 
