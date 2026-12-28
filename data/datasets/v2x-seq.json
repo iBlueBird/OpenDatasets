@@ -45,7 +45,7 @@
     },
     {
       "title": "V2X-Seq: A Large-Scale Sequential Dataset for Vehicle-Infrastructure Cooperative Perception and Forecasting",
-      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yu_V2X-Seq_A_Large-Scale_Sequential_Dataset_for_Vehicle-Infrastructure_Cooperative_Perception_and_Forecasting_CVPR_2023_paper.html",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Yu_V2X-Seq_A_Large-Scale_Sequential_Dataset_for_Vehicle-Infrastructure_Cooperative_Perception_and_CVPR_2023_paper.pdf",
       "type": "original_paper",
       "notes": "Conference paper published in the 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Open Access proceedings."
     },
@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Tsinghua AIR GitHub repository and CVPR 2023 conference paper (DOI: 10.1109/CVPR52688.2023.01725)."
+    "notes": "Verified against Tsinghua AIR GitHub repository and CVPR 2023 conference paper (DOI: 10.1109/CVPR52688.2023.01725). Phase 1 source recheck (2026-12-28): CVF official published PDF confirms the title and gives a working alternate paper URL; no dataset files downloaded."
   },
   "size": {
     "amount": 180.0,
@@ -83,7 +83,7 @@
   },
   "citation": {
     "paper_title": "V2X-Seq: A Large-Scale Sequential Dataset for Vehicle-Infrastructure Cooperative Perception and Forecasting",
-    "paper_url": "https://openaccess.thecvf.com/content/CVPR2023/html/Yu_V2X-Seq_A_Large-Scale_Sequential_Dataset_for_Vehicle-Infrastructure_Cooperative_Perception_and_Forecasting_CVPR_2023_paper.html",
+    "paper_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Yu_V2X-Seq_A_Large-Scale_Sequential_Dataset_for_Vehicle-Infrastructure_Cooperative_Perception_and_CVPR_2023_paper.pdf",
     "authors": [
       "Haibao Yu",
       "Wenxian Yang",

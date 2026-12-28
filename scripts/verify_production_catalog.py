@@ -8,6 +8,7 @@ Verifies:
   4. Production catalog ID uniqueness across all items.
   5. Equal count between source file count and production catalog object count.
   6. Exact list equality between sorted source IDs and sorted catalog IDs.
+  7. Full metadata equality for every corresponding source and catalog record.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -25,7 +27,7 @@ DEFAULT_CATALOG_PATH = REPO_ROOT / "frontend" / "dist" / "data" / "catalog.json"
 
 
 def verify_catalog_integrity(datasets_dir: Path, catalog_path: Path) -> int:
-    """Perform rigorous 6-point verification of source records and production catalog."""
+    """Verify source identity and all metadata fields in the production catalog."""
     if not datasets_dir.is_dir():
         print(f"Error: Datasets directory does not exist at {datasets_dir}", file=sys.stderr)
         return 1
@@ -37,17 +39,22 @@ def verify_catalog_integrity(datasets_dir: Path, catalog_path: Path) -> int:
         return 1
 
     source_ids: list[str] = []
+    source_by_id: dict[str, dict[str, Any]] = {}
     for f in source_files:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except Exception as err:
             print(f"Error reading source file {f.name}: {err}", file=sys.stderr)
             return 1
+        if not isinstance(data, dict):
+            print(f"Error: Source file {f.name} is not a JSON object", file=sys.stderr)
+            return 1
         item_id = data.get("id")
         if not item_id or not isinstance(item_id, str):
             print(f"Error: Source file {f.name} missing valid non-empty 'id'", file=sys.stderr)
             return 1
         source_ids.append(item_id)
+        source_by_id[item_id] = data
 
     # 1. Source ID uniqueness
     source_counts = Counter(source_ids)
@@ -120,9 +127,17 @@ def verify_catalog_integrity(datasets_dir: Path, catalog_path: Path) -> int:
         )
         return 1
 
+    # 7. A stale or altered record with identical IDs must also fail.
+    # Canonical serialization ignores object key order but preserves types and list order.
+    for item in catalog_data:
+        item_id = item["id"]
+        if json.dumps(item, sort_keys=True) != json.dumps(source_by_id[item_id], sort_keys=True):
+            print(f"Error: Production catalog metadata differs for dataset {item_id!r}", file=sys.stderr)
+            return 1
+
     print(
         f"[OK] Production catalog verified strictly: {len(catalog_ids)} authoritative datasets "
-        f"match 1:1 with source dataset records (zero duplicates, exact identity)."
+        f"match 1:1 with source dataset records (zero duplicate IDs, exact metadata)."
     )
     return 0
 

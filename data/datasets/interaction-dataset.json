@@ -44,10 +44,10 @@
       "notes": "Official portal for the INTERACTION dataset and international driving prediction challenges."
     },
     {
-      "title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative Motion Dataset in Interactive Driving Scenarios with Semantic Maps",
-      "url": "https://doi.org/10.48550/arXiv.1910.00547",
+      "title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative moTION Dataset in Interactive Driving Scenarios with Semantic Maps",
+      "url": "https://doi.org/10.48550/arxiv.1910.03088",
       "type": "original_paper",
-      "notes": "Primary research paper by Zhan et al. detailing the aerial collection methodology and international driving benchmarks."
+      "notes": "Corrected citation identifier verified against datacite metadata."
     },
     {
       "title": "INTERACTION Dataset GitHub Devkit",
@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-10",
-    "notes": "Verified against official GitHub repository and arXiv paper (DOI: 10.48550/arXiv.1910.00547)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against official GitHub repository and arXiv paper (DOI: 10.48550/arXiv.1910.00547). 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.48550/arxiv.1910.03088). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "file_formats": [
@@ -81,8 +81,8 @@
     "last_updated": "2023-02-14"
   },
   "citation": {
-    "paper_title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative Motion Dataset in Interactive Driving Scenarios with Semantic Maps",
-    "paper_url": "https://doi.org/10.48550/arXiv.1910.00547",
+    "paper_title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative moTION Dataset in Interactive Driving Scenarios with Semantic Maps",
+    "paper_url": "https://doi.org/10.48550/arxiv.1910.03088",
     "authors": [
       "Wei Zhan",
       "Liting Sun",
@@ -90,13 +90,13 @@
       "Haojie Shi",
       "Aubrey Clausse",
       "Maximilian Naumann",
-      "Julius Kümmerle",
-      "Hendrik Königshof",
+      "Julius Kummerle",
+      "Hendrik Konigshof",
       "Christoph Stiller",
       "Arnaud de La Fortelle",
       "Masayoshi Tomizuka"
     ],
-    "doi": "10.48550/arXiv.1910.00547"
+    "doi": "10.48550/arxiv.1910.03088"
   },
   "geographic_coverage": [
     "United States",

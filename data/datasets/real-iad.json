@@ -50,16 +50,16 @@
     },
     {
       "title": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection",
-      "url": "https://doi.org/10.1109/CVPR52733.2024.01607",
+      "url": "https://doi.org/10.1109/cvpr52733.2024.02159",
       "type": "original_paper",
-      "notes": "IEEE CVPR 2024 conference paper introducing the multi-view acquisition methodology and benchmarking suite."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-10",
-    "notes": "Verified against IEEE CVPR 2024 proceedings (DOI: 10.1109/CVPR52733.2024.01607) and author Hugging Face repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against IEEE CVPR 2024 proceedings (DOI: 10.1109/CVPR52733.2024.01607) and author Hugging Face repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr52733.2024.02159). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 507.0,
@@ -84,7 +84,7 @@
   },
   "citation": {
     "paper_title": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection",
-    "paper_url": "https://doi.org/10.1109/CVPR52733.2024.01607",
+    "paper_url": "https://doi.org/10.1109/cvpr52733.2024.02159",
     "authors": [
       "Chengjie Wang",
       "Wenbing Zhu",
@@ -96,7 +96,7 @@
       "Mingang Chen",
       "Lizhuang Ma"
     ],
-    "doi": "10.1109/CVPR52733.2024.01607"
+    "doi": "10.1109/cvpr52733.2024.02159"
   },
   "geographic_coverage": [
     "China"

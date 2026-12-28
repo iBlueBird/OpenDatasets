@@ -42,17 +42,17 @@
       "notes": "Official release portal by MVTec Software GmbH with direct archive download links and category specifications."
     },
     {
-      "title": "The MVTec LOCO AD Dataset for Unsupervised Anomaly Detection",
-      "url": "https://doi.org/10.1109/WACV51458.2022.00395",
+      "title": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization",
+      "url": "https://doi.org/10.1007/s11263-022-01578-9",
       "type": "original_paper",
-      "notes": "IEEE WACV 2022 conference publication introducing logical constraint anomaly detection and baseline model benchmarks."
+      "notes": "Corrected citation identifier verified against publisher metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-10",
-    "notes": "Verified against MVTec official portal and IEEE WACV 2022 proceedings (DOI: 10.1109/WACV51458.2022.00395)."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against MVTec official portal and IEEE WACV 2022 proceedings (DOI: 10.1109/WACV51458.2022.00395). 2026-12-28 citation-only audit: Official MVTec LOCO AD dataset page https://www.mvtec.com/research-teaching/datasets/mvtec-loco-ad recommends this exact title, DOI, authors and journal. Previous DOI resolves to unrelated data repair/model bias article. Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "file_formats": [
@@ -76,8 +76,8 @@
     "published": "2022-01-04"
   },
   "citation": {
-    "paper_title": "The MVTec LOCO AD Dataset for Unsupervised Anomaly Detection",
-    "paper_url": "https://doi.org/10.1109/WACV51458.2022.00395",
+    "paper_title": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization",
+    "paper_url": "https://doi.org/10.1007/s11263-022-01578-9",
     "authors": [
       "Paul Bergmann",
       "Kilian Batzner",
@@ -85,7 +85,7 @@
       "David Sattlegger",
       "Carsten Steger"
     ],
-    "doi": "10.1109/WACV51458.2022.00395"
+    "doi": "10.1007/s11263-022-01578-9"
   },
   "geographic_coverage": [
     "Germany"

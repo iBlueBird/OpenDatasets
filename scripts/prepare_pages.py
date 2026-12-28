@@ -7,9 +7,16 @@ from pathlib import Path
 
 CATEGORIES = (
     "computer-vision", "natural-language-processing", "audio-speech",
-    "tabular-time-series", "multimodal-generative", "evaluation-benchmarks",
+    "tabular-time-series", "multimodal-generative", "evaluation-benchmarks", "graph",
 )
 
+
+# Keep the historical detail URLs already accepted by catalogService.ts usable
+# on static hosting. Emit aliases only for catalog records that exist.
+DATASET_SLUG_ALIASES = {
+    "weatherbench2": "weatherbench-2",
+    "uci-online-shoppers-intention": "online-shoppers-purchasing-intention",
+}
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -26,6 +33,9 @@ def prepare_pages(output: Path, slugs: list[str]) -> int:
         if not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
             raise ValueError(f"Unsafe dataset slug: {slug!r}")
         routes.update((f"dataset/{slug}", f"datasets/{slug}"))
+    for alias, canonical in DATASET_SLUG_ALIASES.items():
+        if canonical in slugs:
+            routes.update((f"dataset/{alias}", f"datasets/{alias}"))
     for route in sorted(routes):
         target = output / route / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)

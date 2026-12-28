@@ -126,6 +126,8 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).toContain('APA 7th')
     expect(html).toContain('IEEE')
     expect(html).toContain('Learning Multiple Layers of Features')
+    expect(html).toContain('aria-label="Copy Citation (BIBTEX)"')
+    expect(html).toContain('tabindex="0" aria-label="BibTeX citation"')
     expect(html).toContain('Copy Citation')
     expect(html).toContain('Download (.bib)')
   })

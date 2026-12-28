@@ -1,0 +1,1237 @@
+{
+  "audit_date": "2026-12-28",
+  "catalog_base": "5b80c29377ab6fd463d5aa147d8b1c7b23e5b865",
+  "scope": {
+    "dataset_records": 1400,
+    "citation_records_with_doi": 1169,
+    "distinct_normalized_citation_dois": 1152,
+    "registry_metadata_retrieved": 1082,
+    "retrieved_by_registry": {
+      "crossref": 527,
+      "datacite": 555
+    },
+    "unresolved_distinct_dois": 70,
+    "unresolved_reasons": {
+      "crossref_rate_limited_datacite_not_returned": 40,
+      "neither_registry_returned_metadata": 30
+    },
+    "title_mismatch_heuristic_candidates": 88,
+    "confirmed_citation_records_corrected": 44,
+    "heuristic_candidates_corrected": 41,
+    "confirmed_replacement_forwarded_to_integration_owner": 0,
+    "remaining_manual_review_candidates": 47,
+    "confirmed_replacement_integrated_by_owner": 1
+  },
+  "methodology": "Normalize citation DOIs and query Crossref in batches, DataCite where no Crossref metadata returned. Flag low lexical similarity between registered and recorded citation titles, then compare registered title/authors/year and official repository/publisher sources for replacement. A missing registry response does not establish an invalid DOI; a title mismatch can legitimately reflect a dataset deposit rather than an article or alternate metadata. The 1082 retrieved count establishes registry record existence, not full metadata correctness; the 44 corrections concern citations only, not independent scientific verification of all dataset fields. No raw datasets downloaded.",
+  "unresolved_doi_ids": [
+    "10.1007/11677406_3",
+    "10.1007/978-3-030-86540-5_37",
+    "10.1007/978-3-031-26316-2_26",
+    "10.1007/s00371-019-01779-1",
+    "10.1007/s100320200071",
+    "10.1007/s10278-019-00299-9",
+    "10.1007/s10346-020-01353-2",
+    "10.1007/s10579-008-9076-4",
+    "10.1007/s10618-019-00619-1",
+    "10.1007/s10845-019-01476-x",
+    "10.1007/s11263-014-0733-5",
+    "10.1007/s11263-015-0816-y",
+    "10.1007/s11263-016-0981-7",
+    "10.1007/s11263-018-1140-0",
+    "10.1007/s11263-020-01316-z",
+    "10.1007/s11263-021-01531-2",
+    "10.1007/s11837-013-0755-4",
+    "10.1007/s13748-013-0040-3",
+    "10.1016/0002-9149(89)90524-9",
+    "10.1016/j.apsusc.2013.09.002",
+    "10.1016/j.biocon.2013.11.003",
+    "10.1016/j.comcom.2020.02.007",
+    "10.1016/j.commatsci.2012.02.005",
+    "10.1016/j.compag.2019.105162",
+    "10.1016/j.compag.2020.105507",
+    "10.1016/j.compag.2020.105527",
+    "10.1016/j.compind.2021.103459",
+    "10.1016/j.compmedimag.2015.02.007",
+    "10.1016/j.cose.2014.05.011",
+    "10.1016/j.csl.2016.10.005",
+    "10.1016/j.dib.2017.03.035",
+    "10.1016/j.dib.2019.104414",
+    "10.1016/j.dib.2022.108043",
+    "10.1016/j.dib.2023.108941",
+    "10.1016/j.dib.2024.110268",
+    "10.1016/j.dib.2025.112377",
+    "10.1016/j.dss.2009.05.016",
+    "10.1016/j.dss.2014.03.001",
+    "10.1016/j.elerap.2023.101340",
+    "10.1016/j.enbuild.2015.11.071",
+    "10.1016/j.enbuild.2017.01.083",
+    "10.1016/j.future.2019.05.041",
+    "10.1016/j.ijforecast.2019.04.144",
+    "10.1016/j.ijforecast.2021.11.013",
+    "10.1016/j.scitotenv.2020.141387",
+    "10.1016/s1389-9457(02)00012-x",
+    "10.1038/s41597-020-0386-4",
+    "10.1038/s41597-023-02357-5",
+    "10.1038/s41597-023-02408-x",
+    "10.1073/pnas.2013790118",
+    "10.1109/cic.2012.6463428",
+    "10.1109/cvpr42600.2021.01519",
+    "10.1109/dsaa52396.2021.00045",
+    "10.1109/icassp43922.2022.9746358",
+    "10.1109/icra48855.2023.10161476",
+    "10.1109/jiot.2020.3015952",
+    "10.1109/jstars.2021.3117565",
+    "10.1109/lra.2021.3096144",
+    "10.1109/mim.2009.5167960",
+    "10.1109/slt54892.2023.10023140",
+    "10.1109/taffc.2014.2315612",
+    "10.1145/1518701.1518880",
+    "10.1175/jcli-d-18-0394.1",
+    "10.1186/s13040-020-00219-3",
+    "10.1609/aaai.v35i12.12644",
+    "10.1609/aaai.v35i15.17642",
+    "10.17632/2xx4j3kjg2.1",
+    "10.18653/v1/2022.findings-emnlp.592",
+    "10.21437/interspeech.2020-2139",
+    "10.34911/rdnt.xs6s88"
+  ],
+  "title_mismatch_candidates": [
+    {
+      "id": "medleydb",
+      "doi": "10.5281/zenodo.165889",
+      "paper_title": "MedleyDB: A Multitrack Dataset for Annotation-Intensive MIR Research",
+      "registry_title": "Figures 91 – 96. Strongylophthalmyia Morphological Features. 98. S. Oxybeles, N In World Review Of The Genus Strongylophthalmyia Heller (Diptera: Strongylophthalmyiidae). Part I: Introduction, Morphology, Species Groups, And Review Of The Strongylophthalmyia Punctata Subgroup",
+      "registry": "datacite",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.5281/zenodo.165889",
+        "replacement_doi": "10.5281/zenodo.1417888",
+        "replacement_title": "Medleydb: A Multitrack Dataset For Annotation-Intensive Mir Research.",
+        "registry": "datacite",
+        "year": 2014,
+        "source_url": "https://doi.org/10.5281/zenodo.1417888",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.5281/zenodo.1417888)."
+      }
+    },
+    {
+      "id": "nsf-neon-ecological-data",
+      "doi": "10.1890/070113",
+      "paper_title": "A continental-scale approach to monitor and understand the causes and consequences of environmental change: NEON",
+      "registry_title": "What should every citizen know about ecology?",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "ucd-sleep-apnea-database",
+      "doi": "10.13026/c26c7d",
+      "paper_title": "PhysioNet: Components of a New Research Resource for Complex Physiologic Signals",
+      "registry_title": "St. Vincent's University Hospital / University College Dublin Sleep Apnea Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "interaction-dataset",
+      "doi": "10.48550/arxiv.1910.00547",
+      "paper_title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative Motion Dataset in Interactive Driving Scenarios with Semantic Maps",
+      "registry_title": "Deep Lifetime Clustering",
+      "registry": "datacite",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.48550/arxiv.1910.00547",
+        "replacement_doi": "10.48550/arxiv.1910.03088",
+        "replacement_title": "INTERACTION Dataset: An INTERnational, Adversarial and Cooperative moTION Dataset in Interactive Driving Scenarios with Semantic Maps",
+        "registry": "datacite",
+        "year": 2019,
+        "source_url": "https://doi.org/10.48550/arxiv.1910.03088",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.48550/arxiv.1910.03088)."
+      }
+    },
+    {
+      "id": "homes-of-new-york-dobb-e",
+      "doi": "10.48550/arxiv.2311.13564",
+      "paper_title": "Dobb·E: An Open-Source Generalist Robot Learning Framework",
+      "registry_title": "High order universal portfolios",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "tartanair",
+      "doi": "10.1109/iros45743.2020.9341144",
+      "paper_title": "TartanAir: A Dataset to Push the Limits of Visual SLAM",
+      "registry_title": "Computing High-Quality Clutter Removal Solutions for Multiple Robots",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/iros45743.2020.9341144",
+        "replacement_doi": "10.1109/iros45743.2020.9341801",
+        "replacement_title": "TartanAir: A Dataset to Push the Limits of Visual SLAM",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.1109/iros45743.2020.9341801",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iros45743.2020.9341801)."
+      }
+    },
+    {
+      "id": "miracl",
+      "doi": "10.1162/tacl_a_00547",
+      "paper_title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
+      "registry_title": "Efficient Long-Text Understanding with Short-Text Models",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1162/tacl_a_00547",
+        "replacement_doi": "10.1162/tacl_a_00595",
+        "replacement_title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
+        "registry": "crossref",
+        "year": 2023,
+        "source_url": "https://doi.org/10.1162/tacl_a_00595",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1162/tacl_a_00595)."
+      }
+    },
+    {
+      "id": "roboset",
+      "doi": "10.48550/arxiv.2311.00999",
+      "paper_title": "RoboSet: A Large-Scale Robot Dataset for Learning Generalizable Manipulation Skills",
+      "registry_title": "Isomorphism of Multiprojective Bundles and Projective Towers",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "visdial",
+      "doi": "10.1109/cvpr.2017.13",
+      "paper_title": "Visual Dialog",
+      "registry_title": "Deep Affordance-Grounded Sensorimotor Object Recognition",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "fantasia-database",
+      "doi": "10.13026/c2rg61",
+      "paper_title": "Age-related alterations in the fractal scaling of cardiac interbeat interval dynamics",
+      "registry_title": "Fantasia Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "textvqa",
+      "doi": "10.1109/cvpr.2019.01055",
+      "paper_title": "Towards VQA Models That Can Read",
+      "registry_title": "Normalized Diversification",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2019.01055",
+        "replacement_doi": "10.1109/cvpr.2019.00851",
+        "replacement_title": "Towards VQA Models That Can Read",
+        "registry": "crossref",
+        "year": 2019,
+        "source_url": "https://doi.org/10.1109/cvpr.2019.00851",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2019.00851)."
+      }
+    },
+    {
+      "id": "eeg-motor-movement-imagery",
+      "doi": "10.13026/c28g6p",
+      "paper_title": "BCI2000: a general-purpose brain-computer interface (BCI) system",
+      "registry_title": "EEG Motor Movement/Imagery Dataset",
+      "registry": "datacite",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.13026/C28G6P",
+        "replacement_doi": "10.13026/C28G6P",
+        "replacement_title": "EEG Motor Movement/Imagery Dataset (version 1.0.0)",
+        "registry": "publisher",
+        "year": 2009,
+        "source_url": "https://physionet.org/content/eegmmidb/1.0.0/",
+        "reason": "Official dataset citation is Schalk 2009, not the 2004 BCI2000 paper. The original research publication remains a separate source reference."
+      }
+    },
+    {
+      "id": "textcaps",
+      "doi": "10.1007/978-3-030-58548-8_44",
+      "paper_title": "TextCaps: a Dataset for Image Captioning with Reading Comprehension",
+      "registry_title": "Face Super-Resolution Guided by 3D Facial Priors",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1007/978-3-030-58548-8_44",
+        "replacement_doi": "10.1007/978-3-030-58536-5_44",
+        "replacement_title": "TextCaps: A Dataset for Image Captioning with Reading Comprehension",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.1007/978-3-030-58536-5_44",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-030-58536-5_44)."
+      }
+    },
+    {
+      "id": "dvqa",
+      "doi": "10.1109/cvpr.2018.00735",
+      "paper_title": "DVQA: Understanding Data Visualizations via Question Answering",
+      "registry_title": "Bilateral Ordinal Relevance Multi-instance Regression for Facial Action Unit Intensity Estimation",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2018.00735",
+        "replacement_doi": "10.1109/cvpr.2018.00592",
+        "replacement_title": "DVQA: Understanding Data Visualizations via Question Answering",
+        "registry": "crossref",
+        "year": 2018,
+        "source_url": "https://doi.org/10.1109/cvpr.2018.00592",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2018.00592)."
+      }
+    },
+    {
+      "id": "clevr",
+      "doi": "10.1109/cvpr.2017.318",
+      "paper_title": "CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning",
+      "registry_title": "Unsupervised Video Summarization with Adversarial LSTM Networks",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2017.318",
+        "replacement_doi": "10.1109/cvpr.2017.215",
+        "replacement_title": "CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning",
+        "registry": "crossref",
+        "year": 2017,
+        "source_url": "https://doi.org/10.1109/cvpr.2017.215",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.215)."
+      }
+    },
+    {
+      "id": "voices",
+      "doi": "10.21437/interspeech.2018-1768",
+      "paper_title": "Voices Obscured in Complex Environmental Settings (VOiCES) Corpus",
+      "registry_title": "The Fifth 'CHiME' Speech Separation and Recognition Challenge: Dataset, Task and Baselines",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.21437/interspeech.2018-1768",
+        "replacement_doi": "10.21437/interspeech.2018-1454",
+        "replacement_title": "Voices Obscured in Complex Environmental Settings (VOiCES) Corpus",
+        "registry": "crossref",
+        "year": 2018,
+        "source_url": "https://doi.org/10.21437/interspeech.2018-1454",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.21437/interspeech.2018-1454)."
+      }
+    },
+    {
+      "id": "we3ds",
+      "doi": "10.3390/s23052821",
+      "paper_title": "WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture",
+      "registry_title": "AI-Enabled Smart Wristband Providing Real-Time Vital Signs and Stress Monitoring",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.3390/s23052821",
+        "replacement_doi": "10.3390/s23052713",
+        "replacement_title": "WE3DS: An RGB-D Image Dataset for Semantic Segmentation in Agriculture",
+        "registry": "crossref",
+        "year": 2023,
+        "source_url": "https://doi.org/10.3390/s23052713",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.3390/s23052713)."
+      }
+    },
+    {
+      "id": "real-iad",
+      "doi": "10.1109/cvpr52733.2024.01607",
+      "paper_title": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection",
+      "registry_title": "Referring Expression Counting",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr52733.2024.01607",
+        "replacement_doi": "10.1109/cvpr52733.2024.02159",
+        "replacement_title": "Real-IAD: A Real-World Multi-View Dataset for Benchmarking Versatile Industrial Anomaly Detection",
+        "registry": "crossref",
+        "year": 2024,
+        "source_url": "https://doi.org/10.1109/cvpr52733.2024.02159",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr52733.2024.02159)."
+      }
+    },
+    {
+      "id": "avspeech",
+      "doi": "10.1145/3197517.3201334",
+      "paper_title": "Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation",
+      "registry_title": "Fluid directed rigid body control using deep reinforcement learning",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1145/3197517.3201334",
+        "replacement_doi": "10.48550/arxiv.1804.03619",
+        "replacement_title": "Looking to Listen at the Cocktail Party: A Speaker-Independent Audio-Visual Model for Speech Separation",
+        "registry": "datacite",
+        "year": 2018,
+        "source_url": "https://doi.org/10.48550/arxiv.1804.03619",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with datacite registered title/author/year match (10.48550/arxiv.1804.03619)."
+      }
+    },
+    {
+      "id": "waymo-open-perception",
+      "doi": "10.1109/cvpr42600.2020.00253",
+      "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
+      "registry_title": "Extreme Relative Pose Network Under Hybrid Representations",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr42600.2020.00253",
+        "replacement_doi": "10.1109/cvpr42600.2020.00252",
+        "replacement_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.1109/cvpr42600.2020.00252",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr42600.2020.00252)."
+      }
+    },
+    {
+      "id": "middlebury-stereo",
+      "doi": "10.1007/978-3-319-11752-2_34",
+      "paper_title": "High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth",
+      "registry_title": "Efficient Metropolis-Hasting Image Analysis for the Location of Vascular Entity",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1007/978-3-319-11752-2_34",
+        "replacement_doi": "10.1007/978-3-319-11752-2_3",
+        "replacement_title": "High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth",
+        "registry": "crossref",
+        "year": 2014,
+        "source_url": "https://doi.org/10.1007/978-3-319-11752-2_3",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-319-11752-2_3)."
+      }
+    },
+    {
+      "id": "duts",
+      "doi": "10.1109/cvpr.2017.22",
+      "paper_title": "Learning to Detect Salient Objects with Image-Level Supervision",
+      "registry_title": "CATS: A Color and Thermal Stereo Benchmark",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2017.22",
+        "replacement_doi": "10.1109/cvpr.2017.404",
+        "replacement_title": "Learning to Detect Salient Objects with Image-Level Supervision",
+        "registry": "crossref",
+        "year": 2017,
+        "source_url": "https://doi.org/10.1109/cvpr.2017.404",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.404)."
+      }
+    },
+    {
+      "id": "eth3d",
+      "doi": "10.1109/cvpr.2017.472",
+      "paper_title": "A Multi-view Stereo Benchmark with High-Resolution Images and Multi-Camera Videos",
+      "registry_title": "Fully Convolutional Instance-Aware Semantic Segmentation",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2017.472",
+        "replacement_doi": "10.1109/cvpr.2017.272",
+        "replacement_title": "A Multi-view Stereo Benchmark with High-Resolution Images and Multi-camera Videos",
+        "registry": "crossref",
+        "year": 2017,
+        "source_url": "https://doi.org/10.1109/cvpr.2017.272",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.272)."
+      }
+    },
+    {
+      "id": "hpatches",
+      "doi": "10.1109/cvpr.2017.549",
+      "paper_title": "HPatches: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors",
+      "registry_title": "RefineNet: Multi-path Refinement Networks for High-Resolution Semantic Segmentation",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr.2017.549",
+        "replacement_doi": "10.1109/cvpr.2017.410",
+        "replacement_title": "HPatches: A Benchmark and Evaluation of Handcrafted and Learned Local Descriptors",
+        "registry": "crossref",
+        "year": 2017,
+        "source_url": "https://doi.org/10.1109/cvpr.2017.410",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.410)."
+      }
+    },
+    {
+      "id": "mit-bih-normal-sinus-rhythm",
+      "doi": "10.13026/c2nk5r",
+      "paper_title": "PhysioNet: Components of a New Research Resource for Complex Physiologic Signals",
+      "registry_title": "The MIT-BIH Normal Sinus Rhythm Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "wikilingua",
+      "doi": "10.18653/v1/2020.findings-emnlp.51",
+      "paper_title": "WikiLingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization",
+      "registry_title": "Few-Shot Multi-Hop Relation Reasoning over Knowledge Bases",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.18653/v1/2020.findings-emnlp.51",
+        "replacement_doi": "10.18653/v1/2020.findings-emnlp.360",
+        "replacement_title": "WikiLingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.18653/v1/2020.findings-emnlp.360",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/2020.findings-emnlp.360)."
+      }
+    },
+    {
+      "id": "anomaly-shapenet",
+      "doi": "10.1109/cvpr52733.2024.01990",
+      "paper_title": "Towards Scalable 3D Anomaly Detection and Localization: A Benchmark via 3D Anomaly Synthesis and A Self-Supervised Learning Network",
+      "registry_title": "ColorPCR: Color Point Cloud Registration with Multi-Stage Geometric-Color Fusion",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr52733.2024.01990",
+        "replacement_doi": "10.1109/cvpr52733.2024.02096",
+        "replacement_title": "Towards Scalable 3D Anomaly Detection and Localization: A Benchmark via 3D Anomaly Synthesis and A Self-Supervised Learning Network",
+        "registry": "crossref",
+        "year": 2024,
+        "source_url": "https://doi.org/10.1109/cvpr52733.2024.02096",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr52733.2024.02096)."
+      }
+    },
+    {
+      "id": "scanobjectnn",
+      "doi": "10.1109/iccv.2019.00168",
+      "paper_title": "Revisiting Point Cloud Classification: A New Benchmark Dataset and Classification Model on Real-World Data",
+      "registry_title": "PointCloud Saliency Maps",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/iccv.2019.00168",
+        "replacement_doi": "10.1109/iccv.2019.00167",
+        "replacement_title": "Revisiting Point Cloud Classification: A New Benchmark Dataset and Classification Model on Real-World Data",
+        "registry": "crossref",
+        "year": 2019,
+        "source_url": "https://doi.org/10.1109/iccv.2019.00167",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iccv.2019.00167)."
+      }
+    },
+    {
+      "id": "webqa",
+      "doi": "10.1109/cvpr52688.2022.01633",
+      "paper_title": "WebQA: Multihop and Multimodal QA",
+      "registry_title": "Partial Class Activation Attention for Semantic Segmentation",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr52688.2022.01633",
+        "replacement_doi": "10.1109/cvpr52688.2022.01600",
+        "replacement_title": "WebQA: Multihop and Multimodal QA",
+        "registry": "crossref",
+        "year": 2022,
+        "source_url": "https://doi.org/10.1109/cvpr52688.2022.01600",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr52688.2022.01600)."
+      }
+    },
+    {
+      "id": "objectron",
+      "doi": "10.1109/cvpr46437.2021.00774",
+      "paper_title": "Objectron: A Large Scale Dataset of Object-Centric Videos in the Wild with Pose Annotations",
+      "registry_title": "Dynamic Domain Adaptation for Efficient Inference",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr46437.2021.00774",
+        "replacement_doi": "10.1109/cvpr46437.2021.00773",
+        "replacement_title": "Objectron: A Large Scale Dataset of Object-Centric Videos in the Wild with Pose Annotations",
+        "registry": "crossref",
+        "year": 2021,
+        "source_url": "https://doi.org/10.1109/cvpr46437.2021.00773",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr46437.2021.00773)."
+      }
+    },
+    {
+      "id": "sciq",
+      "doi": "10.18653/v1/k17-1025",
+      "paper_title": "Crowdsourcing Multiple Choice Science Questions",
+      "registry_title": "Knowledge Tracing in Sequential Learning of Inflected Vocabulary",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.18653/v1/k17-1025",
+        "replacement_doi": "10.18653/v1/w17-4413",
+        "replacement_title": "Crowdsourcing Multiple Choice Science Questions",
+        "registry": "crossref",
+        "year": 2017,
+        "source_url": "https://doi.org/10.18653/v1/w17-4413",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/w17-4413)."
+      }
+    },
+    {
+      "id": "ai2d",
+      "doi": "10.1007/978-3-319-46484-8_29",
+      "paper_title": "A Diagram Is Worth a Dozen Images",
+      "registry_title": "Stacked Hourglass Networks for Human Pose Estimation",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "uci-statlog-shuttle",
+      "doi": "10.24432/c5ws31",
+      "paper_title": "Machine Learning, Neural and Statistical Classification",
+      "registry_title": "Statlog (Shuttle)",
+      "registry": "datacite",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.24432/C5WS31",
+        "replacement_doi": "10.24432/C5WS31",
+        "replacement_title": "Statlog (Shuttle)",
+        "registry": "publisher",
+        "source_url": "https://archive.ics.uci.edu/dataset/148/statlog+shuttle",
+        "reason": "Align dataset DOI to actual publisher citation rather than separate book."
+      }
+    },
+    {
+      "id": "wikihop",
+      "doi": "10.1162/tacl_a_00008",
+      "paper_title": "Constructing Datasets for Multi-hop Reading Comprehension Across Documents",
+      "registry_title": "Evaluating the Stability of Embedding-based Word Similarities",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1162/tacl_a_00008",
+        "replacement_doi": "10.1162/tacl_a_00021",
+        "replacement_title": "Constructing Datasets for Multi-hop Reading Comprehension Across Documents",
+        "registry": "crossref",
+        "year": 2018,
+        "source_url": "https://doi.org/10.1162/tacl_a_00021",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1162/tacl_a_00021)."
+      }
+    },
+    {
+      "id": "amos22",
+      "doi": "10.48550/arxiv.2206.08020",
+      "paper_title": "AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation",
+      "registry_title": "Steady-state Peierls transition in nanotube quantum simulator",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "mimic-iv-ed",
+      "doi": "10.1097/cce.0000000000000843",
+      "paper_title": "MIMIC-IV-ED: An Emergency Department Database",
+      "registry_title": "Electrical Impedance Tomography As a Bedside Diagnostic Tool for Pulmonary Embolism",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1097/CCE.0000000000000843",
+        "replacement_doi": "10.13026/5ntk-km72",
+        "replacement_title": "MIMIC-IV-ED (version 2.2)",
+        "registry": "publisher",
+        "year": 2023,
+        "source_url": "https://physionet.org/content/mimic-iv-ed/2.2/",
+        "reason": "Official version 2.2 page identifies the dataset DOI and authors; previous DOI 10.1097/CCE.0000000000000843 resolves to unrelated electrical impedance tomography article. Prior repository DOI not the version 2.2 citation."
+      }
+    },
+    {
+      "id": "ecg-id-database",
+      "doi": "10.13026/c2j01f",
+      "paper_title": "Biometric human identification based on electrocardiogram",
+      "registry_title": "The ECG-ID Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "tau-spatial-sound-events-2019",
+      "doi": "10.1109/icassp.2019.8683538",
+      "paper_title": "A Dataset of Reverberant Spatial Sound Scenes with Moving and Stationary Sound Events",
+      "registry_title": "EDUQA: Educational Domain Question Answering System Using Conceptual Network Mapping",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "fashioniq",
+      "doi": "10.1109/cvpr46437.2021.01114",
+      "paper_title": "Fashion IQ: A New Dataset Towards Retrieving Images by Natural Language Feedback",
+      "registry_title": "HDR Environment Map Estimation for Real-Time Augmented Reality",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "sintel",
+      "doi": "10.1007/978-3-642-33783-3_31",
+      "paper_title": "A Naturalistic Open Source Movie for Optical Flow Evaluation",
+      "registry_title": "Automatic Localization of Balloon Markers and Guidewire in Rotational Fluoroscopy with Application to 3D Stent Reconstruction",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1007/978-3-642-33783-3_31",
+        "replacement_doi": "10.1007/978-3-642-33783-3_44",
+        "replacement_title": "A Naturalistic Open Source Movie for Optical Flow Evaluation",
+        "registry": "crossref",
+        "year": 2012,
+        "source_url": "https://doi.org/10.1007/978-3-642-33783-3_44",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-642-33783-3_44)."
+      }
+    },
+    {
+      "id": "maniskill-3-demos",
+      "doi": "10.48550/arxiv.2410.07080",
+      "paper_title": "ManiSkill3: GPU Parallelized Robotics Simulation and Benchmark",
+      "registry_title": "Gaussian to log-normal transition for independent sets in a percolated hypercube",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "ithaca365",
+      "doi": "10.1109/cvpr52688.2022.00325",
+      "paper_title": "Ithaca365: Dataset and Driving Perception Under Repeated and Diverse Weather Conditions",
+      "registry_title": "Learning from Temporal Gradient for Semi-supervised Action Recognition",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "mvtec-loco-ad",
+      "doi": "10.1109/wacv51458.2022.00395",
+      "paper_title": "The MVTec LOCO AD Dataset for Unsupervised Anomaly Detection",
+      "registry_title": "Does Data Repair Lead to Fair Models? Curating Contextually Fair Data To Reduce Model Bias",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/WACV51458.2022.00395",
+        "replacement_doi": "10.1007/s11263-022-01578-9",
+        "replacement_title": "Beyond Dents and Scratches: Logical Constraints in Unsupervised Anomaly Detection and Localization",
+        "registry": "publisher",
+        "year": 2022,
+        "source_url": "https://doi.org/10.1007/s11263-022-01578-9",
+        "reason": "Official MVTec LOCO AD dataset page https://www.mvtec.com/research-teaching/datasets/mvtec-loco-ad recommends this exact title, DOI, authors and journal. Previous DOI resolves to unrelated data repair/model bias article."
+      }
+    },
+    {
+      "id": "libricss",
+      "doi": "10.1109/icassp40776.2020.9054452",
+      "paper_title": "Continuous Speech Separation: Dataset and Analysis",
+      "registry_title": "An Improved Selective Active Noise Control Algorithm Based on Empirical Wavelet Transform",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/icassp40776.2020.9054452",
+        "replacement_doi": "10.1109/icassp40776.2020.9053426",
+        "replacement_title": "Continuous Speech Separation: Dataset and Analysis",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.1109/icassp40776.2020.9053426",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icassp40776.2020.9053426)."
+      }
+    },
+    {
+      "id": "vocalsound",
+      "doi": "10.1109/icassp43922.2022.9746401",
+      "paper_title": "VocalSound: A Dataset for Improving Human Vocal Sounds Recognition",
+      "registry_title": "The Impact of Removing Head Movements on Audio-Visual Speech Enhancement",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/icassp43922.2022.9746401",
+        "replacement_doi": "10.1109/icassp43922.2022.9746828",
+        "replacement_title": "Vocalsound: A Dataset for Improving Human Vocal Sounds Recognition",
+        "registry": "crossref",
+        "year": 2022,
+        "source_url": "https://doi.org/10.1109/icassp43922.2022.9746828",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icassp43922.2022.9746828)."
+      }
+    },
+    {
+      "id": "banking77",
+      "doi": "10.18653/v1/2020.findings-emnlp.38",
+      "paper_title": "Efficient Intent Detection with Dual Sentence Encoders",
+      "registry_title": "A Novel Workflow for Accurately and Efficiently Crowdsourcing Predicate Senses and Argument Labels",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.18653/v1/2020.findings-emnlp.38",
+        "replacement_doi": "10.18653/v1/2020.nlp4convai-1.5",
+        "replacement_title": "Efficient Intent Detection with Dual Sentence Encoders",
+        "registry": "crossref",
+        "year": 2020,
+        "source_url": "https://doi.org/10.18653/v1/2020.nlp4convai-1.5",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/2020.nlp4convai-1.5)."
+      }
+    },
+    {
+      "id": "round-roundabout-drone",
+      "doi": "10.1109/itsc45102.2020.9294424",
+      "paper_title": "The rounD Dataset: A Large-Scale Naturalistic Trajectory Dataset of Roundabout Traffic for Verification of Automated Driving Systems",
+      "registry_title": "Anticipatory Vehicle Routing for Same-Day Pick-up and Delivery using Historical Data Clustering",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "phenobench",
+      "doi": "10.48550/arxiv.2306.03507",
+      "paper_title": "PhenoBench — A Large Dataset and Benchmarks for Semantic Image Interpretation in the Field",
+      "registry_title": "\"A Little is Enough\": Few-Shot Quality Estimation based Corpus Filtering improves Machine Translation",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "verse-2020",
+      "doi": "10.1016/j.media.2021.102161",
+      "paper_title": "A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data",
+      "registry_title": "The predictive value of segmentation metrics on dosimetry in organs at risk of the brain",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1016/j.media.2021.102161",
+        "replacement_doi": "10.1038/s41597-021-01060-0",
+        "replacement_title": "A computed tomography vertebral segmentation dataset with anatomical variations and multi-vendor scanner data",
+        "registry": "crossref",
+        "year": 2021,
+        "source_url": "https://doi.org/10.1038/s41597-021-01060-0",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1038/s41597-021-01060-0)."
+      }
+    },
+    {
+      "id": "visa-visual-anomaly",
+      "doi": "10.1007/978-3-031-19821-2_23",
+      "paper_title": "Spot-the-Difference Self-Supervised Pre-training for Anomaly Detection and Segmentation",
+      "registry_title": "Embedding Contrastive Unsupervised Features to Cluster In- And Out-of-Distribution Noise in Corrupted Image Datasets",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1007/978-3-031-19821-2_23",
+        "replacement_doi": "10.1007/978-3-031-20056-4_23",
+        "replacement_title": "SPot-the-Difference Self-supervised Pre-training for Anomaly Detection and Segmentation",
+        "registry": "crossref",
+        "year": 2022,
+        "source_url": "https://doi.org/10.1007/978-3-031-20056-4_23",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1007/978-3-031-20056-4_23)."
+      }
+    },
+    {
+      "id": "waymo-open-motion",
+      "doi": "10.1109/iccv48922.2021.00959",
+      "paper_title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
+      "registry_title": "Video Autoencoder: self-supervised disentanglement of static 3D structure and motion",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/iccv48922.2021.00959",
+        "replacement_doi": "10.1109/iccv48922.2021.00957",
+        "replacement_title": "Large Scale Interactive Motion Forecasting for Autonomous Driving: The Waymo Open Motion Dataset",
+        "registry": "crossref",
+        "year": 2021,
+        "source_url": "https://doi.org/10.1109/iccv48922.2021.00957",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iccv48922.2021.00957)."
+      }
+    },
+    {
+      "id": "flickr30k-entities",
+      "doi": "10.1109/iccv.2015.432",
+      "paper_title": "Flickr30k Entities: Collecting Region-to-Phrase Correspondences for Richer Image-to-Sentence Models",
+      "registry_title": "Multi-conditional Latent Variable Model for Joint Facial Action Unit Detection",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "h3d-honda",
+      "doi": "10.1109/icra.2019.8793914",
+      "paper_title": "The H3D Dataset for Full-Surround 3D Multi-Object Detection and Tracking in Crowded Urban Scenes",
+      "registry_title": "Dynamic Hilbert Maps: Real-Time Occupancy Predictions in Changing Environments",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/icra.2019.8793914",
+        "replacement_doi": "10.1109/icra.2019.8793925",
+        "replacement_title": "The H3D Dataset for Full-Surround 3D Multi-Object Detection and Tracking in Crowded Urban Scenes",
+        "registry": "crossref",
+        "year": 2019,
+        "source_url": "https://doi.org/10.1109/icra.2019.8793925",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icra.2019.8793925)."
+      }
+    },
+    {
+      "id": "a-okvqa",
+      "doi": "10.1007/978-3-031-19775-8_38",
+      "paper_title": "A-OKVQA: A Benchmark for Visual Question Answering Using World Knowledge",
+      "registry_title": "Teaching with Soft Label Smoothing for Mitigating Noisy Labels in Facial Expressions",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "water-quality-portal",
+      "doi": "10.1111/1752-1688.12532",
+      "paper_title": "Water Quality Portal as a collaborative data hub for national water quality data",
+      "registry_title": "Policy Utopias for Nutrient Credit Trading Programs with Nonpoint Sources",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "cropandweed",
+      "doi": "10.48550/arxiv.2307.03157",
+      "paper_title": "CropAndWeed: A Dataset for Plant Classification and Detection for Precision Agriculture",
+      "registry_title": "Achieving Reliable and Fair Skin Lesion Diagnosis via Unsupervised Domain Adaptation",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "prima-layout-analysis",
+      "doi": "10.1109/icdar.2009.231",
+      "paper_title": "A Realistic Dataset for Performance Evaluation of Document Layout Analysis",
+      "registry_title": "Bayesian Best-First Search for Pattern Recognition - Application to Address Recognition",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "qasper",
+      "doi": "10.18653/v1/2021.naacl-main.41",
+      "paper_title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+      "registry_title": "mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer",
+      "registry": "crossref",
+      "disposition": "corrected_in_integrated_phase1",
+      "replacement": {
+        "replacement_doi": "10.18653/v1/2021.naacl-main.365",
+        "source_url": "https://aclanthology.org/2021.naacl-main.365/",
+        "reason": "Official ACL publication matches the cited title and authors; previous DOI is mT5."
+      }
+    },
+    {
+      "id": "mvimgnet",
+      "doi": "10.1109/cvpr52729.2023.00885",
+      "paper_title": "MVImgNet: A Large-scale Dataset of Multi-view Images",
+      "registry_title": "Combining Implicit-Explicit View Correlation for Light Field Semantic Segmentation",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr52729.2023.00885",
+        "replacement_doi": "10.1109/cvpr52729.2023.00883",
+        "replacement_title": "MVImgNet: A Large-scale Dataset of Multi-view Images",
+        "registry": "crossref",
+        "year": 2023,
+        "source_url": "https://doi.org/10.1109/cvpr52729.2023.00883",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr52729.2023.00883)."
+      }
+    },
+    {
+      "id": "scitail",
+      "doi": "10.1609/aaai.v32i1.12006",
+      "paper_title": "SciTail: A Natural Language Inference Dataset from Science Exams and Web Sentences",
+      "registry_title": "Empower Sequence Labeling with Task-Aware Neural Language Model",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "zod-zenseact",
+      "doi": "10.1109/cvpr52729.2023.02102",
+      "paper_title": "Zenseact Open Dataset: A Large-Scale and Diverse Multimodal Dataset for Autonomous Driving",
+      "registry_title": "Robust and Scalable Gaussian Process Regression and Its Applications",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/cvpr52729.2023.02102",
+        "replacement_doi": "10.1109/iccv51070.2023.01846",
+        "replacement_title": "Zenseact Open Dataset: A large-scale and diverse multimodal dataset for autonomous driving",
+        "registry": "crossref",
+        "year": 2023,
+        "source_url": "https://doi.org/10.1109/iccv51070.2023.01846",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/iccv51070.2023.01846)."
+      }
+    },
+    {
+      "id": "oscar-2019",
+      "doi": "10.18653/v1/w19-2509",
+      "paper_title": "Asynchronous Pipeline for Processing Huge Corpora on Medium to Low Resource Infrastructures",
+      "registry_title": "Revisiting NMT for Normalization of Early English Letters",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "pandaset",
+      "doi": "10.1109/itsc48978.2021.9564887",
+      "paper_title": "PandaSet: Advanced Sensor Suite Dataset for Autonomous Driving",
+      "registry_title": "Heterogeneous Twin Dehazing Network for Visibility Enhancement in Maritime Video Surveillance",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/itsc48978.2021.9564887",
+        "replacement_doi": "10.1109/itsc48978.2021.9565009",
+        "replacement_title": "PandaSet: Advanced Sensor Suite Dataset for Autonomous Driving",
+        "registry": "crossref",
+        "year": 2021,
+        "source_url": "https://doi.org/10.1109/itsc48978.2021.9565009",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/itsc48978.2021.9565009)."
+      }
+    },
+    {
+      "id": "radiate",
+      "doi": "10.1109/icra48506.2021.9561655",
+      "paper_title": "RADIATE: A Radar Dataset for Automotive Perception in Bad Weather",
+      "registry_title": "Approximate Solutions to a Class of Reachability Games",
+      "registry": "crossref",
+      "disposition": "corrected_in_citation_commit_94b8acc",
+      "replacement": {
+        "old_doi": "10.1109/icra48506.2021.9561655",
+        "replacement_doi": "10.1109/icra48506.2021.9562089",
+        "replacement_title": "RADIATE: A Radar Dataset for Automotive Perception in Bad Weather",
+        "registry": "crossref",
+        "year": 2021,
+        "source_url": "https://doi.org/10.1109/icra48506.2021.9562089",
+        "reason": "Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/icra48506.2021.9562089)."
+      }
+    },
+    {
+      "id": "calvin-robot-manipulation",
+      "doi": "10.1109/lra.2022.3155823",
+      "paper_title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning with Long-Horizon Robot Manipulation Tasks",
+      "registry_title": "Object-Aware Monocular Depth Prediction With Instance Convolutions",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "culane",
+      "doi": "10.1609/aaai.v32i1.12268",
+      "paper_title": "Spatial As Deep: Spatial CNN for Traffic Scene Understanding",
+      "registry_title": "Residual Encoder Decoder Network and Adaptive Prior for Face Parsing",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "cebs-database",
+      "doi": "10.13026/c2kw23",
+      "paper_title": "A comparison of heartbeat detectors for the seismocardiogram",
+      "registry_title": "Combined measurement of ECG, Breathing and Seismocardiograms (CEBS database)",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "behavior-1k-2026-demos",
+      "doi": "10.48550/arxiv.2208.02818",
+      "paper_title": "BEHAVIOR-1K: A Benchmark for Embodied AI with 1,000 Everyday Activities and Realistic Simulation",
+      "registry_title": "Common Synaptic Input, Synergies, and Size Principle: Control of Spinal Motor Neurons for Movement Generation",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "apolloscape",
+      "doi": "10.1109/cvprw.2018.00143",
+      "paper_title": "The ApolloScape Dataset for Autonomous Driving",
+      "registry_title": "Training Deep Networks with Synthetic Data: Bridging the Reality Gap by Domain Randomization",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "pamap2",
+      "doi": "10.1109/percomw.2012.6197483",
+      "paper_title": "A Public Domain Dataset for Human Activity Recognition Using Smartphones and IMUs",
+      "registry_title": "You are where you eat: Foursquare checkins as indicators of human mobility and behaviour",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "ai4i-predictive-maintenance",
+      "doi": "10.1109/bigdata50022.2020.9378126",
+      "paper_title": "Explainable Artificial Intelligence for Predictive Maintenance Applications",
+      "registry_title": "Approximate kNN Classification for Biomedical Data",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "penn-fudan",
+      "doi": "10.1007/978-3-540-76386-4_19",
+      "paper_title": "Object Detection Combining Recognition and Segmentation",
+      "registry_title": "Multiview Pedestrian Detection Based on Vector Boosting",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "nlvr2",
+      "doi": "10.18653/v1/p19-1061",
+      "paper_title": "A Corpus for Reasoning about Natural Language Grounded in Photographs",
+      "registry_title": "Data Programming for Learning Discourse Structure",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "visual7w",
+      "doi": "10.1109/cvpr.2016.539",
+      "paper_title": "Visual7W: Grounded Question Answering in Images",
+      "registry_title": "VisualWord2Vec (Vis-W2V): Learning Visually Grounded Word Embeddings Using Abstract Scenes",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "isic-2024-slice-3d",
+      "doi": "10.48550/arxiv.2407.03960",
+      "paper_title": "The SLICE-3D Dataset: 400,000 Skin Lesion Image Crops Extracted from 3D Total Body Photography for Skin Cancer Detection",
+      "registry_title": "The second-order Esscher martingale densities for continuous-time market models",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "long-term-af-database",
+      "doi": "10.13026/c2qg6q",
+      "paper_title": "Abrupt changes in fibrillatory wave characteristics at the termination of paroxysmal atrial fibrillation in humans",
+      "registry_title": "The Long-Term AF Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "nasa-ims-bearings",
+      "doi": "10.1016/j.ymssp.2005.06.007",
+      "paper_title": "A comparison of vibration-based methods for condition monitoring of machinery",
+      "registry_title": "Stochastic model updating: Part 2—application to a set of physical structures",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "ptb-diagnostic-ecg",
+      "doi": "10.13026/c28c71",
+      "paper_title": "Nutzung der EKG-Signaldatenbank CARDIODAT der PTB über das Internet",
+      "registry_title": "The PTB Diagnostic ECG Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "contactpose",
+      "doi": "10.1007/978-3-030-58580-8_33",
+      "paper_title": "ContactPose: A Dataset of Grasps with Object Contact and Hand Pose",
+      "registry_title": "TIDE: A General Toolbox for Identifying Object Detection Errors",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "dair-v2x",
+      "doi": "10.1109/cvpr52688.2022.02068",
+      "paper_title": "DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection",
+      "registry_title": "SHIFT: A Synthetic Driving Dataset for Continuous Multi-Task Domain Adaptation",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "audioset",
+      "doi": "10.1109/icassp.2017.7952132",
+      "paper_title": "Audio Set: An ontology and human-labeled dataset for audio events",
+      "registry_title": "CNN architectures for large-scale audio classification",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "infrared-thermography-temperature",
+      "doi": "10.13026/9ay4-2c37",
+      "paper_title": "Infrared Thermography Temperature",
+      "registry_title": "Facial and oral temperature data from a large set of human subject volunteers",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "highd-highway-drone",
+      "doi": "10.1109/itsc.2018.8569927",
+      "paper_title": "The highD Dataset: A Large-Scale Naturalistic Trajectory Dataset of Highway Driving for Accelerated Verification of Automated Driving Systems",
+      "registry_title": "A Framework to Enhance the Transferability of the SHRP2 Naturalistic Driving Study by Considering Heterogeneity of Driver Behavior Using Spatial-Temporal Factors in a Trajectory Level",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "mgh-mf-waveform-database",
+      "doi": "10.13026/c26k5q",
+      "paper_title": "The Massachusetts General Hospital-Marquette Foundation Hemodynamic and Electrocardiographic Database -- Comprehensive collection of critical care waveforms",
+      "registry_title": "The MGH/MF Waveform Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "winoground",
+      "doi": "10.1109/cvpr52688.2022.00516",
+      "paper_title": "Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality",
+      "registry_title": "VL-ADAPTER: Parameter-Efficient Transfer Learning for Vision-and-Language Tasks",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "mit-bih-atrial-fibrillation",
+      "doi": "10.13026/c2mw2d",
+      "paper_title": "A new method for detecting atrial fibrillation using R-R intervals",
+      "registry_title": "MIT-BIH Atrial Fibrillation Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "sen1-2",
+      "doi": "10.5194/isprs-annals-iv-1-141-2018",
+      "paper_title": "SEN1-2 -- A Dataset of Corresponding Sentinel-1 and Sentinel-2 Image Patches for Cloud-Free Optical Image Reconstruction",
+      "registry_title": "THE SEN1-2 DATASET FOR DEEP LEARNING IN SAR-OPTICAL DATA FUSION",
+      "registry": "crossref",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    },
+    {
+      "id": "mit-bih-noise-stress-test",
+      "doi": "10.13026/c2hs3t",
+      "paper_title": "A noise stress test for arrhythmia detectors",
+      "registry_title": "The MIT-BIH Noise Stress Test Database",
+      "registry": "datacite",
+      "disposition": "unresolved_manual_review_not_proven_wrong"
+    }
+  ],
+  "additional_citation_corrections": {
+    "but-ecg-quality-database": {
+      "old_doi": "10.13026/kah4-0w24",
+      "replacement_doi": "10.13026/kah4-0w24",
+      "replacement_title": "Brno University of Technology ECG Quality Database (BUT QDB) (version 1.0.0)",
+      "registry": "publisher",
+      "year": 2020,
+      "source_url": "https://physionet.org/content/butqdb/1.0.0/",
+      "reason": "Official PhysioNet dataset citation distinguishes the 2020 data deposit from the linked 2026 Scientific Data article; replaced inconsistent journal citation and suspect article URL."
+    },
+    "qt-database": {
+      "old_doi": "10.13026/C24K53",
+      "replacement_doi": null,
+      "replacement_title": "A Database for Evaluation of Algorithms for Measurement of QT and Other Waveform Intervals in the ECG",
+      "registry": "publisher",
+      "year": 1997,
+      "source_url": "https://physionet.org/content/qtdb/1.0.0/doc/",
+      "reason": "Use publisher-hosted original paper without assigning its dataset DOI to the article."
+    },
+    "sroie": {
+      "old_doi": "10.1109/ICDAR.2019.00244",
+      "replacement_doi": "10.1109/ICDAR.2019.00244",
+      "replacement_title": "ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction",
+      "registry": "crossref",
+      "source_url": "https://arxiv.org/abs/2103.10213",
+      "reason": "Correct title and authors of matching DOI."
+    }
+  },
+  "source_inventory": {
+    "total_references": 8391,
+    "unique_urls": 3811,
+    "classifications": {
+      "server_error": 0,
+      "reachable": 0,
+      "forbidden": 0,
+      "redirected": 0,
+      "inconclusive": 0,
+      "not_found": 0,
+      "authentication_required": 0,
+      "dns_error": 0,
+      "not_checked": 8391,
+      "ssl_error": 0,
+      "rate_limited": 0,
+      "timeout": 0
+    },
+    "offline_mode": true,
+    "timestamp": "2026-12-28T16:09:35.769956+00:00"
+  },
+  "limited_live_source_sample": {
+    "total_references": 72,
+    "unique_urls": 39,
+    "classifications": {
+      "server_error": 0,
+      "ssl_error": 0,
+      "forbidden": 0,
+      "timeout": 60,
+      "not_checked": 0,
+      "inconclusive": 0,
+      "not_found": 0,
+      "authentication_required": 0,
+      "redirected": 8,
+      "dns_error": 0,
+      "reachable": 4,
+      "rate_limited": 0
+    },
+    "offline_mode": false,
+    "timestamp": "2026-12-28T16:15:31.060780+00:00"
+  },
+  "limitations": "Live link sample covered 39 distinct endpoints: 33 timeout, 4 redirect, 2 reachable; neither timeout nor redirect proves broken links. Source reference count includes repeated URLs. Individual metadata assertions (sample counts, licensing, scientific claims, all source links) cannot be considered fully independently confirmed merely because validation or registry lookup succeeded."
+}

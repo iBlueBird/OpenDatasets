@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import type { DatasetMetadata } from '../types/dataset'
 import {
   fetchCatalog,
+  fetchCatalogCount,
   getDatasetBySlug,
   clearCatalogCache,
   isValidDatasetRecord,
@@ -109,6 +110,36 @@ describe('Runtime Catalog Validation', () => {
     expect(isValidDatasetRecord({ ...validDataset, tasks: null })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, tags: 'not-an-array' })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, source_references: {} })).toBe(false)
+  })
+
+  it.each([
+    'javascript:alert(1)',
+    'data:text/html,unsafe',
+    '//example.org/dataset',
+    'https://name:secret@example.org/dataset',
+    'https://example.org:99999/dataset',
+  ])('rejects unsafe external catalog links: %s', (url) => {
+    expect(isValidDatasetRecord({ ...validDataset, homepage_url: url })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, publisher: { ...validDataset.publisher, url },
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, license: { ...validDataset.license, url },
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, source_references: [{ ...validDataset.source_references[0], url }],
+    })).toBe(false)
+    expect(isValidDatasetRecord({
+      ...validDataset, citation: { paper_url: url },
+    })).toBe(false)
+  })
+
+  it('rejects an unsafe DOI URL and malformed source-reference records', () => {
+    expect(isValidDatasetRecord({
+      ...validDataset, citation: { doi: 'https://name:password@example.org/10.1234/demo' },
+    })).toBe(false)
+    expect(isValidDatasetRecord({ ...validDataset, source_references: [null] })).toBe(false)
+    expect(isValidDatasetRecord({ ...validDataset, source_references: [{ url: 'https://example.org' }] })).toBe(false)
   })
 
   it('rejects records with invalid license or verification structures', () => {
@@ -335,4 +366,32 @@ describe('getDatasetBySlug Lookup Behavior', () => {
       'Failed to load dataset catalog: HTTP 500 (Internal Server Error)',
     )
   })
+})
+
+describe('Compact catalog count', () => {
+  beforeEach(() => {
+    clearCatalogCache()
+    vi.restoreAllMocks()
+  })
+
+  afterEach(() => {
+    clearCatalogCache()
+    vi.unstubAllGlobals()
+  })
+
+  it('fetches the summary instead of the entire catalog', async () => {
+    const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ dataset_count: 1350 }) })
+    vi.stubGlobal('fetch', request)
+    await expect(fetchCatalogCount()).resolves.toBe(1350)
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(request.mock.calls[0][0]).toMatch(/data\/catalog-summary\.json$/)
+  })
+
+  it.each([null, {}, { dataset_count: -1 }, { dataset_count: 1.5 }, { dataset_count: '1350' }])(
+    'rejects malformed summaries: %j',
+    async (payload) => {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => payload }))
+      await expect(fetchCatalogCount()).rejects.toThrow('Invalid catalog summary')
+    },
+  )
 })

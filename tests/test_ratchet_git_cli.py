@@ -857,3 +857,25 @@ def test_env_bootstrap_override_isolated_from_production(tmp_path: Path, monkeyp
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     assert resolve_target_bootstrap(temp_repo) == fake_commit
 
+
+
+def test_explicit_repo_root_is_not_overridden_by_invalid_git_marker(tmp_path):
+    from scripts.validate_datasets import REPO_ROOT, resolve_validation_repo_root
+
+    isolated = tmp_path / "simulation"
+    (isolated / ".git").mkdir(parents=True)  # Not an actual Git repository.
+    catalog = isolated / "data" / "datasets"
+    catalog.mkdir(parents=True)
+    assert resolve_validation_repo_root(REPO_ROOT, catalog) == REPO_ROOT
+    assert resolve_validation_repo_root(None, catalog) == REPO_ROOT
+
+
+def test_valid_custom_data_repository_is_discovered(tmp_path):
+    from scripts.validate_datasets import resolve_validation_repo_root
+
+    repo = tmp_path / "real-repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", str(repo)], capture_output=True, check=True)
+    catalog = repo / "data" / "datasets"
+    catalog.mkdir(parents=True)
+    assert resolve_validation_repo_root(None, catalog) == repo.resolve()

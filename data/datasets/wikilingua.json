@@ -41,9 +41,9 @@
     },
     {
       "title": "WikiLingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization",
-      "url": "https://aclanthology.org/2020.findings-emnlp.51/",
+      "url": "https://doi.org/10.18653/v1/2020.findings-emnlp.360",
       "type": "original_paper",
-      "notes": "Published in Findings of EMNLP 2020."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     },
     {
       "title": "WikiLingua on Hugging Face Datasets",
@@ -56,7 +56,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against Findings of EMNLP 2020 publication and official repository."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Findings of EMNLP 2020 publication and official repository. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/2020.findings-emnlp.360). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 2.1,
@@ -112,14 +112,14 @@
   },
   "citation": {
     "paper_title": "WikiLingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization",
-    "paper_url": "https://aclanthology.org/2020.findings-emnlp.51/",
+    "paper_url": "https://doi.org/10.18653/v1/2020.findings-emnlp.360",
     "authors": [
       "Faisal Ladhak",
       "Esin Durmus",
       "Claire Cardie",
       "Kathleen McKeown"
     ],
-    "doi": "10.18653/v1/2020.findings-emnlp.51",
-    "bibtex": "@inproceedings{ladhak-etal-2020-wikilingua,\n  title = {{W}iki{L}ingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization},\n  author = {Ladhak, Faisal and Durmus, Esin and Cardie, Claire and McKeown, Kathleen},\n  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2020},\n  year = {2020},\n  pages = {4034--4048},\n  doi = {10.18653/v1/2020.findings-emnlp.51}\n}"
+    "doi": "10.18653/v1/2020.findings-emnlp.360",
+    "bibtex": "@inproceedings{ladhak-etal-2020-wikilingua,\n  title={WikiLingua: A New Benchmark Dataset for Cross-Lingual Abstractive Summarization},\n  author={Faisal Ladhak and Esin Durmus and Claire Cardie and Kathleen McKeown},\n  year={2020},\n  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2020},\n  pages={4034--4048},\n  doi={10.18653/v1/2020.findings-emnlp.360},\n  url={https://doi.org/10.18653/v1/2020.findings-emnlp.360}\n}"
   }
 }

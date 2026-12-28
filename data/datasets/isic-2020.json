@@ -4,7 +4,7 @@
   "slug": "isic-2020",
   "name": "ISIC 2020 Challenge Dataset (SIIM-ISIC Melanoma Classification)",
   "description": "The official ISIC 2020 Challenge dataset comprising 44,108 dermoscopic images from 2,056 patients across three continents, paired with patient-level clinical metadata (age, sex, anatomical site) for melanoma classification. Safeguard notice: Designed for research and algorithmic benchmarking in skin lesion classification; non-commercial research use only; not for direct clinical patient management without specialist diagnosis.",
-  "homepage_url": "https://challenge.isic-archive.com/landing/2020/",
+  "homepage_url": "https://challenge.isic-archive.com/data/",
   "publisher": {
     "name": "International Skin Imaging Collaboration (ISIC)",
     "type": "academic",
@@ -35,8 +35,8 @@
   },
   "source_references": [
     {
-      "title": "ISIC 2020 Challenge Landing Page",
-      "url": "https://challenge.isic-archive.com/landing/2020/",
+      "title": "ISIC Challenge Datasets (2020 section)",
+      "url": "https://challenge.isic-archive.com/data/",
       "type": "official_website",
       "notes": "Official challenge landing page and archive portal."
     },
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-10-29",
-    "notes": "Verified against ISIC Challenge archive and Nature Scientific Data publication (DOI: 10.1038/s41597-021-00815-z)."
+    "notes": "Verified against ISIC Challenge archive and Nature Scientific Data publication (DOI: 10.1038/s41597-021-00815-z). Phase 1 source recheck (2026-12-28): The official challenge archive now provides a dedicated 2020 section and links under https://challenge.isic-archive.com/data/; retains original challenge record."
   },
   "size": {
     "file_formats": [

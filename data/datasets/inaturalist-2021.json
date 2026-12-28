@@ -3,7 +3,7 @@
   "id": "inaturalist-2021",
   "slug": "inaturalist-2021",
   "name": "iNaturalist 2021 Competition Dataset",
-  "description": "A premier fine-grained biodiversity dataset curated by Caltech, Cornell Tech, and the iNaturalist community for the FGVC8 workshop at CVPR 2021. Features 10,000 species of organisms from across the tree of life (plants, insects, birds, mammals, fungi, reptiles, amphibians, and mollusks). Contains over 2.7 million images in total, including a carefully curated mini-split with 50 training images per class to benchmark balanced fine-grained visual classification at extreme taxonomy scale.",
+  "description": "A premier fine-grained biodiversity dataset curated by Caltech, Cornell Tech, and the iNaturalist community for the FGVC8 workshop at CVPR 2021. Features 10,000 species of organisms from across the tree of life (plants, insects, birds, mammals, fungi, reptiles, amphibians, and mollusks). Contains 2,686,843 training, 100,000 validation, and 500,000 test images; a 500,000-image mini-split is a subset of training with 50 images per class to benchmark balanced fine-grained visual classification at extreme taxonomy scale.",
   "homepage_url": "https://github.com/visipedia/inat_comp/tree/master/2021",
   "publisher": {
     "name": "Caltech, Cornell Tech & iNaturalist",
@@ -28,11 +28,11 @@
   ],
   "license": {
     "status": "verified_non_commercial",
-    "name": "Creative Commons Attribution-NonCommercial (Dataset)",
+    "name": "iNaturalist 2021 competition non-commercial terms",
     "spdx_id": null,
     "url": "https://github.com/visipedia/inat_comp/tree/master/2021",
     "commercial_use": "forbidden",
-    "notes": "Individual images licensed under diverse CC licenses by iNaturalist community members; competition set curated for non-commercial research."
+    "notes": "Individual images have varied licenses. The competition terms restrict use to non-commercial research and education and prohibit redistribution of the competition images; these terms do not establish a uniform Creative Commons license."
   },
   "source_references": [
     {
@@ -50,9 +50,9 @@
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Core Team",
-    "verified_date": "2026-10-30",
-    "notes": "Verified against Visipedia GitHub repository and CVPR FGVC workshop benchmarks."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against Visipedia GitHub repository and CVPR FGVC workshop benchmarks. 2026-12-28 targeted metadata correction: Official 2021 competition README Details table gives 2,686,843/100,000/500,000 images; training mini is not counted twice. Terms of Use explicitly restrict use and redistribution."
   },
   "size": {
     "amount": 340.0,
@@ -65,13 +65,16 @@
     "notes": "Large-scale RGB image tar archives and COCO-style JSON annotation files. (Estimated distribution payload size based on publisher documentation; independent byte-level archive download verification was not performed in catalog curation.)"
   },
   "sample_count": {
-    "total": 2729500,
+    "total": 3286843,
     "splits": {
       "train": 2686843,
-      "val": 100000
+      "val": 100000,
+      "test": 500000
     },
     "unit": "images",
-    "status": "verified"
+    "status": "verified",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2021-03-01"
@@ -95,6 +98,11 @@
       "label": "taxonomic species",
       "value": 10000,
       "unit": "species"
+    },
+    {
+      "label": "Training mini subset (included in train)",
+      "value": 500000,
+      "unit": "images"
     }
   ]
 }

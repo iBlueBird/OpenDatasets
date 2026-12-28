@@ -42,16 +42,16 @@
     },
     {
       "title": "Constructing Datasets for Multi-hop Reading Comprehension Across Documents",
-      "url": "https://doi.org/10.1162/tacl_a_00008",
+      "url": "https://doi.org/10.1162/tacl_a_00021",
       "type": "original_paper",
-      "notes": "Published in Transactions of the Association for Computational Linguistics (TACL 2018)."
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against TACL 2018 publication (DOI: 10.1162/tacl_a_00008) and official UCL QAngaroo portal."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against TACL 2018 publication (DOI: 10.1162/tacl_a_00008) and official UCL QAngaroo portal. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1162/tacl_a_00021). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 160.0,
@@ -89,13 +89,13 @@
   },
   "citation": {
     "paper_title": "Constructing Datasets for Multi-hop Reading Comprehension Across Documents",
-    "paper_url": "https://doi.org/10.1162/tacl_a_00008",
+    "paper_url": "https://doi.org/10.1162/tacl_a_00021",
     "authors": [
       "Johannes Welbl",
       "Pontus Stenetorp",
       "Sebastian Riedel"
     ],
-    "doi": "10.1162/tacl_a_00008",
-    "bibtex": "@article{welbl2018constructing,\n  title = {Constructing Datasets for Multi-hop Reading Comprehension Across Documents},\n  author = {Welbl, Johannes and Stenetorp, Pontus and Riedel, Sebastian},\n  journal = {Transactions of the Association for Computational Linguistics},\n  volume = {6},\n  pages = {287--302},\n  year = {2018},\n  doi = {10.1162/tacl_a_00008}\n}"
+    "doi": "10.1162/tacl_a_00021",
+    "bibtex": "@article{welbl2018constructing,\n  title={Constructing Datasets for Multi-hop Reading Comprehension Across Documents},\n  author={Johannes Welbl and Pontus Stenetorp and Sebastian Riedel},\n  year={2018},\n  journal={Transactions of the Association for Computational Linguistics},\n  pages={287--302},\n  doi={10.1162/tacl_a_00021},\n  url={https://doi.org/10.1162/tacl_a_00021}\n}"
   }
 }

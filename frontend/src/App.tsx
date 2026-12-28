@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Link, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
 import { ExplorePage } from './pages/ExplorePage'
@@ -37,6 +37,18 @@ export const DatasetsRouteDispatcher: React.FC<DatasetsRouteDispatcherProps> = (
   return <DatasetDetailPage />
 }
 
+export const NotFoundPage: React.FC = () => (
+  <div className="flex-1 max-w-3xl mx-auto px-4 py-16 text-center">
+    <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Page Not Found</h1>
+    <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+      The requested page does not exist or has moved.
+    </p>
+    <Link to="/datasets" className="mt-6 inline-flex px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
+      Browse All Datasets
+    </Link>
+  </div>
+)
+
 export const App: React.FC = () => {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
@@ -50,7 +62,7 @@ export const App: React.FC = () => {
           <Route path="submit" element={<SubmitDatasetPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="about" element={<AboutPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

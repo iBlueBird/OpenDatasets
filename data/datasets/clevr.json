@@ -44,13 +44,19 @@
       "title": "CLEVR CVPR 2017 Paper",
       "url": "https://arxiv.org/abs/1612.06890",
       "type": "original_paper"
+    },
+    {
+      "title": "CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning",
+      "url": "https://doi.org/10.1109/cvpr.2017.215",
+      "type": "original_paper",
+      "notes": "Citation identifier and publication metadata verified against crossref."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Editorial Review",
     "verified_date": "2026-11-07",
-    "notes": "Verified against Stanford University official release page and CVPR 2017 paper."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Stanford University official release page and CVPR 2017 paper. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.1109/cvpr.2017.215). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 18.0,
@@ -80,7 +86,7 @@
   ],
   "citation": {
     "paper_title": "CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning",
-    "paper_url": "https://arxiv.org/abs/1612.06890",
+    "paper_url": "https://doi.org/10.1109/cvpr.2017.215",
     "authors": [
       "Justin Johnson",
       "Bharath Hariharan",
@@ -89,8 +95,8 @@
       "C. Lawrence Zitnick",
       "Ross Girshick"
     ],
-    "doi": "10.1109/CVPR.2017.318",
-    "bibtex": "@inproceedings{johnson2017clevr,\n  title={CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning},\n  author={Johnson, Justin and Hariharan, Bharath and van der Maaten, Laurens and Fei-Fei, Li and Zitnick, C Lawrence and Girshick, Ross},\n  booktitle={Computer Vision and Pattern Recognition (CVPR)},\n  year={2017}\n}"
+    "doi": "10.1109/cvpr.2017.215",
+    "bibtex": "@inproceedings{johnson2017clevr,\n  title={CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning},\n  author={Justin Johnson and Bharath Hariharan and Laurens van der Maaten and Li Fei-Fei and C. Lawrence Zitnick and Ross Girshick},\n  year={2017},\n  booktitle={2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={1988--1997},\n  doi={10.1109/cvpr.2017.215},\n  url={https://doi.org/10.1109/cvpr.2017.215}\n}"
   },
   "provenance": {
     "collection_method": "Synthetic 3D scenes rendered using Blender with random object configurations; questions generated from functional programs over scene ground-truth graphs.",

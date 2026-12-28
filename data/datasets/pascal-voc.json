@@ -3,7 +3,7 @@
   "id": "pascal-voc",
   "slug": "pascal-voc",
   "name": "PASCAL Visual Object Classes (PASCAL VOC 2012)",
-  "description": "The foundational benchmark dataset created by the PASCAL Network of Excellence for standardized object category detection, image classification, semantic segmentation, and human action recognition. The final VOC2012 challenge release contains 11,530 meticulously annotated real-world images containing 27,450 object bounding boxes and pixel-accurate semantic masks across 20 distinct visual object categories spanning person, animals, vehicles, and indoor objects.",
+  "description": "A foundational benchmark for visual object detection, image classification, semantic segmentation and action recognition. The VOC2012 development kit Table 1 lists 5,717 training and 5,823 validation images (11,540 total by that table), with 27,450 non-difficult classified objects across 20 categories. The classification/detection test release and segmentation annotations have separate scopes.",
   "homepage_url": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/",
   "publisher": {
     "name": "University of Oxford & PASCAL Consortium",
@@ -45,13 +45,19 @@
       "url": "https://doi.org/10.1007/s11263-014-0733-5",
       "type": "original_paper",
       "notes": "Comprehensive retrospective publication in the International Journal of Computer Vision (IJCV)."
+    },
+    {
+      "title": "VOC2012 database statistics",
+      "url": "https://www.robots.ox.ac.uk/~vgg/projects/pascal/VOC/voc2012/dbstats.html",
+      "type": "documentation",
+      "notes": "Official classification/detection table for train and validation counts; separate segmentation statistics."
     }
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Core Team",
-    "verified_date": "2026-10-30",
-    "notes": "Verified against University of Oxford VGG archive and IJCV journal article (DOI: 10.1007/s11263-014-0733-5)."
+    "verified_by": "OpenDatasets metadata audit",
+    "verified_date": "2026-12-28",
+    "notes": "Verified against University of Oxford VGG archive and IJCV journal article (DOI: 10.1007/s11263-014-0733-5). 2026-12-28 targeted metadata correction: Official VOC2012 development kit and database statistics agree on 11,540 train/val images, while the historical overview reports 11,530. Scoped the count to the detailed table, not the separate test release; no unverified test counts."
   },
   "size": {
     "amount": 2.0,
@@ -66,13 +72,15 @@
     "notes": "Complete VOC2012 tarball containing JPEGImages, Annotations XML files, and SegmentationClass PNG masks. (Estimated distribution payload size based on publisher documentation; independent byte-level archive download verification was not performed in catalog curation.)"
   },
   "sample_count": {
-    "total": 11530,
+    "total": 11540,
     "splits": {
       "train": 5717,
       "val": 5823
     },
     "unit": "images",
-    "status": "verified"
+    "status": "verified",
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
   },
   "dates": {
     "published": "2012-05-21"

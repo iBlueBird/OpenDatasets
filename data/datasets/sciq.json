@@ -39,16 +39,17 @@
       "type": "official_website"
     },
     {
-      "title": "SciQ Original Paper (Welbl et al., 2017)",
-      "url": "https://aclanthology.org/K17-1025/",
-      "type": "original_paper"
+      "title": "Crowdsourcing Multiple Choice Science Questions",
+      "url": "https://doi.org/10.18653/v1/w17-4413",
+      "type": "original_paper",
+      "notes": "Corrected citation identifier verified against crossref metadata."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Editorial Review",
     "verified_date": "2026-11-07",
-    "notes": "Verified against Allen Institute for AI and ACL Anthology record."
+    "notes": "Prior verification note (citation identifiers may be superseded): Verified against Allen Institute for AI and ACL Anthology record. 2026-12-28 citation-only audit: Previous identifier resolved to an unrelated registry title; replaced with crossref registered title/author/year match (10.18653/v1/w17-4413). Other record fields were not independently reverified in this citation-only pass."
   },
   "size": {
     "amount": 18.0,
@@ -77,14 +78,14 @@
   ],
   "citation": {
     "paper_title": "Crowdsourcing Multiple Choice Science Questions",
-    "paper_url": "https://aclanthology.org/K17-1025/",
+    "paper_url": "https://doi.org/10.18653/v1/w17-4413",
     "authors": [
       "Johannes Welbl",
       "Nelson F. Liu",
       "Matt Gardner"
     ],
-    "doi": "10.18653/v1/K17-1025",
-    "bibtex": "@inproceedings{welbl2017crowdsourcing,\n  title={Crowdsourcing Multiple Choice Science Questions},\n  author={Welbl, Johannes and Liu, Nelson F. and Gardner, Matt},\n  booktitle={Proceedings of the 21st Conference on Computational Natural Language Learning (CoNLL 2017)},\n  pages={94--106},\n  year={2017}\n}"
+    "doi": "10.18653/v1/w17-4413",
+    "bibtex": "@inproceedings{welbl2017crowdsourcing,\n  title={Crowdsourcing Multiple Choice Science Questions},\n  author={Johannes Welbl and Nelson F. Liu and Matt Gardner},\n  year={2017},\n  booktitle={Proceedings of the 3rd Workshop on Noisy User-generated Text},\n  pages={94--106},\n  doi={10.18653/v1/w17-4413},\n  url={https://doi.org/10.18653/v1/w17-4413}\n}"
   },
   "provenance": {
     "collection_method": "Crowdsourced via Amazon Mechanical Turk from open-access scientific textbooks, with workers generating questions, correct answers, and distractors.",

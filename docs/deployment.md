@@ -1,7 +1,7 @@
 # GitHub Pages demo
 
 The demo uses the repository's GitHub Pages environment. In repository Settings →
-Pages, set **Source: GitHub Actions**. The `Publish demo` workflow builds and
+Pages, set **Source: GitHub Actions**. The `CI` workflow’s deploy-pages job builds and
 publishes on pushes to `main` and can also be run manually.
 
 ## Build locally
@@ -9,7 +9,7 @@ publishes on pushes to `main` and can also be run manually.
 Use Node 24, Python 3.11, and the locked frontend dependencies:
 
 ```bash
-python3 -m pip install -r requirements-dev.txt
+python3 -m pip install -r requirements-lock.txt
 cd frontend
 npm ci
 ```
@@ -30,7 +30,7 @@ React Router uses the matching basename. Do not hard-code root `/data/` paths.
 ## Direct links and refresh
 
 GitHub Pages does not provide a general SPA rewrite. `prepare_pages.py` emits
-`index.html` entry points for explorer, About, listing, all six categories, every
+`index.html` entry points for explorer, About, listing, all seven categories, every
 catalog slug, and legacy `/datasets/:slug` paths. The legacy view canonicalizes
 to `/dataset/:slug` while preserving query parameters. Add new records and rebuild
 to emit their entry points automatically.
@@ -51,7 +51,7 @@ run for the actual deployed result; build success alone is insufficient.
 
 Canonical Pages URL: https://ibluebird.github.io/OpenDatasets/
 
-First successful run: https://github.com/VisionXAIOrg/OpenDatasets/actions/runs/40918880920
+Historical first successful run: https://github.com/iBlueBird/OpenDatasets/actions/runs/40918880920
 
 Verified home, category, MNIST search (two results), keyboard detail activation,
 canonical direct entry and reload, legacy entry with query preservation, and the
