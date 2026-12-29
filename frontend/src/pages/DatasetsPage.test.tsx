@@ -452,4 +452,18 @@ describe('DatasetsPage Dataset Card Compare Action and Bookmarks', () => {
     expect(html).toContain('6<!-- --> remaining')
   })
 
+  it('renders the research workspace collapsed without changing saved-filter or card controls', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/datasets?q=cifar']}>
+        <Routes><Route path="/datasets" element={<DatasetsPage initialCatalog={mockCatalog} />} /></Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Research workspace')
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('New shortlist name')
+    expect(html).toMatch(/Export (?:<!-- -->)?BibTeX/)
+    expect(html).toContain('Filter saved datasets')
+    expect(html).not.toContain('Add CIFAR-10 to shortlist')
+  })
+
 })

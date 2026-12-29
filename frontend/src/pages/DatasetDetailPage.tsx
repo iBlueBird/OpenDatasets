@@ -31,8 +31,18 @@ import {
   downloadCitationFile,
   type CitationFormat,
 } from '../utils/citationUtils'
-import { getRelatedDatasets } from '../utils/relatedDatasets'
+import { computeRelatednessScore, getRelatedDatasets } from '../utils/relatedDatasets'
+import { getDatasetRelationships, type DatasetRelationshipView } from '../utils/datasetRelationships'
 import { DatasetCard } from '../components/DatasetCard'
+
+function relationshipLabel(relationship: DatasetRelationshipView): string {
+  switch (relationship.kind) {
+    case 'version_of': return relationship.direction === 'outgoing' ? 'Version of' : 'Has subsequent version'
+    case 'subset_of': return relationship.direction === 'outgoing' ? 'Subset of' : 'Has subset'
+    case 'extension_of': return relationship.direction === 'outgoing' ? 'Extension of' : 'Has extension'
+    case 'benchmark_family': return 'Shared benchmark family'
+  }
+}
 
 export interface DatasetDetailPageProps {
   initialDataset?: DatasetMetadata | null
@@ -950,6 +960,36 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
           </div>
         </div>
 
+        {/* Curated evidence is separate from similarity recommendations. */}
+        {getDatasetRelationships(dataset.id).length > 0 && (
+          <section aria-labelledby="dataset-relationships-heading" className="mt-8">
+            <h2 id="dataset-relationships-heading" className="text-lg font-bold text-slate-900 dark:text-white">
+              Documented Dataset Relationships
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Curated from cited documentation; check overlap before combining datasets.
+            </p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {getDatasetRelationships(dataset.id).map((relationship) => (
+                <li key={relationship.relatedId + relationship.kind} className="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">{relationshipLabel(relationship)}</span>
+                  <Link to={`/dataset/${encodeURIComponent(relationship.relatedSlug)}`} className="block font-semibold text-sm text-slate-900 dark:text-white hover:underline mt-1">
+                    {relationship.relatedName}
+                  </Link>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{relationship.description}</p>
+                  <div className="mt-2 text-xs space-y-1">
+                    {relationship.evidence.filter(source => isValidHttpUrl(source.url)).map(source => (
+                      <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="block text-indigo-700 dark:text-indigo-300 underline break-words">
+                        Source: {source.title}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Related Datasets Section */}
         <section
           aria-labelledby="related-datasets-heading"
@@ -963,15 +1003,28 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
               Related Datasets
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Explore similar datasets matching research tasks, modalities, and dataset families.
+              Explore datasets matched by catalog metadata. Name patterns are heuristic clues, not proof of a shared dataset family or suitability.
             </p>
           </div>
 
           {relatedDatasets.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {relatedDatasets.map((related) => (
-                <DatasetCard key={related.id} dataset={related} />
-              ))}
+              {relatedDatasets.map((related) => {
+                const { reasons } = computeRelatednessScore(dataset, related)
+                return (
+                  <div key={related.id} className="flex flex-col gap-2 min-w-0">
+                    <DatasetCard dataset={related} />
+                    {reasons.length > 0 && (
+                      <div className="px-2 text-xs text-slate-600 dark:text-slate-400 break-words">
+                        <p className="font-semibold">Why recommended</p>
+                        <ul className="mt-1 space-y-1 list-disc list-inside">
+                          {reasons.map(reason => <li key={reason}>{reason}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
           ) : (
             <div className="p-8 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 text-center bg-slate-50/50 dark:bg-slate-900/30">

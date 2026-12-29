@@ -9,3 +9,8 @@
 - [Outstanding scalability backlog](quality/scalability-backlog.md)
 
 - [Phase 6 developer ecosystem validation](quality/2026-12-29-phase-6-developer-ecosystem.md)
+
+- [Dataset relationships and versioning](dataset-versioning.md)
+- [Local research workspace](research-workspace.md)
+- [Recommendation evaluation](quality/phase7-recommendations.md)
+- [Research collections](research-collections.md)

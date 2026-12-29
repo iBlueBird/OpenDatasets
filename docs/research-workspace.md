@@ -1,0 +1,16 @@
+# Local research workspace
+
+On the dataset browsing page, expand **Research workspace**. Existing bookmarks and the shareable saved-filter URL continue working as before. The workspace defaults to the saved bookmark selection. Create a named shortlist or select an existing one, and add/remove individual datasets using the card actions, import your saved bookmarks into a shortlist, or manage its items inside the panel. Clear the active shortlist by selecting Saved datasets or closing the panel. Rename or explicitly confirm deletion of a shortlist; the bookmark list and catalog records are not affected.
+
+Shortlist names have 1–80 characters. Names are unique, case-insensitively, within the browser. Storage is local only: up to 50 shortlists, 5,000 items per list, 2 million serialized characters. Browser storage quota can be lower. Invalid/corrupt contents and quota failures are reported without replacing bad stored data or claiming success. Tabs receive storage-event refreshes; simultaneous editing across tabs may still race (no transactional or multi-device synchronization). Browser data clearing removes local selections. A slug that is no longer present is reported as unavailable and can still be removed; no canonical record is altered or silently substituted.
+
+## Exports
+
+Exports contain catalog metadata only, never raw dataset files. The catalog version is the content-derived build version (see generated catalogVersion.json); selection records reflect the currently loaded catalog, not the time a bookmark was created. The browser uses the existing versioned catalog request; its build identifier is not an independent cryptographic verification of the fetched bytes. For checksum-verified catalog retrieval, use the [API manifest and SDK](sdk-cli.md). Keep the resulting files with your experiments. A user can export a selected shortlist or all saved bookmarks, regardless of the current search query or facets.
+
+- JSON: format version, catalog version, selection name, resolved IDs/slugs, unavailable slugs, and complete canonical metadata records including source references.
+- CSV: fixed headers, version/name/ID/slug, name/homepage, JSON-encoded publisher, license, citation, source references and an additional JSON-encoded full record. All fields are quoted, and potentially formula-like strings are prefixed with an apostrophe for spreadsheet safety (the JSON export is the exact lossless representation). Unavailable selections are omitted with a visible warning.
+- BibTeX: only supplied citation entries (not synthesized), with catalog version, record IDs/slugs, and source links in comments. Records lacking supplied BibTeX are listed in comments and reported explicitly in the UI; an all-missing selection returns an error rather than an empty file. Citation key collisions and bibliographic validity are not silently corrected: inspect the entries before publication. No extra BibTeX citation fields are invented.
+- Unavailable or missing citations are not evidence that a dataset has no appropriate reference. Always consult the dataset authors and source documents, and satisfy their license, access and attribution conditions.
+
+No backend, user account, or external export service is required.

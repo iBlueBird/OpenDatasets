@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0.0",
+  "relationships": [
+    {
+      "source_id": "brats-2021",
+      "target_id": "brats",
+      "source_slug": "brats-2021",
+      "target_slug": "brats",
+      "source_name": "RSNA-ASNR-MICCAI BraTS 2021 Brain Tumor Segmentation",
+      "target_name": "BraTS: Brain Tumor MRI Segmentation Challenge Series",
+      "kind": "benchmark_family",
+      "description": "The 2021 release is one edition of the broader BraTS challenge series; historical cases can be reused.",
+      "evidence": [
+        {
+          "title": "The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification (2021)",
+          "url": "https://arxiv.org/abs/2107.02314"
+        }
+      ]
+    },
+    {
+      "source_id": "cifar-100",
+      "target_id": "cifar-10",
+      "source_slug": "cifar-100",
+      "target_slug": "cifar-10",
+      "source_name": "CIFAR-100",
+      "target_name": "CIFAR-10",
+      "kind": "benchmark_family",
+      "description": "Both benchmarks share the CIFAR collection and image format, but have distinct class taxonomies. No sample-disjointness claim is made.",
+      "evidence": [
+        {
+          "title": "CIFAR-10 and CIFAR-100 Dataset Homepage",
+          "url": "https://www.cs.toronto.edu/~kriz/cifar.html"
+        }
+      ]
+    },
+    {
+      "source_id": "coco-stuff",
+      "target_id": "ms-coco",
+      "source_slug": "coco-stuff",
+      "target_slug": "ms-coco",
+      "source_name": "COCO-Stuff: Dense Pixel Annotations for Things and Stuff",
+      "target_name": "Microsoft COCO (Common Objects in Context)",
+      "kind": "extension_of",
+      "description": "Adds dense stuff-class annotations to COCO imagery.",
+      "evidence": [
+        {
+          "title": "Official COCO-Stuff Repository",
+          "url": "https://github.com/nightrome/cocostuff"
+        }
+      ]
+    },
+    {
+      "source_id": "coco-text",
+      "target_id": "ms-coco",
+      "source_slug": "coco-text",
+      "target_slug": "ms-coco",
+      "source_name": "COCO-Text: Text Detection and Recognition in Natural Images",
+      "target_name": "Microsoft COCO (Common Objects in Context)",
+      "kind": "extension_of",
+      "description": "Adds scene-text annotations to selected COCO training images.",
+      "evidence": [
+        {
+          "title": "COCO-Text Official Project Page",
+          "url": "https://bgshih.github.io/cocotext/"
+        }
+      ]
+    },
+    {
+      "source_id": "coco-wholebody",
+      "target_id": "ms-coco",
+      "source_slug": "coco-wholebody",
+      "target_slug": "ms-coco",
+      "source_name": "COCO-WholeBody: Whole-Body Human Pose Estimation Benchmark",
+      "target_name": "Microsoft COCO (Common Objects in Context)",
+      "kind": "extension_of",
+      "description": "Adds whole-body keypoint annotations to COCO 2017 imagery.",
+      "evidence": [
+        {
+          "title": "COCO-WholeBody GitHub Repository",
+          "url": "https://github.com/jin-s13/COCO-WholeBody"
+        }
+      ]
+    },
+    {
+      "source_id": "emnist",
+      "target_id": "mnist",
+      "source_slug": "emnist",
+      "target_slug": "mnist",
+      "source_name": "EMNIST: Extended MNIST",
+      "target_name": "MNIST Database of Handwritten Digits",
+      "kind": "extension_of",
+      "description": "Extends the MNIST handwritten-character benchmark format to additional digit and letter tasks via NIST data, not necessarily a strict superset of MNIST samples.",
+      "evidence": [
+        {
+          "title": "NIST EMNIST Dataset Page",
+          "url": "https://www.nist.gov/itl/products-and-services/emnist-dataset"
+        }
+      ]
+    },
+    {
+      "source_id": "fashion-mnist",
+      "target_id": "mnist",
+      "source_slug": "fashion-mnist",
+      "target_slug": "mnist",
+      "source_name": "Fashion-MNIST",
+      "target_name": "MNIST Database of Handwritten Digits",
+      "kind": "benchmark_family",
+      "description": "A format-compatible replacement for MNIST using fashion images, not a digit dataset revision.",
+      "evidence": [
+        {
+          "title": "Fashion-MNIST GitHub Repository",
+          "url": "https://github.com/zalandoresearch/fashion-mnist"
+        }
+      ]
+    },
+    {
+      "source_id": "ham10000",
+      "target_id": "isic-2019",
+      "source_slug": "ham10000",
+      "target_slug": "isic-2019",
+      "source_name": "HAM10000: Human Against Machine 10000 Dermatoscopic Skin Lesion Benchmark",
+      "target_name": "ISIC 2019: Skin Lesion Analysis Towards Melanoma Detection",
+      "kind": "subset_of",
+      "description": "HAM10000 is one documented constituent image collection of the ISIC 2019 training set; this is an image-level relationship, not an assertion of identical annotations.",
+      "evidence": [
+        {
+          "title": "ISIC official data archive: 2019 training data attribution",
+          "url": "https://challenge.isic-archive.com/data/#2019"
+        }
+      ]
+    },
+    {
+      "source_id": "isic-2018",
+      "target_id": "isic-2019",
+      "source_slug": "isic-2018",
+      "target_slug": "isic-2019",
+      "source_name": "ISIC 2018: Skin Lesion Analysis Towards Melanoma Detection",
+      "target_name": "ISIC 2019: Skin Lesion Analysis Towards Melanoma Detection",
+      "kind": "benchmark_family",
+      "description": "Separate editions of the ISIC skin-lesion analysis challenge; data may overlap across editions.",
+      "evidence": [
+        {
+          "title": "ISIC official challenge data archive (annual editions)",
+          "url": "https://challenge.isic-archive.com/data/"
+        }
+      ]
+    },
+    {
+      "source_id": "isic-2019",
+      "target_id": "isic-2020",
+      "source_slug": "isic-2019",
+      "target_slug": "isic-2020",
+      "source_name": "ISIC 2019: Skin Lesion Analysis Towards Melanoma Detection",
+      "target_name": "ISIC 2020 Challenge Dataset (SIIM-ISIC Melanoma Classification)",
+      "kind": "benchmark_family",
+      "description": "Separate editions of the ISIC challenge; image and patient overlap cannot be ruled out.",
+      "evidence": [
+        {
+          "title": "ISIC official challenge data archive (annual editions)",
+          "url": "https://challenge.isic-archive.com/data/"
+        }
+      ]
+    },
+    {
+      "source_id": "isic-2020",
+      "target_id": "isic-2024-slice-3d",
+      "source_slug": "isic-2020",
+      "target_slug": "isic-2024-slice-3d",
+      "source_name": "ISIC 2020 Challenge Dataset (SIIM-ISIC Melanoma Classification)",
+      "target_name": "ISIC 2024 SLICE-3D: Skin Cancer Detection with 3D-TBP",
+      "kind": "benchmark_family",
+      "description": "Distinct ISIC challenge editions with changed acquisition and screening tasks.",
+      "evidence": [
+        {
+          "title": "ISIC official challenge data archive (annual editions)",
+          "url": "https://challenge.isic-archive.com/data/"
+        }
+      ]
+    },
+    {
+      "source_id": "kitti-360",
+      "target_id": "kitti",
+      "source_slug": "kitti-360",
+      "target_slug": "kitti",
+      "source_name": "KITTI-360 — 360-Degree Vision and Point Cloud Benchmark",
+      "target_name": "KITTI Vision Benchmark Suite",
+      "kind": "benchmark_family",
+      "description": "A successor urban driving benchmark with expanded sensor coverage; it is separately collected and not declared sample-disjoint.",
+      "evidence": [
+        {
+          "title": "KITTI-360 Official Benchmark Portal",
+          "url": "https://www.cvlibs.net/datasets/kitti-360/"
+        }
+      ]
+    },
+    {
+      "source_id": "kuzushiji-mnist",
+      "target_id": "mnist",
+      "source_slug": "kuzushiji-mnist",
+      "target_slug": "mnist",
+      "source_name": "Kuzushiji-MNIST (KMNIST)",
+      "target_name": "MNIST Database of Handwritten Digits",
+      "kind": "benchmark_family",
+      "description": "A format-compatible replacement using cursive Japanese characters, not a revision of MNIST images.",
+      "evidence": [
+        {
+          "title": "Kuzushiji-MNIST Official GitHub Repository",
+          "url": "https://github.com/rois-codh/kmnist"
+        }
+      ]
+    },
+    {
+      "source_id": "mimic-iv",
+      "target_id": "mimic-iii",
+      "source_slug": "mimic-iv",
+      "target_slug": "mimic-iii",
+      "source_name": "MIMIC-IV: Medical Information Mart for Intensive Care IV",
+      "target_name": "MIMIC-III: Medical Information Mart for Intensive Care III",
+      "kind": "version_of",
+      "description": "MIMIC-IV is a successor generation of MIMIC-III with contemporary data, changed schemas and coverage; it is not an interchangeable copy.",
+      "evidence": [
+        {
+          "title": "PhysioNet MIMIC-IV v2.1 abstract",
+          "url": "https://physionet.org/content/mimiciv/2.1/"
+        }
+      ]
+    },
+    {
+      "source_id": "mimic-iv-ecg",
+      "target_id": "mimic-iv",
+      "source_slug": "mimic-iv-ecg",
+      "target_slug": "mimic-iv",
+      "source_name": "MIMIC-IV-ECG: Diagnostic Electrocardiogram Database",
+      "target_name": "MIMIC-IV: Medical Information Mart for Intensive Care IV",
+      "kind": "extension_of",
+      "description": "Diagnostic ECG recordings matched to patients in MIMIC-IV; this adds signal data, not merely rows from the clinical tables.",
+      "evidence": [
+        {
+          "title": "PhysioNet MIMIC-IV-ECG v1.0 Repository (DOI: 10.13026/jwhf-tr66)",
+          "url": "https://doi.org/10.13026/jwhf-tr66"
+        }
+      ]
+    },
+    {
+      "source_id": "mimic-iv-echo",
+      "target_id": "mimic-iv",
+      "source_slug": "mimic-iv-echo",
+      "target_slug": "mimic-iv",
+      "source_name": "MIMIC-IV-Echo: Echocardiogram Matched Subset",
+      "target_name": "MIMIC-IV: Medical Information Mart for Intensive Care IV",
+      "kind": "extension_of",
+      "description": "Echocardiograms are matched to patients in MIMIC-IV and provide additional imaging data; the matched cohort is not necessarily the whole clinical cohort.",
+      "evidence": [
+        {
+          "title": "PhysioNet MIMIC-IV-Echo v1.0.1 Repository (DOI: 10.13026/307c-mr50)",
+          "url": "https://doi.org/10.13026/307c-mr50"
+        }
+      ]
+    },
+    {
+      "source_id": "mimic-iv-ed",
+      "target_id": "mimic-iv",
+      "source_slug": "mimic-iv-ed",
+      "target_slug": "mimic-iv",
+      "source_name": "MIMIC-IV-ED: Emergency Department Relational Database",
+      "target_name": "MIMIC-IV: Medical Information Mart for Intensive Care IV",
+      "kind": "extension_of",
+      "description": "The emergency department data module supplements the clinical database; access and linkage depend on the selected releases.",
+      "evidence": [
+        {
+          "title": "PhysioNet MIMIC-IV-ED version 2.2 repository",
+          "url": "https://physionet.org/content/mimic-iv-ed/2.2/"
+        }
+      ]
+    },
+    {
+      "source_id": "mimic-iv-note",
+      "target_id": "mimic-iv",
+      "source_slug": "mimic-iv-note",
+      "target_slug": "mimic-iv",
+      "source_name": "MIMIC-IV-Note: Deidentified Free-Text Clinical Notes",
+      "target_name": "MIMIC-IV: Medical Information Mart for Intensive Care IV",
+      "kind": "extension_of",
+      "description": "A separately distributed module of deidentified clinical notes, with linkage to the structured clinical database.",
+      "evidence": [
+        {
+          "title": "PhysioNet MIMIC-IV-Note v2.2 Repository (DOI: 10.13026/1n74-ne17)",
+          "url": "https://doi.org/10.13026/1n74-ne17"
+        }
+      ]
+    },
+    {
+      "source_id": "refcoco",
+      "target_id": "ms-coco",
+      "source_slug": "refcoco",
+      "target_slug": "ms-coco",
+      "source_name": "RefCOCO: Referring Expression Comprehension on Common Objects in Context",
+      "target_name": "Microsoft COCO (Common Objects in Context)",
+      "kind": "extension_of",
+      "description": "Adds referring expressions grounded in objects in COCO images.",
+      "evidence": [
+        {
+          "title": "RefCOCO (refer) Official GitHub Repository",
+          "url": "https://github.com/lichengunc/refer"
+        }
+      ]
+    },
+    {
+      "source_id": "rsna-pneumonia-detection",
+      "target_id": "nih-chestxray14",
+      "source_slug": "rsna-pneumonia-detection",
+      "target_slug": "nih-chestxray14",
+      "source_name": "RSNA Pneumonia Detection Challenge Dataset",
+      "target_name": "NIH ChestX-ray14 Database",
+      "kind": "subset_of",
+      "description": "A subset of NIH chest radiographs curated and reannotated for the RSNA pneumonia challenge; the derived annotations are not inherited from the parent benchmark.",
+      "evidence": [
+        {
+          "title": "Radiology: AI Publication (DOI: 10.1148/ryai.2019180041)",
+          "url": "https://doi.org/10.1148/ryai.2019180041"
+        }
+      ]
+    },
+    {
+      "source_id": "semantic-kitti",
+      "target_id": "kitti",
+      "source_slug": "semantic-kitti",
+      "target_slug": "kitti",
+      "source_name": "SemanticKITTI — Point Cloud Segmentation Benchmark",
+      "target_name": "KITTI Vision Benchmark Suite",
+      "kind": "extension_of",
+      "description": "Annotates the KITTI Vision Odometry sequences for LiDAR semantic scene understanding.",
+      "evidence": [
+        {
+          "title": "SemanticKITTI Official Portal",
+          "url": "https://semantic-kitti.org/"
+        }
+      ]
+    },
+    {
+      "source_id": "superglue",
+      "target_id": "glue-benchmark",
+      "source_slug": "superglue",
+      "target_slug": "glue-benchmark",
+      "source_name": "SuperGLUE Benchmark",
+      "target_name": "General Language Understanding Evaluation (GLUE) Benchmark",
+      "kind": "benchmark_family",
+      "description": "A more difficult successor language-understanding benchmark; it does not replace every GLUE task or imply disjoint examples.",
+      "evidence": [
+        {
+          "title": "SuperGLUE NeurIPS 2019 Paper",
+          "url": "https://arxiv.org/abs/1905.00537"
+        }
+      ]
+    }
+  ]
+}

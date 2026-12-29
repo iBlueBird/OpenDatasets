@@ -41,7 +41,7 @@ This roadmap clearly separates delivered and verified features from planned futu
 ## 2. Planned & Future Milestones
 
 ### Metadata Depth & Automation
-- [ ] **Dataset Versioning & Changelogs**: Document minor revisions and upstream dataset splits over time.
+- [x] **Metadata snapshot changelog and selected curated relationships**: Compare canonical metadata snapshots and distinguish documented versions, subsets, extensions and benchmark families. Upstream version history remains partial.
 - [ ] **Extended Research Metadata**: Deeper documentation of curation protocols, annotation guidelines, and known demographic/linguistic coverage.
 
 ### Regional Research Datasets

@@ -198,6 +198,23 @@ Pages deployment; local production-build usage is documented in the API guide.
 
 ---
 
+## Research Intelligence (Phase 7)
+
+- [Curated dataset relationships and versioning](docs/dataset-versioning.md): documented
+  versions, subsets, extensions and benchmark families, with primary-source links
+  and deterministic metadata snapshot comparisons.
+- [Research workspace](docs/research-workspace.md): named local shortlists, existing
+  bookmarks, and version-aware JSON/CSV/BibTeX metadata exports.
+- [Recommendation evaluation](docs/quality/phase7-recommendations.md): evidence-based
+  explanations and exact ranking parity with more efficient build-time generation.
+- [Research collections](docs/research-collections.md): eight curated topics
+  from existing verified metadata records, with methodological caveats.
+
+These features do not assert scientific validity, sample independence, or unrestricted
+dataset access. Check the source documentation and publisher terms before using a dataset.
+
+---
+
 ## Contributing & Adding Datasets
 
 We welcome contributions of high-quality research datasets. To add a dataset:
