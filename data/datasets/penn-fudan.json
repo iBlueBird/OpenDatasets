@@ -42,7 +42,7 @@
     },
     {
       "title": "Object Detection Combining Recognition and Segmentation",
-      "url": "https://doi.org/10.1007/978-3-540-76386-4_19",
+      "url": "https://doi.org/10.1007/978-3-540-76386-4_17",
       "type": "original_paper",
       "notes": "Published in Computer Vision - ACCV 2007 (Lecture Notes in Computer Science, vol 4843)."
     }
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against ACCV 2007 publication (DOI: 10.1007/978-3-540-76386-4_19) and official UPenn website. 170 pedestrian images containing 345 labeled pedestrian instances."
+    "notes": "Prior review note (citation may be superseded): Verified against ACCV 2007 publication (DOI: 10.1007/978-3-540-76386-4_19) and official UPenn website. 170 pedestrian images containing 345 labeled pedestrian instances. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1007/978-3-540-76386-4_19 to 10.1007/978-3-540-76386-4_17 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 53.0,
@@ -82,14 +82,14 @@
   },
   "citation": {
     "paper_title": "Object Detection Combining Recognition and Segmentation",
-    "paper_url": "https://doi.org/10.1007/978-3-540-76386-4_19",
+    "paper_url": "https://doi.org/10.1007/978-3-540-76386-4_17",
     "authors": [
       "Liming Wang",
       "Jianbo Shi",
       "Gang Song",
       "I-fan Shen"
     ],
-    "doi": "10.1007/978-3-540-76386-4_19",
-    "bibtex": "@inproceedings{wang2007object,\n  title = {Object Detection Combining Recognition and Segmentation},\n  author = {Wang, Liming and Shi, Jianbo and Song, Gang and Shen, I-fan},\n  booktitle = {Computer Vision -- ACCV 2007},\n  pages = {189--199},\n  year = {2007},\n  publisher = {Springer, Berlin, Heidelberg},\n  doi = {10.1007/978-3-540-76386-4_19}\n}"
+    "doi": "10.1007/978-3-540-76386-4_17",
+    "bibtex": "@inproceedings{wang2007object,\n  title={Object Detection Combining Recognition and Segmentation},\n  author={Liming Wang and Jianbo Shi and Gang Song and I-fan Shen},\n  booktitle={Computer Vision – ACCV 2007},\n  year={2007},\n  pages={189--199},\n  doi={10.1007/978-3-540-76386-4_17},\n  url={https://doi.org/10.1007/978-3-540-76386-4_17}\n}"
   }
 }

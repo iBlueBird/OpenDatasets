@@ -45,7 +45,7 @@
     },
     {
       "title": "A-OKVQA: A Benchmark for Visual Question Answering Using World Knowledge",
-      "url": "https://doi.org/10.1007/978-3-031-19775-8_38",
+      "url": "https://doi.org/10.1007/978-3-031-20074-8_9",
       "type": "original_paper",
       "notes": "Published in Proceedings of the European Conference on Computer Vision (ECCV 2022)."
     }
@@ -54,7 +54,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against ECCV 2022 publication (DOI: 10.1007/978-3-031-19775-8_38) and official AllenAI repository (allenai/aokvqa). 24,903 questions partitioned into 17,056 train, 1,145 validation, and 6,702 test questions."
+    "notes": "Prior review note (citation may be superseded): Verified against ECCV 2022 publication (DOI: 10.1007/978-3-031-19775-8_38) and official AllenAI repository (allenai/aokvqa). 24,903 questions partitioned into 17,056 train, 1,145 validation, and 6,702 test questions. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1007/978-3-031-19775-8_38 to 10.1007/978-3-031-20074-8_9 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 8.5,
@@ -89,7 +89,7 @@
   },
   "citation": {
     "paper_title": "A-OKVQA: A Benchmark for Visual Question Answering Using World Knowledge",
-    "paper_url": "https://doi.org/10.1007/978-3-031-19775-8_38",
+    "paper_url": "https://doi.org/10.1007/978-3-031-20074-8_9",
     "authors": [
       "Dustin Schwenk",
       "Apoorv Khandelwal",
@@ -97,7 +97,10 @@
       "Kenneth Marino",
       "Roozbeh Mottaghi"
     ],
-    "doi": "10.1007/978-3-031-19775-8_38",
-    "bibtex": "@inproceedings{schwenk2022aokvqa,\n  title = {{A-OKVQA}: A Benchmark for Visual Question Answering Using World Knowledge},\n  author = {Schwenk, Dustin and Khandelwal, Apoorv and Clark, Christopher and Marino, Kenneth and Mottaghi, Roozbeh},\n  booktitle = {Computer Vision -- ECCV 2022},\n  pages = {653--670},\n  year = {2022},\n  publisher = {Springer, Cham},\n  doi = {10.1007/978-3-031-19775-8_38}\n}"
-  }
+    "doi": "10.1007/978-3-031-20074-8_9",
+    "bibtex": "@inproceedings{schwenk2022aokvqa,\n  title={A-OKVQA: A Benchmark for Visual Question Answering Using World Knowledge},\n  author={Dustin Schwenk and Apoorv Khandelwal and Christopher Clark and Kenneth Marino and Roozbeh Mottaghi},\n  booktitle={Computer Vision – ECCV 2022},\n  year={2022},\n  pages={146--162},\n  doi={10.1007/978-3-031-20074-8_9},\n  url={https://doi.org/10.1007/978-3-031-20074-8_9}\n}"
+  },
+  "languages": [
+    "und"
+  ]
 }

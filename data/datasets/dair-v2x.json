@@ -45,7 +45,7 @@
     },
     {
       "title": "DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection",
-      "url": "https://doi.org/10.1109/CVPR52688.2022.02068",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.02067",
       "type": "original_paper",
       "notes": "Foundational conference paper published in the 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)."
     },
@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Tsinghua AIR DAIR-V2X portal and CVPR 2022 conference proceedings (DOI: 10.1109/CVPR52688.2022.02068)."
+    "notes": "Prior review note (citation may be superseded): Verified against Tsinghua AIR DAIR-V2X portal and CVPR 2022 conference proceedings (DOI: 10.1109/CVPR52688.2022.02068). 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/cvpr52688.2022.02068 to 10.1109/cvpr52688.2022.02067 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 120.0,
@@ -88,18 +88,22 @@
   },
   "citation": {
     "paper_title": "DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection",
-    "paper_url": "https://doi.org/10.1109/CVPR52688.2022.02068",
+    "paper_url": "https://doi.org/10.1109/cvpr52688.2022.02067",
     "authors": [
       "Haibao Yu",
-      "Yifeng Zheng",
-      "Zaiqing Nie",
+      "Yizhen Luo",
       "Mao Shu",
-      "Kaicheng Yu",
-      "Zheng Chen",
+      "Yiyi Huo",
+      "Zebang Yang",
+      "Yifeng Shi",
+      "Zhenglong Guo",
+      "Hanyu Li",
+      "Xing Hu",
+      "Jirui Yuan",
       "Zaiqing Nie"
     ],
-    "doi": "10.1109/CVPR52688.2022.02068",
-    "bibtex": "@inproceedings{yu2022dair,\n  title={DAIR-V2X: A large-scale dataset for vehicle-infrastructure cooperative 3D object detection},\n  author={Yu, Haibao and Zheng, Yifeng and Lian, Zaiqing and Gao, Mao and Wang, Yiqi and Chen, Siqi and Li, Zaiqing and others},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},\n  pages={21361--21370},\n  year={2022},\n  doi={10.1109/CVPR52688.2022.02068}\n}"
+    "doi": "10.1109/cvpr52688.2022.02067",
+    "bibtex": "@inproceedings{yu2022dair,\n  title={DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection},\n  author={Haibao Yu and Yizhen Luo and Mao Shu and Yiyi Huo and Zebang Yang and Yifeng Shi and Zhenglong Guo and Hanyu Li and Xing Hu and Jirui Yuan and Zaiqing Nie},\n  booktitle={2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2022},\n  pages={21329--21338},\n  doi={10.1109/cvpr52688.2022.02067},\n  url={https://doi.org/10.1109/cvpr52688.2022.02067}\n}"
   },
   "provenance": {
     "collection_method": "Synchronized collection pairing vehicle-side LiDAR/camera with roadside infrastructure sensors across Beijing testbed.",

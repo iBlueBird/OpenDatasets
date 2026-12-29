@@ -41,8 +41,8 @@
       "notes": "Official CUHK project website."
     },
     {
-      "title": "Spatial As Deep: Spatial CNN for Traffic Scene Understanding",
-      "url": "https://doi.org/10.1609/aaai.v32i1.12268",
+      "title": "Spatial as Deep: Spatial CNN for Traffic Scene Understanding",
+      "url": "https://doi.org/10.1609/aaai.v32i1.12301",
       "type": "original_paper",
       "notes": "Published in AAAI 2018 proceedings."
     }
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against AAAI 2018 publication (DOI: 10.1609/aaai.v32i1.12268) and official CULane portal. Non-commercial academic research license."
+    "notes": "Prior review note (citation may be superseded): Verified against AAAI 2018 publication (DOI: 10.1609/aaai.v32i1.12268) and official CULane portal. Non-commercial academic research license. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1609/aaai.v32i1.12268 to 10.1609/aaai.v32i1.12301 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 45.0,
@@ -87,8 +87,8 @@
     "published": "2018-04-26"
   },
   "citation": {
-    "paper_title": "Spatial As Deep: Spatial CNN for Traffic Scene Understanding",
-    "paper_url": "https://doi.org/10.1609/aaai.v32i1.12268",
+    "paper_title": "Spatial as Deep: Spatial CNN for Traffic Scene Understanding",
+    "paper_url": "https://doi.org/10.1609/aaai.v32i1.12301",
     "authors": [
       "Xingang Pan",
       "Jianping Shi",
@@ -96,7 +96,7 @@
       "Xiaogang Wang",
       "Xiaoou Tang"
     ],
-    "doi": "10.1609/aaai.v32i1.12268",
-    "bibtex": "@inproceedings{pan2018spatial,\n  title = {Spatial As Deep: Spatial {CNN} for Traffic Scene Understanding},\n  author = {Pan, Xingang and Shi, Jianping and Luo, Ping and Wang, Xiaogang and Tang, Xiaoou},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume = {32},\n  number = {1},\n  pages = {7276--7283},\n  year = {2018},\n  doi = {10.1609/aaai.v32i1.12268}\n}"
+    "doi": "10.1609/aaai.v32i1.12301",
+    "bibtex": "@article{pan2018spatial,\n  title={Spatial as Deep: Spatial CNN for Traffic Scene Understanding},\n  author={Xingang Pan and Jianping Shi and Ping Luo and Xiaogang Wang and Xiaoou Tang},\n  journal={Proceedings of the AAAI Conference on Artificial Intelligence},\n  year={2018},\n  doi={10.1609/aaai.v32i1.12301},\n  url={https://doi.org/10.1609/aaai.v32i1.12301}\n}"
   }
 }

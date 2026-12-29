@@ -60,13 +60,19 @@
       "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Benchmark (arXiv:2410.07080)",
       "url": "https://arxiv.org/abs/2410.07080",
       "type": "original_paper"
+    },
+    {
+      "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+      "url": "https://doi.org/10.48550/arXiv.2410.00425",
+      "type": "original_paper",
+      "notes": "Citation identifier verified against authoritative bibliographic registry."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against readthedocs documentation, arXiv:2410.07080 paper, and Hugging Face haosulab/ManiSkill_Demonstrations repository. Confirmed 158 task demonstration archives, direct CLI download access, and Apache 2.0 license. Phase 1 source recheck (2026-12-28): Official GitHub organization identifies itself as Hao Su Lab, UCSD, and points to its repositories. Replaced the unavailable lab homepage with its organization profile only."
+    "notes": "Prior review note (citation may be superseded): Verified against readthedocs documentation, arXiv:2410.07080 paper, and Hugging Face haosulab/ManiSkill_Demonstrations repository. Confirmed 158 task demonstration archives, direct CLI download access, and Apache 2.0 license. Phase 1 source recheck (2026-12-28): Official GitHub organization identifies itself as Hao Su Lab, UCSD, and points to its repositories. Replaced the unavailable lab homepage with its organization profile only. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.48550/arXiv.2410.07080 to 10.48550/arXiv.2410.00425 using DataCite registry and official arXiv article page; title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "status": "unknown",
@@ -88,17 +94,35 @@
     "last_updated": "2024-11-05"
   },
   "citation": {
-    "paper_title": "ManiSkill3: GPU Parallelized Robotics Simulation and Benchmark",
-    "paper_url": "https://arxiv.org/abs/2410.07080",
-    "doi": "10.48550/arXiv.2410.07080",
+    "paper_title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+    "paper_url": "https://doi.org/10.48550/arXiv.2410.00425",
+    "doi": "10.48550/arXiv.2410.00425",
     "authors": [
       "Stone Tao",
       "Fanbo Xiang",
+      "Arth Shukla",
       "Yuzhe Qin",
-      "Jiayuan Gu",
+      "Xander Hinrichsen",
+      "Xiaodi Yuan",
+      "Chen Bao",
+      "Xinsong Lin",
+      "Yulin Liu",
+      "Tse-kai Chan",
+      "Yuan Gao",
+      "Xuanlin Li",
+      "Tongzhou Mu",
+      "Nan Xiao",
+      "Arnav Gurha",
+      "Viswesh Nagaswamy Rajesh",
+      "Yong Woo Choi",
+      "Yen-Ru Chen",
+      "Zhiao Huang",
+      "Roberto Calandra",
+      "Rui Chen",
+      "Shan Luo",
       "Hao Su"
     ],
-    "bibtex": "@article{tao2024maniskill3,\n  title={ManiSkill3: GPU Parallelized Robotics Simulation and Benchmark},\n  author={Tao, Stone and Xiang, Fanbo and Qin, Yuzhe and Gu, Jiayuan and Su, Hao},\n  journal={arXiv preprint arXiv:2410.07080},\n  year={2024}\n}"
+    "bibtex": "@misc{tao2024maniskill3,\n  title={ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI},\n  author={Stone Tao and Fanbo Xiang and Arth Shukla and Yuzhe Qin and Xander Hinrichsen and Xiaodi Yuan and Chen Bao and Xinsong Lin and Yulin Liu and Tse-kai Chan and Yuan Gao and Xuanlin Li and Tongzhou Mu and Nan Xiao and Arnav Gurha and Viswesh Nagaswamy Rajesh and Yong Woo Choi and Yen-Ru Chen and Zhiao Huang and Roberto Calandra and Rui Chen and Shan Luo and Hao Su},\n  howpublished={arXiv preprint},\n  year={2024},\n  doi={10.48550/arXiv.2410.00425},\n  url={https://doi.org/10.48550/arXiv.2410.00425}\n}"
   },
   "provenance": {
     "collection_method": "GPU-parallel motion planning algorithms and pre-trained reinforcement learning policy checkpoints across rigid and soft-body manipulation tasks in SAPIEN / PhysX.",

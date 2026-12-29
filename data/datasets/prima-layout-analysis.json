@@ -43,8 +43,8 @@
       "type": "official_website"
     },
     {
-      "title": "A Realistic Dataset for Performance Evaluation of Document Layout Analysis (ICDAR 2009)",
-      "url": "https://doi.org/10.1109/ICDAR.2009.231",
+      "title": "A Realistic Dataset for Performance Evaluation of Document Layout Analysis",
+      "url": "https://doi.org/10.1109/icdar.2009.271",
       "type": "original_paper"
     }
   ],
@@ -52,7 +52,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against primaresearch.org official portal and ICDAR 2009 proceedings (DOI: 10.1109/ICDAR.2009.231). Confirmed 478 contemporary document pages, PAGE XML ground truth standard, and mandatory institutional registration access requirement."
+    "notes": "Prior review note (citation may be superseded): Verified against primaresearch.org official portal and ICDAR 2009 proceedings (DOI: 10.1109/ICDAR.2009.231). Confirmed 478 contemporary document pages, PAGE XML ground truth standard, and mandatory institutional registration access requirement. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/icdar.2009.231 to 10.1109/icdar.2009.271 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 1.2,
@@ -75,15 +75,15 @@
   },
   "citation": {
     "paper_title": "A Realistic Dataset for Performance Evaluation of Document Layout Analysis",
-    "paper_url": "https://doi.org/10.1109/ICDAR.2009.231",
-    "doi": "10.1109/ICDAR.2009.231",
+    "paper_url": "https://doi.org/10.1109/icdar.2009.271",
+    "doi": "10.1109/icdar.2009.271",
     "authors": [
       "Apostolos Antonacopoulos",
       "David Bridson",
       "Christos Papadopoulos",
       "Stefan Pletschacher"
     ],
-    "bibtex": "@inproceedings{antonacopoulos2009realistic,\n  title={A realistic dataset for performance evaluation of document layout analysis},\n  author={Antonacopoulos, Apostolos and Bridson, David and Papadopoulos, Christos and Pletschacher, Stefan},\n  booktitle={2009 10th International Conference on Document Analysis and Recognition (ICDAR)},\n  pages={296--300},\n  year={2009},\n  organization={IEEE},\n  doi={10.1109/ICDAR.2009.231}\n}"
+    "bibtex": "@inproceedings{antonacopoulos2009realistic,\n  title={A Realistic Dataset for Performance Evaluation of Document Layout Analysis},\n  author={Apostolos Antonacopoulos and David Bridson and Christos Papadopoulos and Stefan Pletschacher},\n  booktitle={2009 10th International Conference on Document Analysis and Recognition},\n  year={2009},\n  pages={296--300},\n  doi={10.1109/icdar.2009.271},\n  url={https://doi.org/10.1109/icdar.2009.271}\n}"
   },
   "provenance": {
     "collection_method": "Systematic sampling of realistic contemporary documents (magazines and technical/scientific publications) digitised at 300 DPI in 24-bit colour.",
@@ -91,5 +91,8 @@
     "data_sources": [
       "Contemporary technical journals and commercial magazines"
     ]
-  }
+  },
+  "languages": [
+    "und"
+  ]
 }

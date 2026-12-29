@@ -52,13 +52,19 @@
       "title": "ContactPose: A Dataset of Grasps with Object Contact and Hand Pose (ECCV 2020 / arXiv:2007.09545)",
       "url": "https://arxiv.org/abs/2007.09545",
       "type": "original_paper"
+    },
+    {
+      "title": "ContactPose: A Dataset of Grasps with Object Contact and Hand Pose",
+      "url": "https://doi.org/10.1007/978-3-030-58601-0_22",
+      "type": "original_paper",
+      "notes": "Citation identifier verified against authoritative bibliographic registry."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against repository, GitHub Issue 27 resolution, and ECCV 2020 paper. Documented broken legacy Dropbox links, confirmed IEEE DataPort DOI (10.21227/fb0w-gt48) and author Google Drive sample access, and confirmed 2,306 grasps across 50 participants."
+    "notes": "Prior review note (citation may be superseded): Verified against repository, GitHub Issue 27 resolution, and ECCV 2020 paper. Documented broken legacy Dropbox links, confirmed IEEE DataPort DOI (10.21227/fb0w-gt48) and author Google Drive sample access, and confirmed 2,306 grasps across 50 participants. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1007/978-3-030-58580-8_33 to 10.1007/978-3-030-58601-0_22 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "status": "unknown",
@@ -81,8 +87,8 @@
   },
   "citation": {
     "paper_title": "ContactPose: A Dataset of Grasps with Object Contact and Hand Pose",
-    "paper_url": "https://arxiv.org/abs/2007.09545",
-    "doi": "10.1007/978-3-030-58580-8_33",
+    "paper_url": "https://doi.org/10.1007/978-3-030-58601-0_22",
+    "doi": "10.1007/978-3-030-58601-0_22",
     "authors": [
       "Samarth Brahmbhatt",
       "Chengcheng Tang",
@@ -90,7 +96,7 @@
       "Charles C. Kemp",
       "James Hays"
     ],
-    "bibtex": "@inproceedings{brahmbhatt2020contactpose,\n  title={ContactPose: A Dataset of Grasps with Object Contact and Hand Pose},\n  author={Brahmbhatt, Samarth and Tang, Chengcheng and Twigg, Christopher D and Kemp, Charles C and Hays, James},\n  booktitle={European Conference on Computer Vision (ECCV)},\n  pages={361--378},\n  year={2020},\n  doi={10.1007/978-3-030-58580-8_33}\n}"
+    "bibtex": "@inproceedings{brahmbhatt2020contactpose,\n  title={ContactPose: A Dataset of Grasps with Object Contact and Hand Pose},\n  author={Samarth Brahmbhatt and Chengcheng Tang and Christopher D. Twigg and Charles C. Kemp and James Hays},\n  booktitle={Computer Vision – ECCV 2020},\n  year={2020},\n  pages={361--378},\n  doi={10.1007/978-3-030-58601-0_22},\n  url={https://doi.org/10.1007/978-3-030-58601-0_22}\n}"
   },
   "provenance": {
     "collection_method": "Thermal camera imaging recording thermal dissipation on 3D printed objects immediately after hand release, registered with OptiTrack 3D hand tracking and multi-view RGB-D cameras.",

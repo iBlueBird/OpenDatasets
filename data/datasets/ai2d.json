@@ -44,8 +44,8 @@
       "notes": "Official Allen Institute for AI project overview and downloads."
     },
     {
-      "title": "A Diagram Is Worth a Dozen Images",
-      "url": "https://doi.org/10.1007/978-3-319-46484-8_29",
+      "title": "A Diagram is Worth a Dozen Images",
+      "url": "https://doi.org/10.1007/978-3-319-46493-0_15",
       "type": "original_paper",
       "notes": "Published in Proceedings of European Conference on Computer Vision (ECCV) 2016."
     },
@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-22",
-    "notes": "Verified against ECCV 2016 publication and official Allen Institute PRIOR repository."
+    "notes": "Prior review note (citation may be superseded): Verified against ECCV 2016 publication and official Allen Institute PRIOR repository. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1007/978-3-319-46484-8_29 to 10.1007/978-3-319-46493-0_15 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 1.2,
@@ -82,8 +82,8 @@
     "published": "2016-10-11"
   },
   "citation": {
-    "paper_title": "A Diagram Is Worth a Dozen Images",
-    "paper_url": "https://doi.org/10.1007/978-3-319-46484-8_29",
+    "paper_title": "A Diagram is Worth a Dozen Images",
+    "paper_url": "https://doi.org/10.1007/978-3-319-46493-0_15",
     "authors": [
       "Aniruddha Kembhavi",
       "Mike Salvato",
@@ -92,11 +92,14 @@
       "Hannaneh Hajishirzi",
       "Ali Farhadi"
     ],
-    "doi": "10.1007/978-3-319-46484-8_29",
-    "bibtex": "@inproceedings{kembhavi2016diagram,\n  title={A diagram is worth a dozen images},\n  author={Kembhavi, Aniruddha and Salvato, Mike and Kolve, Eric and Seo, Minjoon and Hajishirzi, Hannaneh and Farhadi, Ali},\n  booktitle={Computer Vision--ECCV 2016: 14th European Conference, Amsterdam, The Netherlands, October 11--14, 2016, Proceedings, Part IV 14},\n  pages={490--506},\n  year={2016},\n  organization={Springer}\n}"
+    "doi": "10.1007/978-3-319-46493-0_15",
+    "bibtex": "@inproceedings{kembhavi2016diagram,\n  title={A Diagram is Worth a Dozen Images},\n  author={Aniruddha Kembhavi and Mike Salvato and Eric Kolve and Minjoon Seo and Hannaneh Hajishirzi and Ali Farhadi},\n  booktitle={Computer Vision – ECCV 2016},\n  year={2016},\n  pages={235--251},\n  doi={10.1007/978-3-319-46493-0_15},\n  url={https://doi.org/10.1007/978-3-319-46493-0_15}\n}"
   },
   "provenance": {
     "collection_method": "Extracted from grade-school natural science textbooks and instructional web domains.",
     "curation_notes": "Expert annotators drew constituent bounding boxes, inter-object arrows, and logical flow relationships."
-  }
+  },
+  "languages": [
+    "und"
+  ]
 }

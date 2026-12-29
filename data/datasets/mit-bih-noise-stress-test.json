@@ -44,15 +44,21 @@
     },
     {
       "title": "Moody et al. Computers in Cardiology 1984 Publication",
-      "url": "https://doi.org/10.13026/C2HS3T",
+      "url": "http://ecg.mit.edu/george/publications/nst-cinc-1984.pdf",
       "type": "original_paper"
+    },
+    {
+      "title": "Official PhysioNet dataset release v1.0.0",
+      "url": "https://physionet.org/content/nstdb/1.0.0/",
+      "type": "official_website",
+      "notes": "Separately identifies repository and original publication citation."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/C2HS3T and Moody et al. (Computers in Cardiology 1984). Evaluates detector degradation."
+    "notes": "Audited against PhysioNet repository 10.13026/C2HS3T and Moody et al. (Computers in Cardiology 1984). Evaluates detector degradation. 2026-12-29 targeted review: Official PhysioNet release identifies dataset DOI separately from original publication URL; removed incorrect paper DOI without inventing one. Dataset DOI remains in repository source. Other fields not reverified."
   },
   "sample_count": {
     "total": 15,
@@ -64,13 +70,12 @@
   },
   "citation": {
     "paper_title": "A noise stress test for arrhythmia detectors",
-    "paper_url": "https://doi.org/10.13026/C2HS3T",
+    "paper_url": "http://ecg.mit.edu/george/publications/nst-cinc-1984.pdf",
     "authors": [
       "George B. Moody",
       "William E. Muldrow",
       "Roger G. Mark"
     ],
-    "doi": "10.13026/C2HS3T",
-    "bibtex": "@article{moody1984noise,\n  title={A noise stress test for arrhythmia detectors},\n  author={Moody, George B and Muldrow, William E and Mark, Roger G},\n  journal={Computers in Cardiology},\n  volume={11},\n  pages={381--384},\n  year={1984},\n  doi={10.13026/C2HS3T}\n}"
+    "bibtex": "@article{moody1984noise,\n  title={A noise stress test for arrhythmia detectors},\n  author={Moody, George B and Muldrow, William E and Mark, Roger G},\n  journal={Computers in Cardiology},\n  volume={11},\n  pages={381--384},\n  year={1984},\n  url={http://ecg.mit.edu/george/publications/nst-cinc-1984.pdf}\n}"
   }
 }
