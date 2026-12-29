@@ -21,6 +21,8 @@ export interface DatasetCardProps {
   isSelectionDisabled?: boolean
   isBookmarked?: boolean
   onToggleBookmark?: (slug: string) => void
+  shortlistSelected?: boolean
+  onToggleShortlist?: (slug: string) => void
 }
 
 export const DatasetCard: React.FC<DatasetCardProps> = ({
@@ -31,6 +33,8 @@ export const DatasetCard: React.FC<DatasetCardProps> = ({
   isSelectionDisabled = false,
   isBookmarked = false,
   onToggleBookmark,
+  shortlistSelected = false,
+  onToggleShortlist,
 }) => {
   // Initialize visibility state: if animateOnScroll is disabled, in non-browser/SSR
   // environments, or if reduced-motion is requested, render immediately visible.
@@ -304,6 +308,14 @@ export const DatasetCard: React.FC<DatasetCardProps> = ({
             </button>
           )}
         </div>
+        {onToggleShortlist && (
+          <button type="button" aria-pressed={shortlistSelected}
+            aria-label={`${shortlistSelected ? 'Remove' : 'Add'} ${dataset.name} ${shortlistSelected ? 'from' : 'to'} shortlist`}
+            className="inline-flex min-h-11 items-center text-indigo-600 dark:text-indigo-400 font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer"
+            onClick={() => onToggleShortlist(dataset.slug)}>
+            {shortlistSelected ? 'Remove from shortlist' : 'Add to shortlist'}
+          </button>
+        )}
         <Link
           to={`/dataset/${dataset.slug}`}
           aria-label={`View details for ${dataset.name}`}

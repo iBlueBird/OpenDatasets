@@ -5,7 +5,7 @@ question rather than a ranking of datasets. All selections reference records
 already in the catalog; they do not redistribute raw data or guarantee that a
 record is suitable for a particular experiment.
 
-The initial five collections cover Computer Vision, Medical AI, Bangla NLP,
+The original five collections cover Computer Vision, Medical AI, Bangla NLP,
 Multimodal AI & Reasoning, and Climate & Earth Observation. Every dataset has
 a reason for inclusion, and every collection describes evaluation and usage
 considerations. Dataset detail pages remain the source of record for metadata,
@@ -27,3 +27,44 @@ The static Pages generation validates collection membership before emitting
 direct-entry routes. Frontend tests validate manifest slugs, membership, Bangla
 language scope, and canonical dataset links against the generated catalog.
 Nothing is added to or removed from the dataset catalog when a collection changes.
+
+## Phase 7 collection coverage
+
+The five original collection URLs and all 37 original memberships are
+preserved. Nine selections were added to those collections, with more explicit
+split, metric and access considerations. Three additional collections each
+contain seven distinct selections. The result is eight collections and 67
+unique existing records (no raw datasets, metadata mutations or duplicate
+memberships).
+
+| Collection | Records | New selections / reason |
+| --- | ---: | --- |
+| Computer Vision | 8 | Open Images V7: object detection and segmentation at scale |
+| Medical AI | 10 | PTB-XL, Bangladesh CKD risk prediction: ECG and tabular clinical methodology |
+| Bangla NLP | 10 | BanglaParaphrase, Kingfisher Bangla Text Normalization: generation and normalization |
+| Multimodal AI & Reasoning | 9 | OK-VQA, InfographicVQA: external knowledge and infographic QA |
+| Climate & Earth Observation | 9 | ERA5-Land, CropHarvest: land reanalysis and crop mapping |
+| Speech & Audio | 7 | Transcription, keyword spotting, spoken intent and environmental sound |
+| Graph Learning | 7 | Citation, heterogeneous, product, molecular and protein graph benchmarks |
+| Wearable & Activity Recognition | 7 | Multi-sensor, cross-device, body-position and physiological activity classification |
+
+Selection evidence was reviewed against each canonical catalog record,
+including descriptions, tasks, modalities, recorded verification status,
+official source references, and license status. The three new areas are
+distinct from the original collection themes and use verified metadata
+records only. Examples of original source references are [OpenSLR
+LibriSpeech](https://www.openslr.org/12), [OGB node property
+prediction](https://ogb.stanford.edu/docs/nodeprop/),
+[OGB graph property prediction](https://ogb.stanford.edu/docs/graphprop/),
+and [UCI HARTH](https://archive.ics.uci.edu/dataset/779/harth).
+Recorded source/license evidence is not a new live verification of all links.
+The catalog's verification status describes metadata, not experimental validity.
+Cora and CiteSeer have unclear licensing; audio datasets include restricted
+terms, and wearable records may pose privacy risks. No collection makes claims
+of scientific superiority, clinical readiness or guaranteed access.
+
+Collection pages are deterministic static routes with canonical URLs, titles
+and sitemap entries generated from the shared ordered manifest. Regression
+tests check live source-catalog membership, unique slugs and entries, matching
+language/modality scope, canonical links, rationale visibility, and handling
+of unavailable records.

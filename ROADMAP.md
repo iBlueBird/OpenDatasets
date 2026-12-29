@@ -41,7 +41,8 @@ This roadmap clearly separates delivered and verified features from planned futu
 ## 2. Planned & Future Milestones
 
 ### Metadata Depth & Automation
-- [ ] **Dataset Versioning & Changelogs**: Document minor revisions and upstream dataset splits over time.
+- [x] **Metadata snapshot changelog and selected curated relationships**: Compare canonical metadata snapshots and distinguish documented versions, subsets, extensions and benchmark families. Upstream version history remains partial.
+- [ ] **Metadata verification backlog**: Resolve outstanding DOI retrieval, source availability and evidence gaps. See the [metadata backlog](docs/quality/metadata-backlog.md).
 - [ ] **Extended Research Metadata**: Deeper documentation of curation protocols, annotation guidelines, and known demographic/linguistic coverage.
 
 ### Regional Research Datasets
@@ -50,7 +51,7 @@ This roadmap clearly separates delivered and verified features from planned futu
 ### Advanced Analytical Capabilities (Later Exploration)
 - [ ] **Reproducible Data Profiling**: Optional statistical distribution profiles for tabular and benchmark datasets with documented, reproducible methods.
 - [ ] **Large-catalog cold search**: Address the 25,000-record synthetic cold regression and validate controlled browser experiments.
-- [ ] **Recommendation build scalability**: Reduce quadratic scoring cost while preserving exact related-dataset rankings. See the [scalability backlog](docs/quality/scalability-backlog.md).
+- [ ] **Recommendation build scalability**: Extend Phase 7’s postings optimization to address worst-case quadratic cost while preserving exact related-dataset rankings. See the [scalability backlog](docs/quality/scalability-backlog.md).
 
 ---
 

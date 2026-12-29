@@ -15,7 +15,7 @@ import {
   ArrowUpDown,
 } from 'lucide-react'
 import type { DatasetMetadata, LicenseStatus, CategoryId } from '../types/dataset'
-import { fetchCatalog } from '../services/catalogService'
+import { fetchCatalog, CATALOG_VERSION } from '../services/catalogService'
 import {
   filterDatasets,
   getAvailableModalities,
@@ -40,6 +40,8 @@ import { searchSuggestions } from '../utils/searchEngine'
 import { useSearchWarmup } from '../hooks/useSearchWarmup'
 import { SearchSuggestions } from '../components/SearchSuggestions'
 import { DatasetCard } from '../components/DatasetCard'
+import { ResearchWorkspace } from '../components/ResearchWorkspace'
+import { useResearchWorkspace } from '../hooks/useResearchWorkspace'
 import { CategoryCompareToolbar } from '../components/CategoryCompareToolbar'
 import {
   getStoredComparisonSlugs,
@@ -149,6 +151,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
   const [facetsExpanded, setFacetsExpanded] = useState(false)
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const workspace = useResearchWorkspace()
 
   // Accessible Back to Top control for long result pages
   const [showBackToTop, setShowBackToTop] = useState(false)
@@ -712,6 +715,8 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
               )}
             </section>
 
+            <ResearchWorkspace workspace={workspace} catalog={catalog} bookmarks={bookmarkedSlugs} version={CATALOG_VERSION} />
+
             {/* Sort controls act on the current results; selection remains a separate workflow. */}
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
               <div className="min-w-0">
@@ -807,6 +812,8 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                     isSelectionDisabled={isCategoryPage ? comparisonSlugs.length >= MAX_COMPARE_COUNT : false}
                     isBookmarked={bookmarkedSlugs.includes(dataset.slug)}
                     onToggleBookmark={handleToggleBookmark}
+                    shortlistSelected={workspace.active?.slugs.includes(dataset.slug)}
+                    onToggleShortlist={workspace.active ? (slug) => workspace.apply({ type: 'toggle', id: workspace.active!.id, slug }) : undefined}
                   />
                 ))}
               </div>

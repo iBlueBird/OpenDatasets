@@ -30,6 +30,7 @@ describe('Research collections', () => {
     expect(new Set(researchCollections.map((c) => c.slug)).size).toBe(researchCollections.length)
     expect(researchCollections.map((c) => c.slug)).toEqual([
       'computer-vision', 'medical-ai', 'bangla-nlp', 'multimodal-ai', 'climate-earth-observation',
+      'speech-audio', 'graph-learning', 'wearable-activity-recognition',
     ])
     for (const collection of researchCollections) {
       expect(collection.slug).toMatch(/^[a-z0-9-]+$/)
@@ -54,6 +55,39 @@ describe('Research collections', () => {
     for (const entry of resolveCollectionEntries(collection, catalog)) {
       expect(entry.dataset?.modalities).toContain('nlp')
       expect(entry.dataset?.languages).toContain('bn')
+    }
+  })
+
+  it('preserves curated memberships and separates new research areas by modality', () => {
+    const expected = { 'computer-vision': 8, 'medical-ai': 10, 'bangla-nlp': 10,
+      'multimodal-ai': 9, 'climate-earth-observation': 9, 'speech-audio': 7,
+      'graph-learning': 7, 'wearable-activity-recognition': 7 }
+    const originalMembership = {
+      'computer-vision': ['pascal-voc', 'ms-coco', 'lvis', 'ade20k', 'cityscapes', 'bdd100k', 'mot17'],
+      'medical-ai': ['medmnist-v2', 'brats-2021', 'nih-chestxray14', 'chexpert', 'isic-2018', 'uci-oct-color-fundus-healthy-eyes', 'early-stage-diabetes-bangladesh', 'uci-z-alizadeh-sani-cad'],
+      'bangla-nlp': ['bangla-nlp-multi-task', 'potrika', 'bengali-ner', 'ud-bengali-bru', 'banglagec', 'banglarqa', 'ku-banglanli', 'banglanmt'],
+      'multimodal-ai': ['refcoco', 'textvqa', 'docvqa', 'chartqa', 'vizwiz-vqa', 'mmmu', 'a-okvqa'],
+      'climate-earth-observation': ['sen12ms', 'sen12-flood', 'reben-bigearthnet-v2', 'dynamicearthnet', 'earthnet2021', 'weatherbench-2', 'camels-gb'],
+    }
+    for (const [slug, entries] of Object.entries(originalMembership)) {
+      const collection = researchCollections.find((c) => c.slug === slug)!
+      expect(collection.entries.slice(0, entries.length).map((e) => e.datasetSlug)).toEqual(entries)
+    }
+    const allEntries = researchCollections.flatMap((c) => c.entries.map((e) => e.datasetSlug))
+    expect(allEntries.length).toBe(67)
+    expect(new Set(allEntries).size).toBe(67)
+    for (const collection of researchCollections) {
+      expect(collection.entries.length).toBe(expected[collection.slug as keyof typeof expected])
+      const records = resolveCollectionEntries(collection, catalog)
+      if (collection.slug === 'speech-audio') {
+        expect(records.every(({ dataset }) => dataset?.modalities.includes('audio'))).toBe(true)
+      }
+      if (collection.slug === 'graph-learning') {
+        expect(records.every(({ dataset }) => dataset?.modalities.includes('graph'))).toBe(true)
+      }
+      if (collection.slug === 'wearable-activity-recognition') {
+        expect(records.every(({ dataset }) => dataset?.modalities.includes('sensor'))).toBe(true)
+      }
     }
   })
 

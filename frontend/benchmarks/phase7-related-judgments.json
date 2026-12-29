@@ -1,0 +1,204 @@
+[
+  {
+    "target": "cifar-10",
+    "relevant": {
+      "cifar-100": {
+        "grade": 3,
+        "rationale": "Same CIFAR source collection, distinct class labels."
+      },
+      "imagenet-1k": {
+        "grade": 1,
+        "rationale": "Alternative image classification benchmark."
+      }
+    }
+  },
+  {
+    "target": "mnist",
+    "relevant": {
+      "emnist": {
+        "grade": 3,
+        "rationale": "Extended handwritten character benchmark."
+      },
+      "fashion-mnist": {
+        "grade": 2,
+        "rationale": "Drop-in format-oriented classification benchmark, different content."
+      },
+      "kuzushiji-mnist": {
+        "grade": 2,
+        "rationale": "Format-oriented character recognition alternative."
+      }
+    }
+  },
+  {
+    "target": "kitti",
+    "relevant": {
+      "kitti-360": {
+        "grade": 3,
+        "rationale": "Related KITTI driving vision benchmark."
+      },
+      "semantic-kitti": {
+        "grade": 3,
+        "rationale": "Annotated KITTI point cloud benchmark."
+      },
+      "argoverse-2-sensor": {
+        "grade": 2,
+        "rationale": "Autonomous driving 3D detection alternative."
+      }
+    }
+  },
+  {
+    "target": "mimic-iv",
+    "relevant": {
+      "mimic-iii": {
+        "grade": 3,
+        "rationale": "Earlier clinical EHR generation."
+      },
+      "mimic-iv-ed": {
+        "grade": 3,
+        "rationale": "Related emergency department database."
+      },
+      "mimic-iv-note": {
+        "grade": 3,
+        "rationale": "Related free-text clinical notes."
+      },
+      "mimic-iv-ecg": {
+        "grade": 3,
+        "rationale": "Related diagnostic ECG database."
+      },
+      "mimic-iv-echo": {
+        "grade": 3,
+        "rationale": "Related echocardiogram dataset."
+      }
+    }
+  },
+  {
+    "target": "mimic-cxr",
+    "relevant": {
+      "chexpert": {
+        "grade": 2,
+        "rationale": "Multi-label chest radiograph classification alternative."
+      },
+      "nih-chestxray14": {
+        "grade": 2,
+        "rationale": "Chest radiograph classification alternative."
+      }
+    }
+  },
+  {
+    "target": "brats",
+    "relevant": {
+      "brats-2021": {
+        "grade": 3,
+        "rationale": "Specific edition of broader challenge series."
+      }
+    }
+  },
+  {
+    "target": "ms-coco",
+    "relevant": {
+      "coco-stuff": {
+        "grade": 3,
+        "rationale": "Dense annotations of COCO imagery."
+      },
+      "coco-text": {
+        "grade": 3,
+        "rationale": "Text detection and recognition annotations of COCO imagery."
+      },
+      "coco-wholebody": {
+        "grade": 3,
+        "rationale": "Whole-body pose benchmark based on COCO."
+      },
+      "refcoco": {
+        "grade": 3,
+        "rationale": "Referring expression benchmark using COCO imagery."
+      }
+    }
+  },
+  {
+    "target": "argoverse-2-sensor",
+    "relevant": {
+      "argoverse-2-lidar": {
+        "grade": 3,
+        "rationale": "Same Argoverse generation, complementary sensor benchmark."
+      },
+      "argoverse-2-map-change": {
+        "grade": 3,
+        "rationale": "Same Argoverse generation, map change task."
+      },
+      "argoverse-2-motion-forecasting": {
+        "grade": 3,
+        "rationale": "Same Argoverse generation, motion forecasting task."
+      },
+      "kitti": {
+        "grade": 2,
+        "rationale": "Autonomous driving 3D detection alternative."
+      }
+    }
+  },
+  {
+    "target": "glue-benchmark",
+    "relevant": {
+      "superglue": {
+        "grade": 3,
+        "rationale": "Related language understanding benchmark suite."
+      },
+      "indicglue": {
+        "grade": 2,
+        "rationale": "Language understanding benchmark suite for Indic languages."
+      }
+    }
+  },
+  {
+    "target": "squad-2",
+    "relevant": {
+      "xquad": {
+        "grade": 2,
+        "rationale": "Derived from earlier SQuAD v1.1 for multilingual QA, not a subset of v2."
+      },
+      "superglue": {
+        "grade": 1,
+        "rationale": "Alternative language understanding suite includes QA."
+      }
+    }
+  },
+  {
+    "target": "librispeech",
+    "relevant": {
+      "multilingual-librispeech": {
+        "grade": 3,
+        "rationale": "Related multilingual speech resource."
+      }
+    }
+  },
+  {
+    "target": "bangla-dialect-dataset",
+    "relevant": {
+      "bangla-regional-text-corpus": {
+        "grade": 2,
+        "rationale": "Alternative Bangla text dialect identification resource."
+      }
+    }
+  },
+  {
+    "target": "bangla-human-ai-text-classification",
+    "relevant": {
+      "human-vs-ai-rewritten-bengali-text": {
+        "grade": 2,
+        "rationale": "Alternative Bengali AI-generated-text detection resource."
+      },
+      "banglaairev": {
+        "grade": 1,
+        "rationale": "Bangla AI-related text classification resource; distinct task scope."
+      }
+    }
+  },
+  {
+    "target": "bengali-hate-speech-dataset",
+    "relevant": {
+      "bangla-nlp-multi-task": {
+        "grade": 2,
+        "rationale": "Bangla hate speech task within multitask corpus."
+      }
+    }
+  }
+]

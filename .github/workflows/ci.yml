@@ -86,6 +86,9 @@ jobs:
             python3 scripts/validate_datasets.py --ratchet --summary --annotations
           fi
 
+      - name: Validate curated dataset relationship evidence and identities
+        run: python3 scripts/validate_dataset_relationships.py
+
       - name: Run pytest
         run: pytest
 

@@ -309,3 +309,45 @@ describe('relatedDatasets utility', () => {
     })
   })
 })
+
+describe('indexed resolver parity with direct scoring', () => {
+  it('preserves stem/prefix priority, reference deduplication, duplicate labels and publisher gating', () => {
+    const catalog = [
+      makeTestDataset({id: 'family', name: 'Root', tasks: [], modalities: [], tags: []}),
+      makeTestDataset({id: 'family-v1', name: 'Version', tasks: ['image-classification', 'IMAGE-CLASSIFICATION'], tags: ['shared','shared','benchmark']}),
+      makeTestDataset({id: 'family-v1-subset', name: 'Subset', tasks: ['image-classification'], tags: ['shared']}),
+      makeTestDataset({id: 'FAMILY-V1', slug: 'other', name: 'Casefold same target', tags: ['shared']}),
+      makeTestDataset({id: 'family-v1-extra', slug: 'other-family', name: 'ID prefix', tasks: [], modalities: [], tags: []}),
+      makeTestDataset({id: 'ref', name: 'Reference', source_references: [
+        {title: 'A', url: 'https://example.org/repo/', type: 'repository'},
+        {title: 'B', url: 'https://example.org/repo', type: 'repository'},
+        {title: 'C', url: 'https://example.org/other', type: 'repository'},
+      ]}),
+      makeTestDataset({id: 'doi', name: 'DOI', citation: {doi: 'https://doi.org/10.1234/example', paper_url: 'https://example.org/paper/'}}),
+      makeTestDataset({id: 'generic', name: 'Generic', modalities: [], tasks: [], tags: ['benchmark'], source_references: [
+        {title: 'Root', url: 'https://github.com/', type: 'repository'},
+      ]}),
+      makeTestDataset({id: 'publisher', name: 'Publisher only', tasks: [], modalities: [], tags: ['shared','shared','shared','shared','shared']}),
+      makeTestDataset({id: 'duplicate', slug: 'family-v1', name: 'Duplicate slug'}),
+    ]
+    const target = makeTestDataset({id: 'family-v1', name: 'External target', tasks: ['image-classification'], tags: ['shared','benchmark'],
+      citation: {doi: '10.1234/example', paper_url: 'https://example.org/paper'},
+      source_references: [
+        {title: 'A', url: 'https://example.org/repo', type: 'repository'},
+        {title: 'B', url: 'https://example.org/other/', type: 'repository'},
+        {title: 'C', url: 'https://github.com', type: 'repository'},
+      ]})
+    const unique = catalog.filter((row, i) => catalog.findIndex(other => other.slug === row.slug) === i)
+    const nameOrder = new Intl.Collator('en-US', {sensitivity: 'base'})
+    const slugOrder = new Intl.Collator('en-US')
+    for (const a of [...catalog, target]) {
+      const expected = unique.map(dataset => ({dataset, ...computeRelatednessScore(a,dataset)}))
+        .filter(x => x.score >= 15)
+        .sort((x,y) => y.score-x.score || nameOrder.compare(x.dataset.name,y.dataset.name) || slugOrder.compare(x.dataset.slug,y.dataset.slug))
+        .map(x => x.dataset.slug)
+      for (const k of [0, 1, 4, 20]) {
+        expect(getRelatedDatasets(a, catalog, k).map(row => row.slug)).toEqual(expected.slice(0,k))
+      }
+    }
+  })
+})

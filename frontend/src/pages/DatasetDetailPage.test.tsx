@@ -251,6 +251,10 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).toContain('Related Datasets')
     expect(html).toContain('CIFAR-100')
     expect(html).toContain('SVHN')
+    expect(html).toContain('Why recommended')
+    expect(html).toContain('Shared tasks: image-classification')
+    expect(html).toContain('Documented Dataset Relationships')
+    expect(html).toContain('Shared benchmark family')
     // Must not show empty state when cards are present
     expect(html).not.toContain('No sufficiently related datasets found in the catalog at this time.')
   })
