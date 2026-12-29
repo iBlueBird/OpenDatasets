@@ -116,6 +116,22 @@ def main():
                 passed(f"{width}/{scheme}: reload, rename, manage, import saved, confirmed delete; bookmark retained")
                 go("dataset/cifar-10/")
                 expect(page.get_by_role("heading", name="CIFAR-10", exact=True)).to_be_visible(timeout=60000)
+                audit = page.get_by_text("Local dataset audit with VisionAudit (optional)", exact=True)
+                expect(audit).to_be_visible()
+                audit.click()
+                request_urls = []
+                page.on("request", lambda request: request_urls.append(request.url))
+                descriptor = json.loads(get_export("Download audit descriptor (JSON)"))
+                assert descriptor == {
+                    "schema_version": "1.0", "dataset_id": cifar["id"], "dataset_slug": cifar["slug"],
+                    "catalog_version": manifest["catalog_version"],
+                    "catalog_url": "https://ibluebird.github.io/OpenDatasets/dataset/cifar-10/",
+                }, descriptor
+                assert not any(url.startswith(("http://", "https://")) for url in request_urls), request_urls
+                expect(page.get_by_text("No audit of the underlying dataset is asserted.", exact=False)).to_be_visible()
+                overflow()
+                passed(f"{width}/{scheme}: local audit descriptor matches API identity; no network on export")
+                audit.click()
                 relation = page.get_by_role("region", name="Documented Dataset Relationships")
                 expect(relation.get_by_role("link", name="CIFAR-100", exact=True)).to_be_visible()
                 expect(relation.get_by_role("link", name=re.compile("Source:")).first).to_be_visible()
@@ -124,6 +140,10 @@ def main():
                 relation.get_by_role("link", name="CIFAR-100", exact=True).click()
                 expect(page.get_by_role("heading", name="CIFAR-100", exact=True)).to_be_visible(timeout=60000)
                 passed(f"{width}/{scheme}: curated evidence links and scored recommendation explanations")
+                go("dataset/ag-news/")
+                expect(page.get_by_role("heading", name=re.compile("AG News", re.IGNORECASE))).to_be_visible(timeout=60000)
+                expect(page.get_by_text("Local dataset audit with VisionAudit (optional)", exact=True)).to_have_count(0)
+                passed(f"{width}/{scheme}: no image-audit guidance for NLP-only dataset")
                 go("collections/")
                 expect(page.get_by_role("heading", name="Research Collections", exact=True)).to_be_visible(timeout=60000)
                 for title in ("Computer Vision", "Medical AI", "Bangla NLP", "Multimodal AI & Reasoning",

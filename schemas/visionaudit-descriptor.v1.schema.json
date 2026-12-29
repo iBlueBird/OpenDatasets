@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenDatasets optional VisionAudit descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_slug",
+    "catalog_version",
+    "catalog_url"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,62}[a-z0-9]$(?![\\s\\S])"
+    },
+    "dataset_slug": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?![\\s\\S])"
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "catalog_url": {
+      "type": "string",
+      "pattern": "^https://ibluebird\\.github\\.io/OpenDatasets/dataset/[a-z0-9]+(-[a-z0-9]+)*/$(?![\\s\\S])"
+    }
+  }
+}
