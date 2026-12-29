@@ -1,0 +1,178 @@
+name: Versioned release candidate
+
+# No push/tag/release triggers. This workflow is preparation-only by default.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact SDK version already reviewed in sdk/pyproject.toml'
+        required: true
+        type: string
+      publish:
+        description: 'Publish SDK to PyPI (requires separate explicit approval and protected environment)'
+        required: true
+        type: boolean
+        default: false
+      confirmation:
+        description: 'For publish only: PUBLISH bluebird-opendatasets <version>'
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-candidate
+  cancel-in-progress: false
+
+jobs:
+  build-sdk:
+    if: github.repository == 'iBlueBird/OpenDatasets' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.dist.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.11'
+      - name: Validate version and explicit publication request
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+          PUBLISH: ${{ inputs.publish }}
+          PUBLISH_ENABLED: ${{ vars.PYPI_PUBLISH_ENABLED }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: python scripts/check_sdk_release_request.py
+      - name: Install build and validation tools
+        run: python -m pip install build==1.6.1 twine==6.2.0 pytest==9.2.0 ruff==0.17.7
+      - name: Build, check and record distributions
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          # Independently build both distributions twice. setuptools does not
+          # normalize all sdist timestamps, so normalize archive metadata only;
+          # keep generated wheel and every sdist file's contents unchanged.
+          for attempt in 1 2; do
+            python -m build sdk --outdir "${RUNNER_TEMP}/sdk-build-${attempt}"
+            mkdir "${RUNNER_TEMP}/sdk-candidate-${attempt}"
+            cp "${RUNNER_TEMP}"/sdk-build-"${attempt}"/*.whl "${RUNNER_TEMP}/sdk-candidate-${attempt}/"
+            for archive in "${RUNNER_TEMP}"/sdk-build-"${attempt}"/*.tar.gz; do
+              python scripts/normalize_sdk_sdist.py "$archive" "${RUNNER_TEMP}/sdk-candidate-${attempt}/$(basename "$archive")"
+            done
+          done
+          diff -rq "${RUNNER_TEMP}/sdk-candidate-1" "${RUNNER_TEMP}/sdk-candidate-2"
+          mv "${RUNNER_TEMP}/sdk-candidate-1" "${RUNNER_TEMP}/sdk-dist"
+          python -m twine check --strict "${RUNNER_TEMP}"/sdk-dist/*
+          ruff check sdk/src sdk/tests
+          (
+            cd "${RUNNER_TEMP}/sdk-dist"
+            sha256sum -- *.whl *.tar.gz
+          ) > "${RUNNER_TEMP}/sdk-checksums.sha256"
+          cat "${RUNNER_TEMP}/sdk-checksums.sha256"
+      - name: Test installed wheel and source distribution
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
+        run: |
+          for kind in whl tar.gz; do
+            python -m venv "${RUNNER_TEMP}/sdk-${kind}"
+            env_python="${RUNNER_TEMP}/sdk-${kind}/bin/python"
+            "$env_python" -m pip install --no-deps "${RUNNER_TEMP}"/sdk-dist/*."$kind"
+            "$env_python" -m pip check
+            "$env_python" -m bluebird_opendatasets --help
+            "${RUNNER_TEMP}/sdk-${kind}/bin/bluebird-opendatasets" --version
+            "$env_python" -c 'import importlib.metadata as m, os; assert not m.requires("bluebird-opendatasets"); assert m.version("bluebird-opendatasets") == os.environ["EXPECTED_VERSION"]'
+          done
+          python -m pip install --no-deps "${RUNNER_TEMP}"/sdk-dist/*.whl
+          python -m pytest sdk/tests
+      - name: Retain checked distributions
+        id: dist
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: sdk-dist-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sdk-dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain distribution checksums for review
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: sdk-checksums-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sdk-checksums.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  snapshot:
+    if: github.repository == 'iBlueBird/OpenDatasets' && github.ref == 'refs/heads/main'
+    needs: build-sdk
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.11'
+      - name: Install locked catalog build dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+          npm --prefix frontend ci
+      - name: Build production catalog and metadata API
+        env:
+          DEPLOY_BASE: /OpenDatasets/
+        run: |
+          npm run build
+          python scripts/prepare_pages.py
+          python scripts/generate_metadata_api.py
+      - name: Prepare and verify deterministic snapshot
+        run: |
+          python scripts/prepare_catalog_release.py --output "${RUNNER_TEMP}/metadata-snapshot.zip"
+          python scripts/prepare_catalog_release.py --verify "${RUNNER_TEMP}/metadata-snapshot.zip"
+          (cd "${RUNNER_TEMP}" && sha256sum metadata-snapshot.zip > metadata-snapshot.sha256)
+      - name: Retain snapshot for review (not a GitHub Release)
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: metadata-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/metadata-snapshot.zip
+            ${{ runner.temp }}/metadata-snapshot.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-sdk:
+    if: inputs.publish && vars.PYPI_PUBLISH_ENABLED == 'true' && github.repository == 'iBlueBird/OpenDatasets' && github.ref == 'refs/heads/main'
+    needs: [build-sdk, snapshot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Configure required reviewers, prevent self-review, and restrict main BEFORE use.
+    # PyPI Trusted Publisher must be bound to this exact workflow and environment.
+    environment:
+      name: pypi
+      url: https://pypi.org/project/bluebird-opendatasets/
+    permissions:
+      id-token: write
+    steps:
+      # No source checkout, package builds, or arbitrary code in the OIDC job.
+      - name: Download only the checked distributions from this run
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          artifact-ids: ${{ needs.build-sdk.outputs.artifact-id }}
+          path: dist/
+          digest-mismatch: error
+      - name: Publish using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@ba38be9e461d3875417946c167d0b5f3d385a247 # v1.14.1
+        with:
+          packages-dir: dist/
+          skip-existing: false
+          verify-metadata: true
+          attestations: true

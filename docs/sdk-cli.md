@@ -252,3 +252,5 @@ as requested by the publisher. Attribute OpenDatasets when relying on its
 catalog; record the catalog's content version, retrieval date (your actual
 date), metadata selection and filters. Do not treat the catalog's reported
 sample counts as a substitute for validating the acquired data.
+
+For candidate build validation and the separately approved PyPI Trusted Publishing procedure, see [Release engineering](release-engineering.md).

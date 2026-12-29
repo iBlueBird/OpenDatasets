@@ -68,3 +68,5 @@ Validated locally against the actual canonical files of `988eacf7f18c661e9e9b925
 50 added, 0 removed, 61 metadata records changed, 1,289 unchanged. Comparing the later 1,400-record snapshot to itself yielded 0 changes. Reports were generated locally, not published as a release. These counts describe repository metadata history only.
 
 For a reviewed future release, retain the corresponding immutable Git commit, copy its manifest/catalog and changelog into a separately approved release artifact, and publish those exact bytes. The latest live API alone is not a historical archive. A public tag, release or external archive requires separate approval.
+
+For the deterministic metadata release ZIP, protected release-candidate workflow, and rollback checklist, see [Release engineering](release-engineering.md).
