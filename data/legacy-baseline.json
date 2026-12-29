@@ -1,22 +1,14 @@
 {
   "bootstrap_commit": "54a4bf7ccb9ed95b4a8cd686a1d88cb8dcd51baf",
-  "generated_at_commit": "5b80c29377ab6fd463d5aa147d8b1c7b23e5b865",
+  "generated_at_commit": "a698168f0e74c249cf4cac62598d50a483cd0d22",
   "schema_version": "1.0",
-  "total_violations": 112,
+  "total_violations": 104,
   "violation_counts_by_rule": {
-    "FMT-001": 18,
-    "LANG-002": 69,
+    "FMT-001": 16,
+    "LANG-002": 63,
     "SMP-001": 25
   },
   "violations": [
-    {
-      "dataset_id": "a-okvqa",
-      "field_path": "formatting.trailing_newline",
-      "file_path": "data/datasets/a-okvqa.json",
-      "fingerprint": "FMT-001:a-okvqa:formatting.trailing_newline",
-      "message": "File is missing a trailing newline",
-      "rule_id": "FMT-001"
-    },
     {
       "dataset_id": "agibot-world-2026",
       "field_path": "formatting.trailing_newline",
@@ -38,14 +30,6 @@
       "field_path": "formatting.trailing_newline",
       "file_path": "data/datasets/bridgedata-v2.json",
       "fingerprint": "FMT-001:bridgedata-v2:formatting.trailing_newline",
-      "message": "File is missing a trailing newline",
-      "rule_id": "FMT-001"
-    },
-    {
-      "dataset_id": "calvin-robot-manipulation",
-      "field_path": "formatting.trailing_newline",
-      "file_path": "data/datasets/calvin-robot-manipulation.json",
-      "fingerprint": "FMT-001:calvin-robot-manipulation:formatting.trailing_newline",
       "message": "File is missing a trailing newline",
       "rule_id": "FMT-001"
     },
@@ -154,14 +138,6 @@
       "rule_id": "FMT-001"
     },
     {
-      "dataset_id": "a-okvqa",
-      "field_path": "languages",
-      "file_path": "data/datasets/a-okvqa.json",
-      "fingerprint": "LANG-002:a-okvqa:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
       "dataset_id": "afrisenti-semeval-2023",
       "field_path": "languages",
       "file_path": "data/datasets/afrisenti-semeval-2023.json",
@@ -174,14 +150,6 @@
       "field_path": "languages",
       "file_path": "data/datasets/agibot-world-2026.json",
       "fingerprint": "LANG-002:agibot-world-2026:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "ai2d",
-      "field_path": "languages",
-      "file_path": "data/datasets/ai2d.json",
-      "fingerprint": "LANG-002:ai2d:languages",
       "message": "Textual NLP dataset is missing required 'languages' metadata",
       "rule_id": "LANG-002"
     },
@@ -222,14 +190,6 @@
       "field_path": "languages",
       "file_path": "data/datasets/bridgedata-v2.json",
       "fingerprint": "LANG-002:bridgedata-v2:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "calvin-robot-manipulation",
-      "field_path": "languages",
-      "file_path": "data/datasets/calvin-robot-manipulation.json",
-      "fingerprint": "LANG-002:calvin-robot-manipulation:languages",
       "message": "Textual NLP dataset is missing required 'languages' metadata",
       "rule_id": "LANG-002"
     },
@@ -326,22 +286,6 @@
       "field_path": "languages",
       "file_path": "data/datasets/duorc.json",
       "fingerprint": "LANG-002:duorc:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "fashioniq",
-      "field_path": "languages",
-      "file_path": "data/datasets/fashioniq.json",
-      "fingerprint": "LANG-002:fashioniq:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "flickr30k-entities",
-      "field_path": "languages",
-      "file_path": "data/datasets/flickr30k-entities.json",
-      "fingerprint": "LANG-002:flickr30k-entities:languages",
       "message": "Textual NLP dataset is missing required 'languages' metadata",
       "rule_id": "LANG-002"
     },
@@ -550,14 +494,6 @@
       "field_path": "languages",
       "file_path": "data/datasets/plotqa.json",
       "fingerprint": "LANG-002:plotqa:languages",
-      "message": "Textual NLP dataset is missing required 'languages' metadata",
-      "rule_id": "LANG-002"
-    },
-    {
-      "dataset_id": "prima-layout-analysis",
-      "field_path": "languages",
-      "file_path": "data/datasets/prima-layout-analysis.json",
-      "fingerprint": "LANG-002:prima-layout-analysis:languages",
       "message": "Textual NLP dataset is missing required 'languages' metadata",
       "rule_id": "LANG-002"
     },

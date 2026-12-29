@@ -42,8 +42,8 @@
       "type": "official_website"
     },
     {
-      "title": "NeurIPS 2022 Benchmark Paper (arXiv:2206.08020)",
-      "url": "https://doi.org/10.48550/arXiv.2206.08020",
+      "title": "AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation",
+      "url": "https://doi.org/10.48550/arXiv.2206.08023",
       "type": "original_paper"
     },
     {
@@ -56,7 +56,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against NeurIPS 2022 publication and AMOS22 Grand Challenge specifications."
+    "notes": "Prior review note (citation may be superseded): Audited against NeurIPS 2022 publication and AMOS22 Grand Challenge specifications. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.48550/arXiv.2206.08020 to 10.48550/arXiv.2206.08023 using DataCite registry and official arXiv article page; title and authors matched. Other fields were not independently reverified."
   },
   "sample_count": {
     "total": 600,
@@ -73,7 +73,7 @@
   },
   "citation": {
     "paper_title": "AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation",
-    "paper_url": "https://arxiv.org/abs/2206.08020",
+    "paper_url": "https://doi.org/10.48550/arXiv.2206.08023",
     "authors": [
       "Yuanfeng Ji",
       "Haotian Bai",
@@ -81,20 +81,13 @@
       "Chongjian Ge",
       "Ye Zhu",
       "Ruimao Zhang",
-      "Mengke Li",
+      "Zhen Li",
       "Lingyan Zhang",
       "Wanling Ma",
-      "Baochun He",
-      "Xiaoxi Chen",
-      "Yuan Cheng",
-      "Zhicheng Zhang",
-      "Li Ting",
-      "Haoqian Wang",
-      "Jie Chen",
-      "Pheng-Ann Heng",
-      "Shuguang Cui"
+      "Xiang Wan",
+      "Ping Luo"
     ],
-    "doi": "10.48550/arXiv.2206.08020",
-    "bibtex": "@inproceedings{ji2022amos,\n  title={AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation},\n  author={Ji, Yuanfeng and Bai, Haotian and Yang, Jie and Ge, Chongjian and Zhu, Ye and Zhang, Ruimao and Li, Mengke and Zhang, Lingyan and Ma, Wanling and He, Baochun and others},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  volume={35},\n  pages={36796--36809},\n  year={2022}\n}"
+    "doi": "10.48550/arXiv.2206.08023",
+    "bibtex": "@misc{ji2022amos,\n  title={AMOS: A Large-Scale Abdominal Multi-Organ Benchmark for Versatile Medical Image Segmentation},\n  author={Yuanfeng Ji and Haotian Bai and Jie Yang and Chongjian Ge and Ye Zhu and Ruimao Zhang and Zhen Li and Lingyan Zhang and Wanling Ma and Xiang Wan and Ping Luo},\n  howpublished={arXiv preprint},\n  year={2022},\n  doi={10.48550/arXiv.2206.08023},\n  url={https://doi.org/10.48550/arXiv.2206.08023}\n}"
   }
 }

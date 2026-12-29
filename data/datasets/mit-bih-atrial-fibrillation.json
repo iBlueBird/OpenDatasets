@@ -43,15 +43,21 @@
     },
     {
       "title": "Moody & Mark Computers in Cardiology 1983 Publication",
-      "url": "https://doi.org/10.13026/C2MW2D",
+      "url": "http://ecg.mit.edu/george/publications/afib-cinc-1983.pdf",
       "type": "original_paper"
+    },
+    {
+      "title": "Official PhysioNet dataset release v1.0.0",
+      "url": "https://physionet.org/content/afdb/1.0.0/",
+      "type": "official_website",
+      "notes": "Separately identifies repository and original publication citation."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/C2MW2D and Moody & Mark (Computers in Cardiology 1983)."
+    "notes": "Audited against PhysioNet repository 10.13026/C2MW2D and Moody & Mark (Computers in Cardiology 1983). 2026-12-29 targeted review: Official PhysioNet release identifies dataset DOI separately from original publication URL; removed incorrect paper DOI without inventing one. Dataset DOI remains in repository source. Other fields not reverified."
   },
   "sample_count": {
     "total": 25,
@@ -63,12 +69,11 @@
   },
   "citation": {
     "paper_title": "A new method for detecting atrial fibrillation using R-R intervals",
-    "paper_url": "https://doi.org/10.13026/C2MW2D",
+    "paper_url": "http://ecg.mit.edu/george/publications/afib-cinc-1983.pdf",
     "authors": [
       "George B. Moody",
       "Roger G. Mark"
     ],
-    "doi": "10.13026/C2MW2D",
-    "bibtex": "@article{moody1983new,\n  title={A new method for detecting atrial fibrillation using R-R intervals},\n  author={Moody, George B and Mark, Roger G},\n  journal={Computers in Cardiology},\n  volume={10},\n  pages={227--230},\n  year={1983},\n  doi={10.13026/C2MW2D}\n}"
+    "bibtex": "@article{moody1983new,\n  title={A new method for detecting atrial fibrillation using R-R intervals},\n  author={Moody, George B and Mark, Roger G},\n  journal={Computers in Cardiology},\n  volume={10},\n  pages={227--230},\n  year={1983},\n  url={http://ecg.mit.edu/george/publications/afib-cinc-1983.pdf}\n}"
   }
 }

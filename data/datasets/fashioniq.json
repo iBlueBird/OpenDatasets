@@ -44,7 +44,7 @@
     },
     {
       "title": "Fashion IQ: A New Dataset Towards Retrieving Images by Natural Language Feedback",
-      "url": "https://doi.org/10.1109/CVPR46437.2021.01114",
+      "url": "https://doi.org/10.1109/cvpr46437.2021.01115",
       "type": "original_paper",
       "notes": "Published in CVPR 2021 proceedings."
     }
@@ -53,7 +53,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against CVPR 2021 publication (DOI: 10.1109/CVPR46437.2021.01114) and official GitHub repository."
+    "notes": "Prior review note (citation may be superseded): Verified against CVPR 2021 publication (DOI: 10.1109/CVPR46437.2021.01114) and official GitHub repository. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/cvpr46437.2021.01114 to 10.1109/cvpr46437.2021.01115 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 12.0,
@@ -89,14 +89,20 @@
   },
   "citation": {
     "paper_title": "Fashion IQ: A New Dataset Towards Retrieving Images by Natural Language Feedback",
-    "paper_url": "https://doi.org/10.1109/CVPR46437.2021.01114",
+    "paper_url": "https://doi.org/10.1109/cvpr46437.2021.01115",
     "authors": [
       "Hui Wu",
-      "Yukun Zhu",
-      "Shirley Chen",
-      "Prem Natarajan"
+      "Yupeng Gao",
+      "Xiaoxiao Guo",
+      "Ziad Al-Halah",
+      "Steven Rennie",
+      "Kristen Grauman",
+      "Rogerio Feris"
     ],
-    "doi": "10.1109/CVPR46437.2021.01114",
-    "bibtex": "@inproceedings{wu2021fashioniq,\n  title = {Fashion {IQ}: A New Dataset Towards Retrieving Images by Natural Language Feedback},\n  author = {Wu, Hui and Zhu, Yukun and Chen, Shirley and Natarajan, Prem},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages = {11307--11317},\n  year = {2021},\n  doi = {10.1109/CVPR46437.2021.01114}\n}"
-  }
+    "doi": "10.1109/cvpr46437.2021.01115",
+    "bibtex": "@inproceedings{wu2021fashioniq,\n  title={Fashion IQ: A New Dataset Towards Retrieving Images by Natural Language Feedback},\n  author={Hui Wu and Yupeng Gao and Xiaoxiao Guo and Ziad Al-Halah and Steven Rennie and Kristen Grauman and Rogerio Feris},\n  booktitle={2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2021},\n  pages={11302--11312},\n  doi={10.1109/cvpr46437.2021.01115},\n  url={https://doi.org/10.1109/cvpr46437.2021.01115}\n}"
+  },
+  "languages": [
+    "und"
+  ]
 }

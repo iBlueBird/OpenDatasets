@@ -43,15 +43,21 @@
     },
     {
       "title": "García-González et al. Computing in Cardiology 2013 Publication",
-      "url": "https://doi.org/10.13026/C2KW23",
+      "url": "https://www.cinc.org/archives/2013/pdf/0461.pdf",
       "type": "original_paper"
+    },
+    {
+      "title": "Official PhysioNet dataset release v1.0.0",
+      "url": "https://physionet.org/content/cebsdb/1.0.0/",
+      "type": "official_website",
+      "notes": "Separately identifies repository and original publication citation."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhysioNet repository 10.13026/C2KW23 and García-González et al. (CinC 2013)."
+    "notes": "Audited against PhysioNet repository 10.13026/C2KW23 and García-González et al. (CinC 2013). 2026-12-29 targeted review: Official PhysioNet release identifies dataset DOI separately from original publication URL; removed incorrect paper DOI without inventing one. Dataset DOI remains in repository source. Other fields not reverified."
   },
   "sample_count": {
     "total": 60,
@@ -63,14 +69,13 @@
   },
   "citation": {
     "paper_title": "A comparison of heartbeat detectors for the seismocardiogram",
-    "paper_url": "https://doi.org/10.13026/C2KW23",
+    "paper_url": "https://www.cinc.org/archives/2013/pdf/0461.pdf",
     "authors": [
       "M. A. García-González",
       "A. Argelagós-Palau",
       "M. Fernández-Chimeno",
       "J. Ramos-Castro"
     ],
-    "doi": "10.13026/C2KW23",
-    "bibtex": "@article{garcia2013comparison,\n  title={A comparison of heartbeat detectors for the seismocardiogram},\n  author={Garc{\\'\\i}a-Gonz{\\'a}lez, MA and Argelag{\\'o}s-Palau, A and Fern{\\'a}ndez-Chimeno, M and Ramos-Castro, J},\n  journal={Computing in Cardiology},\n  volume={40},\n  pages={461--464},\n  year={2013},\n  doi={10.13026/C2KW23}\n}"
+    "bibtex": "@article{garcia2013comparison,\n  title={A comparison of heartbeat detectors for the seismocardiogram},\n  author={Garc{\\'\\i}a-Gonz{\\'a}lez, MA and Argelag{\\'o}s-Palau, A and Fern{\\'a}ndez-Chimeno, M and Ramos-Castro, J},\n  journal={Computing in Cardiology},\n  volume={40},\n  pages={461--464},\n  year={2013},\n  url={https://www.cinc.org/archives/2013/pdf/0461.pdf}\n}"
   }
 }

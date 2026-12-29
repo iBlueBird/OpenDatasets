@@ -43,8 +43,8 @@
       "type": "official_website"
     },
     {
-      "title": "CVPR 2023 Publication: PhenoBench (arXiv:2306.03507)",
-      "url": "https://doi.org/10.48550/arXiv.2306.03507",
+      "title": "PhenoBench -- A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain",
+      "url": "https://doi.org/10.48550/arXiv.2306.04557",
       "type": "original_paper"
     }
   ],
@@ -52,7 +52,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curatorial Team",
     "verified_date": "2026-11-08",
-    "notes": "Audited against PhenoBench official portal and Weyler et al. (CVPR 2023 / arXiv:2306.03507)."
+    "notes": "Prior review note (citation may be superseded): Audited against PhenoBench official portal and Weyler et al. (CVPR 2023 / arXiv:2306.03507). 2026-12-29 targeted review: Citation and original-paper source corrected from 10.48550/arXiv.2306.03507 to 10.48550/arXiv.2306.04557 using DataCite registry and official arXiv article page; title and authors matched. Other fields were not independently reverified."
   },
   "sample_count": {
     "total": 2937,
@@ -63,16 +63,20 @@
     "published": "2023"
   },
   "citation": {
-    "paper_title": "PhenoBench — A Large Dataset and Benchmarks for Semantic Image Interpretation in the Field",
-    "paper_url": "https://doi.org/10.48550/arXiv.2306.03507",
+    "paper_title": "PhenoBench -- A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain",
+    "paper_url": "https://doi.org/10.48550/arXiv.2306.04557",
     "authors": [
       "Jan Weyler",
       "Federico Magistri",
       "Elias Marks",
-      "Yong Liu",
-      "Cyrill Stachniss"
+      "Yue Linn Chong",
+      "Matteo Sodano",
+      "Gianmarco Roggiolani",
+      "Nived Chebrolu",
+      "Cyrill Stachniss",
+      "Jens Behley"
     ],
-    "doi": "10.48550/arXiv.2306.03507",
-    "bibtex": "@inproceedings{weyler2023phenobench,\n  title={PhenoBench -- A Large Dataset and Benchmarks for Semantic Image Interpretation in the Field},\n  author={Weyler, Jan and Magistri, Federico and Marks, Elias and Liu, Yong and Stachniss, Cyrill},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  pages={17156--17165},\n  year={2023}\n}"
+    "doi": "10.48550/arXiv.2306.04557",
+    "bibtex": "@misc{weyler2023phenobench,\n  title={PhenoBench -- A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain},\n  author={Jan Weyler and Federico Magistri and Elias Marks and Yue Linn Chong and Matteo Sodano and Gianmarco Roggiolani and Nived Chebrolu and Cyrill Stachniss and Jens Behley},\n  howpublished={arXiv preprint},\n  year={2023},\n  doi={10.48550/arXiv.2306.04557},\n  url={https://doi.org/10.48550/arXiv.2306.04557}\n}"
   }
 }

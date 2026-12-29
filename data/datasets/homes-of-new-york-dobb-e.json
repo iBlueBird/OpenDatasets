@@ -60,13 +60,19 @@
       "title": "Dobb·E: An Open-Source Generalist Robot Learning Framework (arXiv:2311.13564)",
       "url": "https://arxiv.org/abs/2311.13564",
       "type": "original_paper"
+    },
+    {
+      "title": "On Bringing Robots Home",
+      "url": "https://doi.org/10.48550/arXiv.2311.16098",
+      "type": "original_paper",
+      "notes": "Citation identifier verified against authoritative bibliographic registry."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against docs.dobb-e.com, notmahi/dobb-e repository, and arXiv:2311.13564. Confirmed 5,620 trajectories across 22 homes, verified download payloads (814 MB RGB, 77 GB RGB-D), and MIT license."
+    "notes": "Prior review note (citation may be superseded): Verified against docs.dobb-e.com, notmahi/dobb-e repository, and arXiv:2311.13564. Confirmed 5,620 trajectories across 22 homes, verified download payloads (814 MB RGB, 77 GB RGB-D), and MIT license. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.48550/arXiv.2311.13564 to 10.48550/arXiv.2311.16098 using DataCite registry and official arXiv article page; title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 77.0,
@@ -90,19 +96,19 @@
     "last_updated": "2024-04-10"
   },
   "citation": {
-    "paper_title": "Dobb·E: An Open-Source Generalist Robot Learning Framework",
-    "paper_url": "https://arxiv.org/abs/2311.13564",
-    "doi": "10.48550/arXiv.2311.13564",
+    "paper_title": "On Bringing Robots Home",
+    "paper_url": "https://doi.org/10.48550/arXiv.2311.16098",
+    "doi": "10.48550/arXiv.2311.16098",
     "authors": [
       "Nur Muhammad Mahi Shafiullah",
       "Anant Rai",
-      "Zichen Gordon Cui",
-      "Yiqian Qiu",
-      "Mustafa Mukadam",
-      "Arthur Szlam",
+      "Haritheja Etukuru",
+      "Yiqian Liu",
+      "Ishan Misra",
+      "Soumith Chintala",
       "Lerrel Pinto"
     ],
-    "bibtex": "@article{shafiullah2023dobb_e,\n  title={Dobb·E: An Open-Source Generalist Robot Learning Framework},\n  author={Shafiullah, Nur Muhammad Mahi and Rai, Anant and Cui, Zichen Gordon and Qiu, Yiqian and Mukadam, Mustafa and Szlam, Arthur and Pinto, Lerrel},\n  journal={arXiv preprint arXiv:2311.13564},\n  year={2023}\n}"
+    "bibtex": "@misc{shafiullah2023dobb_e,\n  title={On Bringing Robots Home},\n  author={Nur Muhammad Mahi Shafiullah and Anant Rai and Haritheja Etukuru and Yiqian Liu and Ishan Misra and Soumith Chintala and Lerrel Pinto},\n  howpublished={arXiv preprint},\n  year={2023},\n  doi={10.48550/arXiv.2311.16098},\n  url={https://doi.org/10.48550/arXiv.2311.16098}\n}"
   },
   "provenance": {
     "collection_method": "Handheld physical interaction capture using 'The Stick'—an instrumented reacher-grabber tool fitted with an iPhone recording LiDAR depth and stereo RGB, calibrated with 6-DoF gripper motion.",

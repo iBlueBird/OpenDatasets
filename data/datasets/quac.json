@@ -45,13 +45,19 @@
       "url": "https://aclanthology.org/D18-1241/",
       "type": "original_paper",
       "notes": "Proceedings of EMNLP 2018."
+    },
+    {
+      "title": "QuAC original paper, Table 2 and section 2.1",
+      "url": "https://aclanthology.org/D18-1241.pdf",
+      "type": "documentation",
+      "notes": "Published split-count discrepancy and annotation procedure."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets metadata audit",
     "verified_date": "2026-12-28",
-    "notes": "Verified against EMNLP 2018 paper and quac.ai site. 2026-12-28 targeted metadata correction: Corrected test size according to EMNLP paper Table 2. Preserved the paper’s stated overall count and explicitly noted its 132-question inconsistency; no speculative correction."
+    "notes": "Verified against EMNLP 2018 paper and quac.ai site. 2026-12-28 targeted metadata correction: Corrected test size according to EMNLP paper Table 2. Preserved the paper’s stated overall count and explicitly noted its 132-question inconsistency; no speculative correction. 2026-12-29 targeted review: Reviewed original paper Table 2 and section 2.1; no count changed because the discrepancy is in the source itself. Added provenance and reproducibility caveat."
   },
   "sample_count": {
     "status": "verified",
@@ -85,5 +91,13 @@
     ],
     "doi": "10.18653/v1/D18-1241",
     "bibtex": "@inproceedings{choi-etal-2018-quac,\n  title = {QuAC: Question Answering in Context},\n  author = {Choi, Eunsol and He, He and Iyyer, Mohit and Yatskar, Mark and Yih, Wen-tau and Choi, Yejin and Liang, Percy and Zettlemoyer, Luke},\n  booktitle = {Proceedings of EMNLP 2018},\n  pages = {2174--2184},\n  year = {2018}\n}"
+  },
+  "provenance": {
+    "collection_method": "Pairs of crowdworkers conduct question-answer dialogues about sections of Wikipedia articles.",
+    "curation_notes": "Teacher responses select spans of the section text; annotations also include dialog acts and unanswerable questions. The original paper Table 2 reports 98,407 overall questions, but the listed splits sum to 98,275. Preserve both published figures; verify the actual release manifest before treating these splits as exhaustive.",
+    "data_sources": [
+      "Wikipedia article sections",
+      "Crowdsourced dialogs"
+    ]
   }
 }

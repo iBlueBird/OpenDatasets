@@ -43,16 +43,10 @@
       "notes": "Official code and dataset metadata repository with AWS download instructions."
     },
     {
-      "title": "fMoW-full AWS S3 Bucket Archive",
+      "title": "fMoW-full and fMoW-rgb AWS S3 archives",
       "url": "https://spacenet.ai/datasets/",
       "type": "archive",
-      "notes": "AWS S3 endpoint: s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-full/ (~3.5 TB multispectral TIFF format with manifest.json.bz2)."
-    },
-    {
-      "title": "fMoW-rgb AWS S3 Bucket Archive",
-      "url": "https://spacenet.ai/datasets/",
-      "type": "archive",
-      "notes": "AWS S3 endpoint: s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-rgb/ (~200 GB 3-band JPEG format with manifest.json.bz2)."
+      "notes": "AWS S3 endpoint: s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-full/ (~3.5 TB multispectral TIFF format with manifest.json.bz2). AWS S3 endpoint: s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-rgb/ (~200 GB 3-band JPEG format with manifest.json.bz2)."
     },
     {
       "title": "Functional Map of the World (CVPR 2018)",
@@ -65,7 +59,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-14",
-    "notes": "Verified against fMoW GitHub repository, SpaceNet dataset portal, and CVPR 2018 paper (DOI: 10.1109/CVPR.2018.00646). Confirmed 1,047,691 images across 63 categories (62 real-world functional categories + 1 false-detection label), distinct S3 download endpoints (s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-full/ and s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-rgb/ with manifest.json.bz2), and non-commercial license."
+    "notes": "Verified against fMoW GitHub repository, SpaceNet dataset portal, and CVPR 2018 paper (DOI: 10.1109/CVPR.2018.00646). Confirmed 1,047,691 images across 63 categories (62 real-world functional categories + 1 false-detection label), distinct S3 download endpoints (s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-full/ and s3://spacenet-dataset/Hosted-Datasets/fmow/fmow-rgb/ with manifest.json.bz2), and non-commercial license. 2026-12-29 targeted review: Consolidated repeated SpaceNet archive URL while preserving both full and RGB S3 paths and existing size estimates. No independent archive verification claimed."
   },
   "size": {
     "amount": 3.5,
