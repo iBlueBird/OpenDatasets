@@ -54,13 +54,19 @@
       "title": "CALVIN Research Paper (IEEE RA-L 2022 / arXiv:2112.03227)",
       "url": "https://arxiv.org/abs/2112.03227",
       "type": "original_paper"
+    },
+    {
+      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "url": "https://doi.org/10.1109/lra.2022.3180108",
+      "type": "original_paper",
+      "notes": "Citation identifier verified against authoritative bibliographic registry."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against official GitHub repository and IEEE RA-L 2022 paper. Confirmed 24 total hours of play data across 4 environments (6h each), verified ABCD archive size (656 GB), and MIT license."
+    "notes": "Prior review note (citation may be superseded): Verified against official GitHub repository and IEEE RA-L 2022 paper. Confirmed 24 total hours of play data across 4 environments (6h each), verified ABCD archive size (656 GB), and MIT license. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/lra.2022.3155823 to 10.1109/lra.2022.3180108 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 656.0,
@@ -89,16 +95,16 @@
     "last_updated": "2023-01-10"
   },
   "citation": {
-    "paper_title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning with Long-Horizon Robot Manipulation Tasks",
-    "paper_url": "https://arxiv.org/abs/2112.03227",
-    "doi": "10.1109/LRA.2022.3155823",
+    "paper_title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+    "paper_url": "https://doi.org/10.1109/lra.2022.3180108",
+    "doi": "10.1109/lra.2022.3180108",
     "authors": [
       "Oier Mees",
       "Lukas Hermann",
       "Erick Rosete-Beas",
-      "Wolfram Burgard"
+      "Wolfram Burgard Burgard"
     ],
-    "bibtex": "@article{mees2022calvin,\n  title={CALVIN: A Benchmark for Language-Conditioned Policy Learning with Long-Horizon Robot Manipulation Tasks},\n  author={Mees, Oier and Hermann, Lukas and Rosete-Beas, Erick and Burgard, Wolfram},\n  journal={IEEE Robotics and Automation Letters (RA-L)},\n  volume={7},\n  number={3},\n  pages={7327--7334},\n  year={2022},\n  doi={10.1109/LRA.2022.3155823}\n}"
+    "bibtex": "@article{mees2022calvin,\n  title={CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks},\n  author={Oier Mees and Lukas Hermann and Erick Rosete-Beas and Wolfram Burgard Burgard},\n  journal={IEEE Robotics and Automation Letters},\n  year={2022},\n  pages={7327--7334},\n  doi={10.1109/lra.2022.3180108},\n  url={https://doi.org/10.1109/lra.2022.3180108}\n}"
   },
   "provenance": {
     "collection_method": "Unstructured teleoperated play data collection using VR controllers driving a simulated Franka Emika Panda arm in PyBullet, coupled with language instruction labeling.",
@@ -106,5 +112,8 @@
     "data_sources": [
       "Original simulation play collection at Autonomous Intelligent Systems Lab, University of Freiburg"
     ]
-  }
+  },
+  "languages": [
+    "und"
+  ]
 }

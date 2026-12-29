@@ -7,6 +7,7 @@
 - [Static metadata API v1](api.md)
 - [Python SDK and CLI](sdk-cli.md)
 - [Outstanding scalability backlog](quality/scalability-backlog.md)
+- [Outstanding metadata verification backlog](quality/metadata-backlog.md)
 
 - [Phase 6 developer ecosystem validation](quality/2026-12-29-phase-6-developer-ecosystem.md)
 

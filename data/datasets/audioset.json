@@ -30,7 +30,7 @@
     "spdx_id": "CC-BY-4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/",
     "commercial_use": "allowed",
-    "notes": "Verified CC-BY 4.0 license stated on Google Research AudioSet page."
+    "notes": "Google distributes its released dataset under CC BY 4.0 and the ontology under CC BY-SA 4.0. Released CSV labels reference YouTube IDs and segment time ranges; this license is not a blanket license for the underlying third-party YouTube recordings."
   },
   "source_references": [
     {
@@ -40,17 +40,23 @@
       "notes": "Official Google Research dataset distribution."
     },
     {
-      "title": "Audio Set: An ontology and human-labeled dataset for audio events (ICASSP 2017)",
-      "url": "https://doi.org/10.1109/ICASSP.2017.7952132",
+      "title": "Audio Set: An ontology and human-labeled dataset for audio events",
+      "url": "https://doi.org/10.1109/icassp.2017.7952261",
       "type": "original_paper",
       "notes": "Published in IEEE ICASSP 2017."
+    },
+    {
+      "title": "AudioSet official downloads and license scope",
+      "url": "https://research.google.com/audioset/download.html",
+      "type": "documentation",
+      "notes": "Official annotation and feature formats, dataset license, and distinct ontology license."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against IEEE ICASSP 2017 paper and Google Research portal."
+    "notes": "Prior review note (citation may be superseded): Verified against IEEE ICASSP 2017 paper and Google Research portal. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/icassp.2017.7952132 to 10.1109/icassp.2017.7952261 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. 2026-12-29 targeted review: Publisher download documentation clarifies license scope, annotation format and source-media availability; no raw audio audited."
   },
   "sample_count": {
     "status": "verified",
@@ -63,16 +69,25 @@
   },
   "citation": {
     "paper_title": "Audio Set: An ontology and human-labeled dataset for audio events",
-    "paper_url": "https://doi.org/10.1109/ICASSP.2017.7952132",
+    "paper_url": "https://doi.org/10.1109/icassp.2017.7952261",
     "authors": [
       "Jort F. Gemmeke",
       "Daniel P. W. Ellis",
       "Dylan Freedman",
       "Aren Jansen",
-      "Wade Channing",
-      "Dan Ellis"
+      "Wade Lawrence",
+      "R. Channing Moore",
+      "Manoj Plakal",
+      "Marvin Ritter"
     ],
-    "doi": "10.1109/ICASSP.2017.7952132",
-    "bibtex": "@inproceedings{gemmeke2017audio,\n  title = {Audio Set: An ontology and human-labeled dataset for audio events},\n  author = {Gemmeke, Jort F. and Ellis, Daniel P. W. and Freedman, Dylan and Jansen, Aren and Channing, Wade and Ellis, Dan},\n  booktitle = {2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  pages = {776--780},\n  year = {2017}\n}"
+    "doi": "10.1109/icassp.2017.7952261",
+    "bibtex": "@inproceedings{gemmeke2017audio,\n  title={Audio Set: An ontology and human-labeled dataset for audio events},\n  author={Jort F. Gemmeke and Daniel P. W. Ellis and Dylan Freedman and Aren Jansen and Wade Lawrence and R. Channing Moore and Manoj Plakal and Marvin Ritter},\n  booktitle={2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  year={2017},\n  pages={776--780},\n  doi={10.1109/icassp.2017.7952261},\n  url={https://doi.org/10.1109/icassp.2017.7952261}\n}"
+  },
+  "provenance": {
+    "collection_method": "Human annotators verified sound-event labels for segments selected from YouTube videos.",
+    "curation_notes": "Official distribution provides segment-level CSV annotations and TensorFlow Record audio features; original media may become unavailable. Check source-media rights and availability independently. Labels identify events present within a segment, not precise event boundaries in the original weakly labeled release.",
+    "data_sources": [
+      "Google AudioSet annotations derived from YouTube videos"
+    ]
   }
 }

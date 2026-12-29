@@ -44,7 +44,7 @@
     },
     {
       "title": "Flickr30k Entities: Collecting Region-to-Phrase Correspondences for Richer Image-to-Sentence Models",
-      "url": "https://doi.org/10.1109/ICCV.2015.432",
+      "url": "https://doi.org/10.1109/iccv.2015.303",
       "type": "original_paper",
       "notes": "Published in ICCV 2015 proceedings."
     }
@@ -53,7 +53,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against ICCV 2015 publication (DOI: 10.1109/ICCV.2015.432) and UIUC project specifications. Non-commercial research licensing on bounding box annotations and underlying Flickr photos."
+    "notes": "Prior review note (citation may be superseded): Verified against ICCV 2015 publication (DOI: 10.1109/ICCV.2015.432) and UIUC project specifications. Non-commercial research licensing on bounding box annotations and underlying Flickr photos. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/iccv.2015.432 to 10.1109/iccv.2015.303 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified. Language coverage is not exhaustively documented by the consulted citation metadata; coded as undetermined (und), not inferred from English examples."
   },
   "size": {
     "amount": 4.5,
@@ -95,7 +95,7 @@
   },
   "citation": {
     "paper_title": "Flickr30k Entities: Collecting Region-to-Phrase Correspondences for Richer Image-to-Sentence Models",
-    "paper_url": "https://doi.org/10.1109/ICCV.2015.432",
+    "paper_url": "https://doi.org/10.1109/iccv.2015.303",
     "authors": [
       "Bryan A. Plummer",
       "Liwei Wang",
@@ -104,7 +104,10 @@
       "Julia Hockenmaier",
       "Svetlana Lazebnik"
     ],
-    "doi": "10.1109/ICCV.2015.432",
-    "bibtex": "@inproceedings{plummer2015flickr30k,\n  title = {{Flickr30k Entities}: Collecting Region-to-Phrase Correspondences for Richer Image-to-Sentence Models},\n  author = {Plummer, Bryan A. and Wang, Liwei and Cervantes, Chris M. and Caicedo, Juan C. and Hockenmaier, Julia and Lazebnik, Svetlana},\n  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},\n  pages = {2641--2649},\n  year = {2015},\n  doi = {10.1109/ICCV.2015.432}\n}"
-  }
+    "doi": "10.1109/iccv.2015.303",
+    "bibtex": "@inproceedings{plummer2015flickr30k,\n  title={Flickr30k Entities: Collecting Region-to-Phrase Correspondences for Richer Image-to-Sentence Models},\n  author={Bryan A. Plummer and Liwei Wang and Chris M. Cervantes and Juan C. Caicedo and Julia Hockenmaier and Svetlana Lazebnik},\n  booktitle={2015 IEEE International Conference on Computer Vision (ICCV)},\n  year={2015},\n  pages={2641--2649},\n  doi={10.1109/iccv.2015.303},\n  url={https://doi.org/10.1109/iccv.2015.303}\n}"
+  },
+  "languages": [
+    "und"
+  ]
 }

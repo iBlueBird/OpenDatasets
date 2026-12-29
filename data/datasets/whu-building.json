@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-14",
-    "notes": "Verified against gpcv.whu.edu.cn/data/building_dataset.html and IEEE TGRS DOI: 10.1109/TGRS.2018.2858817. Confirmed publisher's reported total of 8,189 aerial tiles of 512x512 pixels against documented split dimensions (train: 64x74=4,736; validation: 14x74=1,036; test: 17x42+23x74=2,416). Noted that the split sum equals 8,188 tiles (a 1-tile discrepancy with the headline 8,189 count); documented splits are preserved without inventing an assignment for the missing tile. Rechecked primary licensing: CC BY 4.0 from third-party mirrors was removed in favor of primary publisher terms with unknown commercial use."
+    "notes": "Verified against gpcv.whu.edu.cn/data/building_dataset.html and IEEE TGRS DOI: 10.1109/TGRS.2018.2858817. Confirmed publisher's reported total of 8,189 aerial tiles of 512x512 pixels against documented split dimensions (train: 64x74=4,736; validation: 14x74=1,036; test: 17x42+23x74=2,416). Noted that the split sum equals 8,188 tiles (a 1-tile discrepancy with the headline 8,189 count); documented splits are preserved without inventing an assignment for the missing tile. Rechecked primary licensing: CC BY 4.0 from third-party mirrors was removed in favor of primary publisher terms with unknown commercial use. 2026-12-29 targeted review: Reviewed official GPCV publisher documentation for annotation formats, split discrepancy and distinct satellite subsets; no counts or license permission changed."
   },
   "size": {
     "amount": 12.0,
@@ -105,7 +105,7 @@
   ],
   "provenance": {
     "collection_method": "Aerial imagery covering Christchurch, New Zealand provided by Land Information New Zealand (LINZ), combined with high-resolution satellite imagery from WorldView-2, IKONOS, and ZY-3.",
-    "curation_notes": "Building instances (>220,000) manually digitized and verified. Aerial tiles down-sampled to 0.3m. The WHU-CD subset uses a 20.5 km² overlapping section of Christchurch to benchmark 2012-2016 post-earthquake reconstruction.",
+    "curation_notes": "Building instances (>220,000) manually digitized and verified. Aerial tiles down-sampled to 0.3m. The WHU-CD subset uses a 20.5 km² overlapping section of Christchurch to benchmark 2012-2016 post-earthquake reconstruction. Official distribution includes raster masks, a separate COCO annotation release at 0.2 m resolution and vector shapefiles. The stated aerial tile total (8,189) differs from listed split sum (8,188); verify the downloaded release manifest rather than assigning the missing tile. Satellite subsets vary in sensor and resolution, so evaluate cross-source performance separately.",
     "data_sources": [
       "Land Information New Zealand (LINZ)",
       "DigitalGlobe WorldView-2",

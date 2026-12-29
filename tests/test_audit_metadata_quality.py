@@ -618,7 +618,10 @@ def test_duplicate_reference_semantics():
         assert p.exists()
         d = json.loads(p.read_text())
         res = evaluate_scientific_consistency(d)
-        assert "duplicate_source_reference_urls" in res["flags"], f"{did} should be flagged for duplicate URL reuse"
+        assert "duplicate_source_reference_urls" not in res["flags"], f"{did} has source identities reconciled in Phase 7"
+        # A deliberately duplicated source must still trigger the heuristic.
+        d["source_references"].append(d["source_references"][0].copy())
+        assert "duplicate_source_reference_urls" in evaluate_scientific_consistency(d)["flags"]
 
     # Iris has distinct dataset and original-paper URLs after Task 41 correction.
     iris_data = json.loads((catalog_dir / "iris.json").read_text())

@@ -41,8 +41,8 @@
       "notes": "Official UCI ML Repository dataset entry."
     },
     {
-      "title": "Explainable Artificial Intelligence for Predictive Maintenance Applications (IEEE BigData 2020)",
-      "url": "https://doi.org/10.1109/BigData50022.2020.9378126",
+      "title": "Explainable Artificial Intelligence for Predictive Maintenance Applications",
+      "url": "https://doi.org/10.1109/ai4i49448.2020.00023",
       "type": "original_paper",
       "notes": "Published in 2020 IEEE International Conference on Big Data."
     }
@@ -51,7 +51,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against IEEE BigData 2020 paper and UCI ML Repository."
+    "notes": "Prior review note (citation may be superseded): Verified against IEEE BigData 2020 paper and UCI ML Repository. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/bigdata50022.2020.9378126 to 10.1109/ai4i49448.2020.00023 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "sample_count": {
     "status": "verified",
@@ -64,11 +64,11 @@
   },
   "citation": {
     "paper_title": "Explainable Artificial Intelligence for Predictive Maintenance Applications",
-    "paper_url": "https://doi.org/10.1109/BigData50022.2020.9378126",
+    "paper_url": "https://doi.org/10.1109/ai4i49448.2020.00023",
     "authors": [
       "Stephan Matzka"
     ],
-    "doi": "10.1109/BigData50022.2020.9378126",
-    "bibtex": "@inproceedings{matzka2020explainable,\n  title = {Explainable Artificial Intelligence for Predictive Maintenance Applications},\n  author = {Matzka, Stephan},\n  booktitle = {2020 IEEE International Conference on Big Data (Big Data)},\n  pages = {2109--2114},\n  year = {2020}\n}"
+    "doi": "10.1109/ai4i49448.2020.00023",
+    "bibtex": "@inproceedings{matzka2020explainable,\n  title={Explainable Artificial Intelligence for Predictive Maintenance Applications},\n  author={Stephan Matzka},\n  booktitle={2020 Third International Conference on Artificial Intelligence for Industries (AI4I)},\n  year={2020},\n  pages={69--74},\n  doi={10.1109/ai4i49448.2020.00023},\n  url={https://doi.org/10.1109/ai4i49448.2020.00023}\n}"
   }
 }

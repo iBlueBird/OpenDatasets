@@ -46,7 +46,7 @@
     },
     {
       "title": "The ApolloScape Dataset for Autonomous Driving",
-      "url": "https://doi.org/10.1109/CVPRW.2018.00143",
+      "url": "https://doi.org/10.1109/cvprw.2018.00141",
       "type": "original_paper",
       "notes": "Conference paper published in the 2018 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)."
     },
@@ -61,7 +61,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against ApolloScape official documentation and CVPR 2018 Workshop proceedings (DOI: 10.1109/CVPRW.2018.00143)."
+    "notes": "Prior review note (citation may be superseded): Verified against ApolloScape official documentation and CVPR 2018 Workshop proceedings (DOI: 10.1109/CVPRW.2018.00143). 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/cvprw.2018.00143 to 10.1109/cvprw.2018.00141 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 400.0,
@@ -85,19 +85,19 @@
   },
   "citation": {
     "paper_title": "The ApolloScape Dataset for Autonomous Driving",
-    "paper_url": "https://doi.org/10.1109/CVPRW.2018.00143",
+    "paper_url": "https://doi.org/10.1109/cvprw.2018.00141",
     "authors": [
       "Xinyu Huang",
       "Xinjing Cheng",
       "Qichuan Geng",
       "Binbin Cao",
       "Dingfu Zhou",
-      "Pengfei Wang",
+      "Peng Wang",
       "Yuanqing Lin",
       "Ruigang Yang"
     ],
-    "doi": "10.1109/CVPRW.2018.00143",
-    "bibtex": "@inproceedings{huang2018apolloscape,\n  title={The ApolloScape dataset for autonomous driving},\n  author={Huang, Xinyu and Cheng, Xinjing and Geng, Qichuan and Cao, Binbin and Zhou, Dingfu and Wang, Pengfei and Lin, Yuanqing and Yang, Ruigang},\n  booktitle={Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition Workshops},\n  pages={954--960},\n  year={2018},\n  doi={10.1109/CVPRW.2018.00143}\n}"
+    "doi": "10.1109/cvprw.2018.00141",
+    "bibtex": "@inproceedings{huang2018apolloscape,\n  title={The ApolloScape Dataset for Autonomous Driving},\n  author={Xinyu Huang and Xinjing Cheng and Qichuan Geng and Binbin Cao and Dingfu Zhou and Peng Wang and Yuanqing Lin and Ruigang Yang},\n  booktitle={2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},\n  year={2018},\n  doi={10.1109/cvprw.2018.00141},\n  url={https://doi.org/10.1109/cvprw.2018.00141}\n}"
   },
   "breakdown": [
     {

@@ -46,13 +46,19 @@
       "url": "https://aclanthology.org/P19-1061/",
       "type": "original_paper",
       "notes": "Published in ACL 2019."
+    },
+    {
+      "title": "A Corpus for Reasoning about Natural Language Grounded in Photographs",
+      "url": "https://doi.org/10.18653/v1/p19-1644",
+      "type": "original_paper",
+      "notes": "Citation identifier verified against authoritative bibliographic registry."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against ACL 2019 publication and Cornell LIL repository."
+    "notes": "Prior review note (citation may be superseded): Verified against ACL 2019 publication and Cornell LIL repository. 2026-12-29 targeted review: Citation and original-paper source corrected from 10.18653/v1/p19-1061 to 10.18653/v1/p19-1644 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 34.0,
@@ -91,16 +97,16 @@
   },
   "citation": {
     "paper_title": "A Corpus for Reasoning about Natural Language Grounded in Photographs",
-    "paper_url": "https://aclanthology.org/P19-1061/",
+    "paper_url": "https://doi.org/10.18653/v1/p19-1644",
     "authors": [
       "Alane Suhr",
       "Stephanie Zhou",
       "Ally Zhang",
-      "Iris Bai",
-      "Joyce Chai",
+      "Iris Zhang",
+      "Huajun Bai",
       "Yoav Artzi"
     ],
-    "doi": "10.18653/v1/P19-1061",
-    "bibtex": "@inproceedings{suhr-etal-2019-corpus,\n  title = {A Corpus for Reasoning about Natural Language Grounded in Photographs},\n  author = {Suhr, Alane and Zhou, Stephanie and Zhang, Ally and Bai, Iris and Chai, Joyce and Artzi, Yoav},\n  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},\n  year = {2019},\n  pages = {6418--6428},\n  doi = {10.18653/v1/P19-1061}\n}"
+    "doi": "10.18653/v1/p19-1644",
+    "bibtex": "@inproceedings{suhr-etal-2019-corpus,\n  title={A Corpus for Reasoning about Natural Language Grounded in Photographs},\n  author={Alane Suhr and Stephanie Zhou and Ally Zhang and Iris Zhang and Huajun Bai and Yoav Artzi},\n  booktitle={Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics},\n  year={2019},\n  pages={6418--6428},\n  doi={10.18653/v1/p19-1644},\n  url={https://doi.org/10.18653/v1/p19-1644}\n}"
   }
 }

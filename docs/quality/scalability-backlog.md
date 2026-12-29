@@ -1,4 +1,4 @@
-# Scalability backlog — open items from Phase 5
+# Scalability backlog — open items from Phases 5–7
 
 Recorded after approval and merge of [Phase 5 PR #133](https://github.com/iBlueBird/OpenDatasets/pull/133).
 The stable production catalog contains 1,400 canonical metadata records. Synthetic stress tests
@@ -41,8 +41,21 @@ not redesign or replace production search or the recommendation algorithm.
   metadata, deterministic outputs with correct related rankings, and verified artifact
   integrity and direct-link performance. Do not change scoring silently.
 
+### Phase 7 update (2026-12-29)
+
+The inverted-postings implementation in [PR #136](https://github.com/iBlueBird/OpenDatasets/pull/136)
+preserves exact ordered top-four rankings for all 1,400 records and 84 sampled
+synthetic targets (7k/10k/25k). A single real-catalog benchmark reduced index plus
+ranking time from 10.09 s to 1.04 s. See [recommendation evaluation](phase7-recommendations.md).
+Broad postings still permit worst-case quadratic work across all targets; the
+synthetic tests sample targets rather than generate every large catalog. Peak memory,
+controlled large-catalog wall/CPU timings, and full 25k snapshot generation remain
+unverified. A separate preflight run showed 25k index construction could be slower
+under shared-host contention. Do not claim subquadratic behavior or close SCAL-02.
+SCAL-01 is unchanged; Phase 7 did not modify the lexical search engine.
+
 ## Status
 
-Both issues remain unresolved. They are independent of the Phase 6 metadata API/SDK
+Both issues remain unresolved (SCAL-02 partially mitigated by PR #136). They are independent of the Phase 6 metadata API/SDK
 and must be reviewed before materially growing the production catalog or claiming
 large-catalog cold-start scalability.

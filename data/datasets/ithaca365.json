@@ -44,8 +44,8 @@
       "notes": "Official portal providing dataset download scripts, camera/LiDAR visualizers, and benchmark tasks."
     },
     {
-      "title": "Ithaca365: Dataset and Driving Perception Under Repeated and Diverse Weather Conditions",
-      "url": "https://doi.org/10.1109/CVPR52688.2022.00325",
+      "title": "Ithaca365: Dataset and Driving Perception under Repeated and Challenging Weather Conditions",
+      "url": "https://doi.org/10.1109/cvpr52688.2022.02069",
       "type": "original_paper",
       "notes": "Conference paper published in the 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)."
     },
@@ -60,7 +60,7 @@
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-09",
-    "notes": "Verified against Cornell University Ithaca365 portal and CVPR 2022 proceedings (DOI: 10.1109/CVPR52688.2022.00325)."
+    "notes": "Prior review note (citation may be superseded): Verified against Cornell University Ithaca365 portal and CVPR 2022 proceedings (DOI: 10.1109/CVPR52688.2022.00325). 2026-12-29 targeted review: Citation and original-paper source corrected from 10.1109/cvpr52688.2022.00325 to 10.1109/cvpr52688.2022.02069 using Crossref registry metadata (Phase 1 authoritative lookup, reviewed again); title and authors matched. Other fields were not independently reverified."
   },
   "size": {
     "amount": 500.0,
@@ -87,22 +87,25 @@
     "published": "2022-03-31"
   },
   "citation": {
-    "paper_title": "Ithaca365: Dataset and Driving Perception Under Repeated and Diverse Weather Conditions",
-    "paper_url": "https://doi.org/10.1109/CVPR52688.2022.00325",
+    "paper_title": "Ithaca365: Dataset and Driving Perception under Repeated and Challenging Weather Conditions",
+    "paper_url": "https://doi.org/10.1109/cvpr52688.2022.02069",
     "authors": [
-      "Carlos Diaz-Ruiz",
+      "Carlos A. Diaz-Ruiz",
       "Youya Xia",
       "Yurong You",
       "Jose Nino",
-      "Junqing Chen",
-      "Janet Gao",
-      "Rachel Luo",
+      "Junan Chen",
+      "Josephine Monica",
+      "Xiangyu Chen",
+      "Katie Luo",
       "Yan Wang",
-      "Marc E. Campbell",
+      "Marc Emond",
+      "Wei-Lun Chao",
+      "Bharath Hariharan",
       "Kilian Q. Weinberger",
-      "Wei-Lun Chao"
+      "Mark Campbell"
     ],
-    "doi": "10.1109/CVPR52688.2022.00325",
-    "bibtex": "@inproceedings{diaz2022ithaca365,\n  title={Ithaca365: Dataset and driving perception under repeated and diverse weather conditions},\n  author={Diaz-Ruiz, Carlos and Xia, Youya and You, Yurong and Nino, Jose and Chen, Junqing and Gao, Janet and Luo, Rachel and Wang, Yan and Campbell, Marc E and Weinberger, Kilian Q and others},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},\n  pages={3248--3258},\n  year={2022},\n  doi={10.1109/CVPR52688.2022.00325}\n}"
+    "doi": "10.1109/cvpr52688.2022.02069",
+    "bibtex": "@inproceedings{diaz2022ithaca365,\n  title={Ithaca365: Dataset and Driving Perception under Repeated and Challenging Weather Conditions},\n  author={Carlos A. Diaz-Ruiz and Youya Xia and Yurong You and Jose Nino and Junan Chen and Josephine Monica and Xiangyu Chen and Katie Luo and Yan Wang and Marc Emond and Wei-Lun Chao and Bharath Hariharan and Kilian Q. Weinberger and Mark Campbell},\n  booktitle={2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2022},\n  pages={21351--21360},\n  doi={10.1109/cvpr52688.2022.02069},\n  url={https://doi.org/10.1109/cvpr52688.2022.02069}\n}"
   }
 }
