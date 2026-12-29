@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { HomePage } from './HomePage'
 import { CATEGORIES } from '../utils/datasetFilters'
 import { researchCollections } from '../utils/researchCollections'
+import type { HomeCategoryCounts } from '../services/homeCategoryCounts'
 
 describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
   beforeEach(() => {
@@ -72,4 +73,31 @@ describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
       expect(html).toContain(`href="/OpenDatasets/collections/${collection.slug}"`)
     }
   })
+  it('renders seven category and eight collection cards as separately labelled grids', () => {
+    const counts = Object.fromEntries(CATEGORIES.map((cat, index) => [cat.id, index * 100 + 1])) as HomeCategoryCounts
+    const html = renderToString(
+      <MemoryRouter>
+        <HomePage initialCount={1400} initialCategoryCounts={counts} />
+      </MemoryRouter>,
+    )
+    expect(html).toContain('aria-labelledby="home-discovery-heading"')
+    expect(html).toContain('aria-labelledby="home-collections-heading"')
+    expect(html).toContain('aria-label="Dataset categories"')
+    expect(html).toContain('aria-label="Research collections"')
+    for (const [index, category] of CATEGORIES.entries()) {
+      expect(html).toContain(category.name.replaceAll('&', '&amp;'))
+      expect(html).toContain(index === 0 ? '1 dataset' : `${index * 100 + 1} datasets`)
+    }
+    for (const collection of researchCollections) {
+      expect(html).toContain(collection.title.replaceAll('&', '&amp;'))
+      expect(html).toContain(`${collection.entries.length} datasets`)
+    }
+  })
+
+  it('keeps category links visible without inventing zero counts before loading', () => {
+    const html = renderToString(<MemoryRouter><HomePage initialCount={1400} /></MemoryRouter>)
+    expect(html.match(/>Browse datasets<\/span>/g)).toHaveLength(CATEGORIES.length)
+    expect(html).not.toContain('>0 datasets<')
+  })
+
 })

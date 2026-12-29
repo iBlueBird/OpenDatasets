@@ -14,18 +14,34 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { fetchCatalogCount } from '../services/catalogService'
-import { CATEGORIES } from '../utils/catalogTaxonomy'
+import { HomeDiscovery } from '../components/HomeDiscovery'
+import { fetchHomeCategoryCounts, type HomeCategoryCounts } from '../services/homeCategoryCounts'
 import { serializeFilterParams } from '../utils/filterParams'
-import { researchCollections } from '../utils/researchCollections'
 
 export interface HomePageProps {
   initialCount?: number
+  initialCategoryCounts?: HomeCategoryCounts
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ initialCount }) => {
+export const HomePage: React.FC<HomePageProps> = ({ initialCount, initialCategoryCounts }) => {
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [datasetCount, setDatasetCount] = useState<number | null>(() => initialCount ?? null)
+
+  const [categoryCounts, setCategoryCounts] = useState<HomeCategoryCounts | null>(() => initialCategoryCounts ?? null)
+
+  useEffect(() => {
+    if (initialCategoryCounts !== undefined) return
+    const controller = new AbortController()
+    fetchHomeCategoryCounts(controller.signal)
+      .then(counts => {
+        if (!controller.signal.aborted) setCategoryCounts(counts)
+      })
+      .catch(() => {
+        // Keep all links usable if the optional counts are offline or invalid.
+      })
+    return () => controller.abort()
+  }, [initialCategoryCounts])
 
   useEffect(() => {
     if (initialCount !== undefined) {
@@ -106,37 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({ initialCount }) => {
         </div>
       </section>
 
-      <section aria-labelledby="home-discovery-heading" className="pb-10 md:pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-          <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-            <h2 id="home-discovery-heading" className="text-lg font-bold text-slate-900 dark:text-white">Browse dataset categories</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Start with a modality or research purpose.</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {CATEGORIES.map((category) => (
-                <li key={category.id} className="min-w-0">
-                  <Link to={`/datasets/${category.id}`} className="flex items-center justify-between gap-2 h-full min-h-11 rounded-lg border border-slate-200 dark:border-slate-700 p-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
-                    <span>{category.name}</span><ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="min-w-0 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/30 p-5">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Explore research collections</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Curated starting points with research considerations.</p>
-            <ul className="mt-3 divide-y divide-indigo-200/70 dark:divide-indigo-900/70">
-              {researchCollections.map((collection) => (
-                <li key={collection.slug}>
-                  <Link to={`/collections/${collection.slug}`} className="flex items-center justify-between gap-3 min-h-11 py-2 text-sm text-indigo-700 dark:text-indigo-300 hover:underline">
-                    <span className="font-semibold">{collection.title}</span>
-                    <span className="text-xs text-slate-600 dark:text-slate-400 shrink-0">{collection.entries.length} datasets</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <HomeDiscovery categoryCounts={categoryCounts} />
 
       {/* Feature Pillars */}
       <section className="py-8 md:py-10 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
