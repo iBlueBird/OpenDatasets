@@ -26,6 +26,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from jsonschema import Draft7Validator
+from defusedxml.ElementTree import fromstring as safe_xml_fromstring
+from defusedxml.common import DefusedXmlException
 
 from scripts.discovery_categories import derive_dataset_categories
 from scripts.verify_production_catalog import equal_json_values
@@ -204,7 +206,7 @@ def monitor(fetch: Callable, root: Path, *, detail_sample: int = 8, expect_curre
     checks: list[dict] = []
 
     def run(name: str, action: Callable) -> Any:
-        content_errors = (ValueError, KeyError, TypeError, IndexError, OSError, ET.ParseError)
+        content_errors = (ValueError, KeyError, TypeError, IndexError, OSError, ET.ParseError, DefusedXmlException)
         try:
             value = action()
             checks.append({"check": name, "status": "pass", "detail": "Verified"})
@@ -338,7 +340,7 @@ def monitor(fetch: Callable, root: Path, *, detail_sample: int = 8, expect_curre
     def sitemap_check():
         raw = fetch("sitemap.xml")
         require(b"<!DOCTYPE" not in raw.upper() and b"<!ENTITY" not in raw.upper(), "Unsafe sitemap XML declaration")
-        tree = ET.fromstring(raw)
+        tree = safe_xml_fromstring(raw, forbid_dtd=True, forbid_entities=True, forbid_external=True)
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         require(tree.tag == ns + "urlset", "Unexpected sitemap root")
         urls = [tag.text for tag in tree.iter(ns + "loc")]

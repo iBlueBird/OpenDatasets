@@ -217,3 +217,11 @@ def test_truncated_content_length_is_transport_inconclusive(monkeypatch):
     with pytest.raises(production.ProbeError, match="Incomplete HTTP response body") as error:
         fetch("data/catalog.json")
     assert error.value.status == "inconclusive"
+
+
+def test_sitemap_rejects_utf16_hidden_dtd(release):
+    root, output, fetch = release
+    payload = '<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE urlset [<!ENTITY x "unexpected">]><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>&x;</loc></url></urlset>'
+    (output / "sitemap.xml").write_bytes(payload.encode("utf-16"))
+    report = production.monitor(fetch, root, detail_sample=2, expect_current=True)
+    assert status(report, "sitemap") == "fail"

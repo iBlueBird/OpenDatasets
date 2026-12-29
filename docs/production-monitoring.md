@@ -85,3 +85,9 @@ The scheduled jobs and post-deploy job cannot execute from an unmerged PR;
 their CLI entrypoints, runner-shell behavior and tests are exercised before
 approval. Recheck default-branch schedule result and post-deploy reports
 after a future approved merge.
+
+Remote XML is parsed using the explicitly pinned `defusedxml` security
+dependency, with DTDs, entities, and external references forbidden regardless
+of document encoding. A UTF-16 DTD regression test covers bypasses of a
+byte-string-only declaration check. This dependency is used by tooling, not
+by the public SDK or frontend.
