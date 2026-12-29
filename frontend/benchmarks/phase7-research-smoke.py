@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dist", type=Path)
     parser.add_argument("--chromium")
+    parser.add_argument("--production", action="store_true", help="Test the deployed BlueBird site against the supplied build")
     args = parser.parse_args()
     dist = args.dist.resolve()
     manifest = json.loads((dist / "api/v1/manifest.json").read_text())
@@ -40,7 +41,7 @@ def main():
         (Path(directory) / "OpenDatasets").symlink_to(dist, target_is_directory=True)
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f"http://127.0.0.1:{server.server_port}/OpenDatasets/"
+        base = "https://ibluebird.github.io/OpenDatasets/" if args.production else f"http://127.0.0.1:{server.server_port}/OpenDatasets/"
         with sync_playwright() as playwright:
             launch = dict(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--single-process"])
             if args.chromium:

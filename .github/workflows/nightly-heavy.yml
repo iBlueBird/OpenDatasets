@@ -34,8 +34,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-lock.txt
+          python -m pip install -r requirements-lock.txt
 
       - name: Execute heavy pytest suite
         run: pytest -m heavy --durations=10
@@ -48,11 +47,17 @@ jobs:
 
       - name: Execute repository health audit with benchmark
         run: |
+          # The Sunday 03:00 scheduled Repository Health job already runs the
+          # same standard-suite benchmark. Heavy pytest remains mandatory here.
+          benchmark=(--benchmark)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" = "7" ]; then
+            benchmark=()
+          fi
           python3 scripts/repo_health.py \
             --format both \
             --json-output "$RUNNER_TEMP/repo-health.json" \
             --markdown-output "$RUNNER_TEMP/repo-health.md" \
-            --benchmark \
+            "${benchmark[@]}" \
             --run-validation
 
       - name: Publish reports to step summary
@@ -75,10 +80,9 @@ jobs:
           MAX_BYTES=2097152 # 2 MiB
           TOTAL_BYTES=0
           for f in "$RUNNER_TEMP"/semantic-duplicate-report.json "$RUNNER_TEMP"/semantic-duplicate-summary.md "$RUNNER_TEMP"/repo-health.json "$RUNNER_TEMP"/repo-health.md; do
-            if [ -f "$f" ]; then
-              SZ=$(stat -c%s "$f" 2>/dev/null || stat -f%z "$f" 2>/dev/null)
-              TOTAL_BYTES=$((TOTAL_BYTES + SZ))
-            fi
+            test -s "$f" || { echo "::error::Missing or empty nightly report $f"; exit 1; }
+            SZ=$(stat -c%s "$f" 2>/dev/null || stat -f%z "$f" 2>/dev/null)
+            TOTAL_BYTES=$((TOTAL_BYTES + SZ))
           done
           echo "Combined uncompressed artifact size: $TOTAL_BYTES bytes (budget: $MAX_BYTES bytes)"
           if [ "$TOTAL_BYTES" -gt "$MAX_BYTES" ]; then
@@ -97,4 +101,4 @@ jobs:
             ${{ runner.temp }}/repo-health.json
             ${{ runner.temp }}/repo-health.md
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error

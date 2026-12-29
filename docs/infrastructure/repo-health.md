@@ -153,9 +153,9 @@ OpenDatasets relies on GitHub free-tier hosting and GitHub Pages. The health mon
    - **Tier 2 (Minimal Bounded Fallback):** If the compacted report still exceeds budget, UTF-8 size is recalculated and a minimal bounded diagnostic summary (~1.2 KB) is generated.
    - **Tier 3 (Safe Suppression):** If even the minimal report exceeds budget, the tool fails safely (exit code 2) without writing oversized artifacts to disk.
    - **CI Upload Protection:** The GitHub Actions artifact upload step verifies `steps.budget.outputs.within_budget == 'true'` and purges oversized files if budget verification fails, preventing oversized uploads while preserving full diagnostic uploads for ordinary validation/test failures.
-5. **Dependency Consistency:** The nightly workflow uses the repository-defined `requirements-dev.txt` (`cache: pip`) in Python 3.11, matching standard CI environments and preventing dependency drift.
-6. **Cadence Partitioning:** Lightweight offline health audits run daily (Mon-Sat, ~0.43s runtime). Heavy pytest duration benchmarks run only weekly on Sundays.
-7. **Concurrency Control:** Workflows use `concurrency: group: repo-health, cancel-in-progress: true` to prevent redundant runner execution.
+5. **Dependency Consistency:** The nightly workflow uses the repository-defined `requirements-lock.txt` (`cache: pip`) in Python 3.11, matching standard CI environments and preventing dependency drift.
+6. **Cadence Partitioning:** Lightweight offline health audits run daily (Mon-Sat, ~0.43s runtime). The standard pytest duration benchmark is also run by Nightly Heavy Validation on Mon–Sat; Sunday scheduling delegates that duplicate benchmark to Repository Health Monitoring. The exhaustive heavy pytest suite still runs nightly. Pull requests affecting the health reporter run lightweight health and schema validation; required CI runs the full standard suite. Manual dispatch preserves its explicit benchmark/tests/validation choices.
+7. **Concurrency Control:** Workflows use `concurrency: group: repo-health-<ref>, cancel-in-progress: true` to prevent redundant runner execution.
 8. **Timeout Limits:** All health jobs enforce an explicit 15-minute timeout.
 9. **Failure Propagation Without Artifact Loss:** CI steps use `continue-on-error: true` on health script execution combined with `if: always()` on summary/artifact publishing and final failure propagation, guaranteeing that failed runs upload full diagnostic reports while properly marking the GitHub Actions run as failed.
 
