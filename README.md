@@ -2,19 +2,31 @@
 
 [![CI](https://github.com/iBlueBird/OpenDatasets/actions/workflows/ci.yml/badge.svg)](https://github.com/iBlueBird/OpenDatasets/actions/workflows/ci.yml)
 
-An open-source catalog for discovering machine learning datasets and inspecting their structured metadata, source references, and access conditions.
+Find, compare, and cite research datasets using source-linked metadata. OpenDatasets helps researchers, ML engineers, and students choose datasets before obtaining them from their original publishers.
 
 ## Project Overview
 
 OpenDatasets is an academic, open-source initiative by [BlueBird](https://github.com/iBlueBird) built for researchers, machine learning engineers, data scientists, and students. The platform provides clean, standardized dataset metadata across multiple modalities with documented access terms and authoritative citations.
 
-The catalog currently provides **1,400 curated research dataset metadata records** across seven research categories (expanding upon the historical 600-dataset milestone established in November 2026). Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
+The catalog currently provides **1,400 curated research dataset metadata records** across seven research categories. Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
 
 > **Note on Data Hosting**: OpenDatasets catalogs structured metadata and links to original publishers and papers. It does not host or redistribute the underlying binary data files.
 
 **Quick Links:** [Explore Datasets](https://ibluebird.github.io/OpenDatasets/explore) · [Contribute](CONTRIBUTING.md) · [Suggest a Dataset](https://github.com/iBlueBird/OpenDatasets/issues/new?template=dataset_suggestion.yml) · [Report an Issue](https://github.com/iBlueBird/OpenDatasets/issues/new/choose) · [Roadmap](ROADMAP.md)
 
 **[Open the Live Application](https://ibluebird.github.io/OpenDatasets/)**
+
+### Start here
+
+1. Search the [catalog](https://ibluebird.github.io/OpenDatasets/datasets/) or browse [research collections](docs/research-collections.md).
+2. Compare candidate datasets; open each publisher's source and check its access terms, documented limitations, and citation.
+3. Save a research shortlist locally and export metadata with its catalog version. See [research workflows](docs/research-adoption.md) for reproducible examples.
+4. For authorized local image collections, optionally use [VisionAudit](https://github.com/iBlueBird/VisionAudit). It is a separate tool, not a requirement or a quality certification.
+5. Found an incorrect claim or missing dataset? [Contribute evidence](CONTRIBUTING.md), even without writing code.
+
+For developers: [static API v1](docs/api.md) · [Python SDK and CLI](docs/sdk-cli.md) (source installation; publication pending).
+For researchers: [citation and archival guidance](docs/research-adoption.md#citing-the-catalog-and-source-datasets).
+For maintainers: [community and governance](GOVERNANCE.md) · [security](SECURITY.md).
 
 ---
 
@@ -57,7 +69,7 @@ OpenDatasets supports seven overlapping research categories based on metadata:
 
 ## Metadata Verification & Audit Scope
 
-Metadata is curated against official publications, institutional repositories, and original documentation.
+Metadata is curated using official publications, institutional repositories, and original documentation where available. Verification coverage and source evidence vary by record; unknown values remain unknown.
 
 Automated offline checks enforce:
 - JSON Schema Draft-7 conformance (`schemas/dataset.v1.schema.json`).

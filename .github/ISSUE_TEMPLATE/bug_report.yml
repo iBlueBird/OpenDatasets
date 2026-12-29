@@ -23,5 +23,5 @@ body:
     id: evidence
     attributes:
       label: Screenshots or error messages
-      description: Remove private information before attaching anything.
+      description: Remove private information before attaching anything. Security vulnerabilities should use the private reporting route in SECURITY.md; do not post exploit details.
 

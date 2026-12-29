@@ -2,22 +2,22 @@
 # Maintainer authority across repository infrastructure and metadata
 
 # Default repository maintainers
-* @naimNB
+* @by-naim
 
 # CI/CD Workflows & GitHub Actions
-/.github/workflows/ @naimNB
-/.github/dependabot.yml @naimNB
-/.github/CODEOWNERS @naimNB
+/.github/workflows/ @by-naim
+/.github/dependabot.yml @by-naim
+/.github/CODEOWNERS @by-naim
 
 # Python Infrastructure Scripts & Testing
-/scripts/ @naimNB
-/tests/ @naimNB
-/pytest.ini @naimNB
-/requirements*.txt @naimNB
+/scripts/ @by-naim
+/tests/ @by-naim
+/pytest.ini @by-naim
+/requirements*.txt @by-naim
 
 # Validation Schemas & Legacy Baseline
-/schemas/ @naimNB
-/data/legacy-baseline.json @naimNB
+/schemas/ @by-naim
+/data/legacy-baseline.json @by-naim
 
 # Frontend Web Application
-/frontend/ @naimNB
+/frontend/ @by-naim

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you used the OpenDatasets catalog or software, cite the project and the exact catalog version or source commit. Cite original datasets and papers separately."
+title: OpenDatasets
+type: software
+authors:
+  - name: BlueBird
+repository-code: "https://github.com/iBlueBird/OpenDatasets"
+url: "https://ibluebird.github.io/OpenDatasets/"
+license: MIT
+abstract: "Open-source source-linked metadata catalog for research dataset discovery. It does not host or redistribute the underlying datasets. The MIT license applies to application code; source dataset terms remain unchanged."

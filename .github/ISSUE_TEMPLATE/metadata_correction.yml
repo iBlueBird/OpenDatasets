@@ -18,7 +18,7 @@ body:
     id: source
     attributes:
       label: Supporting source
-      description: Link the authoritative evidence, or explain why the current value should be marked unknown.
+      description: Link the authoritative evidence and exact field, or explain why the current value should be marked unknown. Do not include private reports, data, credentials, or personal information.
     validations:
       required: true
 

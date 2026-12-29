@@ -11,6 +11,17 @@ Thank you for helping make dataset information easier to discover and check.
 
 Search existing issues and catalog entries before starting. For larger changes, discuss the approach in an issue first.
 
+## First contribution (no coding required)
+
+Start with a single issue. Search the catalog by its original name, aliases and DOI,
+then check existing issues. Use [dataset suggestion](https://github.com/iBlueBird/OpenDatasets/issues/new?template=dataset_suggestion.yml),
+[metadata correction](https://github.com/iBlueBird/OpenDatasets/issues/new?template=metadata_correction.yml)
+or [bug report](https://github.com/iBlueBird/OpenDatasets/issues/new?template=bug_report.yml).
+A publisher URL and a precise correction are more valuable than an unsupported bulk list.
+You can propose a small fix from the [starter tasks](docs/community/starter-tasks.md)
+without running the application. Security or sensitive reports belong in the
+[security policy](SECURITY.md), not public issues.
+
 ## Local setup
 
 Fork the repository, clone your fork, and create a focused branch. Use Python 3.11 or 3.12 for the locked dependencies, Node 24 or later, and npm 10 or later.
@@ -18,7 +29,9 @@ Fork the repository, clone your fork, and create a focused branch. Use Python 3.
 From the repository root:
 
 ```bash
-python3 -m pip install -r requirements-lock.txt
+python3 -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-lock.txt -r requirements-ci.txt
 cd frontend
 npm ci
 npm run dev
@@ -55,6 +68,12 @@ npm run build
 For documentation-only changes, check spelling, links, and command accuracy; explain in the PR when runtime checks were not applicable. For UI changes, include screenshots at desktop and mobile sizes and keyboard-navigation observations. For data changes, cite the sources you checked.
 
 ## Submit a pull request
+
+Dataset corrections should be one record or one clearly related set of records.
+Explain which fields changed, why, and how the source supports each claim.
+Do not change identifiers, merge distinct versions/subsets or widen redistribution rights
+without maintainer review. Use existing issue forms rather than creating a parallel workflow.
+A small documentation fix can be reviewed without a local full-stack environment.
 
 - Keep each PR focused and explain the user-visible change.
 - Link the related issue, when there is one.
