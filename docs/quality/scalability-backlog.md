@@ -59,3 +59,17 @@ SCAL-01 is unchanged; Phase 7 did not modify the lexical search engine.
 Both issues remain unresolved (SCAL-02 partially mitigated by PR #136). They are independent of the Phase 6 metadata API/SDK
 and must be reviewed before materially growing the production catalog or claiming
 large-catalog cold-start scalability.
+
+### Phase 8 investigation (2026-12-29)
+
+[Phase 8 reproducible benchmark and investigation](phase8-scalability-investigation.md)
+measures pinned Phase 7 engines at 1,400/7,000/10,000/25,000 records. The
+25,000 synthetic cold search trial observed 6.81 s wall, 7.57 s CPU,
+83.80 MiB retained JS heap delta and 15.49 MB estimated gzip payload.
+Recommendation generation was tested for all 1,400 real targets and 280
+targets at each synthetic scale. Shared-host timings varied widely; narrow
+search posting/cache and recommendation scratch/tie-order alternatives
+preserved observed output digests but failed the conservative performance
+adoption gate and were reverted. Neither production algorithm changed.
+Both issues remain open; controlled browser measurements, isolated
+repeated paired runs and full 25k snapshot generation are outstanding.

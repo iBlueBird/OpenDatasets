@@ -1,0 +1,114 @@
+{
+  "baselineCommit": "41cfccf",
+  "node": "v24.24.0",
+  "repeats": 1,
+  "modes": [
+    "baseline"
+  ],
+  "rows": [
+    {
+      "size": 1400,
+      "targets": 1400,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "indexMs": 308.07346800000005,
+          "indexCPU": 608.758,
+          "indexHeapMiB": 5.958229064941406,
+          "rankingMs": 1769.148624,
+          "rankingCPU": 2219.17
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "indexMs": 308.07346800000005,
+            "indexCPU": 608.758,
+            "indexHeapMiB": 5.958229064941406,
+            "rankingMs": 1769.148624,
+            "rankingCPU": 2219.17,
+            "digest": "36e006563acdf62fb9943b5b573d2888aeb578d43f61359ced94a5e5e6f2cfd6"
+          }
+        ]
+      }
+    },
+    {
+      "size": 7000,
+      "targets": 280,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "indexMs": 1604.619924,
+          "indexCPU": 2543.642,
+          "indexHeapMiB": 25.91576385498047,
+          "rankingMs": 438.7025410000001,
+          "rankingCPU": 769.197
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "indexMs": 1604.619924,
+            "indexCPU": 2543.642,
+            "indexHeapMiB": 25.91576385498047,
+            "rankingMs": 438.7025410000001,
+            "rankingCPU": 769.197,
+            "digest": "51d001987ede68adde1bb1133a399501bb4afe6105610fab69861d029cf13766"
+          }
+        ]
+      }
+    },
+    {
+      "size": 10000,
+      "targets": 280,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "indexMs": 1447.6610899999998,
+          "indexCPU": 2176.701,
+          "indexHeapMiB": 35.18867492675781,
+          "rankingMs": 1002.5310250000002,
+          "rankingCPU": 2335.698
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "indexMs": 1447.6610899999998,
+            "indexCPU": 2176.701,
+            "indexHeapMiB": 35.18867492675781,
+            "rankingMs": 1002.5310250000002,
+            "rankingCPU": 2335.698,
+            "digest": "51d001987ede68adde1bb1133a399501bb4afe6105610fab69861d029cf13766"
+          }
+        ]
+      }
+    },
+    {
+      "size": 25000,
+      "targets": 280,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "indexMs": 6967.696261,
+          "indexCPU": 8928.343,
+          "indexHeapMiB": 79.47728729248047,
+          "rankingMs": 12425.855016999998,
+          "rankingCPU": 12719.483
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "indexMs": 6967.696261,
+            "indexCPU": 8928.343,
+            "indexHeapMiB": 79.47728729248047,
+            "rankingMs": 12425.855016999998,
+            "rankingCPU": 12719.483,
+            "digest": "9bf8fe4f504c0af767508d1c0035db1424ee280fe77ff0c4ce11fd38d42f6a66"
+          }
+        ]
+      }
+    }
+  ]
+}
