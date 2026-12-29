@@ -36,16 +36,15 @@ jobs:
           cache-dependency-path: |
             requirements-lock.txt
             requirements-ci.txt
+            requirements-browser.txt
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-lock.txt
-          pip install -r requirements-ci.txt
+          python -m pip install -r requirements-lock.txt -r requirements-ci.txt
 
       - name: Run Python dependency vulnerability audit
         run: |
-          pip-audit -r requirements-lock.txt
+          pip-audit -r requirements-lock.txt -r requirements-ci.txt -r requirements-browser.txt --strict
 
       - name: Run Ruff lint check
         run: |
@@ -158,7 +157,7 @@ jobs:
               echo "within_budget=false" >> "$GITHUB_OUTPUT"
               exit 1
             fi
-            if ! python3 -c "import json; json.load(open('$REV_DIR/pr-scientific-review.json', encoding='utf-8'))"; then
+            if ! python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$REV_DIR/pr-scientific-review.json"; then
               echo "::error::Scientific review report JSON is malformed."
               echo "within_budget=false" >> "$GITHUB_OUTPUT"
               exit 1
@@ -198,38 +197,43 @@ jobs:
 
       - name: Propagate scientific review and audit execution status
         if: always() && steps.dataset-changes.outputs.should_audit == 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REV_OUTCOME: ${{ steps.scientific-review.outcome }}
+          REV_EXIT: ${{ steps.scientific-review.outputs.exit_code }}
+          REVIEW_UPLOAD: ${{ steps.upload-scientific-review.outcome }}
+          AUDIT_EXIT: ${{ steps.audits.outputs.exit_code }}
+          WITHIN_BUDGET: ${{ steps.audit-budget.outputs.within_budget }}
+          AUDIT_UPLOAD: ${{ steps.upload-dataset-audits.outcome }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            REV_OUTCOME="${{ steps.scientific-review.outcome }}"
-            REV_EXIT="${{ steps.scientific-review.outputs.exit_code }}"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
             if [ "$REV_OUTCOME" = "skipped" ] || [ -z "$REV_EXIT" ] || ! echo "$REV_EXIT" | grep -Eq '^[0-9]+$'; then
               echo "::error::Scientific review was unexpectedly skipped or produced invalid exit code (outcome='$REV_OUTCOME', exit='$REV_EXIT')."
               exit 1
             fi
             if [ "$REV_EXIT" != "0" ]; then
               echo "::error::Scientific pre-merge review reported blocking findings (exit code $REV_EXIT)."
-              exit "$REV_EXIT"
+              exit 1
             fi
-            if [ "${{ steps.upload-scientific-review.outcome }}" != "success" ]; then
+            if [ "$REVIEW_UPLOAD" != "success" ]; then
               echo "::error::Scientific review artifact upload failed."
               exit 1
             fi
           fi
 
-          AUDIT_EXIT="${{ steps.audits.outputs.exit_code }}"
           if [ -z "$AUDIT_EXIT" ] || ! echo "$AUDIT_EXIT" | grep -Eq '^[0-9]+$'; then
             echo "::error::Dataset audits produced missing or invalid exit code ('$AUDIT_EXIT')."
             exit 1
           fi
           if [ "$AUDIT_EXIT" != "0" ]; then
             echo "::error::Dataset audits or report validation failed with exit code $AUDIT_EXIT."
-            exit "$AUDIT_EXIT"
+            exit 1
           fi
-          if [ "${{ steps.audit-budget.outputs.within_budget }}" != "true" ]; then
+          if [ "$WITHIN_BUDGET" != "true" ]; then
             echo "::error::Audit artifacts failed combined budget check or no artifacts were produced."
             exit 1
           fi
-          if [ "${{ steps.upload-dataset-audits.outcome }}" != "success" ]; then
+          if [ "$AUDIT_UPLOAD" != "success" ]; then
             echo "::error::Dataset audit artifact upload failed."
             exit 1
           fi
@@ -237,7 +241,9 @@ jobs:
   frontend-quality:
     name: Frontend Quality & Build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    outputs:
+      catalog-version: ${{ steps.catalog-version.outputs.version }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -260,8 +266,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-lock.txt
+          python -m pip install -r requirements-lock.txt
 
       - name: Install frontend dependencies
         working-directory: frontend
@@ -288,6 +293,9 @@ jobs:
       - name: Prepare crawlable Pages routes and sitemap
         run: python3 scripts/prepare_pages.py
 
+      - name: Guard eager frontend JS and CSS payload
+        run: python3 scripts/check_frontend_budget.py
+
       - name: Strict production catalog integrity verification
         run: python3 scripts/verify_production_catalog.py
 
@@ -296,10 +304,45 @@ jobs:
           python3 scripts/generate_metadata_api.py
           python3 scripts/generate_metadata_api.py --verify-only
 
+      - name: Record validated catalog version
+        id: catalog-version
+        run: |
+          python3 - <<'PYVERSION'
+          import json, os, re
+          with open("frontend/dist/api/v1/manifest.json", encoding="utf-8") as stream:
+              version = json.load(stream)["catalog_version"]
+          if not re.fullmatch(r"[a-f0-9]{64}", version):
+              raise SystemExit("Invalid catalog version from prepared artifact")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write(f"version={version}\n")
+          PYVERSION
+
       - name: Test installed SDK and CLI against generated API
         run: |
           python3 -m pip install --no-deps ./sdk
           python3 scripts/verify_sdk_integration.py
+
+      - name: Install development-only browser test dependencies
+        run: |
+          python3 -m pip install --no-deps -r requirements-browser.txt
+          python3 -m pip check
+          python3 -m playwright install --with-deps chromium
+
+      - name: Browser functional and accessibility regressions
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser-validation"
+          set -o pipefail
+          python3 frontend/benchmarks/phase5-smoke.py frontend/dist | tee "$RUNNER_TEMP/browser-validation/functional.txt"
+          python3 frontend/benchmarks/phase7-research-smoke.py frontend/dist | tee "$RUNNER_TEMP/browser-validation/research.txt"
+
+      - name: Retain browser validation evidence
+        if: always() && hashFiles('requirements-browser.txt') != ''
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: browser-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/browser-validation/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -326,3 +369,52 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+  verify-pages:
+    name: Verify deployed production metadata and routes
+    needs: [frontend-quality, deploy-pages]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout deployed source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install locked dependencies
+        run: python3 -m pip install -r requirements-lock.txt
+      - name: Verify deployed catalog version with bounded retry
+        env:
+          EXPECTED_VERSION: ${{ needs.frontend-quality.outputs.catalog-version }}
+        run: |
+          set -eo pipefail
+          for attempt in 1 2; do
+            output="$RUNNER_TEMP/post-deploy-monitor/attempt-$attempt"
+            # A failed probe still writes diagnostics. Only a completely passing
+            # report is deployment confirmation, not an inconclusive response.
+            python3 scripts/monitor_production.py --output-dir "$output" \
+              --summary-file "$GITHUB_STEP_SUMMARY" --expect-current \
+              --expected-version "$EXPECTED_VERSION" --detail-sample 8 --max-runtime 240 || true
+            if python3 -c 'import json, sys; sys.exit(json.load(open(sys.argv[1], encoding="utf-8"))["overall"] != "pass")' "$output/production-monitor.json"; then
+              exit 0
+            fi
+            if [ "$attempt" = "1" ]; then sleep 30; fi
+          done
+          echo "::error::Production verification not confirmed after two attempts; inspect retained reports for failure versus transient inconclusive evidence."
+          exit 1
+      - name: Retain post-deploy diagnostics
+        if: always()
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: post-deploy-monitor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/post-deploy-monitor/
+          retention-days: 7
+          if-no-files-found: error

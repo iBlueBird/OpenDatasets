@@ -678,9 +678,11 @@ def generate_candidate_pairs(
     datasets: list[dict[str, Any]],
     fuzzy_threshold: float = 0.80,
     token_threshold: float = 0.65,
+    affected_indices: set[int] | None = None,
 ) -> set[tuple[int, int]]:
     """Generate candidate pair index tuples (i, j) with i < j with provable zero false negatives.
 
+    When affected_indices is provided, generate only pairs touching that set.
     Multi-tier candidate generation pipeline combines:
       Stream A: Multi-dimensional exact inverted index across:
         1. Exact and separator-normalized dataset ID and slug
@@ -698,12 +700,13 @@ def generate_candidate_pairs(
         - Evaluates difflib.SequenceMatcher.ratio() on qualifying candidate pairs
     """
     total_records = len(datasets)
-    if total_records < 2:
+    if total_records < 2 or affected_indices == set():
         return set()
 
     # Boundary threshold handling: non-positive thresholds admit all pairs as candidates
     if fuzzy_threshold <= 0.0 or token_threshold <= 0.0:
-        return {(i, j) for i in range(total_records) for j in range(i + 1, total_records)}
+        return {(i, j) for i in range(total_records) for j in range(i + 1, total_records)
+                if affected_indices is None or i in affected_indices or j in affected_indices}
 
     candidate_pairs: set[tuple[int, int]] = set()
     index: dict[tuple[str, str], set[int]] = defaultdict(set)
@@ -792,7 +795,8 @@ def generate_candidate_pairs(
             idx_list = sorted(idx_set)
             for i in range(len(idx_list)):
                 for j in range(i + 1, len(idx_list)):
-                    candidate_pairs.add((idx_list[i], idx_list[j]))
+                    if affected_indices is None or idx_list[i] in affected_indices or idx_list[j] in affected_indices:
+                        candidate_pairs.add((idx_list[i], idx_list[j]))
 
     # Stream B: Upper-bound bounded fuzzy title comparison
     norm_records.sort(key=lambda x: x[0])
@@ -807,6 +811,8 @@ def generate_candidate_pairs(
             if (2.0 * la / (la + lb)) < fuzzy_threshold - 1e-12:
                 break
 
+            if affected_indices is not None and orig_i not in affected_indices and orig_j not in affected_indices:
+                continue
             pair = (orig_i, orig_j) if orig_i < orig_j else (orig_j, orig_i)
             if pair in candidate_pairs:
                 continue

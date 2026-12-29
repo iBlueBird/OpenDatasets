@@ -1326,14 +1326,29 @@ def sync_branch_push(state_branch: str, state_file: Path, repo_root: Path, max_r
                 else:
                     bak_blob = state_blob
 
-            # Build tree containing both primary state and durable backup
-            tree_input = f"100644 blob {state_blob}\tstate.json\n100644 blob {bak_blob}\tstate.bak\n"
+            # This branch is shared with independent monitors. Preserve every
+            # parent tree entry except our two owned files, without checking out
+            # or executing anything from the state branch. NUL-delimited entries
+            # preserve names containing spaces/newlines and nested tree objects.
+            parent_entries: list[bytes] = []
+            if parent_commit:
+                raw_tree = subprocess.check_output(
+                    ["git", "ls-tree", "-z", parent_commit],
+                    cwd=repo_root,
+                )
+                parent_entries = [
+                    entry for entry in raw_tree.split(b"\0")
+                    if entry and entry.split(b"\t", 1)[1] not in {b"state.json", b"state.bak"}
+                ]
+            parent_entries.extend([
+                f"100644 blob {state_blob}\tstate.json".encode(),
+                f"100644 blob {bak_blob}\tstate.bak".encode(),
+            ])
             tree_hash = subprocess.check_output(
-                ["git", "mktree"],
-                input=tree_input,
+                ["git", "mktree", "-z"],
+                input=b"\0".join(parent_entries) + b"\0",
                 cwd=repo_root,
-                text=True,
-            ).strip()
+            ).decode("ascii").strip()
 
             # Verify and ensure valid Git author and committer identities for commit-tree
             commit_env = os.environ.copy()

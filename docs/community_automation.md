@@ -134,7 +134,6 @@ Because GitHub Issues are publicly open to any user, all contributions must be t
    ```yaml
    permissions:
      contents: read
-     issues: write
    ```
 4. **Draft Isolation:** Draft files are written to `drafts/`, which is ignored by `.gitignore` and excluded from `scripts/generate_catalog.py`.
 
@@ -144,80 +143,7 @@ Because GitHub Issues are publicly open to any user, all contributions must be t
 
 The automated triage workflow runs under strictly isolated permissions (`contents: read`). It does not comment on issues, modify labels, or open pull requests automatically. Triage results are surfaced via GitHub Actions Job Summaries (`$GITHUB_STEP_SUMMARY`) and downloadable artifacts:
 
-```yaml
-name: Dataset Suggestion Triage
-
-on:
-  issues:
-    types: [opened]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: dataset-suggestion-${{ github.event.issue.number }}
-  cancel-in-progress: false
-
-jobs:
-  triage:
-    name: Triage Dataset Suggestion
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
-
-      - name: Process dataset suggestion
-        id: triage_step
-        run: |
-          mkdir -p triage_output drafts
-          python3 scripts/process_suggestion.py \
-            --event-path "$GITHUB_EVENT_PATH" \
-            --output-dir drafts \
-            --report-file triage_output/report.md \
-            --summary-file "$GITHUB_STEP_SUMMARY" \
-            --json > triage_output/result.json || true
-
-          python3 -c "
-          import json, os
-          with open('triage_output/result.json', 'r', encoding='utf-8') as f:
-              data = json.load(f)
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
-              out.write(f'status={data.get(\"status\", \"\")}\n')
-              out.write(f'is_valid={str(data.get(\"is_valid\", False)).lower()}\n')
-              out.write(f'slug={data.get(\"slug\", \"\")}\n')
-              out.write(f'draft_path={data.get(\"draft_path\", \"\") or \"\"}\n')
-          "
-
-      - name: Upload maintainer review report
-        if: always() && hashFiles('triage_output/report.md') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: triage-report-issue-${{ github.event.issue.number }}
-          path: triage_output/report.md
-          retention-days: 30
-
-      - name: Upload provisional draft metadata
-        if: steps.triage_step.outputs.status == 'valid' && steps.triage_step.outputs.draft_path != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: draft-metadata-issue-${{ github.event.issue.number }}
-          path: ${{ steps.triage_step.outputs.draft_path }}
-          retention-days: 30
-```
+See the actual [dataset-suggestion workflow](../.github/workflows/dataset-suggestion.yml) for the maintained implementation. It checks out without persisted credentials, installs pinned Python dependencies and validates the process exit code against an allowlisted result status. Expected invalid/duplicate submissions remain advisory; malformed results, missing reports and genuine execution failures fail the job. Draft artifact paths are restricted to generated regular files beneath `drafts/`. Only valid drafts are uploaded; changes to catalog metadata still require manual verification.
 
 ---
 
