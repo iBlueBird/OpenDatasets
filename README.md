@@ -167,7 +167,34 @@ npm run build
 ```bash
 # Prepare static HTML deep-link entry points for GitHub Pages
 python3 scripts/prepare_pages.py
+python3 scripts/verify_production_catalog.py
+python3 scripts/generate_metadata_api.py
+python3 scripts/generate_metadata_api.py --verify-only
 ```
+
+---
+
+## Developer Ecosystem (Phase 6)
+
+OpenDatasets exposes a versioned, read-only **static metadata API** on GitHub Pages.
+The v1 manifest describes the catalog, listing, dataset snapshots, categories and
+release information, with SHA-256 checksums. Clients search and filter locally;
+there is no dynamic server-side search, raw-data download or write API.
+
+- [API reference](docs/api.md) · [SDK and CLI guide](docs/sdk-cli.md)
+- Distribution: `bluebird-opendatasets` (planned initial publication; not the unrelated
+  `opendatasets` downloader). Import: `bluebird_opendatasets`.
+- [Scalability backlog](docs/quality/scalability-backlog.md) records unresolved Phase 5 limits.
+
+From a local repository checkout, install and inspect the client:
+
+```bash
+python -m pip install ./sdk
+bluebird-opendatasets --help
+```
+
+The package is not published to PyPI by this work. The API requires the matching
+Pages deployment; local production-build usage is documented in the API guide.
 
 ---
 

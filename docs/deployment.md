@@ -1,17 +1,15 @@
 # GitHub Pages demo
 
 The demo uses the repository's GitHub Pages environment. In repository Settings →
-Pages, set **Source: GitHub Actions**. The `Publish demo` workflow builds and
-publishes on pushes to `main` and can also be run manually.
+Pages, set **Source: GitHub Actions**. The `CI` workflow publishes on pushes to `main` and can also be run manually from `main`. Pull requests build and verify without deploying.
 
 ## Build locally
 
 Use Node 24, Python 3.11, and the locked frontend dependencies:
 
 ```bash
-python3 -m pip install -r requirements-dev.txt
-cd frontend
-npm ci
+python3 -m pip install -r requirements-lock.txt
+npm --prefix frontend ci
 ```
 
 From the repository root, on Linux/macOS:
@@ -19,13 +17,20 @@ From the repository root, on Linux/macOS:
 ```bash
 DEPLOY_BASE=/OpenDatasets/ npm run build
 python3 scripts/prepare_pages.py
+python3 scripts/verify_production_catalog.py
+python3 scripts/generate_metadata_api.py
+python3 scripts/generate_metadata_api.py --verify-only
 ```
 
 On PowerShell, set `$env:DEPLOY_BASE = '/OpenDatasets/'` before `npm run build`.
-Run `python scripts/prepare_pages.py` with the Python interpreter you installed.
+Run the Python verification/generation commands with the Python interpreter you installed.
 
 The output is `frontend/dist`. Asset and catalog URLs use Vite's base URL, and
 React Router uses the matching basename. Do not hard-code root `/data/` paths.
+The metadata-only static API is generated under `frontend/dist/api/v1/`, with
+checksummed references to existing catalog and detail files. See [API reference](api.md).
+CI generates and independently verifies it after strict production catalog checks,
+before uploading Pages artifacts.
 
 ## Direct links and refresh
 

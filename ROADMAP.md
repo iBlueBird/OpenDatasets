@@ -30,6 +30,7 @@ This roadmap clearly separates delivered and verified features from planned futu
 - [x] **Transparent Limitations**: Clear notices when citation fields are incomplete, without fabricating missing data.
 
 ### Metadata Quality & Architecture
+- [x] **Static Metadata API v1 and SDK/CLI source**: Read-only manifest, listing, detail metadata, categories and release information; lightweight Python tooling. Package publication is a separate approval. [API](docs/api.md) · [SDK / CLI](docs/sdk-cli.md).
 - [x] **Strict JSON Schema (Draft-7)**: Versioned schema (`schemas/dataset.v1.schema.json`) with automated offline validation.
 - [x] **Automated Source-Link Health Monitoring**: Weekly rotating background GitHub Actions workflow verifying external metadata URLs, tracking rotation state, and generating structured health reports.
 - [x] **Static GitHub Pages Deployment**: Fully static architecture with `scripts/prepare_pages.py` generating deep-link entry points for client-side routing.
@@ -48,7 +49,8 @@ This roadmap clearly separates delivered and verified features from planned futu
 
 ### Advanced Analytical Capabilities (Later Exploration)
 - [ ] **Reproducible Data Profiling**: Optional statistical distribution profiles for tabular and benchmark datasets with documented, reproducible methods.
-- [ ] **Headless Metadata API**: Lightweight read-only endpoints if external integration needs arise, while keeping the main platform 100% static and zero-cost.
+- [ ] **Large-catalog cold search**: Address the 25,000-record synthetic cold regression and validate controlled browser experiments.
+- [ ] **Recommendation build scalability**: Reduce quadratic scoring cost while preserving exact related-dataset rankings. See the [scalability backlog](docs/quality/scalability-backlog.md).
 
 ---
 

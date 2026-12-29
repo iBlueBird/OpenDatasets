@@ -1,0 +1,48 @@
+# Scalability backlog — open items from Phase 5
+
+Recorded after approval and merge of [Phase 5 PR #133](https://github.com/iBlueBird/OpenDatasets/pull/133).
+The stable production catalog contains 1,400 canonical metadata records. Synthetic stress tests
+repeat real metadata with unique IDs and are not additional datasets. Phase 6 deliberately does
+not redesign or replace production search or the recommendation algorithm.
+
+## SCAL-01 — Cold direct search at 25,000 records (open, high priority before expansion)
+
+- Evidence: [Phase 5 index report](phase5-index.md) and [raw results](phase5-index-results.json).
+  At 25,000 synthetic records, one fresh-process trial regressed from 19.40 s to 51.02 s wall
+  and 25.58 s to 49.51 s process CPU. Warm P95 improved from 562 to 230 ms, and cold
+  retained heap improved from 321.38 to 83.65 MiB. The alternating 1,400-record cold
+  median improved, but the large-scale trial was noisy under concurrent work; the
+  regression must not be dismissed or misrepresented as a universal improvement.
+- Risks: synchronous cold query still blocks the UI; the full metadata payload
+  becomes large (about 15.5 MB gzip at 25,000 in the index experiment).
+- Next investigation: replicate paired cold/warm experiments on a controlled host and
+  actual throttled browsers. Evaluate lightweight list projections, postings-only
+  build artifacts, and Web Worker indexing with cancellation/version parity. Node
+  worker feasibility and 1,400/7k/10k results are not browser-worker performance.
+- Acceptance: reproducible comparisons at 1,400/7k/10k/25k, realistic network/CPU
+  measurements including p95 and main-thread long tasks, no regression on ordinary
+  discovery, identical graded ranking, suggestions, filter semantics and URLs;
+  report payload, heap, cold-start and remaining tradeoffs before rollout.
+
+## SCAL-02 — Quadratic related-recommendation build (open, high priority before expansion)
+
+- Evidence: [catalog architecture report](phase5-catalog.md). Phase 5 normalizes
+  records once and retains bounded top-four candidates, but exact scoring still
+  examines O(N²) candidate pairs: 1.96 million at 1,400 and 625 million at 25,000.
+  Additional detail snapshots increase static deployment bytes by about 19 MB at 1,400.
+  Generation succeeded for 1,400; a 25,000-record production deployment was not tested.
+- Risks: slower CI/release generation and GitHub Pages artifact growth. Direct detail
+  views currently gain fast metadata-only access; keep that property.
+- Next investigation: use conservative candidate postings/blocking or a different
+  precomputed recommendation strategy. Benchmark generated artifact size and wall/CPU
+  time at multiple sizes. Measure exact top-four parity against existing scorer,
+  including normalized source roots, category overlap, missing fields, and tie order.
+- Acceptance: demonstrate comparable or better build cost at scale, no changed canonical
+  metadata, deterministic outputs with correct related rankings, and verified artifact
+  integrity and direct-link performance. Do not change scoring silently.
+
+## Status
+
+Both issues remain unresolved. They are independent of the Phase 6 metadata API/SDK
+and must be reviewed before materially growing the production catalog or claiming
+large-catalog cold-start scalability.
