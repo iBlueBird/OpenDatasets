@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-27T09:39:12Z",
+  "updated_at": "2026-12-29T14:48:39Z",
   "current_cycle": 1,
-  "total_catalog_urls": 3711,
-  "batch_size_last_run": 50,
+  "total_catalog_urls": 3833,
+  "batch_size_last_run": 1,
   "history": {
     "http://clevrer.csail.mit.edu/": {
       "url": "http://clevrer.csail.mit.edu/",
@@ -505,6 +505,26 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset": {
+      "url": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+      "fingerprint": "009d4a8963bc6514",
+      "dataset_ids": [
+        "uci-open-university-learning-analytics-dataset"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-29T14:48:38Z",
+      "last_checked_at": "2026-12-29T14:48:38Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-29T14:48:38Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },

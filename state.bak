@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-20T08:52:39Z",
+  "updated_at": "2026-12-27T09:39:12Z",
   "current_cycle": 1,
-  "total_catalog_urls": 3415,
+  "total_catalog_urls": 3711,
   "batch_size_last_run": 50,
   "history": {
     "http://clevrer.csail.mit.edu/": {
@@ -468,6 +468,46 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://archive.ics.uci.edu/dataset/306/newspaper+and+magazine+images+segmentation+dataset": {
+      "url": "https://archive.ics.uci.edu/dataset/306/newspaper+and+magazine+images+segmentation+dataset",
+      "fingerprint": "0403c6412af5370b",
+      "dataset_ids": [
+        "uci-newspaper-magazine-image-segmentation"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/325/dataset+for+sensorless+drive+diagnosis": {
+      "url": "https://archive.ics.uci.edu/dataset/325/dataset+for+sensorless+drive+diagnosis",
+      "fingerprint": "1277db243de5e544",
+      "dataset_ids": [
+        "uci-sensorless-drive-diagnosis"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://archive.ics.uci.edu/dataset/360/air+quality": {
       "url": "https://archive.ics.uci.edu/dataset/360/air+quality",
       "fingerprint": "0d1ffd8ca1cd6606",
@@ -485,6 +525,126 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-29T11:15:06Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/394/pm2+5+data+of+five+chinese+cities": {
+      "url": "https://archive.ics.uci.edu/dataset/394/pm2+5+data+of+five+chinese+cities",
+      "fingerprint": "032d95272a735dec",
+      "dataset_ids": [
+        "uci-pm25-five-chinese-cities"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/425/university+of+tehran+question+dataset+2016+utqd+2016": {
+      "url": "https://archive.ics.uci.edu/dataset/425/university+of+tehran+question+dataset+2016+utqd+2016",
+      "fingerprint": "10a57fccc4380bf4",
+      "dataset_ids": [
+        "uci-utqd-persian-questions"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/432/news+popularity+in+multiple+social+media+platforms": {
+      "url": "https://archive.ics.uci.edu/dataset/432/news+popularity+in+multiple+social+media+platforms",
+      "fingerprint": "115995b45d15efcf",
+      "dataset_ids": [
+        "uci-news-popularity-social-platforms"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/450/sports+articles+for+objectivity+analysis": {
+      "url": "https://archive.ics.uci.edu/dataset/450/sports+articles+for+objectivity+analysis",
+      "fingerprint": "0f520e74c33c822e",
+      "dataset_ids": [
+        "uci-sports-article-objectivity"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/460/pandor": {
+      "url": "https://archive.ics.uci.edu/dataset/460/pandor",
+      "fingerprint": "0024f24cda93a2dc",
+      "dataset_ids": [
+        "uci-pandor-recommendation"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/523/exasens": {
+      "url": "https://archive.ics.uci.edu/dataset/523/exasens",
+      "fingerprint": "1274dffaa165298d",
+      "dataset_ids": [
+        "uci-exasens"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -508,6 +668,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://archive.ics.uci.edu/dataset/526/bitcoinheistransomwareaddressdataset": {
+      "url": "https://archive.ics.uci.edu/dataset/526/bitcoinheistransomwareaddressdataset",
+      "fingerprint": "15b60b054cee66db",
+      "dataset_ids": [
+        "uci-bitcoinheist-ransomware-address"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction": {
       "url": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction",
       "fingerprint": "0bfa90e9e9201289",
@@ -524,6 +704,26 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-22T15:07:18Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/535/youtube+cookery+channels+viewers+comments+in+hinglish": {
+      "url": "https://archive.ics.uci.edu/dataset/535/youtube+cookery+channels+viewers+comments+in+hinglish",
+      "fingerprint": "042aa452efa842f8",
+      "dataset_ids": [
+        "uci-hinglish-cooking-channel-comments"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -587,6 +787,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://archive.ics.uci.edu/dataset/571/hcv+data": {
+      "url": "https://archive.ics.uci.edu/dataset/571/hcv+data",
+      "fingerprint": "10b38c340508f32b",
+      "dataset_ids": [
+        "uci-hcv-laboratory-data"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://archive.ics.uci.edu/dataset/578/intelligent+media+accelerometer+and+gyroscope+im+accgyro+dataset": {
       "url": "https://archive.ics.uci.edu/dataset/578/intelligent+media+accelerometer+and+gyroscope+im+accgyro+dataset",
       "fingerprint": "0e3a16d6ce09a4af",
@@ -624,6 +844,46 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-20T08:52:34Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/770/nasa+flood+extent+detection": {
+      "url": "https://archive.ics.uci.edu/dataset/770/nasa+flood+extent+detection",
+      "fingerprint": "01e92a6a58e6a6f6",
+      "dataset_ids": [
+        "uci-nasa-flood-extent-detection"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://archive.ics.uci.edu/dataset/845/tamilsentimix": {
+      "url": "https://archive.ics.uci.edu/dataset/845/tamilsentimix",
+      "fingerprint": "15690e7399798069",
+      "dataset_ids": [
+        "uci-tamilsentimix"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -1096,6 +1356,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://arxiv.org/abs/2108.00573": {
+      "url": "https://arxiv.org/abs/2108.00573",
+      "fingerprint": "102dadc415277a7e",
+      "dataset_ids": [
+        "musique"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://arxiv.org/abs/2203.05437": {
       "url": "https://arxiv.org/abs/2203.05437",
       "fingerprint": "02f2801134922399",
@@ -1353,6 +1632,25 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-15T15:56:14Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://brain-development.org": {
+      "url": "https://brain-development.org",
+      "fingerprint": "14e3c893d5c88eaf",
+      "dataset_ids": [
+        "ixi-dataset"
+      ],
+      "field_paths": [
+        "publisher.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -1618,6 +1916,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://cvit.iiit.ac.in": {
+      "url": "https://cvit.iiit.ac.in",
+      "fingerprint": "15f5d78756c2c902",
+      "dataset_ids": [
+        "iiit-5k-word"
+      ],
+      "field_paths": [
+        "publisher.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": null,
+      "last_classification": "forbidden",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": null,
+      "alert_status": "restricted",
+      "cycle_last_checked": 1
+    },
     "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986": {
       "url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986",
       "fingerprint": "11cd8cd8242264d6",
@@ -1654,6 +1971,26 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-15T15:52:05Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://data.mendeley.com/datasets/4dvg4tdtrj/1": {
+      "url": "https://data.mendeley.com/datasets/4dvg4tdtrj/1",
+      "fingerprint": "15b60853f210aa39",
+      "dataset_ids": [
+        "bangladial-4d-four-district-bangla-speech"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -1754,6 +2091,26 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-13T16:51:38Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://data.mendeley.com/datasets/g7x8fxdpxj/2": {
+      "url": "https://data.mendeley.com/datasets/g7x8fxdpxj/2",
+      "fingerprint": "14dcef2dad5338bf",
+      "dataset_ids": [
+        "bndsner"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -2054,6 +2411,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.1007/978-981-13-9184-2_14": {
+      "url": "https://doi.org/10.1007/978-981-13-9184-2_14",
+      "fingerprint": "15193d50fb05ceb7",
+      "dataset_ids": [
+        "ekush-bangla"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "http://link.springer.com/10.1007/978-981-13-9184-2_14",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.1007/s11263-018-1140-0": {
       "url": "https://doi.org/10.1007/s11263-018-1140-0",
       "fingerprint": "026485b7814d7820",
@@ -2191,6 +2567,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.1038/s41587-021-01094-0": {
+      "url": "https://doi.org/10.1038/s41587-021-01094-0",
+      "fingerprint": "14f066db94cb10c4",
+      "dataset_ids": [
+        "tissuenet"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://www.nature.com/articles/s41587-021-01094-0",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.1038/s41597-020-00717-0": {
       "url": "https://doi.org/10.1038/s41597-020-00717-0",
       "fingerprint": "1269904e1fdf1fa3",
@@ -2289,6 +2684,26 @@
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-06T11:10:17Z",
       "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.1109/CIC.1997.647986": {
+      "url": "https://doi.org/10.1109/CIC.1997.647986",
+      "fingerprint": "14ea58c0aee2e80d",
+      "dataset_ids": [
+        "qt-database"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 404,
+      "last_classification": "not_found",
+      "final_redirect_target": null,
+      "consecutive_failures": 1,
+      "last_successful_check": null,
+      "alert_status": "suspected_broken",
       "cycle_last_checked": 1
     },
     "https://doi.org/10.1109/CVPR.2003.1211497": {
@@ -2784,6 +3199,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.17632/g7x8fxdpxj.2": {
+      "url": "https://doi.org/10.17632/g7x8fxdpxj.2",
+      "fingerprint": "028cd503b03a06b4",
+      "dataset_ids": [
+        "bndsner"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://data.mendeley.com/datasets/g7x8fxdpxj/2",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.17632/ncg7kk3gwx.1": {
       "url": "https://doi.org/10.17632/ncg7kk3gwx.1",
       "fingerprint": "12e7f1731d35bcce",
@@ -2801,6 +3236,46 @@
       "final_redirect_target": "https://data.mendeley.com/datasets/ncg7kk3gwx/1",
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-13T16:51:38Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.17632/ws5c8ppx5m.1": {
+      "url": "https://doi.org/10.17632/ws5c8ppx5m.1",
+      "fingerprint": "0d0a7cdbf7dac131",
+      "dataset_ids": [
+        "banglaplagpair-1k"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://data.mendeley.com/datasets/ws5c8ppx5m/1",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.17632/zv6mms5vfh.1": {
+      "url": "https://doi.org/10.17632/zv6mms5vfh.1",
+      "fingerprint": "1530db2e30ff51f1",
+      "dataset_ids": [
+        "banglacineaspect-aspect-based-sentiment-analy"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://data.mendeley.com/datasets/zv6mms5vfh/1",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -2902,6 +3377,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.24432/C51K7Q": {
+      "url": "https://doi.org/10.24432/C51K7Q",
+      "fingerprint": "083ff0700d3706e4",
+      "dataset_ids": [
+        "uci-cisco-secure-workload-host-graphs"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/735",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.24432/C5289P": {
       "url": "https://doi.org/10.24432/C5289P",
       "fingerprint": "11353757fae5abf5",
@@ -2919,6 +3414,66 @@
       "final_redirect_target": "https://archive.ics.uci.edu/dataset/920",
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-20T08:52:34Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C53317": {
+      "url": "https://doi.org/10.24432/C53317",
+      "fingerprint": "0822c230753ba137",
+      "dataset_ids": [
+        "uci-qsar-androgen-receptor"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/509",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C53C8N": {
+      "url": "https://doi.org/10.24432/C53C8N",
+      "fingerprint": "13ec9ee84fc94cc6",
+      "dataset_ids": [
+        "uci-sepsis-survival-minimal-clinical-records"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/827",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C53S48": {
+      "url": "https://doi.org/10.24432/C53S48",
+      "fingerprint": "093fe91bdd719de4",
+      "dataset_ids": [
+        "uci-urban-land-cover"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/295",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -2962,6 +3517,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.24432/C58C9K": {
+      "url": "https://doi.org/10.24432/C58C9K",
+      "fingerprint": "0a3e889179ba4fde",
+      "dataset_ids": [
+        "uci-online-video-transcoding-time"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/335",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.24432/C58D0H": {
       "url": "https://doi.org/10.24432/C58D0H",
       "fingerprint": "00bd2a1146bb0cd1",
@@ -2979,6 +3554,26 @@
       "final_redirect_target": "https://archive.ics.uci.edu/dataset/582",
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-20T08:52:34Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C5990S": {
+      "url": "https://doi.org/10.24432/C5990S",
+      "fingerprint": "12364cfb32509008",
+      "dataset_ids": [
+        "uci-tv-news-commercial-detection"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/326",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -3062,6 +3657,46 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.24432/C5D03R": {
+      "url": "https://doi.org/10.24432/C5D03R",
+      "fingerprint": "09aa69ce7b02e1ad",
+      "dataset_ids": [
+        "uci-physical-unclonable-functions"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/463",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C5G89D": {
+      "url": "https://doi.org/10.24432/C5G89D",
+      "fingerprint": "1606c80f5360f441",
+      "dataset_ids": [
+        "uci-crop-mapping-using-fused-optical-radar-data-set"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/525",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.24432/C5J891": {
       "url": "https://doi.org/10.24432/C5J891",
       "fingerprint": "0e441a2b733278e2",
@@ -3099,6 +3734,46 @@
       "final_redirect_target": "https://archive.ics.uci.edu/dataset/547",
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-20T08:52:34Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C5MK8C": {
+      "url": "https://doi.org/10.24432/C5MK8C",
+      "fingerprint": "08bf72137d18e8c9",
+      "dataset_ids": [
+        "uci-sundanese-twitter-emotions"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/695",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.24432/C5P32W": {
+      "url": "https://doi.org/10.24432/C5P32W",
+      "fingerprint": "01a744c8fa07086a",
+      "dataset_ids": [
+        "uci-ttc3600-turkish-text"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://archive.ics.uci.edu/dataset/407",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -3262,6 +3937,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://doi.org/10.5194/essd-18-3997-2026": {
+      "url": "https://doi.org/10.5194/essd-18-3997-2026",
+      "fingerprint": "14fa2291c60c6aba",
+      "dataset_ids": [
+        "cy-bench"
+      ],
+      "field_paths": [
+        "citation.paper_url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://essd.copernicus.org/articles/18/3997/2026/",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://doi.org/10.5244/C.24.12": {
       "url": "https://doi.org/10.5244/C.24.12",
       "fingerprint": "12f653fdf314be94",
@@ -3298,6 +3992,26 @@
       "final_redirect_target": "https://zenodo.org/record/4743746",
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-22T15:07:18Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://doi.org/10.5281/zenodo.7669442": {
+      "url": "https://doi.org/10.5281/zenodo.7669442",
+      "fingerprint": "0c35689074896dd1",
+      "dataset_ids": [
+        "uci-regensburg-pediatric-appendicitis"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "https://zenodo.org/record/7669442",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -4069,6 +4783,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://github.com/sartajekram419/BanglaRQA": {
+      "url": "https://github.com/sartajekram419/BanglaRQA",
+      "fingerprint": "15500088aeda7529",
+      "dataset_ids": [
+        "banglarqa"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://github.com/sierra-research/tau2-bench": {
       "url": "https://github.com/sierra-research/tau2-bench",
       "fingerprint": "02654a6c71943adf",
@@ -4386,6 +5120,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://huggingface.co/datasets/aplycaebous/BanTH": {
+      "url": "https://huggingface.co/datasets/aplycaebous/BanTH",
+      "fingerprint": "159aa8e7e467b0b8",
+      "dataset_ids": [
+        "banth"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://huggingface.co/datasets/climateset/climateset": {
       "url": "https://huggingface.co/datasets/climateset/climateset",
       "fingerprint": "08cafe32fdec9108",
@@ -4502,6 +5256,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://librivox.org/": {
+      "url": "https://librivox.org/",
+      "fingerprint": "1604321ed90ecec5",
+      "dataset_ids": [
+        "libri-light"
+      ],
+      "field_paths": [
+        "license.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://lil.nlp.cornell.edu": {
       "url": "https://lil.nlp.cornell.edu",
       "fingerprint": "07dbd77b212702a7",
@@ -4537,6 +5310,26 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-06T11:10:17Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://llyx97.github.io/tempcompass/": {
+      "url": "https://llyx97.github.io/tempcompass/",
+      "fingerprint": "157c6b1137d1a1de",
+      "dataset_ids": [
+        "tempcompass"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -4660,6 +5453,26 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://motchallenge.net/data/MOT17/": {
+      "url": "https://motchallenge.net/data/MOT17/",
+      "fingerprint": "155beee7c2945943",
+      "dataset_ids": [
+        "mot17"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://ogb.stanford.edu/docs/graphprop/#ogbg-molpcba": {
       "url": "https://ogb.stanford.edu/docs/graphprop/#ogbg-molpcba",
       "fingerprint": "130d24105020130d",
@@ -4779,6 +5592,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://physionet.org/content/edb/1.0.0/": {
+      "url": "https://physionet.org/content/edb/1.0.0/",
+      "fingerprint": "15f9304241987395",
+      "dataset_ids": [
+        "european-st-t-database"
+      ],
+      "field_paths": [
+        "homepage_url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://physionet.org/content/eicu-crd/view-dua/2.0/": {
       "url": "https://physionet.org/content/eicu-crd/view-dua/2.0/",
       "fingerprint": "10d7e366e91a7ce8",
@@ -4853,6 +5685,25 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-20T08:52:34Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://physionet.org/content/mimiciv/": {
+      "url": "https://physionet.org/content/mimiciv/",
+      "fingerprint": "14e6e6e9cb7e2ad5",
+      "dataset_ids": [
+        "mimic-iv-echo"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 302,
+      "last_classification": "redirected",
+      "final_redirect_target": "/content/mimiciv/3.1/",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -5492,6 +6343,25 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://www.argodatamgt.org/Access-to-data/Argo-GDAC-synchronization": {
+      "url": "https://www.argodatamgt.org/Access-to-data/Argo-GDAC-synchronization",
+      "fingerprint": "1594bd2f24938360",
+      "dataset_ids": [
+        "argo-ocean-profiling-floats"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 404,
+      "last_classification": "not_found",
+      "final_redirect_target": null,
+      "consecutive_failures": 1,
+      "last_successful_check": null,
+      "alert_status": "suspected_broken",
+      "cycle_last_checked": 1
+    },
     "https://www.bristol.ac.uk": {
       "url": "https://www.bristol.ac.uk",
       "fingerprint": "0c649a322ae68360",
@@ -5529,6 +6399,25 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-12-06T11:10:17Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://www.chc.ucsb.edu": {
+      "url": "https://www.chc.ucsb.edu",
+      "fingerprint": "15dd84b029e6609e",
+      "dataset_ids": [
+        "chirps-precipitation"
+      ],
+      "field_paths": [
+        "publisher.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -5612,6 +6501,27 @@
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
+    "https://www.csc.kth.se/cvap/actions/": {
+      "url": "https://www.csc.kth.se/cvap/actions/",
+      "fingerprint": "154cc93411605068",
+      "dataset_ids": [
+        "kth-actions"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "license.url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
     "https://www.cvlibs.net": {
       "url": "https://www.cvlibs.net",
       "fingerprint": "0064b8f1ecc0731a",
@@ -5629,6 +6539,25 @@
       "final_redirect_target": null,
       "consecutive_failures": 0,
       "last_successful_check": "2026-11-15T15:56:14Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://www.dlut.edu.cn": {
+      "url": "https://www.dlut.edu.cn",
+      "fingerprint": "14d10b8fe0a60853",
+      "dataset_ids": [
+        "duts"
+      ],
+      "field_paths": [
+        "publisher.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
       "alert_status": "healthy",
       "cycle_last_checked": 1
     },
@@ -5744,6 +6673,26 @@
       ],
       "first_checked_at": "2026-12-13T16:51:38Z",
       "last_checked_at": "2026-12-13T16:51:38Z",
+      "last_http_status": 404,
+      "last_classification": "not_found",
+      "final_redirect_target": null,
+      "consecutive_failures": 1,
+      "last_successful_check": null,
+      "alert_status": "suspected_broken",
+      "cycle_last_checked": 1
+    },
+    "https://www.kaggle.com/competitions/aptos2019-blindness-detection": {
+      "url": "https://www.kaggle.com/competitions/aptos2019-blindness-detection",
+      "fingerprint": "15131c40bf8918fa",
+      "dataset_ids": [
+        "aptos-2019-blindness-detection"
+      ],
+      "field_paths": [
+        "citation.paper_url",
+        "publisher.url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
       "last_http_status": 404,
       "last_classification": "not_found",
       "final_redirect_target": null,
@@ -6073,6 +7022,45 @@
       "consecutive_failures": 1,
       "last_successful_check": null,
       "alert_status": "transient_failure",
+      "cycle_last_checked": 1
+    },
+    "https://zenodo.org/record/5122112": {
+      "url": "https://zenodo.org/record/5122112",
+      "fingerprint": "15f0d4d1b8b58e94",
+      "dataset_ids": [
+        "qmugs"
+      ],
+      "field_paths": [
+        "source_references[1].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 301,
+      "last_classification": "redirected",
+      "final_redirect_target": "/records/5122112",
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
+      "cycle_last_checked": 1
+    },
+    "https://zenodo.org/records/17924857": {
+      "url": "https://zenodo.org/records/17924857",
+      "fingerprint": "15f7aecd288d889f",
+      "dataset_ids": [
+        "songdo-traffic"
+      ],
+      "field_paths": [
+        "homepage_url",
+        "source_references[0].url"
+      ],
+      "first_checked_at": "2026-12-27T09:39:04Z",
+      "last_checked_at": "2026-12-27T09:39:04Z",
+      "last_http_status": 200,
+      "last_classification": "reachable",
+      "final_redirect_target": null,
+      "consecutive_failures": 0,
+      "last_successful_check": "2026-12-27T09:39:04Z",
+      "alert_status": "healthy",
       "cycle_last_checked": 1
     }
   }
