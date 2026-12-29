@@ -1,5 +1,7 @@
 import type { DatasetMetadata } from '../types/dataset'
 import { isValidHttpUrl } from '../utils/urlUtils'
+import catalogVersion from '../data/catalogVersion.json'
+import routes from '../seo/routes.json'
 
 export interface FetchCatalogOptions {
   forceReload?: boolean
@@ -8,16 +10,28 @@ export interface FetchCatalogOptions {
 let catalogCache: DatasetMetadata[] | null = null
 let inflightPromise: Promise<DatasetMetadata[]> | null = null
 
-// Historical slugs consolidated into canonical records; keep existing links working.
-const DATASET_SLUG_ALIASES = new Map<string, string>([
-  ['weatherbench2', 'weatherbench-2'],
-  ['uci-online-shoppers-intention', 'online-shoppers-purchasing-intention'],
-])
+// One alias source shared by static SEO generation and client routing.
+const DATASET_SLUG_ALIASES = new Map(Object.entries(routes.aliases))
+export const CATALOG_VERSION = catalogVersion.version
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const MAX_CACHED_DETAILS = 24
 
 function resolveDatasetSlug(slug: string): string {
   const trimmed = slug.trim()
   return DATASET_SLUG_ALIASES.get(trimmed) ?? trimmed
 }
+
+function versionedDataUrl(path: string) {
+  return `${import.meta.env.BASE_URL}data/${path}?v=${CATALOG_VERSION}`
+}
+
+export interface DatasetDetailSnapshot {
+  version: string
+  dataset: DatasetMetadata
+  related: DatasetMetadata[]
+}
+const detailCache = new Map<string, DatasetDetailSnapshot>()
+const detailInflight = new Map<string, Promise<DatasetDetailSnapshot | null>>()
 
 /**
  * Lightweight runtime validation of essential dataset properties before rendering.
@@ -35,7 +49,7 @@ export function isValidDatasetRecord(record: unknown): record is DatasetMetadata
   if (typeof candidate.id !== 'string' || candidate.id.trim().length === 0) {
     return false
   }
-  if (typeof candidate.slug !== 'string' || candidate.slug.trim().length === 0) {
+  if (typeof candidate.slug !== 'string' || !SLUG_PATTERN.test(candidate.slug)) {
     return false
   }
   if (typeof candidate.name !== 'string' || candidate.name.trim().length === 0) {
@@ -191,7 +205,8 @@ export async function fetchCatalog(
 
   inflightPromise = (async () => {
     try {
-      const response = await fetch(`${import.meta.env.BASE_URL}data/catalog.json`, {
+      const response = await fetch(versionedDataUrl('catalog.json'), {
+        ...(options.forceReload ? { cache: 'reload' as const } : {}),
         headers: {
           Accept: 'application/json',
         },
@@ -230,7 +245,7 @@ export async function fetchCatalog(
  */
 export async function fetchCatalogCount(): Promise<number> {
   if (catalogCache !== null) return catalogCache.length
-  const response = await fetch(`${import.meta.env.BASE_URL}data/catalog-summary.json`, {
+  const response = await fetch(versionedDataUrl('catalog-summary.json'), {
     headers: { Accept: 'application/json' },
   })
   if (!response.ok) throw new Error('Failed to load catalog summary')
@@ -244,106 +259,94 @@ export async function fetchCatalogCount(): Promise<number> {
 }
 
 /**
- * Find a dataset in the catalog by its URL slug.
- * Returns null if the slug is empty or dataset is not found in the catalog.
- * Propagates fetch errors so callers can distinguish loading errors from 404 (not found).
+ * Fetch a single generated detail snapshot, including the same top four related
+ * canonical records. Metadata and recommendations share a version and request.
+ * Untrusted path input and snapshot contents are checked before rendering.
  */
+export async function getDatasetDetail(
+  slug: string | undefined | null,
+  options: FetchCatalogOptions = {},
+): Promise<DatasetDetailSnapshot | null> {
+  if (typeof slug !== 'string') return null
+  const canonical = resolveDatasetSlug(slug)
+  if (!SLUG_PATTERN.test(canonical)) return null
+  if (options.forceReload) detailCache.delete(canonical)
+  const cached = detailCache.get(canonical)
+  if (cached) {
+    // Keep a bounded LRU; a long browsing session must not retain every detail.
+    detailCache.delete(canonical)
+    detailCache.set(canonical, cached)
+    return cached
+  }
+  const existing = detailInflight.get(canonical)
+  if (existing) return existing
+
+  const pending = (async () => {
+    const response = await fetch(
+      versionedDataUrl(`datasets/${canonical}.json`),
+      { headers: { Accept: 'application/json' }, ...(options.forceReload ? { cache: 'reload' as const } : {}) },
+    )
+    if (response.status === 404) return null
+    if (!response.ok) throw new Error(`Failed to load dataset details: HTTP ${response.status}`)
+    const value: unknown = await response.json()
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      throw new Error('Malformed dataset detail snapshot')
+    }
+    const snapshot = value as Partial<DatasetDetailSnapshot>
+    if (snapshot.version !== CATALOG_VERSION) {
+      throw new Error('Catalog version changed. Reload this page to refresh the catalog.')
+    }
+    if (!isValidDatasetRecord(snapshot.dataset) || snapshot.dataset.slug !== canonical ||
+        !Array.isArray(snapshot.related) || snapshot.related.length > 4 ||
+        snapshot.related.some(item => !isValidDatasetRecord(item) || item.slug === canonical ||
+          item.id === snapshot.dataset?.id)) {
+      throw new Error('Malformed dataset detail snapshot')
+    }
+    if (new Set(snapshot.related.map(item => item.id)).size !== snapshot.related.length ||
+        new Set(snapshot.related.map(item => item.slug)).size !== snapshot.related.length) {
+      throw new Error('Duplicate related dataset in detail snapshot')
+    }
+    return snapshot as DatasetDetailSnapshot
+  })()
+  detailInflight.set(canonical, pending)
+  try {
+    const snapshot = await pending
+    if (snapshot && detailInflight.get(canonical) === pending) {
+      detailCache.set(canonical, snapshot)
+      if (detailCache.size > MAX_CACHED_DETAILS) {
+        const oldest = detailCache.keys().next().value
+        if (oldest !== undefined) detailCache.delete(oldest)
+      }
+    }
+    return snapshot
+  } finally {
+    if (detailInflight.get(canonical) === pending) detailInflight.delete(canonical)
+  }
+}
+
+/** Fast lookup for metadata consumers (such as document head generation). */
 export async function getDatasetBySlug(
   slug: string | undefined | null,
   options: FetchCatalogOptions = {},
 ): Promise<DatasetMetadata | null> {
-  if (!slug || typeof slug !== 'string' || !slug.trim()) {
-    return null
+  if (typeof slug !== 'string') return null
+  const canonical = resolveDatasetSlug(slug)
+  if (!SLUG_PATTERN.test(canonical)) return null
+  if (catalogCache && !options.forceReload) {
+    return catalogCache.find((item) => item.slug === canonical) ?? null
   }
-
-  const catalog = await fetchCatalog(options)
-  const normalizedSlug = resolveDatasetSlug(slug)
-  const found = catalog.find((item) => item.slug === normalizedSlug)
-  return found ?? null
+  return (await getDatasetDetail(canonical, options))?.dataset ?? null
 }
 
-/**
- * Invalidate the memory cache (primarily for tests or manual refresh).
- */
+/** Invalidate all in-memory metadata caches (primarily for tests). */
 export function clearCatalogCache(): void {
   catalogCache = null
   inflightPromise = null
+  detailCache.clear()
+  detailInflight.clear()
 }
 
-const KNOWN_DATASET_SLUGS = new Set([
-  'adult-census-income',
-  'ai2-arc',
-  'bangla-blend',
-  'bangla-dialect-dataset',
-  'bangla-grammar-qa',
-  'bangla-human-ai-text-classification',
-  'bangla-nlp-multi-task',
-  'bangla-regional-text-corpus',
-  'bangla-tense',
-  'bangladesh-constitution-qa',
-  'bangladeshi-banknote-serial',
-  'bangladeshi-currency-recognition',
-  'bangladeshi-medicinal-plant-leaves-7',
-  'bangladigit',
-  'bayanno-handwriting',
-  'bd-mediflora-22',
-  'bengali-ner',
-  'bengali-next-word-prediction',
-  'bengali-sentiment-emotion',
-  'bilingual-prescription-ocr',
-  'california-housing',
-  'celeba',
-  'cifar-10',
-  'common-voice',
-  'dolma',
-  'esc-50',
-  'fashion-mnist',
-  'fineweb-2',
-  'fingernail-anemia',
-  'glue-benchmark',
-  'gsm8k',
-  'human-vs-ai-rewritten-bengali-text',
-  'humanitys-last-exam',
-  'imagenet-1k',
-  'imdb-reviews',
-  'iris',
-  'isic-2020',
-  'jaaltaka',
-  'librispeech',
-  'medicinal-plant-leaf-disease',
-  'medmnist-v2',
-  'mnist',
-  'ms-coco',
-  'nail-psoriasis',
-  'open-images-v7',
-  'skin-disease-classification',
-  'squad-2',
-  'ultrachat-200k',
-  'wider-face',
-  'wine-quality',
-  'weatherbench-2',
-  'online-shoppers-purchasing-intention',
-])
-
-/**
- * Checks whether a given slug matches a known dataset record.
- * Checks in-memory catalogCache first, falling back to KNOWN_DATASET_SLUGS.
- */
-export function isDatasetSlug(slug: string | null | undefined): boolean {
-  if (!slug) return false
-  const trimmed = resolveDatasetSlug(slug)
-  if (catalogCache) {
-    return catalogCache.some((d) => d.slug === trimmed || d.id === trimmed)
-  }
-  return KNOWN_DATASET_SLUGS.has(trimmed)
-}
-
-/**
- * Data-driven check whether a given slug matches an actual dataset in the catalog.
- * Dynamically queries the catalog data rather than relying on a static hardcoded list.
- */
+/** Data-driven lookup, with no hardcoded list or full-catalog load on a deep link. */
 export async function isDatasetSlugAsync(slug: string | null | undefined): Promise<boolean> {
-  if (!slug || !slug.trim()) return false
-  const dataset = await getDatasetBySlug(slug)
-  return dataset !== null
+  return (await getDatasetBySlug(slug)) !== null
 }

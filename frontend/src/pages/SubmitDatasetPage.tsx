@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { GithubIcon } from '../components/icons/GithubIcon'
-import { CATEGORIES } from '../utils/datasetFilters'
+import { CATEGORIES } from '../utils/catalogTaxonomy'
 import { fetchCatalog } from '../services/catalogService'
 import type { DatasetMetadata } from '../types/dataset'
 import { findPotentialDuplicates } from '../utils/duplicateDetector'

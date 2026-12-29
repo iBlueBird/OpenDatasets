@@ -14,7 +14,8 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { fetchCatalogCount } from '../services/catalogService'
-import { CATEGORIES, serializeFilterParams } from '../utils/datasetFilters'
+import { CATEGORIES } from '../utils/catalogTaxonomy'
+import { serializeFilterParams } from '../utils/filterParams'
 import { researchCollections } from '../utils/researchCollections'
 
 export interface HomePageProps {

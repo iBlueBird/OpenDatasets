@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Header } from './Header'
 import { Footer } from './Footer'
+import { RouteBoundary } from './RouteBoundary'
 
 export const Layout: React.FC = () => {
   const { pathname } = useLocation()
@@ -19,7 +20,7 @@ export const Layout: React.FC = () => {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <Header />
       <main id="main-content" ref={main} tabIndex={-1} className="flex-1 min-w-0 flex flex-col">
-        <Outlet />
+        <RouteBoundary><Outlet /></RouteBoundary>
       </main>
       <Footer />
     </div>

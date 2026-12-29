@@ -11,7 +11,7 @@ import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { HomePage } from './pages/HomePage'
 import type { DatasetMetadata } from './types/dataset'
-import { clearCatalogCache, isDatasetSlug, isDatasetSlugAsync } from './services/catalogService'
+import { clearCatalogCache, CATALOG_VERSION, isDatasetSlugAsync } from './services/catalogService'
 import { isCategoryId, CATEGORIES } from './utils/datasetFilters'
 
 const mockDataset: DatasetMetadata = {
@@ -94,7 +94,7 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
     const html = renderToString(
       <MemoryRouter initialEntries={['/datasets/cifar-10']}>
         <Routes>
-          <Route path="/datasets/:param" element={<DatasetsRouteDispatcher />} />
+          <Route path="/datasets/:param" element={<DatasetsRouteDispatcher CatalogPage={DatasetsPage} DetailPage={DatasetDetailPage} />} />
           <Route path="/dataset/:slug" element={<DatasetDetailPage />} />
         </Routes>
       </MemoryRouter>,
@@ -114,7 +114,7 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
       const html = renderToString(
         <MemoryRouter initialEntries={[`/datasets/${cat.id}`]}>
           <Routes>
-            <Route path="/datasets/:param" element={<DatasetsRouteDispatcher />} />
+            <Route path="/datasets/:param" element={<DatasetsRouteDispatcher CatalogPage={DatasetsPage} DetailPage={DatasetDetailPage} />} />
             <Route path="/dataset/:slug" element={<DatasetDetailPage />} />
           </Routes>
         </MemoryRouter>,
@@ -162,32 +162,22 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
   })
 
   // 6. Data-driven catalog slug lookup validation
-  it('6. isDatasetSlug and isDatasetSlugAsync perform accurate, data-driven lookup', async () => {
-    // Synchronous check against known catalog records
-    expect(isDatasetSlug('cifar-10')).toBe(true)
-    expect(isDatasetSlug('jaaltaka')).toBe(true)
-    expect(isDatasetSlug('humanitys-last-exam')).toBe(true)
+  it('6. slug validation requests individual record data, never the full catalog', async () => {
+    const fetchMock = vi.fn().mockImplementation(async (url: string) =>
+      url.includes('/cifar-10.json?') ? {
+        ok: true, status: 200,
+        json: async () => ({ version: CATALOG_VERSION, dataset: mockDataset, related: [] }),
+      } : { ok: false, status: 404 })
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await isDatasetSlugAsync('cifar-10')).toBe(true)
+    expect(await isDatasetSlugAsync('fake-dataset-xyz')).toBe(false)
+    expect(await isDatasetSlugAsync('computer-vision')).toBe(false)
+    expect(await isDatasetSlugAsync(null)).toBe(false)
+    expect(await isDatasetSlugAsync('')).toBe(false)
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    expect(fetchMock.mock.calls.every(([url]) => url.includes('/data/datasets/'))).toBe(true)
+    vi.unstubAllGlobals()
 
-    // Category names are never dataset slugs
-    expect(isDatasetSlug('computer-vision')).toBe(false)
-    expect(isDatasetSlug('natural-language-processing')).toBe(false)
-
-    // Unknown slugs
-    expect(isDatasetSlug('not-a-real-dataset')).toBe(false)
-    expect(isDatasetSlug('')).toBe(false)
-    expect(isDatasetSlug(null)).toBe(false)
-
-    // Data-driven async lookup
-    globalThis.fetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => [mockDataset],
-    } as Response)
-
-    const isCifarValid = await isDatasetSlugAsync('cifar-10')
-    expect(isCifarValid).toBe(true)
-
-    const isFakeValid = await isDatasetSlugAsync('fake-dataset-xyz')
-    expect(isFakeValid).toBe(false)
   })
 
   it('shows an explicit recovery page for an unknown non-dataset route', () => {
@@ -311,7 +301,7 @@ describe('Task 08.2: Dataset Details Routing and Regression Tests', () => {
     const categoryHtml = renderToString(
       <MemoryRouter initialEntries={['/datasets/computer-vision']}>
         <Routes>
-          <Route path="/datasets/:param" element={<DatasetsRouteDispatcher initialCatalog={[mockDataset]} />} />
+          <Route path="/datasets/:param" element={<DatasetsRouteDispatcher CatalogPage={DatasetsPage} DetailPage={DatasetDetailPage} initialCatalog={[mockDataset]} />} />
         </Routes>
       </MemoryRouter>,
     )

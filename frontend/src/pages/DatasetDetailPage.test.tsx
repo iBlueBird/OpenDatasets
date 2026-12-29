@@ -38,7 +38,7 @@ const mockDataset: DatasetMetadata = {
 describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
-    vi.spyOn(catalogService, 'getDatasetBySlug').mockResolvedValue(mockDataset)
+    vi.spyOn(catalogService, 'getDatasetDetail').mockResolvedValue({ version: catalogService.CATALOG_VERSION, dataset: mockDataset, related: [] })
   })
 
   afterEach(() => {

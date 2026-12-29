@@ -1,21 +1,24 @@
-import React from 'react'
+import React, { lazy } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, Link, useParams } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { PageMetadata } from './components/PageMetadata'
 import { HomePage } from './pages/HomePage'
-import { ExplorePage } from './pages/ExplorePage'
-import { DatasetsPage } from './pages/DatasetsPage'
-import { DatasetDetailPage } from './pages/DatasetDetailPage'
-import { AboutPage } from './pages/AboutPage'
-import { SubmitDatasetPage } from './pages/SubmitDatasetPage'
-import { ComparePage } from './pages/ComparePage'
-import { ResearchCollectionsPage } from './pages/ResearchCollectionsPage'
-import { ResearchCollectionDetailPage } from './pages/ResearchCollectionDetailPage'
 import type { DatasetMetadata } from './types/dataset'
-import { isCategoryId } from './utils/datasetFilters'
+import { isCategoryId } from './utils/catalogTaxonomy'
+
+const ExplorePage = lazy(() => import('./pages/ExplorePage').then(module => ({ default: module.ExplorePage })))
+const DatasetsPage = lazy(() => import('./pages/DatasetsPage').then(module => ({ default: module.DatasetsPage })))
+const DatasetDetailPage = lazy(() => import('./pages/DatasetDetailPage').then(module => ({ default: module.DatasetDetailPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ default: module.AboutPage })))
+const SubmitDatasetPage = lazy(() => import('./pages/SubmitDatasetPage').then(module => ({ default: module.SubmitDatasetPage })))
+const ComparePage = lazy(() => import('./pages/ComparePage').then(module => ({ default: module.ComparePage })))
+const ResearchCollectionsPage = lazy(() => import('./pages/ResearchCollectionsPage').then(module => ({ default: module.ResearchCollectionsPage })))
+const ResearchCollectionDetailPage = lazy(() => import('./pages/ResearchCollectionDetailPage').then(module => ({ default: module.ResearchCollectionDetailPage })))
 
 export interface DatasetsRouteDispatcherProps {
   initialCatalog?: DatasetMetadata[]
+  CatalogPage: React.ComponentType<{ initialCatalog?: DatasetMetadata[] }>
+  DetailPage: React.ComponentType
 }
 
 /**
@@ -24,7 +27,7 @@ export interface DatasetsRouteDispatcherProps {
  * - Otherwise redirects to the canonical /dataset/:slug detail page, preserving existing
  *   /datasets/:slug deep links and query parameters without depending on a hardcoded slug list.
  */
-export const DatasetsRouteDispatcher: React.FC<DatasetsRouteDispatcherProps> = ({ initialCatalog }) => {
+export const DatasetsRouteDispatcher: React.FC<DatasetsRouteDispatcherProps> = ({ initialCatalog, CatalogPage, DetailPage }) => {
   const { param } = useParams<{ param: string }>()
 
   if (!param) {
@@ -32,12 +35,12 @@ export const DatasetsRouteDispatcher: React.FC<DatasetsRouteDispatcherProps> = (
   }
 
   if (isCategoryId(param)) {
-    return <DatasetsPage initialCatalog={initialCatalog} />
+    return <CatalogPage initialCatalog={initialCatalog} />
   }
 
   // Compatible routing for legacy /datasets/:slug deep links:
   // Renders DatasetDetailPage directly (effectiveSlug binds to :param).
-  return <DatasetDetailPage />
+  return <DetailPage />
 }
 
 export const NotFoundPage: React.FC = () => (
@@ -63,7 +66,7 @@ export const App: React.FC = () => {
           <Route path="collections" element={<ResearchCollectionsPage />} />
           <Route path="collections/:slug" element={<ResearchCollectionDetailPage />} />
           <Route path="datasets" element={<DatasetsPage />} />
-          <Route path="datasets/:param" element={<DatasetsRouteDispatcher />} />
+          <Route path="datasets/:param" element={<DatasetsRouteDispatcher CatalogPage={DatasetsPage} DetailPage={DatasetDetailPage} />} />
           <Route path="dataset/:slug" element={<DatasetDetailPage />} />
           <Route path="submit" element={<SubmitDatasetPage />} />
           <Route path="compare" element={<ComparePage />} />

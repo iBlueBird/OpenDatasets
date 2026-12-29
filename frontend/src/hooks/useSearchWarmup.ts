@@ -13,11 +13,11 @@ export function useSearchWarmup(catalog: DatasetMetadata[]) {
     const useIdle = typeof window.requestIdleCallback === 'function'
     const schedule = () => {
       handle = useIdle
-        ? window.requestIdleCallback(run, { timeout: 1000 })
-        : window.setTimeout(run, 16)
+        ? window.requestIdleCallback(deadline => run(deadline.timeRemaining()), { timeout: 1000 })
+        : window.setTimeout(() => run(8), 16)
     }
-    const run = () => {
-      if (!cancelled && !warmSearchCatalog(catalog)) schedule()
+    const run = (budgetMs: number) => {
+      if (!cancelled && !warmSearchCatalog(catalog, budgetMs)) schedule()
     }
     schedule()
     return () => {

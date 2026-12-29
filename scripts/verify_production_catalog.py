@@ -9,12 +9,15 @@ Verifies:
   5. Equal count between source file count and production catalog object count.
   6. Exact list equality between sorted source IDs and sorted catalog IDs.
   7. Full metadata equality for every corresponding source and catalog record.
+  8. Every generated detail snapshot and related record matches the catalog exactly.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -142,6 +145,72 @@ def verify_catalog_integrity(datasets_dir: Path, catalog_path: Path) -> int:
     return 0
 
 
+
+
+def equal_json_values(left: Any, right: Any) -> bool:
+    """Compare JSON values, including JS's single number type.
+
+    JavaScript serializes 5000.0 as 5000; JSON numbers are equivalent in this
+    case. Booleans, strings, list ordering and every object field stay strict.
+    """
+    if isinstance(left, bool) or isinstance(right, bool):
+        return type(left) is type(right) and left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(equal_json_values(value, right[key]) for key, value in left.items())
+    if isinstance(left, list):
+        return len(left) == len(right) and all(equal_json_values(a, b) for a, b in zip(left, right))
+    return left == right
+
+def verify_detail_snapshots(catalog_path: Path) -> int:
+    """Check exact metadata and completeness of static detail JSON artifacts."""
+    directory = catalog_path.parent / "datasets"
+    try:
+        raw = catalog_path.read_bytes()
+        catalog = json.loads(raw)
+        by_slug = {item["slug"]: item for item in catalog}
+        if len(by_slug) != len(catalog) or not all(
+            re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in by_slug
+        ):
+            raise ValueError("invalid or duplicate catalog slugs")
+        manifest = json.loads((directory / "_manifest.json").read_text(encoding="utf-8"))
+        version = manifest["version"]
+        if (
+            not isinstance(version, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", version)
+            or manifest["dataset_count"] != len(catalog)
+            or manifest["catalog_sha256"] != hashlib.sha256(raw).hexdigest()
+        ):
+            raise ValueError("detail manifest does not match the production catalog")
+        expected = {f"{slug}.json" for slug in by_slug} | {"_manifest.json"}
+        if {file.name for file in directory.iterdir()} != expected:
+            raise ValueError("missing or unexpected detail snapshot files")
+        for slug, record in by_slug.items():
+            snapshot = json.loads((directory / f"{slug}.json").read_text(encoding="utf-8"))
+            if snapshot["version"] != version or not equal_json_values(snapshot["dataset"], record):
+                raise ValueError(f"detail metadata differs for {slug!r}")
+            related = snapshot["related"]
+            if not isinstance(related, list) or len(related) > 4:
+                raise ValueError(f"invalid related recommendation list for {slug!r}")
+            seen = {slug}
+            for item in related:
+                related_slug = item["slug"]
+                if (
+                    related_slug in seen
+                    or related_slug not in by_slug
+                    or not equal_json_values(item, by_slug[related_slug])
+                ):
+                    raise ValueError(f"invalid or stale related record for {slug!r}")
+                seen.add(related_slug)
+    except (OSError, TypeError, KeyError, ValueError) as err:
+        print(f"Error verifying detail snapshots: {err}", file=sys.stderr)
+        return 1
+    print(f"[OK] {len(catalog)} versioned detail snapshots match canonical metadata and related references.")
+    return 0
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify production catalog integrity against source records")
     parser.add_argument(
@@ -157,7 +226,7 @@ def main() -> int:
         help="Path to production catalog.json (default: frontend/dist/data/catalog.json)",
     )
     args = parser.parse_args()
-    return verify_catalog_integrity(args.datasets_dir, args.catalog_path)
+    return verify_catalog_integrity(args.datasets_dir, args.catalog_path) or verify_detail_snapshots(args.catalog_path)
 
 
 if __name__ == "__main__":

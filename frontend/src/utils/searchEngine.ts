@@ -5,6 +5,11 @@ const MAX_QUERY_CHARS = 240
 const MAX_QUERY_TERMS = 16
 
 export function normalizeSearchText(value: string): string {
+  // ASCII is already NFKC-normalized. Use the equivalent simpler tokenizer
+  // for the common catalog case, while preserving Unicode marks and digits.
+  if (/^[\p{ASCII}]*$/u.test(value)) {
+    return value.toLowerCase().match(/\bc(?:\+\+|#)|[a-z0-9]+/g)?.join(' ') ?? ''
+  }
   return value.normalize('NFKC').toLowerCase().match(/\bc(?:\+\+|#)|[\p{L}\p{M}\p{N}]+/gu)?.join(' ') ?? ''
 }
 
@@ -46,44 +51,47 @@ const languageNames: Record<string, string> = {
 }
 
 type FieldKind = 'identity' | 'task' | 'tag' | 'publisher' | 'metadata' | 'description'
-interface Field { kind: FieldKind; text: string; compact: string; weight: number }
-interface Document {
+interface Field { kind: FieldKind; text: string; compact: string; weight: number; tokens: string[] }
+interface CompactDocument {
   fields: Field[]
-  words: Map<string, number>
-  typoWords: Map<string, number>
   identities: string[]
   literalText: string
   compactText: string
+}
+interface Document extends CompactDocument {
+  words: Map<string, number>
+  typoWords: Map<string, number>
 }
 
 const WEIGHTS: Record<FieldKind, number> = {
   identity: 240, task: 110, tag: 95, publisher: 65, metadata: 60, description: 25,
 }
 const documents = new WeakMap<DatasetMetadata, Document>()
+const compactDocuments = new WeakMap<DatasetMetadata, CompactDocument>()
+type FieldCache = Map<FieldKind, Map<string, Field>>
 
 function strings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : []
 }
 
-function documentFor(dataset: DatasetMetadata): Document {
-  const cached = documents.get(dataset)
+/** Normalize repeated values (tasks, aliases, publishers, etc.) only once while
+ * indexing. Share immutable fields; defer per-record weighted maps to candidates. */
+function compactDocumentFor(dataset: DatasetMetadata, cache?: FieldCache): CompactDocument {
+  const cached = compactDocuments.get(dataset)
   if (cached) return cached
   const fields: Field[] = []
-  const words = new Map<string, number>()
-  const typoWords = new Map<string, number>()
   function add(kind: FieldKind, raw: unknown) {
     if (typeof raw !== 'string') return
+    let byRaw = cache?.get(kind)
+    if (cache && !byRaw) { byRaw = new Map(); cache.set(kind, byRaw) }
+    const previous = byRaw?.get(raw)
+    if (previous) { fields.push(previous); return }
     const text = normalizeSearchText(raw)
     if (!text) return
-    const weight = WEIGHTS[kind]
-    fields.push({ kind, text, compact: compact(text), weight })
-    for (const token of text.split(' ')) {
-      words.set(token, Math.max(words.get(token) ?? 0, weight))
-      // Do not typo-match body text (too noisy and expensive).
-      if (kind === 'identity' || kind === 'task' || kind === 'tag') {
-        typoWords.set(token, Math.max(typoWords.get(token) ?? 0, weight))
-      }
-    }
+    const field = { kind, text, compact: compact(text), weight: WEIGHTS[kind], tokens: text.split(' ') }
+    // Bound auxiliary cache. Unique long descriptions are unlikely to repeat.
+    if (byRaw && byRaw.size < 8192) byRaw.set(raw, field)
+    fields.push(field)
   }
   for (const value of [dataset.name, dataset.id, dataset.slug]) add('identity', value)
   for (const value of strings(dataset.tasks)) add('task', value)
@@ -101,11 +109,33 @@ function documentFor(dataset: DatasetMetadata): Document {
   add('metadata', dataset.citation?.paper_title)
   add('metadata', dataset.license?.spdx_id)
   add('description', dataset.description)
-  const doc = { fields, words, typoWords,
+  const doc = { fields,
     identities: fields.filter(f => f.kind === 'identity').map(f => f.compact),
     literalText: fields.map(f => f.text).join('\0'),
     compactText: fields.filter(f => f.kind === 'identity' || f.kind === 'task' || f.kind === 'tag').map(f => f.compact).join('\0'),
   }
+  compactDocuments.set(dataset, doc)
+  return doc
+}
+
+function isStrongField(kind: FieldKind): boolean {
+  return kind === 'identity' || kind === 'task' || kind === 'tag'
+}
+
+function documentFor(dataset: DatasetMetadata): Document {
+  const cached = documents.get(dataset)
+  if (cached) return cached
+  const base = compactDocumentFor(dataset)
+  const words = new Map<string, number>()
+  const typoWords = new Map<string, number>()
+  for (const field of base.fields) {
+    const strong = isStrongField(field.kind)
+    for (const token of field.tokens) {
+      words.set(token, Math.max(words.get(token) ?? 0, field.weight))
+      if (strong) typoWords.set(token, Math.max(typoWords.get(token) ?? 0, field.weight))
+    }
+  }
+  const doc = { ...base, words, typoWords }
   documents.set(dataset, doc)
   return doc
 }
@@ -116,6 +146,10 @@ interface Lexicon {
   words: Map<string, DatasetMetadata[]>
   typoWords: Set<string>
   identities: Map<string, DatasetMetadata[]>
+  fieldCache: FieldCache
+  vocabulary?: string[]
+  typoByLength?: Map<number, string[]>
+  identitiesBySuffix?: Map<string, [string, DatasetMetadata[]][]>
 }
 const lexicons = new WeakMap<DatasetMetadata[], Lexicon>()
 interface Expansion { prefixes: string[]; typos: string[] }
@@ -154,37 +188,47 @@ function compile(raw: string): Query {
 
 /** Cache vocabulary once per immutable catalog, then expand a query once.
  * This keeps typo/prefix matching out of the per-record hot path. */
-function lexiconFor(datasets: DatasetMetadata[], batch = Infinity): Lexicon {
+function lexiconFor(datasets: DatasetMetadata[], batch = Infinity, budgetMs = Infinity): Lexicon {
   let lexicon = lexicons.get(datasets)
   if (!lexicon) {
-    lexicon = { cursor: 0, records: new WeakSet(), words: new Map(), typoWords: new Set(), identities: new Map() }
+    lexicon = { cursor: 0, records: new WeakSet(), words: new Map(), typoWords: new Set(), identities: new Map(), fieldCache: new Map() }
     lexicons.set(datasets, lexicon)
   }
   function post(map: Map<string,DatasetMetadata[]>, key: string, dataset: DatasetMetadata) {
     const items = map.get(key)
-    if (items) items.push(dataset)
+    if (items) { if (items.at(-1) !== dataset) items.push(dataset) }
     else map.set(key,[dataset])
   }
   const end = Math.min(datasets.length, lexicon.cursor + batch)
+  const start = lexicon.cursor
+  const deadline = Number.isFinite(budgetMs) ? performance.now() + budgetMs : Infinity
   for (; lexicon.cursor < end; lexicon.cursor++) {
+    if (lexicon.cursor > start && deadline !== Infinity && performance.now() >= deadline) break
     const dataset = datasets[lexicon.cursor]
     lexicon.records.add(dataset)
-    const doc = documentFor(dataset)
-    for (const word of doc.words.keys()) post(lexicon.words,word,dataset)
-    for (const word of doc.typoWords.keys()) lexicon.typoWords.add(word)
-    for (const name of new Set(doc.identities)) post(lexicon.identities,name,dataset)
+    const doc = compactDocumentFor(dataset, lexicon.fieldCache)
+    for (const field of doc.fields) {
+      const strong = isStrongField(field.kind)
+      for (const token of field.tokens) {
+        post(lexicon.words, token, dataset)
+        if (strong) lexicon.typoWords.add(token)
+      }
+    }
+    for (const name of doc.identities) post(lexicon.identities,name,dataset)
   }
+  if (lexicon.cursor === datasets.length) lexicon.fieldCache.clear()
   return lexicon
 }
 
 /** Warm in small idle slices. A query completes any remainder synchronously. */
-export function warmSearchCatalog(datasets: DatasetMetadata[]): boolean {
-  return datasets.length === 0 || lexiconFor(datasets, 48).cursor === datasets.length
+export function warmSearchCatalog(datasets: DatasetMetadata[], budgetMs = 8): boolean {
+  return datasets.length === 0 || lexiconFor(datasets, 48, Math.min(8, Math.max(1, budgetMs))).cursor === datasets.length
 }
 
 export function prepareSearchCatalog(datasets: DatasetMetadata[], rawQuery: string): void {
   if (!rawQuery.trim()) return
   const q = compile(rawQuery)
+  if (!q.text) return // Punctuation-only queries have no possible match.
   const lexicon = lexiconFor(datasets)
   if (q.lexicon !== lexicon) {
     q.lexicon = lexicon
@@ -209,16 +253,66 @@ function canTypo(token: string): boolean {
   return token.length >= 5 && token.length <= 48 && /^[a-z]+$/.test(token)
 }
 
+function vocabulary(index: Lexicon): string[] {
+  return index.vocabulary ??= [...index.words.keys()].sort()
+}
+
+function prefixMatches(index: Lexicon, term: string): string[] {
+  const words = vocabulary(index)
+  // Binary-search the first possible prefix; UTF-16 ordering matches startsWith.
+  let lo = 0, hi = words.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (words[mid] < term) lo = mid + 1
+    else hi = mid
+  }
+  const result: string[] = []
+  for (let i = lo; i < words.length && words[i].startsWith(term); i++) result.push(words[i])
+  return result
+}
+
+function typoCandidates(index: Lexicon, term: string): string[] {
+  if (!index.typoByLength) {
+    index.typoByLength = new Map()
+    for (const word of index.typoWords) {
+      if (!canTypo(word)) continue
+      const bucket = index.typoByLength.get(word.length)
+      if (bucket) bucket.push(word)
+      else index.typoByLength.set(word.length, [word])
+    }
+  }
+  const result: string[] = []
+  for (const length of [term.length-1, term.length, term.length+1]) {
+    for (const word of index.typoByLength.get(length) ?? []) if (isOneEditApart(term, word)) result.push(word)
+  }
+  return result
+}
+
+function identitiesWithSuffix(index: Lexicon, suffix: string): [string, DatasetMetadata[]][] {
+  if (!index.identitiesBySuffix) {
+    index.identitiesBySuffix = new Map()
+    for (const [identity, records] of index.identities) {
+      const match = /^([a-z]{4,})(\d+)$/.exec(identity)
+      if (!match) continue
+      const entry: [string, DatasetMetadata[]] = [match[1], records]
+      const bucket = index.identitiesBySuffix.get(match[2])
+      if (bucket) bucket.push(entry)
+      else index.identitiesBySuffix.set(match[2], [entry])
+    }
+  }
+  return index.identitiesBySuffix.get(suffix) ?? []
+}
+
 function expansions(q: Query, term: string): Expansion | undefined {
   if (!q.lexicon) return undefined
   const cached = q.expansions.get(term)
   if (cached) return cached
   const prefixAllowed = term.length >= 3 && !/^\d+$/.test(term)
-  const prefixes = prefixAllowed ? [...q.lexicon.words.keys()].filter(w => w.startsWith(term)) : []
+  const prefixes = prefixAllowed ? prefixMatches(q.lexicon, term) : []
   // Fuzzy is a spelling fallback only when no strong vocabulary contains the
-  // literal term. This avoids "cat" style incidental typo matches.
+  // literal term. Length buckets avoid scanning words that cannot be one edit away.
   const typos = canTypo(term) && !q.lexicon.typoWords.has(term)
-    ? [...q.lexicon.typoWords].filter(w => canTypo(w) && isOneEditApart(term,w)) : []
+    ? typoCandidates(q.lexicon, term) : []
   const result = { prefixes, typos }
   q.expansions.set(term,result)
   return result
@@ -248,9 +342,8 @@ function candidateRecords(q: Query, index: Lexicon): Set<DatasetMetadata> {
       for (const word of expanded?.prefixes ?? []) add(index.words.get(word))
       for (const word of expanded?.typos ?? []) add(index.words.get(word))
       const mixed = /^([a-z]{4,})(\d+)$/.exec(term)
-      if (mixed) for (const [name,records] of index.identities) {
-        const match = /^([a-z]{4,})(\d+)$/.exec(name)
-        if (match && mixed[2] === match[2] && isOneEditApart(mixed[1], match[1])) add(records)
+      if (mixed) for (const [name,records] of identitiesWithSuffix(index, mixed[2])) {
+        if (isOneEditApart(mixed[1], name)) add(records)
       }
     }
     groups.push(union)
@@ -296,7 +389,7 @@ function matchTerm(doc: Document, term: string, q: Query, indexed: boolean): num
   return best
 }
 
-function phraseScore(doc: Document, q: Query): number {
+function phraseScore(doc: CompactDocument, q: Query): number {
   let identity = 0, topic = 0, context = 0
   if (!q.text) return 0
   for (const f of doc.fields) {
@@ -328,15 +421,16 @@ export function searchRelevance(dataset: DatasetMetadata, rawQuery: string): num
   const old = q.scores.get(dataset)
   if (old !== undefined) return old
   if (!q.text) return 0
-  const doc = documentFor(dataset)
+  const base = compactDocumentFor(dataset)
   const indexed = q.lexicon?.records.has(dataset) ?? false
-  const literal = doc.literalText.includes(q.text)
-    || (q.compact.length >= 3 && doc.compactText.includes(q.compact))
+  const literal = base.literalText.includes(q.text)
+    || (q.compact.length >= 3 && base.compactText.includes(q.compact))
   if (indexed && !literal && !q.candidates?.has(dataset)) {
     q.scores.set(dataset,0)
     return 0
   }
-  const phrase = literal ? phraseScore(doc, q) : 0
+  const doc = documentFor(dataset)
+  const phrase = literal ? phraseScore(base, q) : 0
   let sum = 0
   let all = true
   for (const group of q.groups) {

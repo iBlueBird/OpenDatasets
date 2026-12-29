@@ -1,5 +1,5 @@
 import type { DatasetMetadata } from '../types/dataset'
-import { matchesCategory, CATEGORIES } from './datasetFilters'
+import { matchesCategory, CATEGORIES } from './catalogTaxonomy.ts'
 
 export const MIN_RELATED_SCORE = 15
 
@@ -48,6 +48,37 @@ function normalizeDoi(doi: string | undefined): string {
     .replace(/\/+$/, '')
 }
 
+const GENERIC_SOURCE_ROOTS = new Set(['github.com', 'huggingface.co'])
+const GENERIC_TAGS = new Set(['dataset', 'open-data', 'machine-learning', 'ml', 'benchmark', 'evaluation'])
+const NAME_ORDER = new Intl.Collator('en-US', { sensitivity: 'base' })
+const SLUG_ORDER = new Intl.Collator('en-US')
+
+function prepareRelatedDataset(dataset: DatasetMetadata) {
+  return {
+    dataset,
+    stem: extractFamilyStem(dataset.slug || dataset.id),
+    doi: normalizeDoi(dataset.citation?.doi),
+    paper: normalizeUrl(dataset.citation?.paper_url),
+    refs: (dataset.source_references || []).map((r) => normalizeUrl(r.url)),
+    targetRefs: new Set((dataset.source_references || [])
+      .map((r) => normalizeUrl(r.url))
+      // normalizeUrl strips trailing slashes. Exclude only the exact provider roots,
+      // never another host or path containing the provider's name.
+      .filter((url) => url && !GENERIC_SOURCE_ROOTS.has(url))),
+    tasks: new Set((dataset.tasks || []).map((t) => t.toLowerCase())),
+    modalities: new Set((dataset.modalities || []).map((m) => m.toLowerCase())),
+    taskLabels: (dataset.tasks || []).map((label) => [label.toLowerCase(), label] as const),
+    modalityLabels: (dataset.modalities || []).map((label) => [label.toLowerCase(), label] as const),
+    tagLabels: (dataset.tags || []).map((label) => [label.toLowerCase(), label] as const)
+      .filter(([key]) => !GENERIC_TAGS.has(key)),
+    categories: CATEGORIES.map((c) => c.id).filter((id) => matchesCategory(dataset, id)),
+    publisher: dataset.publisher?.name?.trim().toLowerCase(),
+    tags: new Set((dataset.tags || []).map((t) => t.toLowerCase()).filter((t) => !GENERIC_TAGS.has(t))),
+  }
+}
+
+type RelatedProfile = ReturnType<typeof prepareRelatedDataset>
+
 /**
  * Compute the relatedness score between a target dataset and a candidate dataset.
  * Returns 0 if candidate is the target or if score is below MIN_RELATED_SCORE.
@@ -56,157 +87,85 @@ export function computeRelatednessScore(
   target: DatasetMetadata,
   candidate: DatasetMetadata,
 ): { score: number; reasons: string[] } {
-  // Exclude self
-  if (
-    candidate.id === target.id ||
-    candidate.slug === target.slug ||
-    (target.id && candidate.id && candidate.id.toLowerCase() === target.id.toLowerCase())
-  ) {
-    return { score: 0, reasons: [] }
+  const reasons: string[] = []
+  const score = scorePrepared(prepareRelatedDataset(target), prepareRelatedDataset(candidate), reasons)
+  return { score, reasons }
+}
+
+/** Count overlaps with their original labels only when a caller needs reasons. */
+function overlap(
+  keys: Set<string>,
+  labels: readonly (readonly [string, string])[],
+  reason: string,
+  reasons?: string[],
+): number {
+  let count = 0
+  const matching = reasons ? [] as string[] : undefined
+  for (const [key, label] of labels) {
+    if (keys.has(key)) {
+      count++
+      matching?.push(label)
+    }
   }
+  if (matching?.length) reasons?.push(`${reason}: ${matching.join(', ')}`)
+  return count
+}
+
+/** Shared score-only fast path avoids allocating explanations for each build-time pair. */
+function scorePrepared(a: RelatedProfile, b: RelatedProfile, reasons?: string[]): number {
+  const target = a.dataset
+  const candidate = b.dataset
+  if (candidate.id === target.id || candidate.slug === target.slug ||
+      (target.id && candidate.id && candidate.id.toLowerCase() === target.id.toLowerCase())) return 0
 
   let score = 0
-  const reasons: string[] = []
-
-  // 1. Explicitly related dataset families and versions
-  const targetStem = extractFamilyStem(target.slug || target.id)
-  const candidateStem = extractFamilyStem(candidate.slug || candidate.id)
-
-  if (targetStem.length >= 3 && targetStem === candidateStem) {
+  if (a.stem.length >= 3 && a.stem === b.stem) {
     score += 40
-    reasons.push(`Shared dataset family stem: ${targetStem}`)
+    reasons?.push(`Shared dataset family stem: ${a.stem}`)
   } else if (
-    (target.slug &&
-      candidate.slug &&
+    (target.slug && candidate.slug &&
       (candidate.slug.startsWith(target.slug + '-') || target.slug.startsWith(candidate.slug + '-'))) ||
-    (target.id &&
-      candidate.id &&
+    (target.id && candidate.id &&
       (candidate.id.startsWith(target.id + '-') || target.id.startsWith(candidate.id + '-')))
   ) {
     score += 35
-    reasons.push('Direct prefix family match')
+    reasons?.push('Direct prefix family match')
   }
-
-  // Citation DOI match
-  const targetDoi = normalizeDoi(target.citation?.doi)
-  const candidateDoi = normalizeDoi(candidate.citation?.doi)
-  if (targetDoi && candidateDoi && targetDoi === candidateDoi) {
+  if (a.doi && a.doi === b.doi) {
     score += 50
-    reasons.push(`Shared citation DOI: ${targetDoi}`)
+    reasons?.push(`Shared citation DOI: ${a.doi}`)
   }
-
-  // Citation paper URL match
-  const targetPaperUrl = normalizeUrl(target.citation?.paper_url)
-  const candidatePaperUrl = normalizeUrl(candidate.citation?.paper_url)
-  if (targetPaperUrl && candidatePaperUrl && targetPaperUrl === candidatePaperUrl) {
+  if (a.paper && a.paper === b.paper) {
     score += 45
-    reasons.push('Shared primary paper URL')
+    reasons?.push('Shared primary paper URL')
   }
-
-  // Shared source references (repository, archive, or documentation)
-  const targetRefUrls = new Set(
-    (target.source_references || [])
-      .map((r) => normalizeUrl(r.url))
-      .filter(
-        (u) =>
-          u &&
-          u !== 'github.com' &&
-          u !== 'huggingface.co' &&
-          !u.endsWith('github.com/') &&
-          !u.endsWith('huggingface.co/'),
-      ),
-  )
-  if (targetRefUrls.size > 0) {
-    for (const ref of candidate.source_references || []) {
-      const norm = normalizeUrl(ref.url)
-      if (norm && targetRefUrls.has(norm)) {
-        score += 30
-        reasons.push('Shared reference repository/archive URL')
-        break
-      }
+  for (const url of b.refs) {
+    if (url && a.targetRefs.has(url)) {
+      score += 30
+      reasons?.push('Shared reference repository/archive URL')
+      break
     }
   }
-
-  // 2. Matching research tasks
-  const targetTasks = new Set((target.tasks || []).map((t) => t.toLowerCase()))
-  const sharedTasks: string[] = []
-  for (const t of candidate.tasks || []) {
-    if (targetTasks.has(t.toLowerCase())) {
-      sharedTasks.push(t)
+  const taskCount = overlap(a.tasks, b.taskLabels, 'Shared tasks', reasons)
+  const modalityCount = overlap(a.modalities, b.modalityLabels, 'Shared modalities', reasons)
+  score += taskCount * 15 + modalityCount * 8
+  let categoryCount = 0
+  const categories = reasons ? [] as string[] : undefined
+  for (const category of a.categories) {
+    if (b.categories.includes(category)) {
+      categoryCount++
+      categories?.push(category)
     }
   }
-  if (sharedTasks.length > 0) {
-    score += sharedTasks.length * 15
-    reasons.push(`Shared tasks: ${sharedTasks.join(', ')}`)
+  score += categoryCount * 5
+  if (categories?.length) reasons?.push(`Shared categories: ${categories.join(', ')}`)
+  if (a.publisher && a.publisher === b.publisher && a.publisher !== 'unknown' && a.publisher !== 'community' &&
+      (modalityCount > 0 || taskCount > 0 || score >= 35)) {
+    score += 10
+    reasons?.push(`Shared publisher: ${target.publisher.name}`)
   }
-
-  // 3. Matching modalities
-  const targetModalities = new Set((target.modalities || []).map((m) => m.toLowerCase()))
-  const sharedModalities: string[] = []
-  for (const m of candidate.modalities || []) {
-    if (targetModalities.has(m.toLowerCase())) {
-      sharedModalities.push(m)
-    }
-  }
-  if (sharedModalities.length > 0) {
-    score += sharedModalities.length * 8
-    reasons.push(`Shared modalities: ${sharedModalities.join(', ')}`)
-  }
-
-  // 4. Matching categories
-  const targetCategories = CATEGORIES.map((c) => c.id).filter((catId) =>
-    matchesCategory(target, catId),
-  )
-  const sharedCategories = targetCategories.filter((catId) =>
-    matchesCategory(candidate, catId),
-  )
-  if (sharedCategories.length > 0) {
-    score += sharedCategories.length * 5
-    reasons.push(`Shared categories: ${sharedCategories.join(', ')}`)
-  }
-
-  // 5. Matching publisher (only if publisher is named and there is some functional overlap)
-  const targetPub = target.publisher?.name?.trim().toLowerCase()
-  const candidatePub = candidate.publisher?.name?.trim().toLowerCase()
-  if (
-    targetPub &&
-    candidatePub &&
-    targetPub === candidatePub &&
-    targetPub !== 'unknown' &&
-    targetPub !== 'community'
-  ) {
-    // Only give publisher points if they also share at least a modality, task, or family
-    if (sharedModalities.length > 0 || sharedTasks.length > 0 || score >= 35) {
-      score += 10
-      reasons.push(`Shared publisher: ${target.publisher.name}`)
-    }
-  }
-
-  // 6. Matching tags
-  const GENERIC_TAGS = new Set([
-    'dataset',
-    'open-data',
-    'machine-learning',
-    'ml',
-    'benchmark',
-    'evaluation',
-  ])
-  const targetTags = new Set(
-    (target.tags || []).map((t) => t.toLowerCase()).filter((t) => !GENERIC_TAGS.has(t)),
-  )
-  const sharedTags: string[] = []
-  for (const t of candidate.tags || []) {
-    const lower = t.toLowerCase()
-    if (!GENERIC_TAGS.has(lower) && targetTags.has(lower)) {
-      sharedTags.push(t)
-    }
-  }
-  if (sharedTags.length > 0) {
-    score += sharedTags.length * 3
-    reasons.push(`Shared tags: ${sharedTags.join(', ')}`)
-  }
-
-  return { score, reasons }
+  score += overlap(a.tags, b.tagLabels, 'Shared tags', reasons) * 3
+  return score
 }
 
 /**
@@ -223,35 +182,42 @@ export function getRelatedDatasets(
     return []
   }
 
-  const scoredList: ScoredDataset[] = []
+  return createRelatedDatasetResolver(catalog)(target, maxRecommendations)
+}
+
+/** Reusable resolver for a validated immutable catalog snapshot (build generation).
+ * Keeps the original scoring, reasons, and explicit deterministic en-US tie order.
+ */
+export function createRelatedDatasetResolver(catalog: DatasetMetadata[]) {
   const seenSlugs = new Set<string>()
-
+  const prepared = new Map<DatasetMetadata, RelatedProfile>()
   for (const candidate of catalog) {
-    if (!candidate || seenSlugs.has(candidate.slug)) {
-      continue
-    }
+    if (!candidate || seenSlugs.has(candidate.slug)) continue
     seenSlugs.add(candidate.slug)
-
-    const { score, reasons } = computeRelatednessScore(target, candidate)
-    if (score >= MIN_RELATED_SCORE) {
-      scoredList.push({ dataset: candidate, score, reasons })
-    }
+    prepared.set(candidate, prepareRelatedDataset(candidate))
   }
 
-  // Deterministic sort:
-  // 1. Score descending
-  // 2. Name ascending (case-insensitive)
-  // 3. Slug ascending
-  scoredList.sort((a, b) => {
-    if (b.score !== a.score) {
-      return b.score - a.score
+  return (target: DatasetMetadata, maxRecommendations = 4): DatasetMetadata[] => {
+    const targetProfile = prepared.get(target) ?? prepareRelatedDataset(target)
+    // Keep only the best K rather than sorting a potentially huge catalog on every page.
+    // The normal detail generator requests K=4.
+    const limit = Math.max(0, Math.floor(maxRecommendations))
+    if (limit === 0) return []
+    const top: { dataset: DatasetMetadata; score: number }[] = []
+    const compare = (a: typeof top[number], b: typeof top[number]) =>
+      b.score - a.score ||
+      NAME_ORDER.compare(a.dataset.name, b.dataset.name) ||
+      SLUG_ORDER.compare(a.dataset.slug, b.dataset.slug)
+    for (const [candidate, profile] of prepared) {
+      const score = scorePrepared(targetProfile, profile)
+      if (score < MIN_RELATED_SCORE || (top.length === limit && score < top[top.length - 1].score)) continue
+      const entry = { dataset: candidate, score }
+      if (top.length === limit && compare(entry, top[top.length - 1]) >= 0) continue
+      const insertAt = top.findIndex(item => compare(entry, item) < 0)
+      if (insertAt === -1) top.push(entry)
+      else top.splice(insertAt, 0, entry)
+      if (top.length > limit) top.pop()
     }
-    const cmp = a.dataset.name.localeCompare(b.dataset.name, undefined, { sensitivity: 'base' })
-    if (cmp !== 0) {
-      return cmp
-    }
-    return a.dataset.slug.localeCompare(b.dataset.slug)
-  })
-
-  return scoredList.slice(0, maxRecommendations).map((item) => item.dataset)
+    return top.map(item => item.dataset)
+  }
 }

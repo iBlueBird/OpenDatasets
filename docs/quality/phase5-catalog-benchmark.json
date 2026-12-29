@@ -1,0 +1,131 @@
+{
+  "note": "Synthetic catalogs repeat real metadata with unique IDs/slugs, not real datasets. Local JSON parse only; gzip level default, not network timings. Candidate projection is not shipped and not approved as a canonical record.",
+  "node": "v24.24.0",
+  "actualCatalog": {
+    "raw": 4574024,
+    "gzip": 920387
+  },
+  "sizes": [
+    {
+      "count": 1400,
+      "synthetic": false,
+      "fullPretty": {
+        "raw": 4573464,
+        "gzip": 920360
+      },
+      "fullCompact": {
+        "raw": 3723233,
+        "gzip": 865548
+      },
+      "candidateListProjection": {
+        "raw": 1976148,
+        "gzip": 518660
+      },
+      "fullParseMs": {
+        "median": 125.00973000000067,
+        "max": 193.01004699999976,
+        "sum": 653.7160620000004
+      },
+      "projectionParseMs": {
+        "median": 233.97101699999985,
+        "max": 294.4820319999999,
+        "sum": 876.866356999999
+      }
+    },
+    {
+      "count": 7000,
+      "synthetic": true,
+      "fullPretty": {
+        "raw": 23075088,
+        "gzip": 4630877
+      },
+      "fullCompact": {
+        "raw": 18823941,
+        "gzip": 4354298
+      },
+      "candidateListProjection": {
+        "raw": 10088516,
+        "gzip": 2620498
+      },
+      "fullParseMs": {
+        "median": 2402.610317999999,
+        "max": 7569.333896000004,
+        "sum": 16587.418204000005
+      },
+      "projectionParseMs": {
+        "median": 277.9204680000039,
+        "max": 453.0128029999978,
+        "sum": 1627.5393140000015
+      }
+    },
+    {
+      "count": 10000,
+      "synthetic": true,
+      "fullPretty": {
+        "raw": 32998731,
+        "gzip": 6629895
+      },
+      "fullCompact": {
+        "raw": 26924747,
+        "gzip": 6234606
+      },
+      "candidateListProjection": {
+        "raw": 14442024,
+        "gzip": 3754267
+      },
+      "fullParseMs": {
+        "median": 475.8190920000052,
+        "max": 1697.6270399999921,
+        "sum": 3267.5100870000024
+      },
+      "projectionParseMs": {
+        "median": 184.717828000008,
+        "max": 688.5950160000066,
+        "sum": 1379.872491000002
+      }
+    },
+    {
+      "count": 25000,
+      "synthetic": true,
+      "fullPretty": {
+        "raw": 82503395,
+        "gzip": 16562165
+      },
+      "fullCompact": {
+        "raw": 67312521,
+        "gzip": 15571845
+      },
+      "candidateListProjection": {
+        "raw": 36097423,
+        "gzip": 9370089
+      },
+      "fullParseMs": {
+        "median": 1117.1859050000057,
+        "max": 1216.7967059999937,
+        "sum": 5368.271557
+      },
+      "projectionParseMs": {
+        "median": 322.8774290000001,
+        "max": 1268.0168239999912,
+        "sum": 3182.480761999992
+      }
+    }
+  ],
+  "detailSnapshot": {
+    "files": 1400,
+    "raw": {
+      "median": 13959,
+      "max": 25111,
+      "sum": 19054190
+    },
+    "gzip": {
+      "median": 4209,
+      "max": 7612,
+      "sum": 5527652
+    },
+    "cifar10": {
+      "raw": 14741,
+      "gzip": 4392
+    }
+  }
+}

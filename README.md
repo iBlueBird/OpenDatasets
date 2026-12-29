@@ -83,7 +83,7 @@ Earlier audits and verification manifests are preserved in `docs/`:
   - React 19 with TypeScript
   - Vite build toolchain
   - Tailwind CSS (responsive layout, dark mode support)
-  - React Router (client-side routing with deep linking)
+  - React Router (client-side routing with deep linking and lazy route chunks)
   - Lucide React (minimal, accessible icons)
   - Vitest (unit and integration tests)
 - **Data Engineering & Automation**:
@@ -94,6 +94,8 @@ Earlier audits and verification manifests are preserved in `docs/`:
   - Static GitHub Pages hosting
   - GitHub Actions CI/CD (`.github/workflows/ci.yml`)
   - `scripts/prepare_pages.py` deep-link generator for direct route navigation and page reloads
+  - Catalog summary for the homepage, versioned per-record metadata snapshots for detail pages, and the canonical full catalog for discovery. No raw data is served.
+  - [Architecture and performance validation](docs/quality/2026-12-29-phase-5-performance.md).
 
 ---
 
@@ -103,7 +105,9 @@ Earlier audits and verification manifests are preserved in `docs/`:
 | :--- | :--- |
 | `data/datasets/` | Individual dataset metadata records (`<slug>.json`) |
 | `frontend/src/` | React application source code, components, and pages |
-| `frontend/public/data/catalog.json` | Deterministic, unified dataset catalog consumed by the frontend |
+| `frontend/public/data/catalog.json` | Deterministic, unified dataset catalog consumed by discovery pages |
+| `frontend/public/data/datasets/<slug>.json` | Generated versioned detail snapshot (canonical record and related metadata; not raw data) |
+| `frontend/scripts/generate-details.mjs` | Build-time deterministic detail snapshot generation using the shared relatedness scorer |
 | `schemas/` | Versioned JSON Schemas (`dataset.v1.schema.json`) |
 | `scripts/validate_datasets.py` | Offline dataset validator ensuring schema compliance |
 | `scripts/generate_catalog.py` | Atomic, deterministic catalog generator |
@@ -142,7 +146,7 @@ cd frontend
 # Install dependencies
 npm ci
 
-# Start local development server (automatically updates catalog.json via predev hook)
+# Start local development server (predev generates catalog and detail snapshots)
 npm run dev
 ```
 The application will be accessible at `http://localhost:5173/` (or your assigned Vite port).

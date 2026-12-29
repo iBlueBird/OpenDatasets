@@ -1,4 +1,4 @@
-import { CATEGORIES } from './datasetFilters'
+import { CATEGORIES } from './catalogTaxonomy'
 
 export interface SubmissionFormData {
   name: string
