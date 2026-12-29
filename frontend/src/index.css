@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
+/* Respect the system theme for native controls as well as the catalog surface. */
+:root { color-scheme: light dark; scroll-padding-top: 5rem; }
+
 :where(a, button, input, select, textarea):focus-visible {
   outline: 2px solid #4f46e5;
   outline-offset: 3px;
 }
+@media (prefers-color-scheme: dark) {
+  :where(a, button, input, select, textarea):focus-visible { outline-color: #a5b4fc; }
+}
 
 :where(button, input, select) { min-height: 2.5rem; }
-main { scroll-margin-top: 5rem; }
+main { scroll-margin-top: 1rem; }
 main:focus { outline: none; }
 .skip-link {
   position: fixed;

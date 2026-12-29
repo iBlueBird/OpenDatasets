@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Database, Menu, X, ExternalLink } from 'lucide-react'
+import { Database, Menu, X, ExternalLink, Bookmark } from 'lucide-react'
 import { GithubIcon } from './icons/GithubIcon'
 
 export const Header: React.FC = () => {
@@ -20,14 +20,14 @@ export const Header: React.FC = () => {
   }, [mobileMenuOpen])
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+    `inline-flex min-h-11 items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
       isActive
         ? 'text-indigo-600 bg-indigo-50 dark:text-indigo-400 dark:bg-indigo-950/60 font-semibold'
         : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-800/60'
     }`
 
   const mobileNavLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+    `flex min-h-11 items-center px-3 py-2 rounded-md text-base font-medium transition-colors ${
       isActive
         ? 'text-indigo-600 bg-indigo-50 dark:text-indigo-400 dark:bg-indigo-950/60 font-semibold'
         : 'text-slate-700 hover:text-indigo-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-800/60'
@@ -36,27 +36,27 @@ export const Header: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex min-h-16 items-center justify-between gap-3">
           {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
               className="flex items-center gap-2.5 text-slate-900 dark:text-white font-bold text-xl tracking-tight focus-visible:outline-2 focus-visible:outline-indigo-500 rounded-md"
             >
-              <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
+              <div className="flex shrink-0 items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
                 <Database className="w-5 h-5" />
               </div>
               <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
                 OpenDatasets
               </span>
             </Link>
-            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+            <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
               Open Source
             </span>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main Navigation">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -75,13 +75,16 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* External links & actions */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex shrink-0 items-center gap-2">
+            <Link to="/datasets?saved=true" aria-label="Saved datasets" className="inline-flex min-h-11 items-center gap-1.5 px-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-300 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300">
+              <Bookmark className="w-4 h-4" aria-hidden="true" /><span>Saved</span>
+            </Link>
             <a
               href="https://github.com/iBlueBird/OpenDatasets"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Repository"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 dark:text-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
               <span>GitHub</span>
@@ -98,7 +101,7 @@ export const Header: React.FC = () => {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
-              className="p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="min-h-11 min-w-11 p-2 rounded-md text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -107,8 +110,8 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Mobile menu dropdown */}
-      {mobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
+      {mobileMenuOpen ? (
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
           <NavLink
             to="/"
             end
@@ -145,12 +148,15 @@ export const Header: React.FC = () => {
           >
             About
           </NavLink>
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+            <Link to="/datasets?saved=true" onClick={() => setMobileMenuOpen(false)} className="flex min-h-11 items-center gap-2 px-3 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-300 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300">
+              <Bookmark className="w-4 h-4" aria-hidden="true" /> Saved datasets
+            </Link>
             <a
               href="https://github.com/iBlueBird/OpenDatasets"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700"
+              className="flex min-h-11 items-center justify-center gap-2 w-full px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700"
             >
               <GithubIcon className="w-4 h-4" />
               <span>BlueBird / OpenDatasets</span>
@@ -158,7 +164,7 @@ export const Header: React.FC = () => {
             </a>
           </div>
         </nav>
-      )}
+      ) : <nav id="mobile-navigation" hidden aria-label="Mobile navigation" />}
     </header>
   )
 }

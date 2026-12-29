@@ -369,4 +369,64 @@ describe('DatasetsPage Dataset Card Compare Action and Bookmarks', () => {
     expect(idxLibri).toBeLessThan(idxCoco)
     expect(idxCoco).toBeLessThan(idxSquad)
   })
+
+  it('groups labeled search and facet controls separately from the result sorting control', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/datasets?q=CIFAR&modality=vision&sort=name-asc']}>
+        <Routes>
+          <Route path="/datasets" element={<DatasetsPage initialCatalog={mockCatalog} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('aria-label="Search and filter datasets"')
+    expect(html).toContain('Refine dataset results')
+    expect(html).toMatch(/aria-expanded="false" aria-controls="[^"]+"/)
+    expect(html).toContain('hidden md:grid grid-cols-1')
+    for (const label of ['Search all datasets', 'Category', 'Modality', 'ML task', 'License', 'Publication year', 'Sort datasets']) {
+      expect(html).toMatch(new RegExp(`<label[^>]+for="[^"]+"[^>]*>${label}</label>`))
+    }
+    expect(html).toContain('aria-label="Active filters"')
+    expect(html).toContain('aria-label="Remove search query filter"')
+    expect(html).toContain('aria-label="Remove modality filter"')
+    expect(html).toContain('aria-label="Reset sort order"')
+    const filterPanelEnd = html.indexOf('</section>', html.indexOf('aria-label="Search and filter datasets"'))
+    expect(filterPanelEnd).toBeGreaterThan(0)
+    expect(html.indexOf('aria-label="Sort datasets"')).toBeGreaterThan(filterPanelEnd)
+    expect(html).toContain('role="status" aria-live="polite" aria-atomic="true"')
+    expect(html).toContain('Reset filters')
+  })
+
+  it('keeps category browsing contextual without duplicating the category selector', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/datasets/computer-vision']}>
+        <Routes>
+          <Route path="/datasets/:param" element={<DatasetsPage initialCatalog={mockCatalog} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('aria-label="Search within Computer Vision"')
+    expect(html).not.toContain('aria-label="Filter by category"')
+    expect(html).toContain('aria-label="Filter by modality"')
+    expect(html).toContain('Select two or three datasets to compare.')
+    expect(html).toContain('aria-label="Sort datasets"')
+  })
+
+  it('keeps the first page limited to 24 cards while presenting the remaining count', () => {
+    const catalog = Array.from({ length: 30 }, (_, i) => ({
+      ...mockCatalog[0],
+      id: `fixture-${i}`,
+      slug: `fixture-${i}`,
+    }))
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/datasets']}>
+        <Routes>
+          <Route path="/datasets" element={<DatasetsPage initialCatalog={catalog} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html.match(/data-testid="dataset-card-fixture-\d+"/g)).toHaveLength(24)
+    expect(html).toContain('Load More Datasets')
+    expect(html).toContain('6<!-- --> remaining')
+  })
+
 })

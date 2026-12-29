@@ -123,4 +123,43 @@ describe('CategoryCompareToolbar component', () => {
     )
     expect(html).toContain('Exit Compare')
   })
+
+  it('announces selection count, names removal buttons and gives clear guidance for one selection', () => {
+    const html = renderToString(
+      <MemoryRouter>
+        <CategoryCompareToolbar
+          selectedSlugs={['cifar-10']}
+          catalog={mockCatalog}
+          onRemoveSlug={() => {}}
+          onClear={() => {}}
+        />
+      </MemoryRouter>,
+    )
+    expect(html).toContain('aria-live="polite"')
+    expect(html).toContain('Remove CIFAR-10 from comparison')
+    expect(html).toContain('Select one more dataset to compare.')
+    expect(html).not.toContain('href="/compare')
+  })
+
+  it('retains all selected long names and the full three-dataset comparison route', () => {
+    const name = 'A very long dataset name for a research benchmark without a truncated selection'
+    const longDataset = { ...mockCatalog[0], slug: 'long-slug', name }
+    const html = renderToString(
+      <MemoryRouter>
+        <CategoryCompareToolbar
+          selectedSlugs={['cifar-10', 'mnist', 'long-slug']}
+          catalog={[...mockCatalog, longDataset]}
+          onRemoveSlug={() => {}}
+          onClear={() => {}}
+          onExit={() => {}}
+        />
+      </MemoryRouter>,
+    )
+    expect(html).toContain(name)
+    expect(html).toContain('3 of 3 selected')
+    expect(html).toContain('Compare Selected (3)')
+    expect(html).toContain('href="/compare?datasets=cifar-10,mnist,long-slug"')
+    expect(html).toContain('Exit Compare')
+  })
+
 })

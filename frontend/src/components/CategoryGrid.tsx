@@ -37,13 +37,13 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
   const hasSelection = activeCategory !== null
 
   return (
-    <div className="mb-10">
-      <div className="flex items-center justify-between mb-4">
+    <div className="mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             Explore by Category
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Select a modality or purpose to narrow down datasets
           </p>
         </div>
@@ -59,7 +59,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
       </div>
 
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"
         role="group"
         aria-label="Dataset categories"
       >
@@ -79,7 +79,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               data-active={isActive ? 'true' : 'false'}
               aria-pressed={isActive}
               onClick={() => onSelectCategory(isActive ? null : cat.id)}
-              className={`group p-4 rounded-xl text-left transition-all duration-200 motion-reduce:transition-none flex flex-col justify-between cursor-pointer focus:outline-hidden focus-visible:ring-2 ${accent.focusRing} ${
+              className={`group min-w-0 p-4 rounded-lg text-left transition-all duration-200 motion-reduce:transition-none flex flex-col justify-between cursor-pointer focus:outline-hidden focus-visible:ring-2 ${accent.focusRing} ${
                 isActive
                   ? `border ${accent.selectedCardBorder} ${accent.selectedCardBg} shadow-xs`
                   : isDimmed
@@ -88,15 +88,15 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               }`}
             >
               <div>
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between gap-2 mb-2">
                   <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 motion-reduce:transition-none ${
+                    className={`w-9 h-9 shrink-0 rounded-lg flex items-center justify-center transition-all duration-200 motion-reduce:transition-none ${
                       isActive
                         ? accent.selectedIconBg
                         : `bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ${accent.hoverIconBg}`
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon aria-hidden="true" className="w-4 h-4" />
                   </div>
                   <div className="flex items-center gap-1.5">
                     {isActive && (
@@ -108,12 +108,12 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
                       </span>
                     )}
                     <span
-                      className={`text-xs font-bold px-2 py-0.5 rounded-full transition-colors ${
+                      className={`text-xs font-semibold px-2 py-1 rounded-full transition-colors ${
                         isActive
                           ? accent.selectedBadge
                           : count > 0
                             ? 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                            : 'bg-slate-100 text-slate-400 dark:bg-slate-800/60 dark:text-slate-500'
+                            : 'bg-slate-100 text-slate-600 dark:bg-slate-800/60 dark:text-slate-300'
                       }`}
                     >
                       {count} {count === 1 ? 'dataset' : 'datasets'}
@@ -124,10 +124,10 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
                   {cat.name}
                 </h3>
                 <p
-                  className={`mt-1 text-xs line-clamp-2 ${
+                  className={`mt-1 text-sm leading-relaxed ${
                     isActive
                       ? 'text-slate-600 dark:text-slate-300'
-                      : 'text-slate-500 dark:text-slate-400'
+                      : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   {cat.description}

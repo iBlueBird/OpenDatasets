@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { HomePage } from './HomePage'
+import { CATEGORIES } from '../utils/datasetFilters'
+import { researchCollections } from '../utils/researchCollections'
 
 describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
   beforeEach(() => {
@@ -51,5 +53,23 @@ describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
     expect(html).toContain('Architecture &amp; Roadmap')
     expect(html).toContain('Contribute to OpenDatasets')
     expect(html).toContain('Submit Dataset')
+  })
+  it('exposes the search form and existing discovery routes under the Pages base', () => {
+    const html = renderToString(
+      <MemoryRouter basename="/OpenDatasets" initialEntries={['/OpenDatasets/']}>
+        <HomePage initialCount={1400} />
+      </MemoryRouter>,
+    )
+    expect(html).toContain('role="search"')
+    expect(html).toContain('for="home-search"')
+    expect(html).toContain('name="q"')
+    expect(html).toContain('type="submit"')
+    expect(html).toContain('from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400')
+    for (const category of CATEGORIES) {
+      expect(html).toContain(`href="/OpenDatasets/datasets/${category.id}"`)
+    }
+    for (const collection of researchCollections) {
+      expect(html).toContain(`href="/OpenDatasets/collections/${collection.slug}"`)
+    }
   })
 })
