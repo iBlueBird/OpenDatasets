@@ -19,15 +19,21 @@ import {
   getAvailableTasks,
   getAvailableLicenseStatuses,
   getAvailablePublicationYears,
+  getCatalogFacetCounts,
   formatLicenseLabel,
   serializeFilterParams,
 } from '../utils/datasetFilters'
+import { getResearchFacetOptions, type ResearchFacet } from '../utils/searchFacets'
+import { prepareSearchCatalog, searchSuggestions } from '../utils/searchEngine'
+import { useSearchWarmup } from '../hooks/useSearchWarmup'
+import { SearchSuggestions } from '../components/SearchSuggestions'
 import { CategoryGrid } from '../components/CategoryGrid'
 import { researchCollections } from '../utils/researchCollections'
 
 export const ExplorePage: React.FC = () => {
   const navigate = useNavigate()
   const [catalog, setCatalog] = useState<DatasetMetadata[]>([])
+  useSearchWarmup(catalog)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -37,6 +43,7 @@ export const ExplorePage: React.FC = () => {
   const [task, setTask] = useState('')
   const [license, setLicense] = useState<LicenseStatus | ''>('')
   const [year, setYear] = useState('')
+  const [researchFilters, setResearchFilters] = useState({ language: '', format: '', geo: '' })
 
   useEffect(() => {
     let ignore = false
@@ -77,6 +84,16 @@ export const ExplorePage: React.FC = () => {
   const availableTasks = useMemo(() => getAvailableTasks(catalog), [catalog])
   const availableLicenses = useMemo(() => getAvailableLicenseStatuses(catalog), [catalog])
   const availableYears = useMemo(() => getAvailablePublicationYears(catalog), [catalog])
+  const facetCounts = useMemo(() => getCatalogFacetCounts(catalog), [catalog])
+  const researchFacets = useMemo(() => [
+    { field: 'language', title: 'Language', aria: 'Filter by language', options: getResearchFacetOptions(catalog, 'language') },
+    { field: 'format', title: 'File format', aria: 'Filter by file format', options: getResearchFacetOptions(catalog, 'format') },
+    { field: 'geo', title: 'Geographic coverage', aria: 'Filter by geographic coverage', options: getResearchFacetOptions(catalog, 'geo') },
+  ] as const,[catalog])
+  const suggestions = useMemo(() => {
+    prepareSearchCatalog(catalog, searchQuery)
+    return searchSuggestions(catalog, searchQuery)
+  }, [catalog,searchQuery])
   const categoryCounts = useMemo(() => countDatasetsPerCategory(catalog), [catalog])
 
   // Submitting search navigates to /datasets?q=...
@@ -88,13 +105,14 @@ export const ExplorePage: React.FC = () => {
       task,
       license,
       year,
+      ...researchFilters,
     })
     navigate(`/datasets${params.toString() ? `?${params.toString()}` : ''}`)
   }
 
   // Selecting a filter navigates to /datasets with relevant query params
   const handleFilterChange = (
-    field: 'modality' | 'task' | 'license' | 'year',
+    field: 'modality' | 'task' | 'license' | 'year' | ResearchFacet,
     value: string,
   ) => {
     const nextState = {
@@ -103,6 +121,7 @@ export const ExplorePage: React.FC = () => {
       task,
       license,
       year,
+      ...researchFilters,
       [field]: value,
     }
 
@@ -110,6 +129,7 @@ export const ExplorePage: React.FC = () => {
     if (field === 'task') setTask(value)
     if (field === 'license') setLicense(value as LicenseStatus | '')
     if (field === 'year') setYear(value)
+    if (field === 'language' || field === 'format' || field === 'geo') setResearchFilters(prev => ({ ...prev, [field]: value }))
 
     const params = serializeFilterParams(nextState)
     navigate(`/datasets${params.toString() ? `?${params.toString()}` : ''}`)
@@ -153,7 +173,7 @@ export const ExplorePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-2 mt-3">
             <div className="relative flex-1 min-w-0">
               <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
-              <input id="explore-search" type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+              <input id="explore-search" type="text" list="explore-suggestions" maxLength={240} value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by name, description, publisher, task or tag..."
                 className="w-full pl-10 pr-11 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500" />
               {searchQuery && (
@@ -167,6 +187,7 @@ export const ExplorePage: React.FC = () => {
               <Search aria-hidden="true" className="w-4 h-4" /> Search
             </button>
           </div>
+          <SearchSuggestions id="explore-suggestions" items={suggestions} onSelect={value => setSearchQuery(value)} />
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 mb-4">Select a filter to open the dataset results directly. Your current search text is kept.</p>
           <fieldset disabled={loading || !!error} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 min-w-0">
             <legend className="sr-only">Dataset filters</legend>
@@ -175,7 +196,7 @@ export const ExplorePage: React.FC = () => {
               <div className="relative">
                 <select id="explore-modality" aria-label="Filter by modality" value={modality} onChange={(e) => handleFilterChange('modality', e.target.value)} className={selectClass}>
                   <option value="">All Modalities</option>
-                  {availableModalities.map((mod) => <option key={mod} value={mod}>{mod.charAt(0).toUpperCase() + mod.slice(1)}</option>)}
+                  {availableModalities.map((mod) => <option key={mod} value={mod}>{mod.charAt(0).toUpperCase() + mod.slice(1)} ({facetCounts.modality.get(mod) ?? 0})</option>)}
                 </select>
                 <ChevronDown aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
               </div>
@@ -185,7 +206,7 @@ export const ExplorePage: React.FC = () => {
               <div className="relative">
                 <select id="explore-task" aria-label="Filter by ML task" value={task} onChange={(e) => handleFilterChange('task', e.target.value)} className={selectClass}>
                   <option value="">All ML Tasks</option>
-                  {availableTasks.map((value) => <option key={value} value={value}>{value}</option>)}
+                  {availableTasks.map((value) => <option key={value} value={value}>{value} ({facetCounts.task.get(value) ?? 0})</option>)}
                 </select>
                 <ChevronDown aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
               </div>
@@ -195,7 +216,7 @@ export const ExplorePage: React.FC = () => {
               <div className="relative">
                 <select id="explore-license" aria-label="Filter by license" value={license} onChange={(e) => handleFilterChange('license', e.target.value)} className={selectClass}>
                   <option value="">All Licenses</option>
-                  {availableLicenses.map((value) => <option key={value} value={value}>{formatLicenseLabel(value)}</option>)}
+                  {availableLicenses.map((value) => <option key={value} value={value}>{formatLicenseLabel(value)} ({facetCounts.license.get(value) ?? 0})</option>)}
                 </select>
                 <ChevronDown aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
               </div>
@@ -205,12 +226,26 @@ export const ExplorePage: React.FC = () => {
               <div className="relative">
                 <select id="explore-year" aria-label="Filter by publication year" value={year} onChange={(e) => handleFilterChange('year', e.target.value)} className={selectClass}>
                   <option value="">All Years</option>
-                  {availableYears.map((value) => <option key={value} value={value}>{value}</option>)}
+                  {availableYears.map((value) => <option key={value} value={value}>{value} ({facetCounts.year.get(value) ?? 0})</option>)}
                 </select>
                 <ChevronDown aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
               </div>
             </div>
+            {researchFacets.map(facet => (
+              <div key={facet.field} className="min-w-0">
+                <label htmlFor={`explore-${facet.field}`} className={labelClass}>{facet.title}</label>
+                <div className="relative">
+                  <select id={`explore-${facet.field}`} aria-label={facet.aria} value={researchFilters[facet.field]}
+                    onChange={e => handleFilterChange(facet.field,e.target.value)} className={selectClass}>
+                    <option value="">All {facet.title.toLowerCase()}</option>
+                    {facet.options.map(opt => <option key={opt.value} value={opt.value}>{opt.label} ({opt.count})</option>)}
+                  </select>
+                  <ChevronDown aria-hidden="true" className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+                </div>
+              </div>
+            ))}
           </fieldset>
+          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Counts are catalog-wide. Language, format and geographic coverage come only from explicitly documented fields in reviewed records.</p>
         </form>
 
         {loading && (

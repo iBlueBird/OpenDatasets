@@ -1,3 +1,5 @@
+import { matchesLexicalSearch, searchRelevance, prepareSearchCatalog } from './searchEngine.ts'
+import { matchesResearchFacet, normalizeFacetValue } from './searchFacets.ts'
 import type {
   CategoryId,
   CategoryDefinition,
@@ -333,82 +335,9 @@ export function matchesCategory(
   }
 }
 
-/**
- * Case-insensitive search across name, ID, slug, description, publisher, tasks, and tags.
- * Also handles hyphenated and non-hyphenated variants reasonably.
- */
+/** Match the shared weighted lexical engine for all search entry points. */
 export function matchesSearch(dataset: DatasetMetadata, query: string): boolean {
-  const cleanQuery = query.trim().toLowerCase()
-  if (!cleanQuery) {
-    return true
-  }
-
-  // ID and slug matches
-  const id = typeof dataset.id === 'string' ? dataset.id.toLowerCase() : ''
-  if (id.includes(cleanQuery)) {
-    return true
-  }
-
-  const slug = typeof dataset.slug === 'string' ? dataset.slug.toLowerCase() : ''
-  if (slug.includes(cleanQuery)) {
-    return true
-  }
-
-  const name = typeof dataset.name === 'string' ? dataset.name : ''
-  if (name.toLowerCase().includes(cleanQuery)) {
-    return true
-  }
-
-  const description = typeof dataset.description === 'string' ? dataset.description : ''
-  if (description.toLowerCase().includes(cleanQuery)) {
-    return true
-  }
-
-  const publisherName =
-    dataset.publisher && typeof dataset.publisher.name === 'string'
-      ? dataset.publisher.name
-      : ''
-  if (publisherName.toLowerCase().includes(cleanQuery)) {
-    return true
-  }
-
-  const tasks = Array.isArray(dataset.tasks) ? dataset.tasks : []
-  if (tasks.some((task) => typeof task === 'string' && task.toLowerCase().includes(cleanQuery))) {
-    return true
-  }
-
-  const tags = Array.isArray(dataset.tags) ? dataset.tags : []
-  if (tags.some((tag) => typeof tag === 'string' && tag.toLowerCase().includes(cleanQuery))) {
-    return true
-  }
-
-  // Handle hyphenated and non-hyphenated terms reasonably (e.g. "cifar10" vs "cifar-10")
-  const cleanNorm = cleanQuery.replace(/[-_\s]+/g, '')
-  if (cleanNorm.length >= 3) {
-    if (id.replace(/[-_\s]+/g, '').includes(cleanNorm)) return true
-    if (slug.replace(/[-_\s]+/g, '').includes(cleanNorm)) return true
-    if (name.toLowerCase().replace(/[-_\s]+/g, '').includes(cleanNorm)) return true
-    if (
-      tasks.some(
-        (task) =>
-          typeof task === 'string' &&
-          task.toLowerCase().replace(/[-_\s]+/g, '').includes(cleanNorm),
-      )
-    ) {
-      return true
-    }
-    if (
-      tags.some(
-        (tag) =>
-          typeof tag === 'string' &&
-          tag.toLowerCase().replace(/[-_\s]+/g, '').includes(cleanNorm),
-      )
-    ) {
-      return true
-    }
-  }
-
-  return false
+  return matchesLexicalSearch(dataset, query)
 }
 
 export function matchesModality(
@@ -473,6 +402,9 @@ export interface DatasetFilterCriteria {
   task?: string | null
   license?: LicenseStatus | string | null
   year?: string | null
+  language?: string | null
+  format?: string | null
+  geo?: string | null
 }
 
 /**
@@ -489,12 +421,13 @@ export function filterDatasets(
     task = null,
     license = null,
     year = null,
+    language = null,
+    format = null,
+    geo = null,
   } = criteria
 
+  prepareSearchCatalog(datasets, searchQuery)
   return datasets.filter((dataset) => {
-    if (!matchesSearch(dataset, searchQuery)) {
-      return false
-    }
     if (!matchesCategory(dataset, category)) {
       return false
     }
@@ -510,7 +443,10 @@ export function filterDatasets(
     if (!matchesYear(dataset, year)) {
       return false
     }
-    return true
+    return matchesResearchFacet(dataset, 'language', language)
+      && matchesResearchFacet(dataset, 'format', format)
+      && matchesResearchFacet(dataset, 'geo', geo)
+      && matchesSearch(dataset, searchQuery)
   })
 }
 
@@ -614,6 +550,22 @@ export function getAvailablePublicationYears(datasets: DatasetMetadata[]): strin
   return Array.from(yearSet).sort((a, b) => b.localeCompare(a))
 }
 
+/** Catalog-wide counts, independent of the active query. Multi-valued
+ * modality/task values count each dataset once; missing years are omitted. */
+export function getCatalogFacetCounts(datasets: DatasetMetadata[]) {
+  const modality = new Map<string,number>(), task = new Map<string,number>()
+  const license = new Map<string,number>(), year = new Map<string,number>()
+  const add = (map: Map<string,number>, value: string) => map.set(value, (map.get(value) ?? 0) + 1)
+  for (const dataset of datasets) {
+    for (const value of new Set(Array.isArray(dataset.modalities) ? dataset.modalities : [])) if (value) add(modality,value)
+    for (const value of new Set(Array.isArray(dataset.tasks) ? dataset.tasks : [])) if (value) add(task,value)
+    add(license,dataset.license?.status || 'unknown')
+    const published = dataset.dates?.published
+    if (published && /^[0-9]{4}(?:-|$)/.test(published)) add(year,published.slice(0,4))
+  }
+  return { modality, task, license, year }
+}
+
 export type SortOption =
   | 'default'
   | 'name-asc'
@@ -655,6 +607,9 @@ export interface FilterState {
   task: string
   license: LicenseStatus | ''
   year: string
+  language: string
+  format: string
+  geo: string
   sort: SortOption
 }
 
@@ -665,6 +620,9 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   task: '',
   license: '',
   year: '',
+  language: '',
+  format: '',
+  geo: '',
   sort: 'default',
 }
 
@@ -679,7 +637,7 @@ export function hasActiveFilterCriteria(filters: FilterState): boolean {
       Boolean(filters.modality) ||
       Boolean(filters.task) ||
       Boolean(filters.license) ||
-      Boolean(filters.year),
+      Boolean(filters.year) || Boolean(filters.language) || Boolean(filters.format) || Boolean(filters.geo),
   )
 }
 
@@ -697,7 +655,7 @@ export function parseFilterParams(
 
   // 1. Search Query
   const rawQ = params.get('q')
-  const searchQuery = rawQ && rawQ.trim().length > 0 ? rawQ : ''
+  const searchQuery = rawQ && rawQ.trim().length > 0 ? rawQ.slice(0, 240) : ''
 
   // 2. Category
   const rawCategory = params.get('category')?.trim().toLowerCase()
@@ -741,6 +699,9 @@ export function parseFilterParams(
     task,
     license,
     year,
+    language: normalizeFacetValue('language', params.get('language') ?? ''),
+    format: normalizeFacetValue('format', params.get('format') ?? ''),
+    geo: normalizeFacetValue('geo', params.get('geo') ?? ''),
     sort,
   }
 }
@@ -762,7 +723,7 @@ export function serializeFilterParams(
   // 1. Search Query
   if (filters.searchQuery !== undefined) {
     if (filters.searchQuery.trim().length > 0) {
-      params.set('q', filters.searchQuery)
+      params.set('q', filters.searchQuery.slice(0, 240))
     } else {
       params.delete('q')
     }
@@ -816,6 +777,13 @@ export function serializeFilterParams(
     }
   }
 
+  for (const facet of ['language', 'format', 'geo'] as const) {
+    if (filters[facet] === undefined) continue
+    const value = normalizeFacetValue(facet, filters[facet] ?? '')
+    if (value) params.set(facet, value)
+    else params.delete(facet)
+  }
+
   // 7. Sort Option
   if (filters.sort !== undefined) {
     if (
@@ -858,149 +826,9 @@ export function getDatasetSampleCount(dataset: DatasetMetadata): number | null {
   return null
 }
 
-/**
- * Compute relevance score for a dataset given a user search query.
- *
- * Priority hierarchy:
- * 1. Exact dataset name or ID match
- * 2. Dataset name or ID prefix match
- * 3. Dataset name or ID partial match
- * 4. Research tasks and tags match
- * 5. Description and publisher match
- *
- * Rules:
- * - Case-insensitive comparisons
- * - Strip surrounding whitespace
- * - Treat hyphenated and non-hyphenated terms reasonably
- */
+/** Shared relevance score for matching and ranking. */
 export function computeSearchRelevance(dataset: DatasetMetadata, query: string): number {
-  const clean = query.trim().toLowerCase()
-  if (!clean) {
-    return 0
-  }
-
-  const qNorm = clean.replace(/[-_\s]+/g, '')
-  const name = typeof dataset.name === 'string' ? dataset.name.trim().toLowerCase() : ''
-  const id = typeof dataset.id === 'string' ? dataset.id.trim().toLowerCase() : ''
-  const slug = typeof dataset.slug === 'string' ? dataset.slug.trim().toLowerCase() : ''
-
-  const nameNorm = name.replace(/[-_\s]+/g, '')
-  const idNorm = id.replace(/[-_\s]+/g, '')
-  const slugNorm = slug.replace(/[-_\s]+/g, '')
-
-  let score = 0
-
-  // 1. Exact dataset name or ID match (Priority 1)
-  if (name === clean || id === clean || slug === clean) {
-    score = Math.max(score, 10000)
-  } else if (qNorm.length > 0 && (nameNorm === qNorm || idNorm === qNorm || slugNorm === qNorm)) {
-    score = Math.max(score, 9000)
-  }
-
-  // 2. Dataset name or ID prefix match (Priority 2)
-  if (name.startsWith(clean) || id.startsWith(clean) || slug.startsWith(clean)) {
-    score = Math.max(score, 5000)
-  } else if (
-    qNorm.length > 0 &&
-    (nameNorm.startsWith(qNorm) || idNorm.startsWith(qNorm) || slugNorm.startsWith(qNorm))
-  ) {
-    score = Math.max(score, 4500)
-  } else {
-    // Word prefix match in name (e.g. query "cifar" matches word boundary in "The CIFAR Dataset")
-    const words = name.split(/[\s-_]+/)
-    if (
-      words.some(
-        (w) => w.startsWith(clean) || (qNorm.length > 0 && w.replace(/[-_\s]+/g, '').startsWith(qNorm)),
-      )
-    ) {
-      score = Math.max(score, 4000)
-    }
-  }
-
-  // 3. Dataset name or ID partial match (Priority 3)
-  if (name.includes(clean) || id.includes(clean) || slug.includes(clean)) {
-    score = Math.max(score, 2000)
-  } else if (
-    qNorm.length > 0 &&
-    (nameNorm.includes(qNorm) || idNorm.includes(qNorm) || slugNorm.includes(qNorm))
-  ) {
-    score = Math.max(score, 1800)
-  }
-
-  // 4. Research tasks and tags match (Priority 4)
-  const tasks = Array.isArray(dataset.tasks) ? dataset.tasks : []
-  const tags = Array.isArray(dataset.tags) ? dataset.tags : []
-
-  let taskTagScore = 0
-  const hasExactTask = tasks.some(
-    (t) =>
-      typeof t === 'string' &&
-      (t.toLowerCase() === clean ||
-        (qNorm.length > 0 && t.toLowerCase().replace(/[-_\s]+/g, '') === qNorm)),
-  )
-  const hasExactTag = tags.some(
-    (t) =>
-      typeof t === 'string' &&
-      (t.toLowerCase() === clean ||
-        (qNorm.length > 0 && t.toLowerCase().replace(/[-_\s]+/g, '') === qNorm)),
-  )
-
-  if (hasExactTask) {
-    taskTagScore = Math.max(taskTagScore, 800)
-  } else if (hasExactTag) {
-    taskTagScore = Math.max(taskTagScore, 700)
-  } else {
-    const hasPrefixTask = tasks.some(
-      (t) => typeof t === 'string' && t.toLowerCase().startsWith(clean),
-    )
-    const hasPrefixTag = tags.some(
-      (t) => typeof t === 'string' && t.toLowerCase().startsWith(clean),
-    )
-    if (hasPrefixTask || hasPrefixTag) {
-      taskTagScore = Math.max(taskTagScore, 500)
-    } else {
-      const hasPartialTask = tasks.some(
-        (t) =>
-          typeof t === 'string' &&
-          (t.toLowerCase().includes(clean) ||
-            (qNorm.length >= 3 && t.toLowerCase().replace(/[-_\s]+/g, '').includes(qNorm))),
-      )
-      const hasPartialTag = tags.some(
-        (t) =>
-          typeof t === 'string' &&
-          (t.toLowerCase().includes(clean) ||
-            (qNorm.length >= 3 && t.toLowerCase().replace(/[-_\s]+/g, '').includes(qNorm))),
-      )
-      if (hasPartialTask || hasPartialTag) {
-        taskTagScore = Math.max(taskTagScore, 300)
-      }
-    }
-  }
-
-  // 5. Description and publisher match (Priority 5)
-  let descPubScore = 0
-  const pubName =
-    dataset.publisher && typeof dataset.publisher.name === 'string'
-      ? dataset.publisher.name.toLowerCase()
-      : ''
-  const desc = typeof dataset.description === 'string' ? dataset.description.toLowerCase() : ''
-
-  if (pubName === clean || (qNorm.length > 0 && pubName.replace(/[-_\s]+/g, '') === qNorm)) {
-    descPubScore = Math.max(descPubScore, 150)
-  } else if (pubName.startsWith(clean)) {
-    descPubScore = Math.max(descPubScore, 120)
-  } else if (
-    pubName.includes(clean) ||
-    (qNorm.length >= 3 && pubName.replace(/[-_\s]+/g, '').includes(qNorm))
-  ) {
-    descPubScore = Math.max(descPubScore, 100)
-  }
-
-  if (desc.includes(clean) || (qNorm.length >= 3 && desc.replace(/[-_\s]+/g, '').includes(qNorm))) {
-    descPubScore = Math.max(descPubScore, 50)
-  }
-
-  return score + taskTagScore + descPubScore
+  return searchRelevance(dataset, query)
 }
 
 /**
@@ -1022,15 +850,11 @@ export function sortDatasets(
 
     // Default sort with non-empty search query: order by search relevance descending,
     // with deterministic tie-breaking (alphabetically by name, then slug).
-    return [...datasets].sort((a, b) => {
-      const scoreA = computeSearchRelevance(a, cleanQuery)
-      const scoreB = computeSearchRelevance(b, cleanQuery)
-      if (scoreB !== scoreA) {
-        return scoreB - scoreA
-      }
-      const cmp = a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
-      return cmp !== 0 ? cmp : a.slug.localeCompare(b.slug)
-    })
+    return datasets.map(dataset => ({ dataset, score: computeSearchRelevance(dataset, cleanQuery) }))
+      .sort((a, b) => b.score - a.score
+        || a.dataset.name.localeCompare(b.dataset.name, undefined, { sensitivity: 'base' })
+        || a.dataset.slug.localeCompare(b.dataset.slug))
+      .map(item => item.dataset)
   }
 
   return [...datasets].sort((a, b) => {

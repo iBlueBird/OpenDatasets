@@ -31,10 +31,10 @@ OpenDatasets supports seven overlapping research categories based on metadata:
 - **Graph Learning (`graph`)**: Graph neural networks, citation networks, knowledge graphs, and molecular topologies.
 
 ### 2. Dataset Discovery, Search & Filtering
-- **Multi-Field Instant Search**: Full-text searching across dataset titles, descriptions, publisher names, tasks, and tags.
-- **Faceted Filters**: Narrow the catalog by Category, Data Modality (`vision`, `nlp`, `audio`, `tabular`, `multimodal`), Task, License Status, and Publication Year.
-- **Lightweight Sorting**: Order datasets by Default order, Name (A–Z / Z–A), Publication Year (Newest / Oldest), or Sample Count (Largest / Smallest) with deterministic tie-breaking and URL persistence.
-- **URL Synchronization**: All search queries, filter facets, and sort preferences are mirrored in URL search parameters for seamless sharing.
+- **Weighted lexical search**: Rank exact and partial dataset identifiers, match combined research terms across fields, recover bounded typos, expand common acronyms/synonyms, and get local autocomplete suggestions.
+- **Faceted Filters**: Combine category, modality, task, license status, publication year, and explicit reviewed language, file format and geographic coverage. Facet counts describe the catalog; missing metadata is not inferred.
+- **Lightweight Sorting**: Order datasets by relevance when searching, default order when browsing, Name (A–Z / Z–A), Publication Year (Newest / Oldest), or Sample Count (Largest / Smallest) with deterministic tie-breaking and URL persistence.
+- **URL Synchronization**: All search queries, filter facets, and sort preferences are mirrored in URL search parameters for seamless sharing. [Search behavior and reproducible benchmarks](docs/quality/2026-12-29-phase-4-search.md).
 
 ### 3. Category-Specific Dataset Comparison
 - **Side-by-Side Comparison**: Compare 2 to 3 datasets from the same category at `/compare?datasets=slug1,slug2,slug3`.

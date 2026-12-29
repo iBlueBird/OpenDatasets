@@ -22,6 +22,7 @@ import {
   getAvailableTasks,
   getAvailableLicenseStatuses,
   getAvailablePublicationYears,
+  getCatalogFacetCounts,
   formatLicenseLabel,
   parseFilterParams,
   serializeFilterParams,
@@ -34,6 +35,10 @@ import {
   type SortOption,
 } from '../utils/datasetFilters'
 import type { FilterState } from '../utils/datasetFilters'
+import { getResearchFacetOptions } from '../utils/searchFacets'
+import { searchSuggestions } from '../utils/searchEngine'
+import { useSearchWarmup } from '../hooks/useSearchWarmup'
+import { SearchSuggestions } from '../components/SearchSuggestions'
 import { DatasetCard } from '../components/DatasetCard'
 import { CategoryCompareToolbar } from '../components/CategoryCompareToolbar'
 import {
@@ -134,11 +139,13 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
       : undefined
 
   const [catalog, setCatalog] = useState<DatasetMetadata[]>(() => initialCatalog || [])
+  useSearchWarmup(catalog)
   const [loading, setLoading] = useState(() => !initialCatalog)
   const [error, setError] = useState<string | null>(null)
   const [searchParams, setSearchParams] = useSearchParams()
   const searchInputId = useId()
   const facetPanelId = useId()
+  const suggestionsId = useId()
   const [facetsExpanded, setFacetsExpanded] = useState(false)
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
@@ -305,6 +312,12 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
   const availableTasks = useMemo(() => getAvailableTasks(catalog), [catalog])
   const availableLicenses = useMemo(() => getAvailableLicenseStatuses(catalog), [catalog])
   const availableYears = useMemo(() => getAvailablePublicationYears(catalog), [catalog])
+  const facetCounts = useMemo(() => getCatalogFacetCounts(catalog), [catalog])
+  const researchFacets = useMemo(() => [
+    { field: 'language', title: 'Language', aria: 'Filter by language', options: getResearchFacetOptions(catalog, 'language') },
+    { field: 'format', title: 'File format', aria: 'Filter by file format', options: getResearchFacetOptions(catalog, 'format') },
+    { field: 'geo', title: 'Geographic coverage', aria: 'Filter by geographic coverage', options: getResearchFacetOptions(catalog, 'geo') },
+  ] as const, [catalog])
 
   // Effective category constraint: locked to URL slug if scoped, otherwise from search params
   const effectiveCategory: CategoryId | null = isCategoryScoped
@@ -322,10 +335,15 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
       task: activeFilters.task || null,
       license: activeFilters.license || null,
       year: activeFilters.year || null,
+      language: activeFilters.language || null,
+      format: activeFilters.format || null,
+      geo: activeFilters.geo || null,
     })
     const list = isSavedOnly ? base.filter((d) => bookmarkedSlugs.includes(d.slug)) : base
     return sortDatasets(list, activeFilters.sort || 'default', activeFilters.searchQuery)
   }, [catalog, activeFilters, effectiveCategory, isSavedOnly, bookmarkedSlugs])
+
+  const suggestions = useMemo(() => searchSuggestions(filteredDatasets, activeFilters.searchQuery), [filteredDatasets, activeFilters.searchQuery])
 
   const displayedDatasets = useMemo(() => {
     return filteredDatasets.slice(0, visibleCount)
@@ -338,7 +356,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
       activeFilters.modality ||
       activeFilters.task ||
       activeFilters.license ||
-      activeFilters.year ||
+      activeFilters.year || activeFilters.language || activeFilters.format || activeFilters.geo ||
       (activeFilters.sort && activeFilters.sort !== 'default'),
   )
 
@@ -361,6 +379,9 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
           task: '',
           license: '',
           year: '',
+          language: '',
+          format: '',
+          geo: '',
           sort: 'default',
         },
         prev,
@@ -514,6 +535,8 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                       id={searchInputId}
                       type="text"
                       inputMode="search"
+                      list={suggestionsId}
+                      maxLength={240}
                       value={searchInput}
                       onChange={(e) => handleSearchChange(e.target.value)}
                       placeholder="Name, publisher, task, or keyword..."
@@ -531,6 +554,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                       </button>
                     )}
                   </div>
+                  <SearchSuggestions id={suggestionsId} items={suggestions} onSelect={handleSearchChange} />
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -594,7 +618,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                   >
                     <option value="">All Modalities</option>
                     {availableModalities.map((mod) => (
-                      <option key={mod} value={mod}>{mod.charAt(0).toUpperCase() + mod.slice(1)}</option>
+                      <option key={mod} value={mod}>{mod.charAt(0).toUpperCase() + mod.slice(1)} ({facetCounts.modality.get(mod) ?? 0})</option>
                     ))}
                   </CatalogSelect>
                   <CatalogSelect
@@ -604,7 +628,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                     onChange={(value) => updateFilters({ task: value })}
                   >
                     <option value="">All ML Tasks</option>
-                    {availableTasks.map((task) => <option key={task} value={task}>{task}</option>)}
+                    {availableTasks.map((task) => <option key={task} value={task}>{task} ({facetCounts.task.get(task) ?? 0})</option>)}
                   </CatalogSelect>
                   <CatalogSelect
                     label="License"
@@ -613,7 +637,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                     onChange={(value) => updateFilters({ license: value as LicenseStatus | '' })}
                   >
                     <option value="">All Licenses</option>
-                    {availableLicenses.map((lic) => <option key={lic} value={lic}>{formatLicenseLabel(lic)}</option>)}
+                    {availableLicenses.map((lic) => <option key={lic} value={lic}>{formatLicenseLabel(lic)} ({facetCounts.license.get(lic) ?? 0})</option>)}
                   </CatalogSelect>
                   <CatalogSelect
                     label="Publication year"
@@ -622,9 +646,17 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                     onChange={(value) => updateFilters({ year: value })}
                   >
                     <option value="">All Years</option>
-                    {availableYears.map((yr) => <option key={yr} value={yr}>{yr}</option>)}
+                    {availableYears.map((yr) => <option key={yr} value={yr}>{yr} ({facetCounts.year.get(yr) ?? 0})</option>)}
                   </CatalogSelect>
+                  {researchFacets.map(facet => (
+                    <CatalogSelect key={facet.field} label={facet.title} ariaLabel={facet.aria}
+                      value={activeFilters[facet.field]} onChange={value => updateFilters({ [facet.field]: value })}>
+                      <option value="">All {facet.title.toLowerCase()}</option>
+                      {facet.options.map(opt => <option key={opt.value} value={opt.value}>{opt.label} ({opt.count})</option>)}
+                    </CatalogSelect>
+                  ))}
                 </div>
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Counts are catalog-wide. Language, format and geographic coverage use explicitly documented fields in reviewed records; missing fields are not inferred.</p>
               </fieldset>
 
               {hasActiveFilters && (
@@ -665,6 +697,12 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                       Year: {activeFilters.year}
                     </ActiveFilterChip>
                   )}
+                  {researchFacets.filter(facet => activeFilters[facet.field]).map(facet => (
+                    <ActiveFilterChip key={facet.field} removeLabel={`Remove ${facet.title.toLowerCase()} filter`}
+                      onRemove={() => updateFilters({ [facet.field]: '' })}>
+                      {facet.title}: {facet.options.find(opt => opt.value === activeFilters[facet.field])?.label || activeFilters[facet.field]}
+                    </ActiveFilterChip>
+                  ))}
                   {activeFilters.sort && activeFilters.sort !== 'default' && (
                     <ActiveFilterChip tone="slate" removeLabel="Reset sort order" onRemove={() => updateFilters({ sort: 'default' })}>
                       {`Sort: ${SORT_OPTIONS.find((o) => o.id === activeFilters.sort)?.label || activeFilters.sort}`}
@@ -699,7 +737,7 @@ export const DatasetsPage: React.FC<DatasetsPageProps> = ({ initialCatalog }) =>
                   onChange={(value) => updateFilters({ sort: value as SortOption })}
                   icon={<ArrowUpDown className="w-4 h-4" />}
                 >
-                  {SORT_OPTIONS.map((opt) => <option key={opt.id} value={opt.id}>{opt.label}</option>)}
+                  {SORT_OPTIONS.map((opt) => <option key={opt.id} value={opt.id}>{opt.id === 'default' && activeFilters.searchQuery.trim() ? 'Best match (relevance)' : opt.label}</option>)}
                 </CatalogSelect>
               </div>
             </div>

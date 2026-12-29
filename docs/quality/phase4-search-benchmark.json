@@ -1,0 +1,799 @@
+{
+  "baselineCommit": "231da726dea1b76f0f3db7ca65267c6efd74aef9",
+  "recordCount": 1400,
+  "queryCount": 24,
+  "k": 5,
+  "note": "Judged-only, small manually defined graded qrels; unjudged treated as zero. Synthetic scale clones metadata, not independent datasets.",
+  "overall": {
+    "baseline": {
+      "precisionAt5": 0.24166666666666667,
+      "mrr": 0.5,
+      "ndcgAt5": 0.4270908200738488
+    },
+    "current": {
+      "precisionAt5": 0.49166666666666664,
+      "mrr": 0.9722222222222222,
+      "ndcgAt5": 0.9025531248968819
+    }
+  },
+  "groups": {
+    "exact": {
+      "baseline": {
+        "precisionAt5": 0.5599999999999999,
+        "mrr": 1,
+        "ndcgAt5": 0.9834638825425914
+      },
+      "current": {
+        "precisionAt5": 0.5999999999999999,
+        "mrr": 1,
+        "ndcgAt5": 1
+      }
+    },
+    "typo": {
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.30000000000000004,
+        "mrr": 1,
+        "ndcgAt5": 1
+      }
+    },
+    "combined": {
+      "baseline": {
+        "precisionAt5": 0.3111111111111111,
+        "mrr": 0.6666666666666666,
+        "ndcgAt5": 0.48142891878437943
+      },
+      "current": {
+        "precisionAt5": 0.6222222222222222,
+        "mrr": 1,
+        "ndcgAt5": 0.8620988699200478
+      }
+    },
+    "acronym": {
+      "baseline": {
+        "precisionAt5": 0.04,
+        "mrr": 0.2,
+        "ndcgAt5": 0.2
+      },
+      "current": {
+        "precisionAt5": 0.32,
+        "mrr": 0.8666666666666668,
+        "ndcgAt5": 0.8178943948049394
+      }
+    },
+    "multilingual": {
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 0.8129131942200405
+      }
+    }
+  },
+  "latency": {
+    "catalog": {
+      "baseline": {
+        "samples": 96,
+        "firstQueryMs": 12.469012999999904,
+        "firstPassMs": 331.50361299999986,
+        "medianMs": 9.350438999999824,
+        "p95Ms": 19.03505199999927,
+        "maxMs": 117.98252400000001
+      },
+      "current": {
+        "samples": 96,
+        "firstQueryMs": 381.4263549999996,
+        "firstPassMs": 627.6772110000002,
+        "medianMs": 7.190569999999752,
+        "p95Ms": 15.943391000000702,
+        "maxMs": 54.24142599999959
+      }
+    },
+    "synthetic": {
+      "records": 7000,
+      "baseline": {
+        "samples": 96,
+        "firstQueryMs": 186.96911499999987,
+        "firstPassMs": 1751.5395449999996,
+        "medianMs": 67.28578299999936,
+        "p95Ms": 144.46950600000127,
+        "maxMs": 228.11112700000012
+      },
+      "current": {
+        "samples": 96,
+        "firstQueryMs": 3461.2432289999997,
+        "firstPassMs": 4669.318027000001,
+        "medianMs": 40.16850799999884,
+        "p95Ms": 98.98229899999933,
+        "maxMs": 137.46982899999784
+      }
+    }
+  },
+  "records": [
+    {
+      "query": "CIFAR-10",
+      "kind": "exact",
+      "baseline": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "cifar-10",
+        "cifar-100",
+        "stl-10"
+      ],
+      "afterTop5": [
+        "cifar-10",
+        "cifar-100",
+        "stl-10"
+      ]
+    },
+    {
+      "query": "MNIST",
+      "kind": "exact",
+      "baseline": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "mnist",
+        "emnist",
+        "kuzushiji-mnist",
+        "fashion-mnist",
+        "audiomnist"
+      ],
+      "afterTop5": [
+        "mnist",
+        "emnist",
+        "kuzushiji-mnist",
+        "fashion-mnist",
+        "audiomnist"
+      ]
+    },
+    {
+      "query": "WeatherBench 2",
+      "kind": "exact",
+      "baseline": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "weatherbench-2"
+      ],
+      "afterTop5": [
+        "weatherbench-2"
+      ]
+    },
+    {
+      "query": "mimic-iv",
+      "kind": "exact",
+      "baseline": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "mimic-iv",
+        "mimic-iv-ecg",
+        "mimic-iv-echo",
+        "mimic-iv-ed",
+        "mimic-iv-note"
+      ],
+      "afterTop5": [
+        "mimic-iv",
+        "mimic-iv-echo",
+        "mimic-iv-ed",
+        "mimic-iv-note",
+        "mimic-iv-ecg"
+      ]
+    },
+    {
+      "query": "ogbn-arxiv",
+      "kind": "exact",
+      "baseline": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.9173194127129571
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "ogbn-arxiv"
+      ],
+      "afterTop5": [
+        "ogbn-arxiv",
+        "ogbn-papers100m"
+      ]
+    },
+    {
+      "query": "cifaar10",
+      "kind": "typo",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "cifar-10"
+      ]
+    },
+    {
+      "query": "imagnet",
+      "kind": "typo",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "imagenet-1k"
+      ]
+    },
+    {
+      "query": "librespeech",
+      "kind": "typo",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "librispeech",
+        "multilingual-librispeech",
+        "libritts"
+      ]
+    },
+    {
+      "query": "segmenation brain tumour",
+      "kind": "typo",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "brats",
+        "brats-2021",
+        "medical-segmentation-decathlon"
+      ]
+    },
+    {
+      "query": "bengali sentiment",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.4554594382818066
+      },
+      "current": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 0.9478815954653227
+      },
+      "beforeTop5": [
+        "bengali-sentiment-emotion"
+      ],
+      "afterTop5": [
+        "bengali-sentiment-emotion",
+        "checksent-bn",
+        "bangla-nlp-multi-task",
+        "banglacineaspect-aspect-based-sentiment-analy",
+        "banglasentri-three-class-bangla-text-speech"
+      ]
+    },
+    {
+      "query": "Bangla hate speech",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 0.5531464700081437
+      },
+      "current": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 0.9030970842075382
+      },
+      "beforeTop5": [
+        "banhate",
+        "bd-shs"
+      ],
+      "afterTop5": [
+        "banhate",
+        "bd-shs",
+        "bangla-nlp-multi-task",
+        "banth",
+        "banglahatelens-3d-three-dimensional-bengali-h"
+      ]
+    },
+    {
+      "query": "chest radiograph",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.8,
+        "mrr": 1,
+        "ndcgAt5": 0.8687949224876581
+      },
+      "current": {
+        "precisionAt5": 1,
+        "mrr": 1,
+        "ndcgAt5": 0.9165323715184533
+      },
+      "beforeTop5": [
+        "chexpert",
+        "mimic-cxr",
+        "nih-chestxray14",
+        "padchest",
+        "rsna-pneumonia-detection"
+      ],
+      "afterTop5": [
+        "chexpert",
+        "mimic-cxr",
+        "padchest",
+        "chexphoto",
+        "vindr-cxr"
+      ]
+    },
+    {
+      "query": "Bangladesh counterfeit banknotes",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.8609101556836468
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "jaaltaka"
+      ]
+    },
+    {
+      "query": "satellite building footprints",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.28866167924141933
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "spacenet-7",
+        "open-buildings",
+        "spacenet-6"
+      ]
+    },
+    {
+      "query": "pedestrian detection",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.6,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 0.6,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "kaist-multispectral",
+        "penn-fudan",
+        "caltech-pedestrian",
+        "crowdhuman",
+        "inria-person"
+      ],
+      "afterTop5": [
+        "kaist-multispectral",
+        "penn-fudan",
+        "caltech-pedestrian",
+        "crowdhuman",
+        "inria-person"
+      ]
+    },
+    {
+      "query": "traffic speed forecast",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.4554594382818066
+      },
+      "current": {
+        "precisionAt5": 0.8,
+        "mrr": 1,
+        "ndcgAt5": 0.9244875304510924
+      },
+      "beforeTop5": [
+        "metr-la"
+      ],
+      "afterTop5": [
+        "metr-la",
+        "pems-bay",
+        "pems04",
+        "pems08"
+      ]
+    },
+    {
+      "query": "Bengali NER",
+      "kind": "acronym",
+      "baseline": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "bengali-ner"
+      ],
+      "afterTop5": [
+        "bengali-ner",
+        "bndsner",
+        "wikiann",
+        "indicglue",
+        "naamapadam"
+      ]
+    },
+    {
+      "query": "Bangla QA",
+      "kind": "acronym",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.6,
+        "mrr": 1,
+        "ndcgAt5": 0.9421945763140684
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "bangla-grammar-qa",
+        "bncontextqa",
+        "bengali-legal-corpus-evaluation-retrieval-aug",
+        "bangladesh-constitution-qa",
+        "tydiqa"
+      ]
+    },
+    {
+      "query": "ASR Bengali",
+      "kind": "acronym",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 0.3333333333333333,
+        "ndcgAt5": 0.3601227947196565
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "new-sentence-level-bangla-visual-speech",
+        "synchronized-chittagonian-speech-corpus-diale",
+        "bangladial-4d-four-district-bangla-speech",
+        "bhasaanuvaad",
+        "banspeech"
+      ]
+    },
+    {
+      "query": "VQA radiology",
+      "kind": "acronym",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.7871546029909718
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "vqa-rad",
+        "mimic-cxr"
+      ]
+    },
+    {
+      "query": "RAG Bengali legal",
+      "kind": "acronym",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "bengali-legal-corpus-evaluation-retrieval-aug"
+      ]
+    },
+    {
+      "query": "diabetic retinopathy",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0.6,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "current": {
+        "precisionAt5": 0.6,
+        "mrr": 1,
+        "ndcgAt5": 1
+      },
+      "beforeTop5": [
+        "uci-diabetic-retinopathy-debrecen",
+        "aptos-2019-blindness-detection",
+        "idrid",
+        "drive"
+      ],
+      "afterTop5": [
+        "uci-diabetic-retinopathy-debrecen",
+        "idrid",
+        "aptos-2019-blindness-detection",
+        "drive"
+      ]
+    },
+    {
+      "query": "air quality Beijing",
+      "kind": "combined",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.2,
+        "mrr": 1,
+        "ndcgAt5": 0.9173194127129571
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "beijing-multi-site-air-quality",
+        "uci-beijing-pm2-5"
+      ]
+    },
+    {
+      "query": "বাংলা আবেগ",
+      "kind": "multilingual",
+      "baseline": {
+        "precisionAt5": 0,
+        "mrr": 0,
+        "ndcgAt5": 0
+      },
+      "current": {
+        "precisionAt5": 0.4,
+        "mrr": 1,
+        "ndcgAt5": 0.8129131942200405
+      },
+      "beforeTop5": [],
+      "afterTop5": [
+        "bangla-romanized-ecommerce-emotion",
+        "banglasentinet-unified-bangla-polarity-emotio",
+        "bengali-sentiment-emotion",
+        "banglaemotion"
+      ]
+    }
+  ],
+  "paraphraseProbe": {
+    "queryCount": 8,
+    "baseline": {
+      "precisionAt5": 0,
+      "mrr": 0,
+      "ndcgAt5": 0
+    },
+    "current": {
+      "precisionAt5": 0,
+      "mrr": 0,
+      "ndcgAt5": 0
+    },
+    "records": [
+      {
+        "query": "photos of suspicious skin spots for cancer screening",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "recognize people walking near moving cars",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "predict how busy highways will be in the future",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "find aggressive online comments written in Bangla",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "find fake money photographed in Bangladesh",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "find areas of flood damage from overhead imagery",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "turn spoken Bengali into written words",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      },
+      {
+        "query": "identify abnormal regions inside a brain scan",
+        "kind": "paraphrase",
+        "baseline": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "current": {
+          "precisionAt5": 0,
+          "mrr": 0,
+          "ndcgAt5": 0
+        },
+        "beforeTop5": [],
+        "afterTop5": []
+      }
+    ]
+  }
+}
