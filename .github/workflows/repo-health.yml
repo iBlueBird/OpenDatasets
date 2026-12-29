@@ -60,9 +60,7 @@ jobs:
 
       - name: Install Python dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-lock.txt
-          pip install -r requirements-ci.txt
+          python -m pip install -r requirements-lock.txt -r requirements-ci.txt
 
       - name: Determine execution mode
         id: mode
@@ -77,7 +75,11 @@ jobs:
           TESTS_FLAG=""
           VAL_FLAG="--run-validation"
 
-          if [ "${{ github.event_name }}" = "pull_request" ] || [ "$IS_DISPATCH_BENCHMARK" = "true" ] || [ "$DOW" = "7" ]; then
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # The same commit's required CI executes the full pytest suite.
+            # Still generate the health report and independently validate metadata.
+            echo "mode=pr-lightweight" >> "$GITHUB_OUTPUT"
+          elif [ "$IS_DISPATCH_BENCHMARK" = "true" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$DOW" = "7" ]; }; then
             echo "mode=weekly-benchmark" >> "$GITHUB_OUTPUT"
             BENCHMARK_FLAG="--benchmark"
           elif [ "$IS_DISPATCH_TESTS" = "true" ]; then
@@ -97,16 +99,22 @@ jobs:
 
       - name: Execute repository health reporter
         id: health
+        env:
+          VAL_FLAG: ${{ steps.mode.outputs.val_flag }}
+          TESTS_FLAG: ${{ steps.mode.outputs.tests_flag }}
+          BENCHMARK_FLAG: ${{ steps.mode.outputs.benchmark_flag }}
         run: |
           set +e
+          args=()
+          [ "$VAL_FLAG" = "--run-validation" ] && args+=("$VAL_FLAG")
+          [ "$TESTS_FLAG" = "--run-tests" ] && args+=("$TESTS_FLAG")
+          [ "$BENCHMARK_FLAG" = "--benchmark" ] && args+=("$BENCHMARK_FLAG")
           python3 scripts/repo_health.py \
             --format both \
             --json-output "$RUNNER_TEMP/repo-health.json" \
             --markdown-output "$RUNNER_TEMP/repo-health.md" \
             --max-report-bytes 2097152 \
-            ${{ steps.mode.outputs.val_flag }} \
-            ${{ steps.mode.outputs.tests_flag }} \
-            ${{ steps.mode.outputs.benchmark_flag }}
+            "${args[@]}"
           HEALTH_EXIT_CODE=$?
           echo "exit_code=$HEALTH_EXIT_CODE" >> "$GITHUB_OUTPUT"
           exit $HEALTH_EXIT_CODE
@@ -151,16 +159,101 @@ jobs:
             ${{ runner.temp }}/repo-health.json
             ${{ runner.temp }}/repo-health.md
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error
 
       - name: Propagate execution failure status
         if: always()
+        env:
+          HEALTH_EXIT: ${{ steps.health.outputs.exit_code }}
+          WITHIN_BUDGET: ${{ steps.budget.outputs.within_budget }}
         run: |
-          if [ "${{ steps.health.outputs.exit_code }}" != "0" ]; then
-            echo "::error::Repository health check failed with exit code ${{ steps.health.outputs.exit_code }}."
-            exit "${{ steps.health.outputs.exit_code }}"
-          fi
-          if [ "${{ steps.budget.outputs.within_budget }}" != "true" ] && [ -n "${{ steps.budget.outputs.within_budget }}" ]; then
-            echo "::error::Repository health check failed: report size budget exceeded."
+          if ! [[ "$HEALTH_EXIT" =~ ^[0-9]+$ ]]; then
+            echo "::error::Repository health check didn't produce a valid exit code."
             exit 1
           fi
+          if [ "$HEALTH_EXIT" != "0" ]; then
+            echo "::error::Repository health check failed with exit code $HEALTH_EXIT."
+            exit 1
+          fi
+          if [ "$WITHIN_BUDGET" != "true" ]; then
+            echo "::error::Repository health check failed: missing reports or report size budget exceeded."
+            exit 1
+          fi
+
+  catalog-monitoring:
+    name: Incremental Catalog and Production Monitoring
+    # Never restore/save trusted monitoring state or probe networks from a PR.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install locked dependencies
+        run: python3 -m pip install -r requirements-lock.txt
+      - name: Restore previous trusted quality state
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/catalog-monitor/quality-state.json
+          key: quality-monitor-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: quality-monitor-v1-
+      - name: Run read-only incremental quality monitor
+        id: quality
+        run: |
+          mkdir -p "$RUNNER_TEMP/catalog-monitor"
+          python3 scripts/monitor_dataset_quality.py \
+            --state-file "$RUNNER_TEMP/catalog-monitor/quality-state.json" \
+            --output "$RUNNER_TEMP/catalog-monitor/dataset-quality-report.json" \
+            --live --max-dois 25 --max-requests 75 --max-runtime 45
+          python3 - "$RUNNER_TEMP/catalog-monitor/dataset-quality-report.json" <<'PYREPORT'
+          import json, os, sys
+          with open(sys.argv[1], encoding="utf-8") as stream:
+              report = json.load(stream)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+              print("## Incremental catalog quality", file=stream)
+              print(f"Records: {report['catalog_records']}; changed: {len(report['new_or_changed_ids'])}; "
+                    f"candidate comparisons: {report['duplicate_review']['incremental_comparisons']}; "
+                    f"DOI attempts: {report['citation_review']['attempted']}; "
+                    f"not yet observed: {report['citation_review']['not_yet_observed']}.", file=stream)
+              print("Registry outcomes and duplicate candidates are review evidence, not invalidity determinations. See JSON.", file=stream)
+          PYREPORT
+      - name: Run bounded production integrity monitor
+        id: production
+        if: always() && !cancelled()
+        run: |
+          python3 scripts/monitor_production.py \
+            --output-dir "$RUNNER_TEMP/catalog-monitor/production" \
+            --summary-file "$GITHUB_STEP_SUMMARY" --detail-sample 8 --max-runtime 240
+      - name: Check monitoring report budget
+        id: budget
+        if: always() && !cancelled()
+        run: |
+          test -s "$RUNNER_TEMP/catalog-monitor/quality-state.json"
+          test -s "$RUNNER_TEMP/catalog-monitor/dataset-quality-report.json"
+          test -s "$RUNNER_TEMP/catalog-monitor/production/production-monitor.json"
+          bytes=$(du -sb "$RUNNER_TEMP/catalog-monitor" | cut -f1)
+          test "$bytes" -le 10485760
+      - name: Retain bounded reports
+        if: always() && steps.budget.outcome == 'success'
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
+        with:
+          name: catalog-monitor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog-monitor/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Save validated quality state for subsequent runs
+        if: always() && !cancelled() && steps.quality.outcome == 'success' && steps.budget.outcome == 'success'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/catalog-monitor/quality-state.json
+          key: quality-monitor-v1-${{ github.run_id }}-${{ github.run_attempt }}

@@ -20,10 +20,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dist", type=Path)
     parser.add_argument("--chromium")
+    parser.add_argument("--production", action="store_true", help="Test the deployed BlueBird site against the supplied build")
     args = parser.parse_args()
     dist = args.dist.resolve()
     catalog = json.loads((dist / "data/catalog.json").read_text())
-    assert len(catalog) == len({d["id"] for d in catalog}) == len({d["slug"] for d in catalog}) == 1400
+    assert len(catalog) == len({d["id"] for d in catalog}) == len({d["slug"] for d in catalog}) > 0
     checks = []
 
     def passed(label):
@@ -38,7 +39,7 @@ def main():
         (Path(directory) / "OpenDatasets").symlink_to(dist, target_is_directory=True)
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=directory))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f"http://127.0.0.1:{server.server_port}/OpenDatasets/"
+        base = "https://ibluebird.github.io/OpenDatasets/" if args.production else f"http://127.0.0.1:{server.server_port}/OpenDatasets/"
         with sync_playwright() as playwright:
             launch = dict(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--single-process"])
             if args.chromium:
@@ -63,13 +64,31 @@ def main():
                     overflow()
 
                 go("")
-                expect(page.get_by_text("1,400 research dataset records in the catalog")).to_be_visible(timeout=60000)
+                expect(page.get_by_text(f"{len(catalog):,} research dataset records in the catalog")).to_be_visible(timeout=60000)
                 assert not any("/data/catalog.json" in path for path in requests)
                 assert not any("DatasetsPage-" in path for path in requests)
                 passed(f"{width}: home uses summary and no search-route chunk")
+                page.keyboard.press("Tab")
+                skip = page.get_by_role("link", name="Skip to main content")
+                expect(skip).to_be_focused()
+                skip.press("Enter")
+                expect(page.get_by_role("main")).to_be_focused()
+                if width < 1024:
+                    toggle = page.get_by_role("button", name="Toggle navigation menu")
+                    toggle.focus()
+                    toggle.press("Enter")
+                    expect(toggle).to_have_attribute("aria-expanded", "true")
+                    expect(page.get_by_role("navigation", name="Mobile navigation")).to_be_visible()
+                    page.keyboard.press("Escape")
+                    expect(toggle).to_be_focused()
+                    expect(toggle).to_have_attribute("aria-expanded", "false")
+                passed(f"{width}: keyboard skip navigation and responsive navigation focus")
                 page.get_by_label("Find a dataset").fill("imagnet")
                 page.get_by_role("button", name="Search datasets", exact=True).click()
                 card("imagenet-1k")
+                expect(page.get_by_role("main")).to_be_focused()
+                expect(page.locator('[role="status"][aria-live="polite"][aria-atomic="true"]')).to_be_visible()
+                passed(f"{width}: route focus and accessible search status")
                 assert parse_qs(urlparse(page.url).query)["q"] == ["imagnet"]
                 suggestion = page.get_by_role("group", name="Search suggestions").get_by_role("button", name=re.compile("ImageNet", re.I)).first
                 suggestion.focus()

@@ -858,6 +858,37 @@ class TestGitPlumbingSync:
         assert data["version"] == "1.0"
         assert data["current_cycle"] == 1
 
+    def test_source_state_push_preserves_drift_and_other_tree_entries(self, tmp_path: Path):
+        remote = tmp_path / "remote.git"
+        subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+        repo = tmp_path / "repo"
+        subprocess.run(["git", "clone", str(remote), str(repo)], check=True, capture_output=True)
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=repo, text=True, stderr=subprocess.DEVNULL)
+
+        git("config", "user.name", "Test Bot")
+        git("config", "user.email", "bot@example.org")
+        git("checkout", "--orphan", "monitoring-state")
+        (repo / "state.json").write_text(json.dumps({"version": "1.0", "current_cycle": 1}))
+        (repo / "drift-state.json").write_bytes(b'{"cursor_index":3,"records":{}}\n')
+        nested = repo / "future-state"
+        nested.mkdir()
+        (nested / "other file.json").write_bytes(b"other-monitor-state")
+        git("add", ".")
+        git("commit", "-m", "seed all monitor states")
+        git("push", "origin", "monitoring-state")
+        original = git("rev-parse", "HEAD").strip()
+        before = git("rev-parse", "HEAD:drift-state.json", "HEAD:future-state").splitlines()
+        local_state = tmp_path / "local-state.json"
+        local_state.write_text(json.dumps({"version": "1.0", "current_cycle": 2}))
+        assert sync_branch_push("monitoring-state", local_state, repo) is True
+        after = git("rev-parse", "origin/monitoring-state:drift-state.json", "origin/monitoring-state:future-state").splitlines()
+        assert before == after
+        assert git("rev-parse", "origin/monitoring-state^").strip() == original
+        assert json.loads(git("show", "origin/monitoring-state:state.json"))["current_cycle"] == 2
+        assert json.loads(git("show", "origin/monitoring-state:state.bak"))["current_cycle"] == 1
+
     def test_merge_monitoring_histories_deterministic(self):
         local_data = {
             "version": "1.0",
