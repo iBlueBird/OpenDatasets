@@ -12,6 +12,7 @@ body:
     id: source
     attributes:
       label: Original publisher or official dataset URL
+      description: Search the existing catalog and issues first, including alternate names and DOI.
     validations:
       required: true
   - type: textarea
@@ -31,4 +32,4 @@ body:
     id: evidence
     attributes:
       label: Additional evidence and limitations
-      description: Include sources for counts, splits, and citations. Do not upload raw data.
+      description: Include authoritative sources for counts, splits, citations, and related versions/subsets where known. Do not upload raw data, private information or access credentials.
