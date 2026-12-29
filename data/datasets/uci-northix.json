@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-northix",
+  "slug": "uci-northix",
+  "name": "Northix",
+  "description": "Benchmark examples for aligning schemas of two entity–relationship databases.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/237/northix",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "computer-science"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared on the official UCI record; attribution required. Check original source terms and any applicable privacy or third-party rights before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record (ID 237)",
+      "url": "https://archive.ics.uci.edu/dataset/237/northix",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset registration",
+      "url": "https://doi.org/10.24432/C5M60J",
+      "type": "archive",
+      "notes": "Dataset DOI; not a claim about an associated paper DOI."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-29",
+    "notes": "Official UCI metadata API, landing-page license declaration and DataCite dataset registration checked. Raw files, labels, splits, and dataset quality were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Northix",
+    "paper_url": "https://doi.org/10.24432/C5M60J",
+    "doi": "10.24432/C5M60J",
+    "authors": [
+      "Bourennani, Farid"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "UCI dataset ID 237; metadata only. The citation identifies the dataset registration. Instance counts, when provided, are the repository-reported count, not a count independently measured from raw files."
+  },
+  "dates": {
+    "published": "2012"
+  },
+  "sample_count": {
+    "total": 115,
+    "unit": "instances",
+    "status": "verified"
+  }
+}
