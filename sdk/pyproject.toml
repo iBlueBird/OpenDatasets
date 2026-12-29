@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bluebird-opendatasets"
+version = "0.1.0"
+description = "Read-only research dataset metadata client and CLI for BlueBird OpenDatasets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "BlueBird"}]
+keywords = ["metadata", "datasets", "research", "machine-learning", "catalog"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://ibluebird.github.io/OpenDatasets/"
+Repository = "https://github.com/iBlueBird/OpenDatasets"
+Documentation = "https://github.com/iBlueBird/OpenDatasets/blob/main/docs/sdk-cli.md"
+Issues = "https://github.com/iBlueBird/OpenDatasets/issues"
+
+[project.scripts]
+bluebird-opendatasets = "bluebird_opendatasets.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bluebird_opendatasets = ["py.typed"]
