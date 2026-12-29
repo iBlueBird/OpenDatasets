@@ -80,6 +80,11 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
+        <section className="bg-white dark:bg-slate-900/60 p-5 rounded-xl border border-slate-200 dark:border-slate-800 mb-12">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Local dataset auditing</h2>
+          <p className="text-sm text-slate-700 dark:text-slate-300">BlueBird's independent <a className="underline text-indigo-700 dark:text-indigo-300" href="https://github.com/iBlueBird/VisionAudit">VisionAudit</a> toolkit can inspect authorized local image datasets. OpenDatasets metadata review is not an audit of the underlying files. See the <a className="underline text-indigo-700 dark:text-indigo-300" href="https://github.com/iBlueBird/OpenDatasets/blob/main/docs/visionaudit-integration.md">optional integration guide</a>; no uploading or automatic downloading is involved.</p>
+        </section>
+
         {/* Technology Stack */}
         <div className="bg-slate-100/70 dark:bg-slate-900/70 rounded-xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 mb-12">
           <div className="flex items-center gap-2 mb-4">

@@ -23,7 +23,7 @@ import {
   Download,
 } from 'lucide-react'
 import { getDatasetBreakdowns, type DatasetMetadata } from '../types/dataset'
-import { getDatasetDetail, type DatasetDetailSnapshot } from '../services/catalogService'
+import { CATALOG_VERSION, getDatasetDetail, type DatasetDetailSnapshot } from '../services/catalogService'
 import { copyTextToClipboard } from '../utils/clipboard'
 import { isValidHttpUrl } from '../utils/urlUtils'
 import {
@@ -34,6 +34,8 @@ import {
 import { computeRelatednessScore, getRelatedDatasets } from '../utils/relatedDatasets'
 import { getDatasetRelationships, type DatasetRelationshipView } from '../utils/datasetRelationships'
 import { DatasetCard } from '../components/DatasetCard'
+import { VisionAuditGuidance } from '../components/VisionAuditGuidance'
+import { supportsAuditGuidance } from '../features/visionAudit'
 
 function relationshipLabel(relationship: DatasetRelationshipView): string {
   switch (relationship.kind) {
@@ -513,6 +515,10 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                 </section>
               )
             })()}
+
+            {supportsAuditGuidance(dataset) && (
+              <VisionAuditGuidance key={dataset.id} record={dataset} version={current?.snapshot?.version ?? CATALOG_VERSION} />
+            )}
 
             {/* Research Metadata & Provenance Details (Task 25) */}
             <details

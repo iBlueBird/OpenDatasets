@@ -215,6 +215,16 @@ dataset access. Check the source documentation and publisher terms before using 
 
 ---
 
+## Optional local VisionAudit integration (Phase 9)
+
+Use [VisionAudit](https://github.com/iBlueBird/VisionAudit) to audit an authorized local
+image dataset independently of OpenDatasets. Vision records expose conditional guidance
+and a versioned public metadata descriptor, not an audit result.
+See the [discovery-to-audit guide](docs/visionaudit-integration.md) for CLI examples,
+optional report association, privacy, and limitations. No raw data or automatic downloads.
+
+---
+
 ## Contributing & Adding Datasets
 
 We welcome contributions of high-quality research datasets. To add a dataset:

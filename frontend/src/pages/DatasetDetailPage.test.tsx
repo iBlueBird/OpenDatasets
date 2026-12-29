@@ -45,6 +45,26 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     vi.restoreAllMocks()
   })
 
+  it('renders optional local audit guidance for vision without implying a dataset was audited', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}><Routes>
+        <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={mockDataset} />} />
+      </Routes></MemoryRouter>,
+    )
+    expect(html).toContain('Local dataset audit with VisionAudit (optional)')
+    expect(html).toContain('No audit of the underlying dataset is asserted')
+    expect(html).toContain('Download audit descriptor (JSON)')
+  })
+
+  it('does not display audit guidance for an NLP-only record', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}><Routes>
+        <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={{ ...mockDataset, modalities: ['nlp'] }} />} />
+      </Routes></MemoryRouter>,
+    )
+    expect(html).not.toContain('Local dataset audit with VisionAudit')
+  })
+
   it('1. renders initial loading state while resolving', () => {
     const html = renderToString(
       <MemoryRouter initialEntries={['/dataset/cifar-10']}>
