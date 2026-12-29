@@ -4,6 +4,7 @@ import {
   extractFamilyStem,
   computeRelatednessScore,
   getRelatedDatasets,
+  createRelatedDatasetResolver,
 } from './relatedDatasets'
 
 function makeTestDataset(overrides: Partial<DatasetMetadata> & { id: string; name: string }): DatasetMetadata {
@@ -348,6 +349,30 @@ describe('indexed resolver parity with direct scoring', () => {
       for (const k of [0, 1, 4, 20]) {
         expect(getRelatedDatasets(a, catalog, k).map(row => row.slug)).toEqual(expected.slice(0,k))
       }
+    }
+  })
+})
+
+describe('reusable related-dataset resolver query isolation', () => {
+  it('preserves exact score/rank across alternating targets and result limits', () => {
+    const rows = [
+      makeTestDataset({id:'fish-1', name:'Same', tasks:['object-detection'], tags:['a'], modalities:['vision']}),
+      makeTestDataset({id:'fish-2', name:'Same', tasks:['object-detection'], tags:['a'], modalities:['vision']}),
+      makeTestDataset({id:'fish-3', name:'same', tasks:['object-detection'], tags:['a'], modalities:['vision']}),
+      makeTestDataset({id:'speech-1', name:'Speech', tasks:['speech-recognition'], tags:['b'], modalities:['audio']}),
+      makeTestDataset({id:'speech-2', name:'Speech', tasks:['speech-recognition'], tags:['b'], modalities:['audio']}),
+    ]
+    const resolve = createRelatedDatasetResolver(rows)
+    const external = makeTestDataset({id:'external', name:'External', tasks:[], tags:[], modalities:[], publisher:{name:'unknown',type:'community'}})
+    for (const [target, k] of [[rows[0], 4], [rows[3], 1], [rows[1], 0], [external, 5],
+      [rows[2], 2], [rows[0], 4]] as const) {
+      const nameOrder = new Intl.Collator('en-US',{sensitivity:'base'})
+      const slugOrder = new Intl.Collator('en-US')
+      const expected = rows.map(dataset=>({dataset,...computeRelatednessScore(target,dataset)}))
+        .filter(x=>x.score>=15)
+        .sort((x,y)=>y.score-x.score || nameOrder.compare(x.dataset.name,y.dataset.name) || slugOrder.compare(x.dataset.slug,y.dataset.slug))
+        .slice(0,k).map(x=>x.dataset.slug)
+      expect(resolve(target,k).map(x=>x.slug)).toEqual(expected)
     }
   })
 })

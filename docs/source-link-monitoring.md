@@ -90,10 +90,10 @@ To guarantee durable rotation continuity across weekly runs without risking evic
 
 ### Isolated `monitoring-state` Branch
 State is stored on a dedicated orphan Git branch named `monitoring-state`, completely isolated from `main`.
-* **Zero Catalog Pollution:** The working tree on `main` is never switched or dirtied. The workflow uses low-level git plumbing (`git hash-object`, `git mktree`, `git commit-tree`) to create commits containing only `state.json`.
+* **Zero Catalog Pollution:** The working tree on `main` is never switched or dirtied. The workflow uses low-level git plumbing (`git hash-object`, `git mktree`, `git commit-tree`) to replace only `state.json` and `state.bak` in the parent tree, preserving unrelated files (including metadata drift state) and nested trees.
 * **Deterministic 3-Way History Reconciliation:** Before pushing, the sync utility checks `git ls-remote` and fetches `origin/monitoring-state`. If remote commits advanced concurrently, the sync engine fetches remote `state.json`, performs a 3-way merge of URL histories (`merge_monitoring_histories`) taking the newest `last_checked_at` timestamps and unioning dataset IDs, sets the new parent commit, and pushes forward. Zero history is lost.
 * **Never Force-Push:** All push operations use standard forward updates (`git push origin <commit>:refs/heads/monitoring-state`). Force-pushing is strictly forbidden.
-* **Dual-Tier Resilience:** In addition to the branch push, every workflow run uploads `.monitoring_state/state.json` and reports as a GitHub Actions artifact with 90-day retention.
+* **Dual-Tier Resilience:** In addition to the branch push, every successful non-dry-run scan uploads the four explicitly listed non-hidden files under the runner temporary directory (including `state.json`) as a GitHub Actions artifact with 90-day retention. Only the separate default-branch persistence job can write the state branch.
 * **Durable Persistence Guarantee:** Push failures (e.g. branch protection, token constraints, or exhausted retries) fail the persistence step with explicit diagnostics. Successful workflow runs guarantee durable persistence.
 
 ### Durable State Recovery Hierarchy & Versioning
@@ -136,7 +136,7 @@ To prevent silent data loss or history destruction:
 * **Workflow Permissions:** The workflow job declares `permissions: contents: write`, which is scoped exclusively to pushing updates to the `monitoring-state` branch.
 * **Branch Protection Rulesets:** If repository settings enforce strict branch protection or require PR reviews on all branches, `github-actions[bot]` cannot push directly to `monitoring-state`.
   * *Recommended Configuration:* Maintain `main` as a protected branch, but exclude `monitoring-state` from branch protection rulesets, treating it as an automated machine-state storage ref.
-  * *Fallback Behavior:* If branch push is blocked by repository policy, the workflow emits a clear warning annotation and preserves state in the 90-day workflow artifacts without crashing.
+  * *Fallback Behavior:* If branch push is blocked by repository policy, the persistence job fails with a diagnostic and preserves the scan state for recovery in the 90-day workflow artifact.
 
 ---
 

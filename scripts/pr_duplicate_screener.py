@@ -93,12 +93,11 @@ def screen_incremental_duplicates(
         sorted_datasets,
         fuzzy_threshold=fuzzy_threshold,
         token_threshold=token_threshold,
+        affected_indices=affected_indices,
     )
 
-    # Evaluate only pairs involving at least one affected record
-    filtered_pairs = sorted(
-        (i, j) for (i, j) in candidate_indices if i in affected_indices or j in affected_indices
-    )
+    # Candidate generation is already restricted to affected endpoints.
+    filtered_pairs = sorted(candidate_indices)
 
     matches: list[CandidatePairMatch] = []
     for i, j in filtered_pairs:

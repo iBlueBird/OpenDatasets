@@ -1,0 +1,118 @@
+{
+  "baselineCommit": "41cfccf",
+  "node": "v24.24.0",
+  "repeats": 1,
+  "modes": [
+    "baseline"
+  ],
+  "rows": [
+    {
+      "size": 1400,
+      "queries": 24,
+      "rawBytes": 3723233,
+      "gzipBytes": 865548,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "wallMs": 2549.3674459999997,
+          "cpuMs": 3311.843,
+          "coldHeapMiB": 16.251083374023438,
+          "warmP95Ms": 62.819469999999455
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "mode": "baseline",
+            "wallMs": 2549.3674459999997,
+            "cpuMs": 3311.843,
+            "coldHeapMiB": 16.251083374023438,
+            "warmP95Ms": 62.819469999999455,
+            "digest": "98aef52a33a9c90794504e6a000ea62dcbf313759ac3ba830265313b65a82f37"
+          }
+        ]
+      }
+    },
+    {
+      "size": 7000,
+      "queries": 8,
+      "rawBytes": 18784161,
+      "gzipBytes": 4330635,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "wallMs": 6683.962951999998,
+          "cpuMs": 6701.941,
+          "coldHeapMiB": 32.365638732910156,
+          "warmP95Ms": 92.89333400000032
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "mode": "baseline",
+            "wallMs": 6683.962951999998,
+            "cpuMs": 6701.941,
+            "coldHeapMiB": 32.365638732910156,
+            "warmP95Ms": 92.89333400000032,
+            "digest": "c791f32cc857c5146085072b7f6cdb2572526c06374fc7bdc06dd028fcf981d4"
+          }
+        ]
+      }
+    },
+    {
+      "size": 10000,
+      "queries": 8,
+      "rawBytes": 26866967,
+      "gzipBytes": 6200767,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "wallMs": 2045.7387740000004,
+          "cpuMs": 1908.967,
+          "coldHeapMiB": 40.44190216064453,
+          "warmP95Ms": 154.78906200000074
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "mode": "baseline",
+            "wallMs": 2045.7387740000004,
+            "cpuMs": 1908.967,
+            "coldHeapMiB": 40.44190216064453,
+            "warmP95Ms": 154.78906200000074,
+            "digest": "31e29a19d1ebde8420ac00e957ac725f7c2d20aaeb3a53938d693632ac850813"
+          }
+        ]
+      }
+    },
+    {
+      "size": 25000,
+      "queries": 8,
+      "rawBytes": 67156741,
+      "gzipBytes": 15486596,
+      "digestMatches": true,
+      "medians": {
+        "baseline": {
+          "wallMs": 6811.742785,
+          "cpuMs": 7570.66,
+          "coldHeapMiB": 83.80103302001953,
+          "warmP95Ms": 260.4709849999999
+        }
+      },
+      "samples": {
+        "baseline": [
+          {
+            "mode": "baseline",
+            "wallMs": 6811.742785,
+            "cpuMs": 7570.66,
+            "coldHeapMiB": 83.80103302001953,
+            "warmP95Ms": 260.4709849999999,
+            "digest": "75f350736bf54d578e0d87e702fd04c2a36a7f985c8857977df0bbf752cf850f"
+          }
+        ]
+      }
+    }
+  ]
+}
