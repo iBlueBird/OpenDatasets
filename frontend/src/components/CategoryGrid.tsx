@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { CategoryId } from '../types/dataset'
-import { CATEGORIES, CATEGORY_ACCENTS } from '../utils/datasetFilters'
+import { CATEGORIES, CATEGORY_ACCENTS } from '../utils/catalogTaxonomy'
 
 interface CategoryGridProps {
   activeCategory: CategoryId | null

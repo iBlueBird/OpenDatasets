@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { DatasetMetadata, CategoryId } from '../types/dataset'
 import { queryDatasets } from './datasetSearchService'
-import { isDatasetSlug } from './catalogService'
 import {
   isCategoryId,
   getCategoryById,
@@ -317,25 +316,5 @@ describe('Scalable Dataset Browsing & Search Architecture (Task 06.3)', () => {
     expect(noResults.hasMore).toBe(false)
   })
 
-  // 13. Existing dataset detail navigation
-  it('13. correctly distinguishes existing dataset slugs from category slugs and routes', () => {
-    // Known dataset slugs
-    expect(isDatasetSlug('cifar-10')).toBe(true)
-    expect(isDatasetSlug('mnist')).toBe(true)
-    expect(isDatasetSlug('imagenet-1k')).toBe(true)
-    expect(isDatasetSlug('fashion-mnist')).toBe(true)
-    expect(isDatasetSlug('common-voice')).toBe(true)
-    expect(isDatasetSlug('california-housing')).toBe(true)
 
-    // Categories are NOT dataset slugs
-    expect(isDatasetSlug('computer-vision')).toBe(false)
-    expect(isDatasetSlug('natural-language-processing')).toBe(false)
-    expect(isDatasetSlug('audio-speech')).toBe(false)
-    expect(isDatasetSlug('tabular-time-series')).toBe(false)
-
-    // Arbitrary unknown slugs are NOT dataset slugs
-    expect(isDatasetSlug('unknown-slug')).toBe(false)
-    expect(isDatasetSlug('')).toBe(false)
-    expect(isDatasetSlug(null)).toBe(false)
-  })
 })

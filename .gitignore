@@ -13,6 +13,10 @@ drafts/
 # Generated catalog & artifacts (Phase 1)
 frontend/public/data/catalog.json
 frontend/public/data/catalog-summary.json
+frontend/public/data/datasets/
+frontend/public/data/datasets.tmp/
+frontend/src/data/catalogVersion.json
+frontend/src/data/catalogVersion.json.tmp
 frontend/public/data/.catalog.*.tmp
 data/catalog.json
 .catalog.*.tmp

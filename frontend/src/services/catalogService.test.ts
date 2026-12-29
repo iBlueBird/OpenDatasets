@@ -7,7 +7,8 @@ import {
   clearCatalogCache,
   isValidDatasetRecord,
   validateCatalog,
-  isDatasetSlug,
+  getDatasetDetail,
+  CATALOG_VERSION,
   isDatasetSlugAsync,
 } from './catalogService'
 
@@ -90,6 +91,7 @@ describe('Runtime Catalog Validation', () => {
     expect(isValidDatasetRecord({ ...validDataset, id: '   ' })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, slug: '' })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, slug: undefined })).toBe(false)
+    expect(isValidDatasetRecord({ ...validDataset, slug: '../outside' })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, name: '' })).toBe(false)
     expect(isValidDatasetRecord({ ...validDataset, name: null })).toBe(false)
   })
@@ -274,7 +276,7 @@ describe('Catalog Service Fetch and Error Handling', () => {
   })
 })
 
-describe('getDatasetBySlug Lookup Behavior', () => {
+describe('Generated dataset detail lookup and request isolation', () => {
   beforeEach(() => {
     clearCatalogCache()
     vi.restoreAllMocks()
@@ -282,89 +284,93 @@ describe('getDatasetBySlug Lookup Behavior', () => {
 
   afterEach(() => {
     clearCatalogCache()
-    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
   })
 
-  it('finds existing dataset by slug', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [validDataset, validDataset2],
-    })
+  const detailResponse = (dataset: DatasetMetadata, related: DatasetMetadata[] = []) => ({
+    ok: true, status: 200,
+    json: async () => ({ version: CATALOG_VERSION, dataset, related }),
+  })
+
+  it('fetches a single versioned detail snapshot and shares metadata/recommendations', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(detailResponse(validDataset, [validDataset2]))
     vi.stubGlobal('fetch', fetchMock)
-
-    const dataset = await getDatasetBySlug('cifar-10')
-    expect(dataset).not.toBeNull()
-    expect(dataset?.name).toBe('CIFAR-10')
+    const [metadata, snapshot] = await Promise.all([
+      getDatasetBySlug('cifar-10'), getDatasetDetail('cifar-10'),
+    ])
+    expect(metadata).toEqual(validDataset)
+    expect(snapshot?.related).toEqual([validDataset2])
+    expect(await getDatasetDetail('cifar-10')).toBe(snapshot)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls[0][0]).toMatch(/data\/datasets\/cifar-10\.json\?v=/)
   })
 
-  it('trims whitespace when searching by slug', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [validDataset, validDataset2],
-    })
-    vi.stubGlobal('fetch', fetchMock)
-
-    const dataset = await getDatasetBySlug('  iris  ')
-    expect(dataset).not.toBeNull()
-    expect(dataset?.id).toBe('iris')
-  })
-
-  it('resolves retired duplicate slugs to canonical records without adding records', async () => {
+  it('trims input and resolves historical aliases to canonical endpoints', async () => {
     const weather = { ...validDataset, id: 'weatherbench-2', slug: 'weatherbench-2' }
     const shoppers = { ...validDataset2, id: 'online-shoppers-purchasing-intention', slug: 'online-shoppers-purchasing-intention' }
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [weather, shoppers],
-    }))
-
-    expect(isDatasetSlug('weatherbench2')).toBe(true)
-    expect(await getDatasetBySlug('weatherbench2')).toEqual(weather)
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(detailResponse(weather))
+      .mockResolvedValueOnce(detailResponse(shoppers))
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await getDatasetBySlug(' weatherbench2 ')).toEqual(weather)
     expect(await getDatasetBySlug('uci-online-shoppers-intention')).toEqual(shoppers)
     expect(await isDatasetSlugAsync('uci-online-shoppers-intention')).toBe(true)
-    expect(isDatasetSlug('uci-online-shoppers-intention')).toBe(true)
-    expect(await fetchCatalog()).toHaveLength(2)
-    expect(await getDatasetBySlug('constructor')).toBeNull()
+    expect(fetchMock.mock.calls[0][0]).toMatch(/datasets\/weatherbench-2\.json\?v=/)
+    expect(fetchMock.mock.calls[1][0]).toMatch(/datasets\/online-shoppers-purchasing-intention\.json\?v=/)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('returns null when dataset slug is missing or not found in catalog', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [validDataset],
-    })
+  it('returns null for HTTP 404 without downloading catalog', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 404 })
     vi.stubGlobal('fetch', fetchMock)
-
-    const notFound = await getDatasetBySlug('nonexistent-slug')
-    expect(notFound).toBeNull()
+    expect(await getDatasetBySlug('nonexistent-slug')).toBeNull()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 
-  it('returns null immediately without fetching for missing/empty slugs', async () => {
+  it.each(['', '  ', undefined, null, '../catalog', 'a/b', '%2e%2e', 'https://evil.example', '\\evil', 'a?b'])(
+    'rejects empty or invalid slug without a network request: %s', async slug => {
+      const fetchMock = vi.fn()
+      vi.stubGlobal('fetch', fetchMock)
+      expect(await getDatasetBySlug(slug)).toBeNull()
+      expect(fetchMock).not.toHaveBeenCalled()
+    },
+  )
+
+  it('propagates transient errors and can retry without poisoning the cache', async () => {
     const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: false, status: 500 })
+      .mockResolvedValueOnce(detailResponse(validDataset))
     vi.stubGlobal('fetch', fetchMock)
-
-    expect(await getDatasetBySlug('')).toBeNull()
-    expect(await getDatasetBySlug('   ')).toBeNull()
-    expect(await getDatasetBySlug(undefined)).toBeNull()
-    expect(await getDatasetBySlug(null)).toBeNull()
-
-    // No network requests should have been initiated
-    expect(fetchMock).not.toHaveBeenCalled()
+    await expect(getDatasetBySlug('cifar-10')).rejects.toThrow('Failed to load dataset details: HTTP 500')
+    expect(await getDatasetBySlug('cifar-10', { forceReload: true })).toEqual(validDataset)
+    expect(fetchMock.mock.calls[1][1]).toMatchObject({ cache: 'reload' })
   })
 
-  it('propagates catalog loading failures so callers can distinguish errors from 404', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: false,
-      status: 500,
-      statusText: 'Internal Server Error',
-    })
-    vi.stubGlobal('fetch', fetchMock)
+  it('rejects wrong-record, unsafe-link, duplicate and stale snapshots', async () => {
+    const malformed = [
+      { version: 'old', dataset: validDataset, related: [] },
+      { version: CATALOG_VERSION, dataset: validDataset2, related: [] },
+      { version: CATALOG_VERSION, dataset: validDataset, related: [validDataset] },
+      { version: CATALOG_VERSION, dataset: validDataset, related: [validDataset2, validDataset2] },
+      { version: CATALOG_VERSION, dataset: validDataset, related: [{ ...validDataset2, homepage_url: 'javascript:alert(1)' }] },
+      { version: CATALOG_VERSION, dataset: validDataset, related: 'bad' },
+    ]
+    for (const payload of malformed) {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => payload }))
+      await expect(getDatasetDetail('cifar-10')).rejects.toThrow()
+    }
+  })
 
-    await expect(getDatasetBySlug('cifar-10')).rejects.toThrow(
-      'Failed to load dataset catalog: HTTP 500 (Internal Server Error)',
-    )
+  it('uses the existing catalog cache for metadata consumers only when already loaded', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => [validDataset, validDataset2] })
+      .mockResolvedValueOnce(detailResponse(validDataset, [validDataset2]))
+    vi.stubGlobal('fetch', fetchMock)
+    await fetchCatalog()
+    expect(await getDatasetBySlug('cifar-10')).toEqual(validDataset)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect((await getDatasetDetail('cifar-10'))?.related).toEqual([validDataset2])
+    expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 })
 
@@ -384,7 +390,7 @@ describe('Compact catalog count', () => {
     vi.stubGlobal('fetch', request)
     await expect(fetchCatalogCount()).resolves.toBe(1350)
     expect(request).toHaveBeenCalledTimes(1)
-    expect(request.mock.calls[0][0]).toMatch(/data\/catalog-summary\.json$/)
+    expect(request.mock.calls[0][0]).toMatch(/data\/catalog-summary\.json\?v=/)
   })
 
   it.each([null, {}, { dataset_count: -1 }, { dataset_count: 1.5 }, { dataset_count: '1350' }])(

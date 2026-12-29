@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
-from scripts.verify_production_catalog import verify_catalog_integrity
+import pytest
+
+from scripts.verify_production_catalog import equal_json_values, verify_catalog_integrity, verify_detail_snapshots
 
 
 def test_verify_catalog_integrity_valid(tmp_path: Path) -> None:
@@ -114,3 +117,62 @@ def test_metadata_verification_ignores_object_key_order_not_types(tmp_path: Path
         encoding="utf-8",
     )
     assert verify_catalog_integrity(datasets_dir, catalog_path) == 1
+
+@pytest.fixture
+def detail_artifacts(tmp_path: Path) -> Path:
+    catalog_path = tmp_path / "catalog.json"
+    records = [
+        {"id": "one", "slug": "one", "name": "One"},
+        {"id": "two", "slug": "two", "name": "Two"},
+    ]
+    raw = json.dumps(records).encode()
+    catalog_path.write_bytes(raw)
+    details = tmp_path / "datasets"
+    details.mkdir()
+    version = "a" * 64
+    (details / "_manifest.json").write_text(
+        json.dumps({
+            "version": version, "dataset_count": len(records),
+            "catalog_sha256": hashlib.sha256(raw).hexdigest(),
+        }), encoding="utf-8"
+    )
+    for record, related in zip(records, reversed(records)):
+        (details / f"{record['slug']}.json").write_text(
+            json.dumps({"version": version, "dataset": record, "related": [related]}), encoding="utf-8"
+        )
+    return catalog_path
+
+
+def test_detail_snapshots_exact_match(detail_artifacts: Path) -> None:
+    assert verify_detail_snapshots(detail_artifacts) == 0
+
+
+@pytest.mark.parametrize("mutation", ["missing", "extra", "stale", "wrong_version", "duplicate_related", "wrong_related", "manifest"])
+def test_detail_snapshot_verification_detects_inconsistent_artifacts(detail_artifacts: Path, mutation: str) -> None:
+    details = detail_artifacts.parent / "datasets"
+    record_path = details / "one.json"
+    snapshot = json.loads(record_path.read_text(encoding="utf-8"))
+    if mutation == "missing":
+        record_path.unlink()
+    elif mutation == "extra":
+        (details / "extra.json").write_text("{}", encoding="utf-8")
+    elif mutation == "manifest":
+        (details / "_manifest.json").write_text("{}", encoding="utf-8")
+    else:
+        if mutation == "stale":
+            snapshot["dataset"]["name"] = "Altered"
+        elif mutation == "wrong_version":
+            snapshot["version"] = "stale"
+        elif mutation == "duplicate_related":
+            snapshot["related"] *= 2
+        else:
+            snapshot["related"][0]["name"] = "Altered"
+        record_path.write_text(json.dumps(snapshot), encoding="utf-8")
+    assert verify_detail_snapshots(detail_artifacts) == 1
+
+def test_detail_numeric_values_match_json_number_semantics() -> None:
+    assert equal_json_values({"amount": 5000.0}, {"amount": 5000})
+    assert not equal_json_values({"amount": 1}, {"amount": True})
+    assert not equal_json_values({"amount": 1}, {"amount": "1"})
+    assert not equal_json_values([1, True], [True, 1])
+    assert not equal_json_values({"amount": 9007199254740993}, {"amount": 9007199254740992})

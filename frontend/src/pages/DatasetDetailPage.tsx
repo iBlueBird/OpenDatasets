@@ -23,7 +23,7 @@ import {
   Download,
 } from 'lucide-react'
 import { getDatasetBreakdowns, type DatasetMetadata } from '../types/dataset'
-import { getDatasetBySlug, fetchCatalog } from '../services/catalogService'
+import { getDatasetDetail, type DatasetDetailSnapshot } from '../services/catalogService'
 import { copyTextToClipboard } from '../utils/clipboard'
 import { isValidHttpUrl } from '../utils/urlUtils'
 import {
@@ -47,41 +47,26 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
   const effectiveSlug = (slug || param || '').trim()
   const location = useLocation()
   const navigate = useNavigate()
-  const [dataset, setDataset] = useState<DatasetMetadata | null>(() => initialDataset ?? null)
-  const [catalog, setCatalog] = useState<DatasetMetadata[]>(() => initialCatalog ?? [])
-  const [loading, setLoading] = useState(() => initialDataset === undefined)
-  const [error, setError] = useState<string | null>(null)
+  const [retryRequest, setRetryRequest] = useState({ key: location.key, count: 0 })
+  const retryCount = retryRequest.key === location.key ? retryRequest.count : 0
+  const [resolved, setResolved] = useState<{
+    slug: string; retry: number; snapshot: DatasetDetailSnapshot | null; error: string | null
+  } | null>(null)
+  const current = resolved?.slug === effectiveSlug && resolved.retry === retryCount ? resolved : null
+  const dataset = initialDataset !== undefined ? initialDataset : current?.snapshot?.dataset ?? null
+  const loading = initialDataset === undefined && current === null
+  const error = current?.error ?? null
   const [citationFormat, setCitationFormat] = useState<CitationFormat>('bibtex')
   const [copiedCitation, setCopiedCitation] = useState(false)
   const [copyCitationError, setCopyCitationError] = useState(false)
   const [copiedId, setCopiedId] = useState(false)
   const [copiedSlug, setCopiedSlug] = useState(false)
 
-  useEffect(() => {
-    if (initialCatalog !== undefined && initialCatalog.length > 0) {
-      return
-    }
-    let ignore = false
-    fetchCatalog()
-      .then((cat) => {
-        if (!ignore) {
-          setCatalog(cat)
-        }
-      })
-      .catch(() => {
-        // Fallback gracefully if catalog fails to load
-      })
-    return () => {
-      ignore = true
-    }
-  }, [initialCatalog])
-
   const relatedDatasets = useMemo(() => {
-    if (!dataset || catalog.length === 0) {
-      return []
-    }
-    return getRelatedDatasets(dataset, catalog, 4)
-  }, [dataset, catalog])
+    if (!dataset) return []
+    if (initialCatalog !== undefined) return getRelatedDatasets(dataset, initialCatalog, 4)
+    return current?.snapshot?.related ?? []
+  }, [dataset, initialCatalog, current])
 
   useEffect(() => {
     // If accessed via legacy /datasets/:slug, smoothly canonicalize URL to /dataset/:slug
@@ -93,49 +78,23 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
   }, [location.pathname, location.search, effectiveSlug, navigate])
 
   useEffect(() => {
-    if (initialDataset !== undefined) {
-      return
-    }
+    if (initialDataset !== undefined) return
     let ignore = false
-
-    getDatasetBySlug(effectiveSlug)
-      .then((found) => {
-        if (!ignore) {
-          setDataset(found)
-          setError(null)
-          setLoading(false)
-        }
+    getDatasetDetail(effectiveSlug, { forceReload: retryCount > 0 })
+      .then((snapshot) => {
+        if (!ignore) setResolved({ slug: effectiveSlug, retry: retryCount, snapshot, error: null })
       })
       .catch((err) => {
-        if (!ignore) {
-          setDataset(null)
-          setError(err instanceof Error ? err.message : 'Failed to load dataset details.')
-          setLoading(false)
-        }
+        if (!ignore) setResolved({
+          slug: effectiveSlug, retry: retryCount, snapshot: null,
+          error: err instanceof Error ? err.message : 'Failed to load dataset details.',
+        })
       })
-
-    return () => {
-      ignore = true
-    }
-  }, [effectiveSlug, initialDataset])
+    return () => { ignore = true }
+  }, [effectiveSlug, initialDataset, retryCount])
 
   const handleRetry = () => {
-    if (!effectiveSlug) {
-      return
-    }
-    setLoading(true)
-    setError(null)
-    getDatasetBySlug(effectiveSlug, { forceReload: true })
-      .then((found) => {
-        setDataset(found)
-        setError(null)
-        setLoading(false)
-      })
-      .catch((err) => {
-        setDataset(null)
-        setError(err instanceof Error ? err.message : 'Failed to load dataset details.')
-        setLoading(false)
-      })
+    if (effectiveSlug) setRetryRequest({ key: location.key, count: retryCount + 1 })
   }
 
   const handleCopyCitation = async (text: string) => {

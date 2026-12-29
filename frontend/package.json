@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "python3 ../scripts/generate_catalog.py --quiet",
-    "predev": "python3 ../scripts/generate_catalog.py --quiet",
-    "pretest": "python3 ../scripts/generate_catalog.py --quiet",
+    "prebuild": "python3 ../scripts/generate_catalog.py --quiet && node scripts/generate-details.mjs",
+    "predev": "python3 ../scripts/generate_catalog.py --quiet && node scripts/generate-details.mjs",
+    "pretest": "python3 ../scripts/generate_catalog.py --quiet && node scripts/generate-details.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
