@@ -48,6 +48,7 @@ function normalizeDoi(doi: string | undefined): string {
     .replace(/\/+$/, '')
 }
 
+const GENERIC_SOURCE_ROOTS = new Set(['github.com', 'huggingface.co'])
 const GENERIC_TAGS = new Set(['dataset', 'open-data', 'machine-learning', 'ml', 'benchmark', 'evaluation'])
 const NAME_ORDER = new Intl.Collator('en-US', { sensitivity: 'base' })
 const SLUG_ORDER = new Intl.Collator('en-US')
@@ -61,8 +62,9 @@ function prepareRelatedDataset(dataset: DatasetMetadata) {
     refs: (dataset.source_references || []).map((r) => normalizeUrl(r.url)),
     targetRefs: new Set((dataset.source_references || [])
       .map((r) => normalizeUrl(r.url))
-      .filter((url) => url && url !== 'github.com' && url !== 'huggingface.co' &&
-        !url.endsWith('github.com/') && !url.endsWith('huggingface.co/'))),
+      // normalizeUrl strips trailing slashes. Exclude only the exact provider roots,
+      // never another host or path containing the provider's name.
+      .filter((url) => url && !GENERIC_SOURCE_ROOTS.has(url))),
     tasks: new Set((dataset.tasks || []).map((t) => t.toLowerCase())),
     modalities: new Set((dataset.modalities || []).map((m) => m.toLowerCase())),
     taskLabels: (dataset.tasks || []).map((label) => [label.toLowerCase(), label] as const),

@@ -110,6 +110,21 @@ describe('relatedDatasets utility', () => {
       expect(resultPaper.reasons.some((r) => r.includes('Shared primary paper URL'))).toBe(true)
     })
 
+    it('excludes exact generic provider roots without substring matching other hosts or paths', () => {
+      const reasonsFor = (url: string) => {
+        const source_references = [{ title: 'Shared reference', url, type: 'repository' as const }]
+        const a = makeTestDataset({ id: 'one-record', name: 'One', source_references })
+        const b = makeTestDataset({ id: 'other-record', name: 'Other', source_references })
+        return computeRelatednessScore(a, b).reasons
+      }
+      for (const url of ['https://github.com/', 'https://huggingface.co/']) {
+        expect(reasonsFor(url)).not.toContain('Shared reference repository/archive URL')
+      }
+      for (const url of ['https://othergithub.com/', 'https://example.org/github.com/', 'https://github.com/research/data']) {
+        expect(reasonsFor(url)).toContain('Shared reference repository/archive URL')
+      }
+    })
+
     it('awards points for shared non-generic source references', () => {
       const sharedRepo = makeTestDataset({
         id: 'other-ds-repo',

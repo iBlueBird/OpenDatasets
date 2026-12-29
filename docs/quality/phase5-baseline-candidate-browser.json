@@ -1,0 +1,3423 @@
+{
+  "protocol": "phase5-browser-v2",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpuCount": 9,
+  "compression": "gzip level 6, static non-HTML max-age=600, HTML no-cache",
+  "throttle": {
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "cpuSlowdown": 4
+  },
+  "sizes": {
+    "catalogSha256": "3d6c3fa237b3036a47223da09a9ec2f9611913f34f47378e79a2bbfa68021162",
+    "data": {
+      "data/catalog-summary.json": {
+        "raw": 28,
+        "gzip": 48
+      },
+      "data/catalog.json": {
+        "raw": 4574024,
+        "gzip": 923537
+      }
+    },
+    "assets": {
+      "assets/AboutPage-DeDfMzKK.js": {
+        "raw": 8930,
+        "gzip": 2510
+      },
+      "assets/ComparePage-B0uRTp0S.js": {
+        "raw": 30177,
+        "gzip": 5686
+      },
+      "assets/DatasetCard-De_nGDa5.js": {
+        "raw": 9196,
+        "gzip": 2892
+      },
+      "assets/DatasetDetailPage-BH6aWkha.js": {
+        "raw": 46070,
+        "gzip": 9747
+      },
+      "assets/DatasetsPage-11O2yveg.js": {
+        "raw": 28400,
+        "gzip": 7396
+      },
+      "assets/ExplorePage-B4jPdz_m.js": {
+        "raw": 18244,
+        "gzip": 4923
+      },
+      "assets/ResearchCollectionDetailPage-_OSNoNOC.js": {
+        "raw": 4040,
+        "gzip": 1536
+      },
+      "assets/ResearchCollectionsPage-D3ds1GO-.js": {
+        "raw": 2898,
+        "gzip": 1084
+      },
+      "assets/SearchSuggestions-BDmFHk8Z.js": {
+        "raw": 13719,
+        "gzip": 5115
+      },
+      "assets/SubmitDatasetPage-Bb68mg5p.js": {
+        "raw": 31405,
+        "gzip": 7749
+      },
+      "assets/arrow-left-2jrUHZiH.js": {
+        "raw": 194,
+        "gzip": 180
+      },
+      "assets/check-DomJVLbk.js": {
+        "raw": 153,
+        "gzip": 160
+      },
+      "assets/circle-question-mark-rMlO-f8i.js": {
+        "raw": 956,
+        "gzip": 457
+      },
+      "assets/clipboard-B9reT2Ze.js": {
+        "raw": 602,
+        "gzip": 329
+      },
+      "assets/comparisonUtils-7NnXqlFJ.js": {
+        "raw": 1219,
+        "gzip": 584
+      },
+      "assets/copy-fX7By-D7.js": {
+        "raw": 265,
+        "gzip": 227
+      },
+      "assets/dataset-Dn859OZl.js": {
+        "raw": 948,
+        "gzip": 538
+      },
+      "assets/file-text-CAnfCqs7.js": {
+        "raw": 414,
+        "gzip": 269
+      },
+      "assets/index-DKLHI2UZ.js": {
+        "raw": 328740,
+        "gzip": 101167
+      },
+      "assets/index-DzQMiSgk.css": {
+        "raw": 88522,
+        "gzip": 13754
+      },
+      "assets/info-BeEk7vfy.js": {
+        "raw": 233,
+        "gzip": 197
+      },
+      "assets/rotate-ccw-Ckt6UuXw.js": {
+        "raw": 229,
+        "gzip": 201
+      },
+      "assets/triangle-alert-ClRKS7al.js": {
+        "raw": 321,
+        "gzip": 247
+      }
+    },
+    "documents": {
+      "home": {
+        "raw": 3640,
+        "gzip": 1273
+      },
+      "detail": {
+        "raw": 4681,
+        "gzip": 1606
+      },
+      "search": {
+        "raw": 156736,
+        "gzip": 40203
+      }
+    }
+  },
+  "measurements": [
+    {
+      "profile": "desktop",
+      "viewport": [
+        1366,
+        900
+      ],
+      "route": "home",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 489.8000000002794,
+        "loadEventMs": 489.8000000002794,
+        "fcpMs": 388,
+        "lcpObservedMs": 1328,
+        "longTasks": 4,
+        "longTaskTotalMs": 789,
+        "longestTaskMs": 385,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 117442,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 489.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 96
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 90.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 42.5
+          }
+        ],
+        "appReadyPaintMs": 1388.4000000003725,
+        "jsHeapUsedBytes": 4743856,
+        "jsHeapTotalBytes": 6930432,
+        "cdpTaskDurationMs": 1344.4560000000001,
+        "domNodes": 507
+      },
+      "warm": {
+        "domContentLoadedMs": 295.39999999990687,
+        "loadEventMs": 295.59999999962747,
+        "fcpMs": 536,
+        "lcpObservedMs": 764,
+        "longTasks": 1,
+        "longTaskTotalMs": 165,
+        "longestTaskMs": 165,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 1573,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 295.59999999962747
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 3.5
+          }
+        ],
+        "appReadyPaintMs": 1067.6999999997206,
+        "jsHeapUsedBytes": 6539436,
+        "jsHeapTotalBytes": 11501568,
+        "cdpTaskDurationMs": 1071.1399999999999,
+        "domNodes": 1014
+      }
+    },
+    {
+      "profile": "desktop",
+      "viewport": [
+        1366,
+        900
+      ],
+      "route": "detail",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 577.6000000000931,
+        "loadEventMs": 577.6999999997206,
+        "fcpMs": 420,
+        "lcpObservedMs": 2592,
+        "longTasks": 5,
+        "longTaskTotalMs": 1878,
+        "longestTaskMs": 738,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 141179,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 120511,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 577.6999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 37.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 104.89999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 10047,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 738.3999999999069
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 480,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 719.1000000000931
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 713
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 684.9000000003725
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 838,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 712.5
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 717.2000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 748.8999999999069
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 569,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 996.1000000000931
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 527,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 783.0999999996275
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 497,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 812.7000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 782.2000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 629,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 774.1000000000931
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 23.299999999813735
+          }
+        ],
+        "appReadyPaintMs": 2564.600000000093,
+        "jsHeapUsedBytes": 4807876,
+        "jsHeapTotalBytes": 7454720,
+        "cdpTaskDurationMs": 2413.3070000000002,
+        "domNodes": 958
+      },
+      "warm": {
+        "domContentLoadedMs": 52.60000000009313,
+        "loadEventMs": 54.6999999997206,
+        "fcpMs": 304,
+        "lcpObservedMs": 660,
+        "longTasks": 4,
+        "longTaskTotalMs": 306,
+        "longestTaskMs": 104,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 1906,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 0,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 54.6999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 6.7999999998137355
+          }
+        ],
+        "appReadyPaintMs": 636.1000000000931,
+        "jsHeapUsedBytes": 6973264,
+        "jsHeapTotalBytes": 11763712,
+        "cdpTaskDurationMs": 587.277,
+        "domNodes": 1921
+      }
+    },
+    {
+      "profile": "desktop",
+      "viewport": [
+        1366,
+        900
+      ],
+      "route": "search",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 295.6999999997206,
+        "loadEventMs": 295.79999999981374,
+        "fcpMs": 276,
+        "lcpObservedMs": 760,
+        "longTasks": 6,
+        "longTaskTotalMs": 999,
+        "longestTaskMs": 315,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 1099313,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 120919,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 295.79999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 36.5
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 30.5
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 7696,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 9
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 11.200000000186265
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 12.399999999906868
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 884,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 14.400000000372529
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 5415,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 17.700000000186265
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 52.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 15.199999999720603
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 59.299999999813735
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 95.39999999990687
+          }
+        ],
+        "appReadyPaintMs": 1339.8999999999069,
+        "jsHeapUsedBytes": 25979996,
+        "jsHeapTotalBytes": 35475456,
+        "cdpTaskDurationMs": 1553.0040000000001,
+        "domNodes": 20116,
+        "warmSearchPaintMs": 261.89999999990687
+      },
+      "warm": {
+        "domContentLoadedMs": 683.3999999999069,
+        "loadEventMs": 688.2000000001863,
+        "fcpMs": 524,
+        "lcpObservedMs": 1164,
+        "longTasks": 5,
+        "longTaskTotalMs": 1730,
+        "longestTaskMs": 962,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 40503,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 0,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 688.2000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 78.70000000018626
+          }
+        ],
+        "appReadyPaintMs": 2595.7000000001863,
+        "jsHeapUsedBytes": 35054176,
+        "jsHeapTotalBytes": 74883072,
+        "cdpTaskDurationMs": 3120.784,
+        "domNodes": 40307,
+        "warmSearchPaintMs": 964.8999999999069
+      }
+    },
+    {
+      "profile": "tablet",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "home",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 1306.8999999999069,
+        "loadEventMs": 1306.8999999999069,
+        "fcpMs": 1364,
+        "lcpObservedMs": 2804,
+        "longTasks": 7,
+        "longTaskTotalMs": 2492,
+        "longestTaskMs": 891,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 117442,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 1306.8999999999069
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 392.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 260.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 39.6999999997206
+          }
+        ],
+        "appReadyPaintMs": 3750.3000000002794,
+        "jsHeapUsedBytes": 4416848,
+        "jsHeapTotalBytes": 7454720,
+        "cdpTaskDurationMs": 3729.8360000000002,
+        "domNodes": 507
+      },
+      "warm": {
+        "domContentLoadedMs": 141.20000000018626,
+        "loadEventMs": 143.5,
+        "fcpMs": 180,
+        "lcpObservedMs": 332,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longestTaskMs": 0,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 1573,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 143.5
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 4.300000000279397
+          }
+        ],
+        "appReadyPaintMs": 295.70000000018626,
+        "jsHeapUsedBytes": 6672908,
+        "jsHeapTotalBytes": 10715136,
+        "cdpTaskDurationMs": 494.526,
+        "domNodes": 1014
+      }
+    },
+    {
+      "profile": "tablet",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "detail",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 4134.799999999814,
+        "loadEventMs": 4135,
+        "fcpMs": 4204,
+        "lcpObservedMs": 8944,
+        "longTasks": 7,
+        "longTaskTotalMs": 4835,
+        "longestTaskMs": 2671,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 141179,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 120511,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 4135
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 1315.3999999999069
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 1290.5
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 10047,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 121.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 480,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 70.89999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 104.60000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 102.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 838,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 127.29999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 233.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 127
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 569,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 334.40000000037253
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 527,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 334.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 497,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 137
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 143.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 629,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 326.09999999962747
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 34.299999999813735
+          }
+        ],
+        "appReadyPaintMs": 8185.899999999907,
+        "jsHeapUsedBytes": 4744872,
+        "jsHeapTotalBytes": 7192576,
+        "cdpTaskDurationMs": 8359.607,
+        "domNodes": 958
+      },
+      "warm": {
+        "domContentLoadedMs": 69.20000000018626,
+        "loadEventMs": 72.10000000009313,
+        "fcpMs": 164,
+        "lcpObservedMs": 972,
+        "longTasks": 2,
+        "longTaskTotalMs": 418,
+        "longestTaskMs": 330,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 1906,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 0,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 72.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 1.6999999997206032
+          }
+        ],
+        "appReadyPaintMs": 973.6000000000931,
+        "jsHeapUsedBytes": 7007768,
+        "jsHeapTotalBytes": 9666560,
+        "cdpTaskDurationMs": 1226.913,
+        "domNodes": 1921
+      }
+    },
+    {
+      "profile": "tablet",
+      "viewport": [
+        768,
+        1024
+      ],
+      "route": "search",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 531.2000000001863,
+        "loadEventMs": 531.3999999999069,
+        "fcpMs": 536,
+        "lcpObservedMs": 1088,
+        "longTasks": 10,
+        "longTaskTotalMs": 4365,
+        "longestTaskMs": 3214,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 1099313,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 120919,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 531.3999999999069
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 59.799999999813735
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 52.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 7696,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 57.299999999813735
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 60.09999999962747
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 884,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 59.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 59.60000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 5415,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 63
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 74.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 115.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 122.5
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 181
+          }
+        ],
+        "appReadyPaintMs": 5023.5,
+        "jsHeapUsedBytes": 18636516,
+        "jsHeapTotalBytes": 36524032,
+        "cdpTaskDurationMs": 5175.61,
+        "domNodes": 11003,
+        "warmSearchPaintMs": 719.6000000000931
+      },
+      "warm": {
+        "domContentLoadedMs": 525.7999999998137,
+        "loadEventMs": 533.6999999997206,
+        "fcpMs": 556,
+        "lcpObservedMs": 1056,
+        "longTasks": 6,
+        "longTaskTotalMs": 3161,
+        "longestTaskMs": 1475,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 40503,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 0,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 533.6999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 345.20000000018626
+          }
+        ],
+        "appReadyPaintMs": 3924.399999999907,
+        "jsHeapUsedBytes": 44184668,
+        "jsHeapTotalBytes": 64397312,
+        "cdpTaskDurationMs": 4001.474,
+        "domNodes": 31194,
+        "warmSearchPaintMs": 588.6000000000931
+      }
+    },
+    {
+      "profile": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "home",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 769.6000000000931,
+        "loadEventMs": 772.2000000001863,
+        "fcpMs": 1176,
+        "lcpObservedMs": 3284,
+        "longTasks": 2,
+        "longTaskTotalMs": 806,
+        "longestTaskMs": 590,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 117442,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 772.2000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 93.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 165.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 46.60000000009313
+          }
+        ],
+        "appReadyPaintMs": 3376.7000000001863,
+        "jsHeapUsedBytes": 4389920,
+        "jsHeapTotalBytes": 6930432,
+        "cdpTaskDurationMs": 3362.559,
+        "domNodes": 507
+      },
+      "warm": {
+        "domContentLoadedMs": 439.10000000009313,
+        "loadEventMs": 441,
+        "fcpMs": 1552,
+        "lcpObservedMs": 1552,
+        "longTasks": 2,
+        "longTaskTotalMs": 491,
+        "longestTaskMs": 378,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 1573,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 441
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 68
+          }
+        ],
+        "appReadyPaintMs": 1569.3999999999069,
+        "jsHeapUsedBytes": 6969072,
+        "jsHeapTotalBytes": 9928704,
+        "cdpTaskDurationMs": 1399.537,
+        "domNodes": 1014
+      }
+    },
+    {
+      "profile": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "detail",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 608.2000000001863,
+        "loadEventMs": 608.3000000002794,
+        "fcpMs": 752,
+        "lcpObservedMs": 3272,
+        "longTasks": 8,
+        "longTaskTotalMs": 2426,
+        "longestTaskMs": 816,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 141179,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 120511,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 608.3000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 132.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 88.5
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 10047,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 16.800000000279397
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 480,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 9.100000000093132
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 152
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 323.79999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 838,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 325.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 326.79999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 76.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 569,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 146.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 527,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 216.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 497,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 309.20000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 255.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 629,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 321.90000000037253
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 64.09999999962747
+          }
+        ],
+        "appReadyPaintMs": 3227.2000000001863,
+        "jsHeapUsedBytes": 4808620,
+        "jsHeapTotalBytes": 7192576,
+        "cdpTaskDurationMs": 3145.977,
+        "domNodes": 958
+      },
+      "warm": {
+        "domContentLoadedMs": 195.60000000009313,
+        "loadEventMs": 196.39999999990687,
+        "fcpMs": 2424,
+        "lcpObservedMs": 2424,
+        "longTasks": 5,
+        "longTaskTotalMs": 1165,
+        "longestTaskMs": 760,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 1906,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 0,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 196.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 3.2000000001862645
+          }
+        ],
+        "appReadyPaintMs": 2083.899999999907,
+        "jsHeapUsedBytes": 6912216,
+        "jsHeapTotalBytes": 12025856,
+        "cdpTaskDurationMs": 2934.147,
+        "domNodes": 1916
+      }
+    },
+    {
+      "profile": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "search",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 1091.4000000003725,
+        "loadEventMs": 1169.3000000002794,
+        "fcpMs": 1696,
+        "lcpObservedMs": 2848,
+        "longTasks": 11,
+        "longTaskTotalMs": 7330,
+        "longestTaskMs": 2509,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 1099313,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 120919,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 1169.3000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 139.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 205.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 7696,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 168.09999999962747
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 100.60000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 102.3000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 884,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 95.89999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 5415,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 148.29999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 126.20000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 120.79999999981374
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 126.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 366.10000000009313
+          }
+        ],
+        "appReadyPaintMs": 9603.200000000186,
+        "jsHeapUsedBytes": 18819808,
+        "jsHeapTotalBytes": 35475456,
+        "cdpTaskDurationMs": 9581.262,
+        "domNodes": 11003,
+        "warmSearchPaintMs": 432
+      },
+      "warm": {
+        "domContentLoadedMs": 1258.2999999998137,
+        "loadEventMs": 1269.6000000000931,
+        "fcpMs": 1412,
+        "lcpObservedMs": 2220,
+        "longTasks": 7,
+        "longTaskTotalMs": 4397,
+        "longestTaskMs": 1790,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 40503,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 0,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 1269.6000000000931
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 163.59999999962747
+          }
+        ],
+        "appReadyPaintMs": 5685.399999999907,
+        "jsHeapUsedBytes": 43979976,
+        "jsHeapTotalBytes": 64659456,
+        "cdpTaskDurationMs": 5213.557,
+        "domNodes": 31186,
+        "warmSearchPaintMs": 477.60000000009313
+      }
+    },
+    {
+      "profile": "mobile-throttled",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "home",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 2493.5,
+        "loadEventMs": 2495.600000000093,
+        "fcpMs": 2272,
+        "lcpObservedMs": 5636,
+        "longTasks": 9,
+        "longTaskTotalMs": 2786,
+        "longestTaskMs": 853,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 117442,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 2495.600000000093
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 962.5
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 354.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 348,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 486.39999999990687
+          }
+        ],
+        "appReadyPaintMs": 5972.200000000186,
+        "jsHeapUsedBytes": 4423960,
+        "jsHeapTotalBytes": 6930432,
+        "cdpTaskDurationMs": 5961.215,
+        "domNodes": 507
+      },
+      "warm": {
+        "domContentLoadedMs": 973.3000000002794,
+        "loadEventMs": 973.5,
+        "fcpMs": 932,
+        "lcpObservedMs": 2316,
+        "longTasks": 8,
+        "longTaskTotalMs": 1325,
+        "longestTaskMs": 383,
+        "totals": {
+          "requests": 4,
+          "transferBytes": 1573,
+          "encodedBodyBytes": 116242,
+          "decodedBodyBytes": 420930
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640
+          },
+          "js": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/",
+            "transferBytes": 1573,
+            "encodedBodyBytes": 1273,
+            "decodedBodyBytes": 3640,
+            "durationMs": 973.5
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog-summary.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 48,
+            "decodedBodyBytes": 28,
+            "durationMs": 57.700000000186265
+          }
+        ],
+        "appReadyPaintMs": 2666.2000000001863,
+        "jsHeapUsedBytes": 6518260,
+        "jsHeapTotalBytes": 8880128,
+        "cdpTaskDurationMs": 3323.121,
+        "domNodes": 1014
+      }
+    },
+    {
+      "profile": "mobile-throttled",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "detail",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 9485.599999999627,
+        "loadEventMs": 9485.599999999627,
+        "fcpMs": 9192,
+        "lcpObservedMs": 14060,
+        "longTasks": 12,
+        "longTaskTotalMs": 6840,
+        "longestTaskMs": 3191,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 141179,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 120511,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 9485.599999999627
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 2411.899999999907
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 2359.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 10047,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 259.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 480,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 171.60000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 213.8000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 214.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 838,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 214.3000000002794
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 231.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 322.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 569,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 383.39999999990687
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 527,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 415.5
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 497,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 407.09999999962747
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 423.10000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 629,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 424.5
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 4708,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 272
+          }
+        ],
+        "appReadyPaintMs": 14022.299999999814,
+        "jsHeapUsedBytes": 4401212,
+        "jsHeapTotalBytes": 6406144,
+        "cdpTaskDurationMs": 11506.822,
+        "domNodes": 958
+      },
+      "warm": {
+        "domContentLoadedMs": 1009.5,
+        "loadEventMs": 1009.6999999997206,
+        "fcpMs": 1004,
+        "lcpObservedMs": 3480,
+        "longTasks": 6,
+        "longTaskTotalMs": 1355,
+        "longestTaskMs": 541,
+        "totals": {
+          "requests": 16,
+          "transferBytes": 1906,
+          "encodedBodyBytes": 136379,
+          "decodedBodyBytes": 496265
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681
+          },
+          "js": {
+            "requests": 13,
+            "transferBytes": 0,
+            "encodedBodyBytes": 116611,
+            "decodedBodyBytes": 388321
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/dataset/cifar-10/",
+            "transferBytes": 1906,
+            "encodedBodyBytes": 1606,
+            "decodedBodyBytes": 4681,
+            "durationMs": 1009.6999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetDetailPage-BH6aWkha.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 9747,
+            "decodedBodyBytes": 46070,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/arrow-left-2jrUHZiH.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 180,
+            "decodedBodyBytes": 194,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/dataset-Dn859OZl.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 538,
+            "decodedBodyBytes": 948,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/file-text-CAnfCqs7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 269,
+            "decodedBodyBytes": 414,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/copy-fX7By-D7.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 227,
+            "decodedBodyBytes": 265,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/info-BeEk7vfy.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 197,
+            "decodedBodyBytes": 233,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/clipboard-B9reT2Ze.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 329,
+            "decodedBodyBytes": 602,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/datasets/cifar-10.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 4408,
+            "decodedBodyBytes": 14741,
+            "durationMs": 96.60000000009313
+          }
+        ],
+        "appReadyPaintMs": 3472.399999999907,
+        "jsHeapUsedBytes": 6903028,
+        "jsHeapTotalBytes": 9666560,
+        "cdpTaskDurationMs": 4171.4130000000005,
+        "domNodes": 1916
+      }
+    },
+    {
+      "profile": "mobile-throttled",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "search",
+      "repetition": 1,
+      "cold": {
+        "domContentLoadedMs": 3596.5999999996275,
+        "loadEventMs": 3596.899999999907,
+        "fcpMs": 3416,
+        "lcpObservedMs": 5784,
+        "longTasks": 22,
+        "longTaskTotalMs": 11706,
+        "longestTaskMs": 4598,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 1099313,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 120919,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 3596.899999999907
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 101467,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 923.7000000001863
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 14054,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 405.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 7696,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 305.20000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 501,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 195.5
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 547,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 176.60000000009313
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 884,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 190
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 5415,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 273
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 3192,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 243.70000000018626
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 757,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 321.1999999997206
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 460,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 330
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 923837,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 6006
+          }
+        ],
+        "appReadyPaintMs": 17865.299999999814,
+        "jsHeapUsedBytes": 24876600,
+        "jsHeapTotalBytes": 34426880,
+        "cdpTaskDurationMs": 16785.162,
+        "domNodes": 20108,
+        "warmSearchPaintMs": 1457.8999999999069
+      },
+      "warm": {
+        "domContentLoadedMs": 507.79999999981374,
+        "loadEventMs": 631.7999999998137,
+        "fcpMs": 2104,
+        "lcpObservedMs": 3280,
+        "longTasks": 9,
+        "longTaskTotalMs": 11367,
+        "longestTaskMs": 5027,
+        "totals": {
+          "requests": 12,
+          "transferBytes": 40503,
+          "encodedBodyBytes": 1095713,
+          "decodedBodyBytes": 5202215
+        },
+        "buckets": {
+          "document": {
+            "requests": 1,
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736
+          },
+          "js": {
+            "requests": 9,
+            "transferBytes": 0,
+            "encodedBodyBytes": 118219,
+            "decodedBodyBytes": 382933
+          },
+          "css": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522
+          },
+          "data": {
+            "requests": 1,
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024
+          }
+        },
+        "resources": [
+          {
+            "path": "/OpenDatasets/datasets/",
+            "transferBytes": 40503,
+            "encodedBodyBytes": 40203,
+            "decodedBodyBytes": 156736,
+            "durationMs": 631.7999999998137
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DKLHI2UZ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 101167,
+            "decodedBodyBytes": 328740,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/index-DzQMiSgk.css",
+            "transferBytes": 0,
+            "encodedBodyBytes": 13754,
+            "decodedBodyBytes": 88522,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetsPage-11O2yveg.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 7396,
+            "decodedBodyBytes": 28400,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/rotate-ccw-Ckt6UuXw.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 201,
+            "decodedBodyBytes": 229,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/triangle-alert-ClRKS7al.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 247,
+            "decodedBodyBytes": 321,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/comparisonUtils-7NnXqlFJ.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 584,
+            "decodedBodyBytes": 1219,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/SearchSuggestions-BDmFHk8Z.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 5115,
+            "decodedBodyBytes": 13719,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/DatasetCard-De_nGDa5.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 2892,
+            "decodedBodyBytes": 9196,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/circle-question-mark-rMlO-f8i.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 457,
+            "decodedBodyBytes": 956,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/assets/check-DomJVLbk.js",
+            "transferBytes": 0,
+            "encodedBodyBytes": 160,
+            "decodedBodyBytes": 153,
+            "durationMs": 0
+          },
+          {
+            "path": "/OpenDatasets/data/catalog.json",
+            "transferBytes": 0,
+            "encodedBodyBytes": 923537,
+            "decodedBodyBytes": 4574024,
+            "durationMs": 718.5
+          }
+        ],
+        "appReadyPaintMs": 12821.799999999814,
+        "jsHeapUsedBytes": 41806392,
+        "jsHeapTotalBytes": 65708032,
+        "cdpTaskDurationMs": 13529.9,
+        "domNodes": 31183,
+        "warmSearchPaintMs": 1295.5
+      }
+    }
+  ],
+  "chromiumVersion": "158.0.8127.0",
+  "summary": {
+    "desktop/detail": {
+      "cold": {
+        "appReadyPaintMs": 2564.6,
+        "fcpMs": 420,
+        "lcpObservedMs": 2592,
+        "jsHeapUsedBytes": 4807876,
+        "longTaskTotalMs": 1878,
+        "transferBytes": 141179
+      },
+      "warm": {
+        "appReadyPaintMs": 636.1,
+        "fcpMs": 304,
+        "lcpObservedMs": 660,
+        "jsHeapUsedBytes": 6973264,
+        "longTaskTotalMs": 306,
+        "transferBytes": 1906
+      }
+    },
+    "desktop/home": {
+      "cold": {
+        "appReadyPaintMs": 1388.4,
+        "fcpMs": 388,
+        "lcpObservedMs": 1328,
+        "jsHeapUsedBytes": 4743856,
+        "longTaskTotalMs": 789,
+        "transferBytes": 117442
+      },
+      "warm": {
+        "appReadyPaintMs": 1067.7,
+        "fcpMs": 536,
+        "lcpObservedMs": 764,
+        "jsHeapUsedBytes": 6539436,
+        "longTaskTotalMs": 165,
+        "transferBytes": 1573
+      }
+    },
+    "desktop/search": {
+      "cold": {
+        "appReadyPaintMs": 1339.9,
+        "fcpMs": 276,
+        "lcpObservedMs": 760,
+        "jsHeapUsedBytes": 25979996,
+        "longTaskTotalMs": 999,
+        "warmSearchPaintMs": 261.9,
+        "transferBytes": 1099313
+      },
+      "warm": {
+        "appReadyPaintMs": 2595.7,
+        "fcpMs": 524,
+        "lcpObservedMs": 1164,
+        "jsHeapUsedBytes": 35054176,
+        "longTaskTotalMs": 1730,
+        "warmSearchPaintMs": 964.9,
+        "transferBytes": 40503
+      }
+    },
+    "mobile/detail": {
+      "cold": {
+        "appReadyPaintMs": 3227.2,
+        "fcpMs": 752,
+        "lcpObservedMs": 3272,
+        "jsHeapUsedBytes": 4808620,
+        "longTaskTotalMs": 2426,
+        "transferBytes": 141179
+      },
+      "warm": {
+        "appReadyPaintMs": 2083.9,
+        "fcpMs": 2424,
+        "lcpObservedMs": 2424,
+        "jsHeapUsedBytes": 6912216,
+        "longTaskTotalMs": 1165,
+        "transferBytes": 1906
+      }
+    },
+    "mobile/home": {
+      "cold": {
+        "appReadyPaintMs": 3376.7,
+        "fcpMs": 1176,
+        "lcpObservedMs": 3284,
+        "jsHeapUsedBytes": 4389920,
+        "longTaskTotalMs": 806,
+        "transferBytes": 117442
+      },
+      "warm": {
+        "appReadyPaintMs": 1569.4,
+        "fcpMs": 1552,
+        "lcpObservedMs": 1552,
+        "jsHeapUsedBytes": 6969072,
+        "longTaskTotalMs": 491,
+        "transferBytes": 1573
+      }
+    },
+    "mobile/search": {
+      "cold": {
+        "appReadyPaintMs": 9603.2,
+        "fcpMs": 1696,
+        "lcpObservedMs": 2848,
+        "jsHeapUsedBytes": 18819808,
+        "longTaskTotalMs": 7330,
+        "warmSearchPaintMs": 432,
+        "transferBytes": 1099313
+      },
+      "warm": {
+        "appReadyPaintMs": 5685.4,
+        "fcpMs": 1412,
+        "lcpObservedMs": 2220,
+        "jsHeapUsedBytes": 43979976,
+        "longTaskTotalMs": 4397,
+        "warmSearchPaintMs": 477.6,
+        "transferBytes": 40503
+      }
+    },
+    "mobile-throttled/detail": {
+      "cold": {
+        "appReadyPaintMs": 14022.3,
+        "fcpMs": 9192,
+        "lcpObservedMs": 14060,
+        "jsHeapUsedBytes": 4401212,
+        "longTaskTotalMs": 6840,
+        "transferBytes": 141179
+      },
+      "warm": {
+        "appReadyPaintMs": 3472.4,
+        "fcpMs": 1004,
+        "lcpObservedMs": 3480,
+        "jsHeapUsedBytes": 6903028,
+        "longTaskTotalMs": 1355,
+        "transferBytes": 1906
+      }
+    },
+    "mobile-throttled/home": {
+      "cold": {
+        "appReadyPaintMs": 5972.2,
+        "fcpMs": 2272,
+        "lcpObservedMs": 5636,
+        "jsHeapUsedBytes": 4423960,
+        "longTaskTotalMs": 2786,
+        "transferBytes": 117442
+      },
+      "warm": {
+        "appReadyPaintMs": 2666.2,
+        "fcpMs": 932,
+        "lcpObservedMs": 2316,
+        "jsHeapUsedBytes": 6518260,
+        "longTaskTotalMs": 1325,
+        "transferBytes": 1573
+      }
+    },
+    "mobile-throttled/search": {
+      "cold": {
+        "appReadyPaintMs": 17865.3,
+        "fcpMs": 3416,
+        "lcpObservedMs": 5784,
+        "jsHeapUsedBytes": 24876600,
+        "longTaskTotalMs": 11706,
+        "warmSearchPaintMs": 1457.9,
+        "transferBytes": 1099313
+      },
+      "warm": {
+        "appReadyPaintMs": 12821.8,
+        "fcpMs": 2104,
+        "lcpObservedMs": 3280,
+        "jsHeapUsedBytes": 41806392,
+        "longTaskTotalMs": 11367,
+        "warmSearchPaintMs": 1295.5,
+        "transferBytes": 40503
+      }
+    },
+    "tablet/detail": {
+      "cold": {
+        "appReadyPaintMs": 8185.9,
+        "fcpMs": 4204,
+        "lcpObservedMs": 8944,
+        "jsHeapUsedBytes": 4744872,
+        "longTaskTotalMs": 4835,
+        "transferBytes": 141179
+      },
+      "warm": {
+        "appReadyPaintMs": 973.6,
+        "fcpMs": 164,
+        "lcpObservedMs": 972,
+        "jsHeapUsedBytes": 7007768,
+        "longTaskTotalMs": 418,
+        "transferBytes": 1906
+      }
+    },
+    "tablet/home": {
+      "cold": {
+        "appReadyPaintMs": 3750.3,
+        "fcpMs": 1364,
+        "lcpObservedMs": 2804,
+        "jsHeapUsedBytes": 4416848,
+        "longTaskTotalMs": 2492,
+        "transferBytes": 117442
+      },
+      "warm": {
+        "appReadyPaintMs": 295.7,
+        "fcpMs": 180,
+        "lcpObservedMs": 332,
+        "jsHeapUsedBytes": 6672908,
+        "longTaskTotalMs": 0,
+        "transferBytes": 1573
+      }
+    },
+    "tablet/search": {
+      "cold": {
+        "appReadyPaintMs": 5023.5,
+        "fcpMs": 536,
+        "lcpObservedMs": 1088,
+        "jsHeapUsedBytes": 18636516,
+        "longTaskTotalMs": 4365,
+        "warmSearchPaintMs": 719.6,
+        "transferBytes": 1099313
+      },
+      "warm": {
+        "appReadyPaintMs": 3924.4,
+        "fcpMs": 556,
+        "lcpObservedMs": 1056,
+        "jsHeapUsedBytes": 44184668,
+        "longTaskTotalMs": 3161,
+        "warmSearchPaintMs": 588.6,
+        "transferBytes": 40503
+      }
+    }
+  }
+}

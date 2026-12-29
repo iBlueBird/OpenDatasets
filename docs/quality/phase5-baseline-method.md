@@ -37,8 +37,9 @@ python frontend/benchmarks/phase5-browser.py \
 Profile viewport widths/heights: desktop 1366×900, tablet 768×1024, mobile
 390×844, and mobile with 150 ms network latency, 200,000 B/s down
 (1.6 Mbit/s), 93,750 B/s up, and 4× CPU slowdown via Chrome DevTools Protocol.
-Two desktop samples and one sample per other profile were chosen for this
-diagnostic run owing to shared-host contention and runtime. A fresh browser
+Two desktop baseline samples and one sample per other baseline profile; one
+per candidate profile were obtained in this diagnostic run owing to shared-host
+contention and runtime. The commands above support repeating more samples. A fresh browser
 context (cold HTTP cache) per route/sample is followed by a same-context
 navigation via about:blank to the same URL (warm HTTP cache). It is not a claim
 that the whole Chromium process is cold or that warm navigation preserves a
@@ -46,8 +47,8 @@ React heap. The app's in-session search interaction is measured separately.
 
 The loopback server models gzip level 6 for HTML/JS/CSS/JSON/SVG/XML and
 10-minute cache lifetimes for non-HTML files; HTML is always re-requested.
-These are fixed benchmark conditions, not measured GitHub Pages caching/encoding
-headers. A response cached by Chromium may show encoded/decoded bytes but zero
+These are fixed benchmark conditions over local HTTP/1.1, not measured GitHub Pages
+cache, CDN latency, HTTP/2/3 multiplexing or encoding headers. A response cached by Chromium may show encoded/decoded bytes but zero
 transferred bytes. Resource Timing transfer sizes include modeled HTTP response
 headers and omit unrelated/non-same-origin entries. This is why transfer totals
 can differ slightly from the standalone gzip asset sizes. A fresh browser context
@@ -83,7 +84,9 @@ preserving the originals first and repeating metadata with unique id/slug
 suffixes for additional records; it overrides only the HTTP response for
 `data/catalog.json`. It never modifies canonical source metadata or publishes
 synthetic records. Search result readiness and warm typo interaction are the
-same as in the real-catalog benchmark. The static SEO page is unchanged, so
+same as in the real-catalog benchmark. A 7,000-record browser attempt was voluntarily
+stopped before obtaining a sample because concurrent build/index jobs saturated the
+shared host. No synthetic browser timing is claimed for this run. The static SEO page is unchanged, so
 this option measures client-catalog scaling, not build time or SEO scaling.
 Repeated metadata does not model natural vocabulary growth of independent
 datasets. See the separate four-scale engine benchmark for cold/warm index,

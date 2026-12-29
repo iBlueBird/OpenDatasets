@@ -29,3 +29,30 @@ ruff check scripts tests
 ```
 
 The performance harnesses are development-only, not runtime dependencies. See the index and browser reports for commands, environment, raw output, and caveats. Browser tests use the exact production dist with local HTTP caching/compression and explicitly listed throttles; actual GitHub Pages network speed varies. Synthetic replicated metadata measures scaling, not real-world corpus diversity or new records.
+
+## Measurements and limitations
+
+See the complete [browser results](phase5-baseline-results.md) and [methodology](phase5-baseline-method.md), including the raw 54 navigations across desktop, tablet, mobile, and 150 ms / 1.6 Mbps / 4x CPU mobile throttling. Do not interpret these shared-cloud samples as field Core Web Vitals or a uniform latency improvement.
+
+| Observed metric | Phase 4 | Phase 5 |
+| --- | ---: | ---: |
+| Largest/initial JS raw | 515,132 B | 328,740 B |
+| Home cold transfer | 152,572 B | 117,442 B |
+| CIFAR-10 detail cold transfer | 1,076,395 B | 141,179 B |
+| CIFAR-10 metadata raw | 4,574,024 B | 14,741 B |
+| Search cold transfer | 1,114,994 B | 1,099,313 B |
+| 24-query P@5 / MRR / nDCG@5 | .492 / .972 / .903 | .492 / .972 / .903 |
+
+The 1,400-record alternating cold engine median was 2,940 → 1,459 ms wall and 1,699 → 1,126 ms CPU under concurrent cloud workload. Warm P95 and retained index heap improved at 1,400, 7,000, 10,000 and 25,000 synthetic repeated-metadata workloads. Real relevance, complete rank/score digests and suggestions match. The single 25,000-record direct cold trial worsened (19.40 → 51.02 s wall; 25.58 → 49.51 s CPU); this is **not** evidence that synchronous cold search is production-ready at that scale. Serialized indexes increased transport cost; Node worker-thread feasibility experiments showed extra memory and round-trip overhead and are not a browser-worker benchmark. Neither is shipped. No synthetic browser timing is claimed, as that attempt was interrupted due to contention. The separate browser harness supports reproducing synthetic runs.
+
+Additional tradeoffs: total emitted JS increases modestly across all chunks; detail/search issue more requests, and browser render timing/memory varied across profiles. The full catalog remains required for discovery. Snapshot generation adds ~19 MB of static artifacts and remains quadratic in catalog size. Future large-catalog adoption should benchmark candidate blocking and/or a lightweight search projection under realistic device/network conditions. Actual deployment payload grew from ~21.6 MB to ~40.7 MB (uncompressed); it is not downloaded as a whole.
+
+## Validation and draft review corrections
+
+- 30 functional Chromium scenarios passed across 1366/768/390/360 px, including lazy-route load and failure recovery, combined URL filters, typo/autocomplete, pagination, canonical detail without full catalog, aliases, comparison, collections, JS-disabled SEO. The additional 54 measured navigations passed readiness. Browser timing benchmarks used the pre-final-whitespace cleanup build, with the same runtime logic and catalog; the security correction below preserves normalized source-reference matching for the real catalog.
+- Production verifier checks exact 1,400 canonical records and all 1,400 detail snapshots and related records. Phase 4 and Phase 5 related rank order matched for all 1,400. Two builds of the generated snapshot files after whitespace cleanup produced identical per-file SHA-256 manifests.
+- Vite's >500 kB advisory was removed by splitting route chunks, without increasing the threshold. ESLint, TypeScript, production build and exact catalog/sitemap/robots/favicon comparison passed; no dependency/lockfile change.
+- Initial draft CI found the existing category/alias registry regression test still inspected the old source locations. The test now checks the extracted taxonomy and the catalog's use of the shared SEO alias source, maintaining category and alias consistency assertions. Targeted Python pages and snapshot tests: 50 passed.
+- Initial draft CodeQL security gate reported a high-severity incomplete URL substring sanitization in related dataset source matching. The scorer now excludes exact normalized provider-root identifiers rather than using ambiguous suffix matching. Regression coverage distinguishes exact provider roots, other hosts, paths containing provider names and actual repositories. No alert suppression or dismissal.
+
+See PR #133 for final head CI / CodeQL security status and validation details. The PR is not merged.

@@ -228,16 +228,20 @@ def test_invalid_collection_rejected(build):
 
 
 def test_category_and_alias_registry_keep_frontend_in_sync():
-    filters = (ROOT / "frontend/src/utils/datasetFilters.ts").read_text()
+    taxonomy = (ROOT / "frontend/src/utils/catalogTaxonomy.ts").read_text()
     service = (ROOT / "frontend/src/services/catalogService.ts").read_text()
     import re
 
-    category_ids = set(re.findall(r"^    id: '([^']+)'", filters, flags=re.MULTILINE))
+    category_ids = set(re.findall(r"^    id: '([^']+)'", taxonomy, flags=re.MULTILINE))
     assert category_ids == set(pages.CATEGORIES)
     from scripts.discovery_categories import RESEARCH_CATEGORIES
 
     assert category_ids == set(RESEARCH_CATEGORIES)
-    assert all(f"['{old}', '{new}']" in service for old, new in pages.ALIASES.items())
+    # Catalog lookup and static generation now consume the same alias registry.
+    routes = json.loads((ROOT / "frontend/src/seo/routes.json").read_text())
+    assert routes["aliases"] == pages.ALIASES
+    assert "import routes from '../seo/routes.json'" in service
+    assert "new Map(Object.entries(routes.aliases))" in service
 
 
 def test_supported_aliases_get_entry_points_only_when_target_exists(build):
