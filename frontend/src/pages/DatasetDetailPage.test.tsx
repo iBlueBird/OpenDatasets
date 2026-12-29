@@ -430,7 +430,25 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).not.toContain('no login or API key required')
     expect(html).toContain('(unverified)')
     expect(html).toContain('unit unspecified')
-    expect(html.replace(/<!--.*?-->/g, '')).toContain('Formats: CSV')
+    // Assert the actual rendered text; never strip or filter HTML with a regexp.
+    expect(html).toContain('Formats: CSV</p>')
+  })
+
+  it('renders multiple formats as text and escapes markup and multiline comment-like metadata', () => {
+    const markup = '<tag><!--\ncomment--></tag>'
+    const partial: DatasetMetadata = {
+      ...mockDataset,
+      size: { status: 'unknown', file_formats: ['CSV', 'JSON', markup] },
+    }
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}>
+        <Routes>
+          <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={partial} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('Formats: CSV, JSON, &lt;tag&gt;&lt;!--\ncomment--&gt;&lt;/tag&gt;</p>')
+    expect(html).not.toContain(markup)
   })
 
   it('renders invalid source URLs as unavailable without dropping their titles', () => {

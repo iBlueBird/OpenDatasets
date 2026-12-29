@@ -940,7 +940,7 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
                     <p className="text-xs text-slate-600 dark:text-slate-400 italic">Unspecified</p>
                   )}
                   {dataset.size?.file_formats && dataset.size.file_formats.length > 0 && (
-                    <p className="text-xs text-slate-600 dark:text-slate-400">Formats: {dataset.size.file_formats.join(', ')}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{`Formats: ${dataset.size.file_formats.join(', ')}`}</p>
                   )}
                   {dataset.size?.notes && <p className="mt-2 text-xs text-slate-500 leading-relaxed">{dataset.size.notes}</p>}
                 </div>
