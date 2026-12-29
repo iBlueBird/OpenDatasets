@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-reuters-rcv1-rcv2-multilingual-multiview-text-catego-259",
+  "slug": "uci-reuters-rcv1-rcv2-multilingual-multiview-text-catego-259",
+  "name": "Reuters RCV1 RCV2 Multilingual, Multiview Text Categorization Test collection",
+  "description": "Multilingual Reuters document-feature representations for multiview text categorization.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/259/reuters+rcv1+rcv2+multilingual+multiview+text+categorization+test+collection",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp",
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "business"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared on the official UCI record; attribution required. Check original source terms and any applicable privacy or third-party rights before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record (ID 259)",
+      "url": "https://archive.ics.uci.edu/dataset/259/reuters+rcv1+rcv2+multilingual+multiview+text+categorization+test+collection",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset registration",
+      "url": "https://doi.org/10.24432/C5FS5R",
+      "type": "archive",
+      "notes": "Dataset DOI; not a claim about an associated paper DOI."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-29",
+    "notes": "Official UCI metadata API, landing-page license declaration and DataCite dataset registration checked. Raw files, labels, splits, and dataset quality were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Reuters RCV1 RCV2 Multilingual, Multiview Text Categorization Test collection",
+    "paper_url": "https://doi.org/10.24432/C5FS5R",
+    "doi": "10.24432/C5FS5R",
+    "authors": [
+      "Massih-Reza Amini, Cyril Goutte"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "UCI dataset ID 259; metadata only. The citation identifies the dataset registration. Instance counts, when provided, are the repository-reported count, not a count independently measured from raw files."
+  },
+  "dates": {
+    "published": "2009"
+  },
+  "sample_count": {
+    "total": 111740,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "languages": [
+    "mul"
+  ]
+}
