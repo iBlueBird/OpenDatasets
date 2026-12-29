@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-activity-recognition-from-single-chest-mounted-accelerometer",
+  "slug": "uci-activity-recognition-from-single-chest-mounted-accelerometer",
+  "name": "Activity Recognition from Single Chest-Mounted Accelerometer",
+  "description": "Chest-mounted accelerometer traces for recognizing everyday human activities.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/287/activity+recognition+from+single+chest+mounted+accelerometer",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "other"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared on the official UCI record; attribution required. Check original source terms and any applicable privacy or third-party rights before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record (ID 287)",
+      "url": "https://archive.ics.uci.edu/dataset/287/activity+recognition+from+single+chest+mounted+accelerometer",
+      "type": "official_website"
+    },
+    {
+      "title": "DataCite dataset registration",
+      "url": "https://doi.org/10.24432/C56P5J",
+      "type": "archive",
+      "notes": "Dataset DOI; not a claim about an associated paper DOI."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-29",
+    "notes": "Official UCI metadata API, landing-page license declaration and DataCite dataset registration checked. Raw files, labels, splits, and dataset quality were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Activity Recognition from Single Chest-Mounted Accelerometer",
+    "paper_url": "https://doi.org/10.24432/C56P5J",
+    "doi": "10.24432/C56P5J",
+    "authors": [
+      "P. Casale, O. Pujol"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "UCI dataset ID 287; metadata only. The citation identifies the dataset registration. Instance counts, when provided, are the repository-reported count, not a count independently measured from raw files."
+  },
+  "dates": {
+    "published": "2012"
+  }
+}
