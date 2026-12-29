@@ -396,6 +396,29 @@ describe('DatasetsPage Dataset Card Compare Action and Bookmarks', () => {
     expect(html).toContain('Reset filters')
   })
 
+  it('renders native and visible typo suggestions, reviewed facets and shareable active selections', () => {
+    const data: DatasetMetadata[] = mockCatalog.map(item => item.slug === 'librispeech' ? {
+      ...item, languages: ['eng'], geographic_coverage: ['United States'],
+      size: { status: 'verified', file_formats: ['wav'] },
+    } : item)
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/datasets?q=libirspeech&language=en&format=wav&geo=United%20States']}>
+        <Routes><Route path="/datasets" element={<DatasetsPage initialCatalog={data} />} /></Routes>
+      </MemoryRouter>,
+    )
+    expect(html).toContain('<datalist')
+    expect(html).toContain('aria-label="Search suggestions"')
+    expect(html).toContain('aria-label="Filter by language"')
+    expect(html).toContain('aria-label="Filter by file format"')
+    expect(html).toContain('aria-label="Filter by geographic coverage"')
+    expect(html).toContain('aria-label="Remove language filter"')
+    expect(html).toContain('aria-label="Remove file format filter"')
+    expect(html).toContain('aria-label="Remove geographic coverage filter"')
+    expect(html).toContain('Best match (relevance)')
+    expect(html).toContain('data-testid="dataset-card-librispeech"')
+    expect(html).not.toContain('data-testid="dataset-card-cifar-10"')
+  })
+
   it('keeps category browsing contextual without duplicating the category selector', () => {
     const html = renderToString(
       <MemoryRouter initialEntries={['/datasets/computer-vision']}>

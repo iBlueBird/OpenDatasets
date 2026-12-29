@@ -1,5 +1,6 @@
 import type { DatasetMetadata, LicenseStatus, CategoryId } from '../types/dataset'
 import { fetchCatalog } from './catalogService'
+import { getResearchFacetOptions, type ResearchFacetOption } from '../utils/searchFacets'
 import {
   filterDatasets,
   sortDatasets,
@@ -16,6 +17,9 @@ export interface SearchFacetOptions {
   availableTasks: string[]
   availableLicenses: LicenseStatus[]
   availableYears: string[]
+  availableLanguages: ResearchFacetOption[]
+  availableFormats: ResearchFacetOption[]
+  availableGeographies: ResearchFacetOption[]
   categoryCounts: Record<CategoryId, number>
 }
 
@@ -47,12 +51,8 @@ export async function queryDatasets(
     options.datasets ?? (await fetchCatalog({ forceReload: options.forceReload }))
 
   // Deterministic stable sort by dataset name
-  const sortedCatalog = [...catalog].sort((a, b) => a.name.localeCompare(b.name))
-
-  const filtered = filterDatasets(sortedCatalog, options.criteria)
-  const ranked = options.criteria.searchQuery
-    ? sortDatasets(filtered, 'default', options.criteria.searchQuery)
-    : filtered
+  const filtered = filterDatasets(catalog, options.criteria)
+  const ranked = sortDatasets(filtered, options.criteria.searchQuery ? 'default' : 'name-asc', options.criteria.searchQuery)
   const offset = options.offset ?? 0
   const limit = options.limit ?? 24
 
@@ -64,6 +64,9 @@ export async function queryDatasets(
     availableTasks: getAvailableTasks(catalog),
     availableLicenses: getAvailableLicenseStatuses(catalog),
     availableYears: getAvailablePublicationYears(catalog),
+    availableLanguages: getResearchFacetOptions(catalog, 'language'),
+    availableFormats: getResearchFacetOptions(catalog, 'format'),
+    availableGeographies: getResearchFacetOptions(catalog, 'geo'),
     categoryCounts: countDatasetsPerCategory(catalog),
   }
 

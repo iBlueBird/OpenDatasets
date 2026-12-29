@@ -1,0 +1,10 @@
+[
+ {"query":"photos of suspicious skin spots for cancer screening","kind":"paraphrase","relevant":{"isic-2018":3,"isic-2019":3,"isic-2020":3,"isic-2024-slice-3d":3,"milk10k":2}},
+ {"query":"recognize people walking near moving cars","kind":"paraphrase","relevant":{"caltech-pedestrian":3,"kaist-multispectral":3,"penn-fudan":2,"eth-ucy-trajectories":1}},
+ {"query":"predict how busy highways will be in the future","kind":"paraphrase","relevant":{"metr-la":3,"pems-bay":3,"pems04":2,"pems08":2,"uci-traffic-flow-forecasting":2}},
+ {"query":"find aggressive online comments written in Bangla","kind":"paraphrase","relevant":{"banglahatelens-3d-three-dimensional-bengali-h":3,"banhate":3,"banth":3,"bd-shs":3,"bengali-hate-speech-dataset":3}},
+ {"query":"find fake money photographed in Bangladesh","kind":"paraphrase","relevant":{"jaaltaka":3}},
+ {"query":"find areas of flood damage from overhead imagery","kind":"paraphrase","relevant":{"spacenet-8":3,"xbd":3}},
+ {"query":"turn spoken Bengali into written words","kind":"paraphrase","relevant":{"banspeech":3,"common-voice":2,"fleurs":2}},
+ {"query":"identify abnormal regions inside a brain scan","kind":"paraphrase","relevant":{"brats":3,"brats-2021":3}}
+]

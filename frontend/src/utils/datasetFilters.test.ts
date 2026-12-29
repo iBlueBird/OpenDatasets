@@ -576,6 +576,9 @@ describe('Dataset Search and Filtering Logic', () => {
       task: 'speech-recognition',
       license: 'public_domain',
       year: '',
+      language: '',
+      format: '',
+      geo: '',
       sort: 'default',
     })
 

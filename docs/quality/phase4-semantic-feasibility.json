@@ -1,0 +1,447 @@
+{
+  "fitMs": 1985.947259999989,
+  "components": 96,
+  "matrixShape": [
+    1400,
+    16458
+  ],
+  "latentBytes": 1075200,
+  "gradedQueries": {
+    "summary": {
+      "precisionAt5": 0.39166666666666666,
+      "mrr": 0.5810185185185185,
+      "ndcgAt5": 0.5393590035004051,
+      "latencyMs": 10.312795583326798
+    },
+    "records": [
+      {
+        "query": "CIFAR-10",
+        "precisionAt5": 0.4,
+        "mrr": 1.0,
+        "ndcgAt5": 1.0,
+        "latencyMs": 17.882901999996648,
+        "top5": [
+          "cifar-10",
+          "cifar-100",
+          "stl-10",
+          "fashion-mnist",
+          "imagenet-1k"
+        ]
+      },
+      {
+        "query": "MNIST",
+        "precisionAt5": 0.8,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9679536674375284,
+        "latencyMs": 7.882819999963431,
+        "top5": [
+          "mnist",
+          "kuzushiji-mnist",
+          "fashion-mnist",
+          "emnist",
+          "fsdd"
+        ]
+      },
+      {
+        "query": "WeatherBench 2",
+        "precisionAt5": 0.0,
+        "mrr": 0,
+        "ndcgAt5": 0.0,
+        "latencyMs": 7.722739999962869,
+        "top5": []
+      },
+      {
+        "query": "mimic-iv",
+        "precisionAt5": 0.8,
+        "mrr": 1.0,
+        "ndcgAt5": 0.5623893902249809,
+        "latencyMs": 5.414929000039592,
+        "top5": [
+          "mimic-iv-note",
+          "mimic-iv-ed",
+          "mimic-iii",
+          "mimic-iv",
+          "mimic-iv-echo"
+        ]
+      },
+      {
+        "query": "ogbn-arxiv",
+        "precisionAt5": 0.4,
+        "mrr": 1.0,
+        "ndcgAt5": 0.48591322032631384,
+        "latencyMs": 5.930681999984699,
+        "top5": [
+          "ogbn-papers100m",
+          "ogbn-mag",
+          "ogbl-citation2",
+          "mag240m",
+          "ogbn-arxiv"
+        ]
+      },
+      {
+        "query": "cifaar10",
+        "precisionAt5": 0.0,
+        "mrr": 0,
+        "ndcgAt5": 0.0,
+        "latencyMs": 5.721051000023181,
+        "top5": []
+      },
+      {
+        "query": "imagnet",
+        "precisionAt5": 0.0,
+        "mrr": 0,
+        "ndcgAt5": 0.0,
+        "latencyMs": 9.831228999928499,
+        "top5": []
+      },
+      {
+        "query": "librespeech",
+        "precisionAt5": 0.0,
+        "mrr": 0,
+        "ndcgAt5": 0.0,
+        "latencyMs": 11.035914999979468,
+        "top5": []
+      },
+      {
+        "query": "segmenation brain tumour",
+        "precisionAt5": 0.4,
+        "mrr": 0.5,
+        "ndcgAt5": 0.6934264036172708,
+        "latencyMs": 11.193837999940115,
+        "top5": [
+          "hcp-ya",
+          "brats-2021",
+          "brats",
+          "allen-mouse-brain-connectivity",
+          "uci-multi-view-brain-networks"
+        ]
+      },
+      {
+        "query": "bengali sentiment",
+        "precisionAt5": 0.2,
+        "mrr": 0.25,
+        "ndcgAt5": 0.08406672995196406,
+        "latencyMs": 13.25003099998412,
+        "top5": [
+          "banglabook",
+          "uci-sentiment-labelled-sentences",
+          "uci-wisesight-sentiment-corpus",
+          "banglasentri-three-class-bangla-text-speech",
+          "uci-paper-reviews-sentiment"
+        ]
+      },
+      {
+        "query": "Bangla hate speech",
+        "precisionAt5": 1.0,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9250256699929476,
+        "latencyMs": 10.457406000000447,
+        "top5": [
+          "bengali-hate-speech-dataset",
+          "bd-shs",
+          "banth",
+          "banhate",
+          "bangla-nlp-multi-task"
+        ]
+      },
+      {
+        "query": "chest radiograph",
+        "precisionAt5": 1.0,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9250256699929476,
+        "latencyMs": 9.90984700001718,
+        "top5": [
+          "chexpert",
+          "padchest",
+          "nih-chestxray14",
+          "vindr-cxr",
+          "chexphoto"
+        ]
+      },
+      {
+        "query": "Bangladesh counterfeit banknotes",
+        "precisionAt5": 0.4,
+        "mrr": 0.5,
+        "ndcgAt5": 0.6046674149214804,
+        "latencyMs": 8.906866000074842,
+        "top5": [
+          "bd-mediflora-22",
+          "jaaltaka",
+          "bangladeshi-currency-recognition",
+          "bangladeshi-medicinal-plant-leaves-7",
+          "medicinal-plant-leaf-disease"
+        ]
+      },
+      {
+        "query": "satellite building footprints",
+        "precisionAt5": 0.4,
+        "mrr": 0.25,
+        "ndcgAt5": 0.38488217402640007,
+        "latencyMs": 12.299466000058601,
+        "top5": [
+          "spacenet-2",
+          "spacenet-6",
+          "spacenet-8",
+          "spacenet-7",
+          "whu-building"
+        ]
+      },
+      {
+        "query": "pedestrian detection",
+        "precisionAt5": 0.6,
+        "mrr": 0.5,
+        "ndcgAt5": 0.7122630665145963,
+        "latencyMs": 9.298105999960171,
+        "top5": [
+          "inria-person",
+          "kaist-multispectral",
+          "caltech-pedestrian",
+          "crowdhuman",
+          "penn-fudan"
+        ]
+      },
+      {
+        "query": "traffic speed forecast",
+        "precisionAt5": 1.0,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9478815954653227,
+        "latencyMs": 10.787040000082015,
+        "top5": [
+          "pems-bay",
+          "pems08",
+          "pems04",
+          "metr-la",
+          "uci-traffic-flow-forecasting"
+        ]
+      },
+      {
+        "query": "Bengali NER",
+        "precisionAt5": 0.2,
+        "mrr": 1.0,
+        "ndcgAt5": 1.0,
+        "latencyMs": 10.424955999951635,
+        "top5": [
+          "bengali-ner",
+          "bangla-blend",
+          "masakhaner2",
+          "conll-2003",
+          "bangla-tense"
+        ]
+      },
+      {
+        "query": "Bangla QA",
+        "precisionAt5": 0.0,
+        "mrr": 0.1111111111111111,
+        "ndcgAt5": 0.0,
+        "latencyMs": 9.407620000047245,
+        "top5": [
+          "ud-bengali-bru",
+          "ku-bangla-antonym",
+          "troubleqa-be",
+          "kingfisher-bangla-text-normalization",
+          "banglagec"
+        ]
+      },
+      {
+        "query": "ASR Bengali",
+        "precisionAt5": 0.2,
+        "mrr": 1.0,
+        "ndcgAt5": 0.5990679050294765,
+        "latencyMs": 13.279775999990306,
+        "top5": [
+          "banspeech",
+          "ud-bengali-bru",
+          "synchronized-chittagonian-speech-corpus-diale",
+          "new-sentence-level-bangla-visual-speech",
+          "bangla-dialect-dataset"
+        ]
+      },
+      {
+        "query": "VQA radiology",
+        "precisionAt5": 0.4,
+        "mrr": 1.0,
+        "ndcgAt5": 1.0,
+        "latencyMs": 9.294298999975581,
+        "top5": [
+          "vqa-rad",
+          "pmc-vqa",
+          "mimic-cxr",
+          "padchest",
+          "vizwiz-vqa"
+        ]
+      },
+      {
+        "query": "RAG Bengali legal",
+        "precisionAt5": 0.2,
+        "mrr": 0.5,
+        "ndcgAt5": 0.6309297535714575,
+        "latencyMs": 14.514498999915304,
+        "top5": [
+          "bangla-blend",
+          "bengali-legal-corpus-evaluation-retrieval-aug",
+          "banglaclausebench-clause-level-annotated-bang",
+          "ud-bengali-bru",
+          "bangla-tense"
+        ]
+      },
+      {
+        "query": "diabetic retinopathy",
+        "precisionAt5": 0.6,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9060254355346823,
+        "latencyMs": 6.433377999996992,
+        "top5": [
+          "idrid",
+          "drive",
+          "aptos-2019-blindness-detection",
+          "uci-diabetic-retinopathy-debrecen",
+          "refuge-glaucoma"
+        ]
+      },
+      {
+        "query": "air quality Beijing",
+        "precisionAt5": 0.4,
+        "mrr": 0.3333333333333333,
+        "ndcgAt5": 0.5150979874023532,
+        "latencyMs": 12.303665999979785,
+        "top5": [
+          "uci-beijing-pm2-5",
+          "uci-pm25-five-chinese-cities",
+          "beijing-multi-site-air-quality",
+          "air-quality",
+          "cams-atmospheric-composition"
+        ]
+      },
+      {
+        "query": "\u09ac\u09be\u0982\u09b2\u09be \u0986\u09ac\u09c7\u0997",
+        "precisionAt5": 0.0,
+        "mrr": 0,
+        "ndcgAt5": 0.0,
+        "latencyMs": 14.324031999990439,
+        "top5": []
+      }
+    ]
+  },
+  "paraphrases": {
+    "summary": {
+      "precisionAt5": 0.225,
+      "mrr": 0.4268606070787413,
+      "ndcgAt5": 0.33184106634616084,
+      "latencyMs": 14.641969875000882
+    },
+    "records": [
+      {
+        "query": "photos of suspicious skin spots for cancer screening",
+        "precisionAt5": 0.8,
+        "mrr": 1.0,
+        "ndcgAt5": 0.6882123236462421,
+        "latencyMs": 15.895920000048136,
+        "top5": [
+          "milk10k",
+          "isic-2024-slice-3d",
+          "ham10000",
+          "isic-2019",
+          "isic-2018"
+        ]
+      },
+      {
+        "query": "recognize people walking near moving cars",
+        "precisionAt5": 0.0,
+        "mrr": 0.02040816326530612,
+        "ndcgAt5": 0.0,
+        "latencyMs": 15.815712000062376,
+        "top5": [
+          "uci-parkinson-spiral-digitizer",
+          "uci-parkinsons-connected-speech",
+          "parkinsons-telemonitoring",
+          "uci-parkinsons",
+          "uci-activity-recognition-system-based-on-multisensor-data-366"
+        ]
+      },
+      {
+        "query": "predict how busy highways will be in the future",
+        "precisionAt5": 0.0,
+        "mrr": 0.0027397260273972603,
+        "ndcgAt5": 0.0,
+        "latencyMs": 10.934594999980618,
+        "top5": [
+          "adult-census-income",
+          "multi-class-vehicle-detection-dense-heterogen",
+          "bilingual-deep-learning-framework-real-world",
+          "visual-thermal-imaging-lemon-fruits-following",
+          "bnpostduo"
+        ]
+      },
+      {
+        "query": "find aggressive online comments written in Bangla",
+        "precisionAt5": 0.2,
+        "mrr": 0.3333333333333333,
+        "ndcgAt5": 0.16958010263680806,
+        "latencyMs": 8.422494999990704,
+        "top5": [
+          "ud-bengali-bru",
+          "kingfisher-bangla-text-normalization",
+          "bd-shs",
+          "bateclacor",
+          "bangla-nlp-corpus"
+        ]
+      },
+      {
+        "query": "find fake money photographed in Bangladesh",
+        "precisionAt5": 0.0,
+        "mrr": 0.043478260869565216,
+        "ndcgAt5": 0.0,
+        "latencyMs": 9.619965999945634,
+        "top5": [
+          "medicinal-plant-leaf-disease",
+          "bd-mediflora-22",
+          "bangladeshi-medicinal-plant-leaves-7",
+          "comprehensive-real-world-jackfruit-leaf-disea",
+          "betel-leaf-bangladesh"
+        ]
+      },
+      {
+        "query": "find areas of flood damage from overhead imagery",
+        "precisionAt5": 0.4,
+        "mrr": 1.0,
+        "ndcgAt5": 0.8772153153380492,
+        "latencyMs": 11.079883999968843,
+        "top5": [
+          "spacenet-8",
+          "spacenet-6",
+          "spacenet-2",
+          "xbd",
+          "whu-building"
+        ]
+      },
+      {
+        "query": "turn spoken Bengali into written words",
+        "precisionAt5": 0.0,
+        "mrr": 0.014925373134328358,
+        "ndcgAt5": 0.0,
+        "latencyMs": 8.811659999992116,
+        "top5": [
+          "bangla-blend",
+          "slurp",
+          "banglaclausebench-clause-level-annotated-bang",
+          "bengali-next-word-prediction",
+          "bilingual-mental-health-bmhd"
+        ]
+      },
+      {
+        "query": "identify abnormal regions inside a brain scan",
+        "precisionAt5": 0.4,
+        "mrr": 1.0,
+        "ndcgAt5": 0.9197207891481876,
+        "latencyMs": 36.55552700001863,
+        "top5": [
+          "brats-2021",
+          "hcp-ya",
+          "brats",
+          "medical-segmentation-decathlon",
+          "ixi-dataset"
+        ]
+      }
+    ]
+  }
+}
