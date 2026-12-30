@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-kohsei-multibanana-benchmark",
+  "slug": "hf-kohsei-multibanana-benchmark",
+  "name": "MultiBanana-Benchmark",
+  "description": "Publisher-hosted research dataset MultiBanana-Benchmark. The official card identifies its task categories as text to image; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/kohsei/MultiBanana-Benchmark",
+  "publisher": {
+    "name": "kohsei (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/kohsei"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "text-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "text-to-image"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: kohsei/MultiBanana-Benchmark",
+      "url": "https://huggingface.co/datasets/kohsei/MultiBanana-Benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/kohsei/MultiBanana-Benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 6c682f06c8c8d4e6760d7804901c074866dc1da1"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ai4bharat-bhasha-abhijnaanam",
+  "slug": "hf-ai4bharat-bhasha-abhijnaanam",
+  "name": "Bhasha-Abhijnaanam",
+  "description": "Publisher-hosted research dataset Bhasha-Abhijnaanam. The official card identifies its task categories as text generation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/ai4bharat/Bhasha-Abhijnaanam",
+  "publisher": {
+    "name": "ai4bharat (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ai4bharat"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ai4bharat/Bhasha-Abhijnaanam",
+      "url": "https://huggingface.co/datasets/ai4bharat/Bhasha-Abhijnaanam",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ai4bharat/Bhasha-Abhijnaanam",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision c54a95d9b9d62c891a03bd5da60715df7176b097"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "asm",
+    "ben",
+    "brx",
+    "guj",
+    "hin",
+    "kan",
+    "kas",
+    "kok",
+    "mai",
+    "mal",
+    "mar",
+    "mni",
+    "nep",
+    "ori",
+    "pan",
+    "san",
+    "sat",
+    "sid",
+    "snd",
+    "tam",
+    "tel",
+    "urd"
+  ]
+}

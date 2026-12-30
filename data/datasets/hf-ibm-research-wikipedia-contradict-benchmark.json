@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ibm-research-wikipedia-contradict-benchmark",
+  "slug": "hf-ibm-research-wikipedia-contradict-benchmark",
+  "name": "Wikipedia contradict benchmark",
+  "description": "Publisher-hosted research dataset Wikipedia contradict benchmark. The official card identifies its task categories as question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/ibm-research/Wikipedia_contradict_benchmark",
+  "publisher": {
+    "name": "ibm-research (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ibm-research"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ibm-research/Wikipedia_contradict_benchmark",
+      "url": "https://huggingface.co/datasets/ibm-research/Wikipedia_contradict_benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ibm-research/Wikipedia_contradict_benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision c20e361f985ed480a659b35d98b49f2311fcd174"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

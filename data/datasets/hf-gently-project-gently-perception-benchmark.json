@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-gently-project-gently-perception-benchmark",
+  "slug": "hf-gently-project-gently-perception-benchmark",
+  "name": "gently-perception-benchmark",
+  "description": "Publisher card summary: The dataset has two tiers: Annotated benchmark set (embryo_1–embryo_8) — human ground-truth stage transitions. Declared task categories: image classification.",
+  "homepage_url": "https://huggingface.co/datasets/gently-project/gently-perception-benchmark",
+  "publisher": {
+    "name": "gently-project (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/gently-project"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: gently-project/gently-perception-benchmark",
+      "url": "https://huggingface.co/datasets/gently-project/gently-perception-benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/gently-project/gently-perception-benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 204f4cd3a765106ab54291a27c52a49515fdef65"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  }
+}

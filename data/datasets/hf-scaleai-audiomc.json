@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-scaleai-audiomc",
+  "slug": "hf-scaleai-audiomc",
+  "name": "audiomc",
+  "description": "Publisher-hosted research dataset audiomc. The official card identifies its task categories as audio text to text, audio to audio; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/ScaleAI/audiomc",
+  "publisher": {
+    "name": "ScaleAI (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ScaleAI"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "audio-text-to-text",
+    "audio-to-audio"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "audio-text-to-text",
+    "audio-to-audio"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ScaleAI/audiomc",
+      "url": "https://huggingface.co/datasets/ScaleAI/audiomc",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ScaleAI/audiomc",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 90ea11040fd05f41cf433b90f97ada45d847c500"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

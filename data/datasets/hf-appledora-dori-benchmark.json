@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-appledora-dori-benchmark",
+  "slug": "hf-appledora-dori-benchmark",
+  "name": "DORI-Benchmark",
+  "description": "Publisher-hosted research dataset DORI-Benchmark. The official card identifies its task categories as image text to text; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/appledora/DORI-Benchmark",
+  "publisher": {
+    "name": "appledora (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/appledora"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-text-to-text"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: appledora/DORI-Benchmark",
+      "url": "https://huggingface.co/datasets/appledora/DORI-Benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/appledora/DORI-Benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision d74c114aa882d2f270886387cd65b92e440c375c"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

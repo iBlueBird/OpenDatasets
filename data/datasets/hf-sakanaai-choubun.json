@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-sakanaai-choubun",
+  "slug": "hf-sakanaai-choubun",
+  "name": "ChouBun",
+  "description": "Publisher card summary: ChouBun Dataset Description ChouBun is a benchmark for assessing LLMs' performance in long-context tasks in the Japanese language. Declared task categories: question answering, summarization.",
+  "homepage_url": "https://huggingface.co/datasets/SakanaAI/ChouBun",
+  "publisher": {
+    "name": "SakanaAI (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/SakanaAI"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "summarization"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering",
+    "summarization"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: SakanaAI/ChouBun",
+      "url": "https://huggingface.co/datasets/SakanaAI/ChouBun",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/SakanaAI/ChouBun",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 3378915723514cccd186ec05211478401f371226"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "ja"
+  ]
+}

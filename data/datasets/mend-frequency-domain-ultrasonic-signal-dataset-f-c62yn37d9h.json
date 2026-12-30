@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-frequency-domain-ultrasonic-signal-dataset-f-c62yn37d9h",
+  "slug": "mend-frequency-domain-ultrasonic-signal-dataset-f-c62yn37d9h",
+  "name": "Frequency-Domain Ultrasonic Signal Dataset for Battery Electrode Thickness Prediction",
+  "description": "📘 Dataset Description This dataset contains frequency-domain ultrasonic signals of the backwall echo from lithium-ion battery electrodes, measured before and after the calendering process.",
+  "homepage_url": "https://data.mendeley.com/datasets/c62yn37d9h/4",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "sensor"
+  ],
+  "tasks": [
+    "regression"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "sensor",
+    "regression",
+    "acoustics",
+    "signal-processing",
+    "battery-material",
+    "machine-learning",
+    "electrode"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/c62yn37d9h/4",
+      "type": "repository",
+      "notes": "Version 4; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/c62yn37d9h.4",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Frequency-Domain Ultrasonic Signal Dataset for Battery Electrode Thickness Prediction",
+    "paper_url": "https://doi.org/10.17632/c62yn37d9h.4",
+    "doi": "10.17632/c62yn37d9h.4",
+    "authors": [
+      "Guk, Erdogan",
+      "Farhadi Tolie, Hamidreza",
+      "Faraji Niri, Mona",
+      "Marco, James"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

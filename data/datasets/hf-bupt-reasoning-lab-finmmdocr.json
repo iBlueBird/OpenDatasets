@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-bupt-reasoning-lab-finmmdocr",
+  "slug": "hf-bupt-reasoning-lab-finmmdocr",
+  "name": "FinMMDocR",
+  "description": "Publisher card summary: FinMMDocR FinMMDocR is a bilingual multimodal benchmark for evaluating Multimodal Large Language Models (MLLMs) on financial numerical reasoning. Declared task categories: question answering, visual question answering.",
+  "homepage_url": "https://huggingface.co/datasets/BUPT-Reasoning-Lab/FinMMDocR",
+  "publisher": {
+    "name": "BUPT-Reasoning-Lab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/BUPT-Reasoning-Lab"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: BUPT-Reasoning-Lab/FinMMDocR",
+      "url": "https://huggingface.co/datasets/BUPT-Reasoning-Lab/FinMMDocR",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/BUPT-Reasoning-Lab/FinMMDocR",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 7c4b529d08510d18a3fe2062c71066597ad219a9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en",
+    "zh"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ddwang2000-speechinstructbench",
+  "slug": "hf-ddwang2000-speechinstructbench",
+  "name": "SpeechInstructBench",
+  "description": "Publisher card summary: SpeechInstructBench is a multilingual (Chinese and English) benchmark designed to evaluate the instruction-following capabilities of speech models. Declared task categories: question answering, text generation.",
+  "homepage_url": "https://huggingface.co/datasets/ddwang2000/SpeechInstructBench",
+  "publisher": {
+    "name": "ddwang2000 (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ddwang2000"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "question-answering",
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "question-answering",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ddwang2000/SpeechInstructBench",
+      "url": "https://huggingface.co/datasets/ddwang2000/SpeechInstructBench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ddwang2000/SpeechInstructBench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 180536c6fb3347e1a5ba1ea7b699511f62fcd6be"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en",
+    "zh"
+  ]
+}
