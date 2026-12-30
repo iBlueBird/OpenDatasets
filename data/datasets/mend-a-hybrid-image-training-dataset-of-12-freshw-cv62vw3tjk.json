@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-a-hybrid-image-training-dataset-of-12-freshw-cv62vw3tjk",
+  "slug": "mend-a-hybrid-image-training-dataset-of-12-freshw-cv62vw3tjk",
+  "name": "A Hybrid Image Training Dataset of 12 Freshwater Ornamental Fish Species",
+  "description": "This dataset was created to train a fish recognition model for 12 common freshwater aquarium species.",
+  "homepage_url": "https://data.mendeley.com/datasets/cv62vw3tjk/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification",
+    "computer-science",
+    "computer-vision",
+    "freshwater-aquaculture"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/cv62vw3tjk/1",
+      "type": "repository",
+      "notes": "Exact version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/cv62vw3tjk.1",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "A Hybrid Image Training Dataset of 12 Freshwater Ornamental Fish Species",
+    "paper_url": "https://doi.org/10.17632/cv62vw3tjk.1",
+    "doi": "10.17632/cv62vw3tjk.1",
+    "authors": [
+      "Chang, Hui Ming"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations."
+  }
+}

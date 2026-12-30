@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-uav-rgb-image-dataset-for-object-detection-o-s23jvbpnr3",
+  "slug": "mend-uav-rgb-image-dataset-for-object-detection-o-s23jvbpnr3",
+  "name": "UAV RGB Image Dataset for Object Detection of Ganoderma-Affected Oil Palm Trees",
+  "description": "This dataset provides UAV RGB image tiles and crown-level object annotations for the detection of Ganoderma-affected oil palm trees.",
+  "homepage_url": "https://data.mendeley.com/datasets/s23jvbpnr3/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "object-detection"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "object-detection",
+    "computer-vision",
+    "agriculture"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/s23jvbpnr3/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/s23jvbpnr3.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "UAV RGB Image Dataset for Object Detection of Ganoderma-Affected Oil Palm Trees",
+    "paper_url": "https://doi.org/10.17632/s23jvbpnr3.2",
+    "doi": "10.17632/s23jvbpnr3.2",
+    "authors": [
+      "Mimboro, Prasetyo",
+      "Soeparno, Haryono",
+      "Soewito, Benfano",
+      "Budiharto, Widodo"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}
