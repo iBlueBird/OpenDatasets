@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ghanaopenai-kasem-speech-text-parallel",
+  "slug": "hf-ghanaopenai-kasem-speech-text-parallel",
+  "name": "kasem-speech-text-parallel",
+  "description": "Publisher card summary: Kasem Speech-Text Parallel Dataset Dataset Description This dataset contains 75990 parallel speech-text pairs for Kasem, a language spoken primarily in Ghana. Declared task categories: automatic speech recognition, text to speech.",
+  "homepage_url": "https://huggingface.co/datasets/ghanaopenai/kasem-speech-text-parallel",
+  "publisher": {
+    "name": "ghanaopenai (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ghanaopenai"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition",
+    "text-to-speech"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "automatic-speech-recognition",
+    "text-to-speech"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ghanaopenai/kasem-speech-text-parallel",
+      "url": "https://huggingface.co/datasets/ghanaopenai/kasem-speech-text-parallel",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ghanaopenai/kasem-speech-text-parallel",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 2c227fea1ad46f0d7926e1af50dab70d53f01271"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "xsm"
+  ]
+}

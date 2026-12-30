@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-opendatalab-sa-prot-annot",
+  "slug": "hf-opendatalab-sa-prot-annot",
+  "name": "SA-Prot-annot",
+  "description": "Publisher-hosted research dataset SA-Prot-annot. The official card identifies its task categories as text generation, feature extraction; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/opendatalab/SA-Prot-annot",
+  "publisher": {
+    "name": "opendatalab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/opendatalab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation",
+    "feature-extraction"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation",
+    "feature-extraction"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: opendatalab/SA-Prot-annot",
+      "url": "https://huggingface.co/datasets/opendatalab/SA-Prot-annot",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/opendatalab/SA-Prot-annot",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 15565a57c471ea4f1bc419132e41cd5301d5a6fc"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

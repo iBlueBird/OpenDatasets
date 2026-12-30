@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-helsinki-nlp-mu-shroom",
+  "slug": "hf-helsinki-nlp-mu-shroom",
+  "name": "mu-shroom",
+  "description": "Publisher-hosted research dataset mu-shroom. The official card identifies its task categories as token classification; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Helsinki-NLP/mu-shroom",
+  "publisher": {
+    "name": "Helsinki-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Helsinki-NLP"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "token-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "token-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Helsinki-NLP/mu-shroom",
+      "url": "https://huggingface.co/datasets/Helsinki-NLP/mu-shroom",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Helsinki-NLP/mu-shroom",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 3f99df059b001c174b4443e2c41840a5ff1320d7"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "ar",
+    "ca",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "eu",
+    "fa",
+    "fi",
+    "fr",
+    "hi",
+    "it",
+    "sv",
+    "zh"
+  ]
+}

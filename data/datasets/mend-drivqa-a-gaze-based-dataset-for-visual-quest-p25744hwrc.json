@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-drivqa-a-gaze-based-dataset-for-visual-quest-p25744hwrc",
+  "slug": "mend-drivqa-a-gaze-based-dataset-for-visual-quest-p25744hwrc",
+  "name": "DriVQA: A Gaze-Based Dataset for Visual Question Answering in Driving Scenarios",
+  "description": "The DriVQA dataset contains five key elements for each scenario: images of driving situations, associated questions, participant answers, gaze plots, and heatmaps.",
+  "homepage_url": "https://data.mendeley.com/datasets/p25744hwrc/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "visual-question-answering"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "multimodal",
+    "visual-question-answering",
+    "computer-in-human-behavior",
+    "tracking-scene-analysis",
+    "autonomous-driving",
+    "role-in-computers-and-human-behavior",
+    "object-tracking-computer-vision"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/p25744hwrc/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/p25744hwrc.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "DriVQA: A Gaze-Based Dataset for Visual Question Answering in Driving Scenarios",
+    "paper_url": "https://doi.org/10.17632/p25744hwrc.2",
+    "doi": "10.17632/p25744hwrc.2",
+    "authors": [
+      "Rekanar, Kaavya"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

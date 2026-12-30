@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-genai-for-tactile-graphics-tactileeval",
+  "slug": "hf-genai-for-tactile-graphics-tactileeval",
+  "name": "TactileEval",
+  "description": "Publisher-hosted research dataset TactileEval. The official card identifies its task categories as image classification; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/GenAI-for-Tactile-Graphics/TactileEval",
+  "publisher": {
+    "name": "GenAI-for-Tactile-Graphics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/GenAI-for-Tactile-Graphics"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: GenAI-for-Tactile-Graphics/TactileEval",
+      "url": "https://huggingface.co/datasets/GenAI-for-Tactile-Graphics/TactileEval",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/GenAI-for-Tactile-Graphics/TactileEval",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 0802ff28195cc40d6c2381361cea62b798f4858d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

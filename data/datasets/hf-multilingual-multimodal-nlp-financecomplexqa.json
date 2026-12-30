@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-multilingual-multimodal-nlp-financecomplexqa",
+  "slug": "hf-multilingual-multimodal-nlp-financecomplexqa",
+  "name": "FinanceComplexQA",
+  "description": "Publisher card summary: Finance-ComplexQA Finance-ComplexQA is a bilingual Chinese-English benchmark for complex question answering in the financial domain. Declared task categories: question answering, text retrieval.",
+  "homepage_url": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/FinanceComplexQA",
+  "publisher": {
+    "name": "Multilingual-Multimodal-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Multilingual-Multimodal-NLP"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "text-retrieval"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering",
+    "text-retrieval"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Multilingual-Multimodal-NLP/FinanceComplexQA",
+      "url": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/FinanceComplexQA",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Multilingual-Multimodal-NLP/FinanceComplexQA",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 77d63e305d522d4db23f92d4e062de1bfde9eb07"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh",
+    "en"
+  ]
+}

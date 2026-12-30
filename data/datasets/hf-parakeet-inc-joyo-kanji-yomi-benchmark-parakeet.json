@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-parakeet-inc-joyo-kanji-yomi-benchmark-parakeet",
+  "slug": "hf-parakeet-inc-joyo-kanji-yomi-benchmark-parakeet",
+  "name": "joyo-kanji-yomi-benchmark-parakeet",
+  "description": "Publisher-hosted research dataset joyo-kanji-yomi-benchmark-parakeet. The official card identifies its task categories as text to speech, text generation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Parakeet-Inc/joyo-kanji-yomi-benchmark-parakeet",
+  "publisher": {
+    "name": "Parakeet-Inc (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Parakeet-Inc"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-to-speech",
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-to-speech",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Parakeet-Inc/joyo-kanji-yomi-benchmark-parakeet",
+      "url": "https://huggingface.co/datasets/Parakeet-Inc/joyo-kanji-yomi-benchmark-parakeet",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Parakeet-Inc/joyo-kanji-yomi-benchmark-parakeet",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 7d2d6a1c6df53d109bfe7386e7ecfa4d2b406e75"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "ja"
+  ]
+}

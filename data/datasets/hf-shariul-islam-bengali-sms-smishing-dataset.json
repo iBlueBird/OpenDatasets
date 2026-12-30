@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-shariul-islam-bengali-sms-smishing-dataset",
+  "slug": "hf-shariul-islam-bengali-sms-smishing-dataset",
+  "name": "bengali-sms-smishing-dataset",
+  "description": "Publisher card summary: Hugging Face: shariul-islam/bengali-sms-smishing-dataset Dataset Summary This dataset contains 7,005 SMS messages annotated across three classification categories and four linguistic varieties. Declared task categories: text classification.",
+  "homepage_url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+  "publisher": {
+    "name": "shariul-islam (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/shariul-islam"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: shariul-islam/bengali-sms-smishing-dataset",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 9d7c131cc63187c54dfd069d8070776c82f0be45"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-a-dataset-of-infrared-atr-ftir-spectra-for-t-rx3fjgz96x",
+  "slug": "mend-a-dataset-of-infrared-atr-ftir-spectra-for-t-rx3fjgz96x",
+  "name": "A dataset of infrared (ATR-FTIR) spectra for textile fibres of natural and mand-made origin",
+  "description": "The dataset was developed under the hypothesis that textile fibres exhibit characteristic and reproducible infrared signatures that enable differentiation between fibre classes.",
+  "homepage_url": "https://data.mendeley.com/datasets/rx3fjgz96x/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "sensor"
+  ],
+  "tasks": [
+    "spectral-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "sensor",
+    "spectral-analysis",
+    "environmental-science",
+    "pollution",
+    "forensic-analysis",
+    "fourier-transform-infrared-spectroscopy",
+    "analytical-method-in-materials-science"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/rx3fjgz96x/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/rx3fjgz96x.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "A dataset of infrared (ATR-FTIR) spectra for textile fibres of natural and mand-made origin",
+    "paper_url": "https://doi.org/10.17632/rx3fjgz96x.2",
+    "doi": "10.17632/rx3fjgz96x.2",
+    "authors": [
+      "Parkar, Reeha",
+      "Jain, Angelica",
+      "Prendergast-Miller, Miranda",
+      "Stanton, Thomas",
+      "Sheridan, Kelly",
+      "Gallidabino, Matteo"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

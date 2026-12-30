@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-epfl-lara-lean-compiler-training-corpus",
+  "slug": "hf-epfl-lara-lean-compiler-training-corpus",
+  "name": "lean-compiler-training-corpus",
+  "description": "Publisher card summary: Training corpus A compiler-labelled Lean 4 training corpus containing 4,836,380 programs with Lean verdicts and annotated feedback. Declared task categories: text classification.",
+  "homepage_url": "https://huggingface.co/datasets/EPFL-LARA/lean-compiler-training-corpus",
+  "publisher": {
+    "name": "EPFL-LARA (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/EPFL-LARA"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: EPFL-LARA/lean-compiler-training-corpus",
+      "url": "https://huggingface.co/datasets/EPFL-LARA/lean-compiler-training-corpus",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/EPFL-LARA/lean-compiler-training-corpus",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 05d40d5a2be3f9ac9e62eb834b156a674f9984fe"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

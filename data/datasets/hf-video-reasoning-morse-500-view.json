@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-video-reasoning-morse-500-view",
+  "slug": "hf-video-reasoning-morse-500-view",
+  "name": "morse-500-view",
+  "description": "Publisher-hosted research dataset morse-500-view. The official card identifies its task categories as video classification, question answering, visual question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/video-reasoning/morse-500-view",
+  "publisher": {
+    "name": "video-reasoning (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/video-reasoning"
+  },
+  "modalities": [
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "video-classification",
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "vision",
+    "multimodal",
+    "video-classification",
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: video-reasoning/morse-500-view",
+      "url": "https://huggingface.co/datasets/video-reasoning/morse-500-view",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/video-reasoning/morse-500-view",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision dc1aa06d71509996de56c313c49e7cee3d10ab0e"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
