@@ -143,6 +143,8 @@ def main():
                     box = link.bounding_box()
                     assert box and box["width"] > 44 and box["height"] >= 44
                     assert box["x"] >= 0 and box["x"] + box["width"] <= width + 1, box
+                for link in curated.get_by_role("link").all():
+                    assert link.bounding_box()["height"] >= 68, "Collection cards must retain their increased size."
                 cbox = group.bounding_box()
                 rbox = curated.bounding_box()
                 assert cbox and rbox and rbox["y"] > cbox["y"] + cbox["height"], "Sections should stack, not share equal-height panels."

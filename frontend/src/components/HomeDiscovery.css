@@ -139,18 +139,22 @@
 .home-discovery-collection {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) auto;
-  gap: 9px;
+  gap: 12px;
   align-items: center;
-  padding: 12px;
-  min-height: 52px;
+  padding: 14px 16px;
+  min-height: 68px;
+}
+.home-discovery-collection .home-discovery-name {
+  font-size: 14px;
 }
 .home-discovery-collection .home-discovery-count {
   text-align: right;
   white-space: nowrap;
+  font-size: 12px;
 }
 .home-discovery-collection .home-discovery-count strong {
   color: var(--discovery-violet);
-  font-size: 12px;
+  font-size: 14px;
 }
 .home-discovery-collection-icon {
   color: var(--discovery-violet);
