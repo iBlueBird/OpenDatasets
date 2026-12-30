@@ -48,7 +48,7 @@
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets AI-assisted source review",
-    "verified_date": "2026-12-31",
+    "verified_date": "2026-12-30",
     "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
   },
   "citation": {

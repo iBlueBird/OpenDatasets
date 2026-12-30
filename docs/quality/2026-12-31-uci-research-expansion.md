@@ -1,5 +1,7 @@
 # 2026-12-31 research dataset expansion — source review
 
+Review date: 2026-12-30 UTC (2026-12-31 Bangladesh local time).
+
 This metadata-only batch adds 100 records to the 1,550-record baseline at `d27dcdb3405c7768d5827c91bb2240e2c72d3b22`. The expected result is 1,650 canonical records. No existing dataset record, UI, search algorithm, SDK, API contract, or release workflow is changed.
 
 ## Evidence and scope
