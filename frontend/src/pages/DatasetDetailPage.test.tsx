@@ -56,6 +56,18 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).toContain('Download audit descriptor (JSON)')
   })
 
+  it('renders the feedback section for the canonical dataset identity, including on an NLP-only record', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/alias']}><Routes>
+        <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={{ ...mockDataset, modalities: ['nlp'] }} />} />
+      </Routes></MemoryRouter>,
+    )
+    expect(html).toContain('Was this dataset helpful?')
+    expect(html).toContain('entry.1514874241=cifar-10')
+    expect(html).toContain('entry.1989408177=Partially')
+    expect(html).not.toContain('entry.1514874241=alias')
+  })
+
   it('does not display audit guidance for an NLP-only record', () => {
     const html = renderToString(
       <MemoryRouter initialEntries={['/dataset/cifar-10']}><Routes>
