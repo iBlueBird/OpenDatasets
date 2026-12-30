@@ -77,29 +77,43 @@ def main():
                 assert not any("/data/catalog.json" in url for url in requests), requests
                 assert sum("/api/v1/categories.json" in url for url in requests) in (1, 2), requests
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-                # Check actual computed grid columns, not utility class names.
-                category_columns = 4 if width >= 1024 else 2 if width >= 360 else 1
+                # Visual spans, order and layout: the first link is always CV.
+                category_columns = 12 if width >= 1024 else 3 if width >= 768 else 2 if width >= 360 else 1
                 collection_columns = 3 if width >= 1024 else 2 if width >= 768 else 1
                 for grid, columns in ((group, category_columns), (curated, collection_columns)):
                     assert grid.evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == columns
                     assert grid.locator("svg.lucide-arrow-right").count() == 0
-                    rows = grid.evaluate("""el => Array.from(el.children, item => {
-                      const r = item.firstElementChild.getBoundingClientRect();
-                      return [r.y, r.height];
-                    })""")
-                    for top, row_height in rows:
-                        assert all(abs(h - row_height) < 1 for y, h in rows if abs(y - top) < 1)
                     assert grid.evaluate("""el => Array.from(el.querySelectorAll('a, a span')).every(
-                        item => item.scrollWidth <= item.clientWidth + 1
+                        item => item.scrollWidth <= item.clientWidth + 1 &&
+                        item.scrollHeight <= item.clientHeight + 1
                     )"""), "Clipped card text"
-                assert group.get_by_role("link").first.evaluate(
-                    "(el) => !getComputedStyle(el).boxShadow.includes('inset')"
-                )
-                assert curated.get_by_role("link").first.evaluate(
-                    "(el) => getComputedStyle(el).boxShadow.includes('inset')"
-                )
-                # Convert CSS color values, including OKLCH, to rendered sRGB;
-                # check both text spans against the surface.
+                rects = group.evaluate("""el => Array.from(el.children, item => {
+                  const r = item.firstElementChild.getBoundingClientRect();
+                  return {id:item.dataset.category,x:r.x,y:r.y,w:r.width,h:r.height};
+                })""")
+                assert [r["id"] for r in rects] == [
+                    "computer-vision", "natural-language-processing", "tabular-time-series",
+                    "evaluation-benchmarks", "audio-speech", "multimodal-generative", "graph",
+                ]
+                cv, nlp, tabular, evaluation, audio, multi, graph = rects
+                assert cv["w"] > nlp["w"] or width < 360, rects
+                if width >= 1024:
+                    assert abs(cv["y"] - nlp["y"]) < 1 and abs(cv["y"] - tabular["y"]) < 1
+                    assert abs(tabular["x"] - evaluation["x"]) < 1
+                    assert abs(cv["h"] - nlp["h"]) < 1
+                    assert cv["h"] > tabular["h"] and evaluation["y"] > tabular["y"]
+                    assert abs(audio["y"] - multi["y"]) < 1 and abs(audio["y"] - graph["y"]) < 1
+                    assert audio["y"] >= cv["y"] + cv["h"]
+                else:
+                    assert abs(cv["w"] - group.bounding_box()["width"]) < 1
+                    assert nlp["y"] >= cv["y"] + cv["h"]
+                for i, a in enumerate(rects):
+                    for b in rects[i + 1:]:
+                        overlap = (min(a["x"]+a["w"], b["x"]+b["w"]) - max(a["x"], b["x"]) > 1
+                                   and min(a["y"]+a["h"], b["y"]+b["h"]) - max(a["y"], b["y"]) > 1)
+                        assert not overlap, (a,b)
+                # The CV card uses an indigo gradient, so compare text with both
+                # gradient endpoints; other cards use their computed surface.
                 contrasts = page.evaluate("""() => {
                   const ctx = document.createElement('canvas').getContext('2d', {willReadFrequently:true});
                   const lum = color => {
@@ -111,9 +125,17 @@ def main():
                   };
                   const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
                   return Array.from(document.querySelectorAll('.home-discovery-card'), card => {
-                    const bg=getComputedStyle(card).backgroundColor;
-                    return Array.from(card.querySelectorAll('span.home-discovery-name, span.tabular-nums'),
-                      span=>contrast(getComputedStyle(span).color,bg));
+                    const backgrounds=[getComputedStyle(card).backgroundColor];
+                    if(getComputedStyle(card).backgroundImage!=='none'){
+                      const swatch=document.createElement('span');
+                      swatch.style.backgroundColor='var(--discovery-highlight)';
+                      card.appendChild(swatch);
+                      backgrounds.push(getComputedStyle(swatch).backgroundColor);
+                      swatch.remove();
+                    }
+                    return Array.from(card.querySelectorAll('.home-discovery-name,.home-discovery-count strong,.home-discovery-count span,.home-discovery-description'),
+                      span=>getComputedStyle(span).display==='none'?[]:
+                      backgrounds.map(bg=>contrast(getComputedStyle(span).color,bg))).flat();
                   }).flat();
                 }""")
                 assert min(contrasts) >= 4.5, contrasts
@@ -129,15 +151,16 @@ def main():
                 expect(first).to_be_focused()
                 assert first.evaluate("(el) => el.matches(':focus-visible') && getComputedStyle(el).outlineWidth === '2px'")
                 # The existing native link order must remain keyboard navigable.
-                page.keyboard.press("Tab")
-                expect(group.get_by_role("link").nth(1)).to_be_focused()
+                for next_index in range(1, len(categories)):
+                    page.keyboard.press("Tab")
+                    expect(group.get_by_role("link").nth(next_index)).to_be_focused()
                 page.emulate_media(reduced_motion="reduce")
                 first.hover()
                 assert first.evaluate("(el) => getComputedStyle(el).transform === 'none'")
                 assert first.evaluate("(el) => parseFloat(getComputedStyle(el).transitionDuration) <= 0.01")
                 page.emulate_media(reduced_motion="no-preference")
                 first.hover()
-                expect(first).to_have_css("transform", "matrix(1, 0, 0, 1, 0, -3)")
+                expect(first).to_have_css("transform", "matrix(1, 0, 0, 1, 0, -2)")
                 page.mouse.move(0, 0)
                 page.locator("body").click(position={"x": 0, "y": 0}, force=True)
                 if args.screenshots and width in (390, 768, 1440):
@@ -146,7 +169,7 @@ def main():
                     )
                 assert not errors, errors
                 scenarios += 1
-                print(f"PASS {scenarios}: {width}/{theme}: exact 7+9 cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog, contrast ≥ {min(contrasts):.2f}:1, grids, motion", flush=True)
+                print(f"PASS {scenarios}: {width}/{theme}: exact 7+9 cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog, contrast ≥ {min(contrasts):.2f}:1, mosaic spans, motion", flush=True)
 
                 # Optional count failure must not remove navigation or invent zero.
                 page.route("**/api/v1/categories.json?*", lambda route: route.fulfill(status=503, body="unavailable"))

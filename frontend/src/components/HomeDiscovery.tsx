@@ -44,6 +44,29 @@ const collectionIcons: Record<string, LucideIcon> = {
   'wearable-activity-recognition': Activity,
 }
 
+// The homepage intentionally foregrounds Computer Vision. This is a
+// presentation order only, not a change to the catalog taxonomy or counts.
+const mosaicOrder: readonly CategoryId[] = [
+  'computer-vision',
+  'natural-language-processing',
+  'tabular-time-series',
+  'evaluation-benchmarks',
+  'audio-speech',
+  'multimodal-generative',
+  'graph',
+]
+const orderedCategories = [...CATEGORIES].sort((a, b) => {
+  const rank = (id: CategoryId) => {
+    const index = mosaicOrder.indexOf(id)
+    return index === -1 ? mosaicOrder.length : index
+  }
+  return rank(a.id) - rank(b.id)
+})
+const featuredDescriptions: Partial<Record<CategoryId, string>> = {
+  'computer-vision': 'Image classification · Detection · Segmentation',
+  'natural-language-processing': 'Language modeling · Question answering · Summarization',
+}
+
 function datasetLabel(count: number) {
   return `${count.toLocaleString('en-US')} ${count === 1 ? 'dataset' : 'datasets'}`
 }
@@ -61,20 +84,33 @@ export function HomeDiscovery({ categoryCounts }: { categoryCounts: HomeCategory
             Browse all datasets
           </Link>
         </div>
-        <ul className="home-discovery-categories grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="Dataset categories">
-          {CATEGORIES.map((category) => {
+        <ul className="home-discovery-categories" aria-label="Dataset categories">
+          {orderedCategories.map((category) => {
             const Icon = categoryIcons[category.id]
             const count = categoryCounts?.[category.id]
+            const description = featuredDescriptions[category.id]
+            const countText = count !== undefined ? datasetLabel(count) : 'Browse datasets'
             return (
-              <li key={category.id} className="min-w-0">
-                <Link to={`/datasets/${category.id}`} className="home-discovery-card home-discovery-raised group flex h-full min-w-0 flex-col items-start gap-2 p-3 sm:p-4">
-                  <Icon aria-hidden="true" className="size-5 shrink-0 text-indigo-700 dark:text-indigo-300" />
-                  <span className="flex w-full min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="home-discovery-name text-sm font-semibold text-slate-900 dark:text-white leading-snug wrap-break-word">{category.name}</span>
-                    <span className="mt-auto text-xs font-medium text-slate-600 dark:text-slate-400 tabular-nums">
-                      {count !== undefined ? datasetLabel(count) : 'Browse datasets'}
-                    </span>
+              <li key={category.id} className="home-discovery-tile" data-category={category.id}>
+                <Link
+                  to={`/datasets/${category.id}`}
+                  className="home-discovery-card home-discovery-category"
+                  aria-label={`${category.name}, ${countText}`}
+                  aria-describedby={description ? `home-category-description-${category.id}` : undefined}
+                >
+                  <span className="home-discovery-icon">
+                    <Icon aria-hidden="true" className="size-5" />
                   </span>
+                  <span className="home-discovery-name">{category.name}</span>
+                  {description && <span id={`home-category-description-${category.id}`} className="home-discovery-description">{description}</span>}
+                  {count !== undefined ? (
+                    <span className="home-discovery-count tabular-nums">
+                      <strong>{count.toLocaleString('en-US')}</strong>{' '}
+                      <span>{count === 1 ? 'dataset' : 'datasets'}</span>
+                    </span>
+                  ) : (
+                    <span className="home-discovery-count">Browse datasets</span>
+                  )}
                 </Link>
               </li>
             )
@@ -92,18 +128,22 @@ export function HomeDiscovery({ categoryCounts }: { categoryCounts: HomeCategory
             View all collections
           </Link>
         </div>
-        <ul className="home-discovery-collections grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" aria-label="Research collections">
+        <ul className="home-discovery-collections" aria-label="Research collections">
           {researchCollections.map((collection) => {
             const Icon = collectionIcons[collection.slug] ?? BookOpen
+            const count = collection.entries.length
             return (
               <li key={collection.slug} className="min-w-0">
-                <Link to={`/collections/${collection.slug}`} className="home-discovery-card home-discovery-inset group flex h-full min-w-0 items-start gap-3 p-3 sm:p-4">
-                  <Icon className="mt-0.5 size-5 shrink-0 text-violet-700 dark:text-violet-300" aria-hidden="true" />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                    <span className="home-discovery-name text-sm font-semibold text-slate-900 dark:text-white leading-snug wrap-break-word">{collection.title}</span>
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-400 tabular-nums">
-                      {datasetLabel(collection.entries.length)}
-                    </span>
+                <Link
+                  to={`/collections/${collection.slug}`}
+                  className="home-discovery-card home-discovery-collection"
+                  aria-label={`${collection.title}, ${datasetLabel(count)}`}
+                >
+                  <Icon className="home-discovery-collection-icon size-5 shrink-0" aria-hidden="true" />
+                  <span className="home-discovery-name">{collection.title}</span>
+                  <span className="home-discovery-count tabular-nums">
+                    <strong>{count.toLocaleString('en-US')}</strong>{' '}
+                    <span>{count === 1 ? 'dataset' : 'datasets'}</span>
                   </span>
                 </Link>
               </li>
