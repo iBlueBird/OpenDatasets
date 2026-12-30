@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "concurrentqa",
+  "slug": "concurrentqa",
+  "name": "ConcurrentQA",
+  "description": "Multi-hop question answering across Wikipedia and email corpora designed to study concurrent retrieval over different distributions and privacy constraints. Data rights and privacy limitations must be respected.",
+  "homepage_url": "https://huggingface.co/datasets/stanfordnlp/concurrentqa",
+  "publisher": {
+    "name": "Stanford NLP (Hub distribution)",
+    "type": "academic",
+    "url": "https://huggingface.co/stanfordnlp"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "text-retrieval"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "text-retrieval"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "Card tag declares MIT, but the underlying Wikipedia and email sources have independent access, rights and privacy constraints. Dataset card declares mit. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "ConcurrentQA — source dataset card",
+      "url": "https://huggingface.co/datasets/stanfordnlp/concurrentqa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Reasoning over Public and Private Data in Retrieval-Based Systems",
+      "url": "https://aclanthology.org/2023.tacl-1.51/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Construction follows the HotpotQA collection schema but uses questions over a mixture of public/private-source corpora."
+  },
+  "citation": {
+    "paper_title": "Reasoning over Public and Private Data in Retrieval-Based Systems",
+    "paper_url": "https://aclanthology.org/2023.tacl-1.51/",
+    "authors": [
+      "Simran Arora",
+      "Patrick Lewis",
+      "Angela Fan",
+      "Jacob Kahn",
+      "Christopher Ré"
+    ],
+    "doi": "10.1162/tacl_a_00580"
+  }
+}

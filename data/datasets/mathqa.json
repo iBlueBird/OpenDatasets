@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mathqa",
+  "slug": "mathqa",
+  "name": "MathQA",
+  "description": "Algebraic word problems annotated with executable operation programs in addition to answer choices and rationales, building on AQuA-RAT.",
+  "homepage_url": "https://huggingface.co/datasets/allenai/math_qa",
+  "publisher": {
+    "name": "Allen Institute for AI",
+    "type": "academic",
+    "url": "https://huggingface.co/allenai"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "mathematical-reasoning"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "mathematical-reasoning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares apache-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "MathQA — source dataset card",
+      "url": "https://huggingface.co/datasets/allenai/math_qa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "MathQA: Towards Interpretable Math Word Problem Solving with Operation-Based Formalisms",
+      "url": "https://aclanthology.org/N19-1245/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Derived from AQuA-RAT with added executable operation annotations."
+  },
+  "citation": {
+    "paper_title": "MathQA: Towards Interpretable Math Word Problem Solving with Operation-Based Formalisms",
+    "paper_url": "https://aclanthology.org/N19-1245/",
+    "authors": [
+      "Aida Amini",
+      "Saadia Gabriel",
+      "Shanchuan Lin",
+      "Rik Koncel-Kedziorski",
+      "Yejin Choi",
+      "Hannaneh Hajishirzi"
+    ],
+    "doi": "10.18653/v1/N19-1245"
+  }
+}

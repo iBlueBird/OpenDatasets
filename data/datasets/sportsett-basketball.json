@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "sportsett-basketball",
+  "slug": "sportsett-basketball",
+  "name": "SportSett Basketball",
+  "description": "Structured NBA game statistics alongside corresponding natural-language descriptions for data-to-text generation.",
+  "homepage_url": "https://huggingface.co/datasets/GEM/sportsett_basketball",
+  "publisher": {
+    "name": "GEM Benchmark (curated distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/GEM"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "data-to-text",
+    "text-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "data-to-text",
+    "text-generation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "GEM card declares MIT; rights to underlying source descriptions and statistics are not independently established. Dataset card declares mit. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "SportSett Basketball — source dataset card",
+      "url": "https://huggingface.co/datasets/GEM/sportsett_basketball",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "SportSett:Basketball - A robust and maintainable data-set for Natural Language Generation",
+      "url": "https://aclanthology.org/2020.intellang-1.4/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "SportSett:Basketball - A robust and maintainable data-set for Natural Language Generation",
+    "paper_url": "https://aclanthology.org/2020.intellang-1.4/",
+    "authors": [
+      "Craig Thomson",
+      "Ehud Reiter",
+      "Somayajulu Sripada"
+    ]
+  }
+}

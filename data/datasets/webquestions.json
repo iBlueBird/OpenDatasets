@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "id": "webquestions",
+  "slug": "webquestions",
+  "name": "WebQuestions",
+  "description": "Web questions paired with answers grounded in the Freebase knowledge graph, largely centered on named entities.",
+  "homepage_url": "https://huggingface.co/datasets/stanfordnlp/web_questions",
+  "publisher": {
+    "name": "Stanford NLP (Hub distribution)",
+    "type": "academic",
+    "url": "https://huggingface.co/stanfordnlp"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "semantic-parsing"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "semantic-parsing"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License not established from source card",
+    "commercial_use": "unknown",
+    "notes": "The card does not specify a license. Dataset card declares unknown. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "WebQuestions — source dataset card",
+      "url": "https://huggingface.co/datasets/stanfordnlp/web_questions",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. Additional original-source verification is absent or inconclusive. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 6642,
+    "unit": "question-answer pairs",
+    "status": "verified"
+  }
+}

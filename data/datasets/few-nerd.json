@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "few-nerd",
+  "slug": "few-nerd",
+  "name": "Few-NERD",
+  "description": "Fine-grained manually annotated English named entities with coarse and fine entity labels for supervised and few-shot NER evaluation.",
+  "homepage_url": "https://huggingface.co/datasets/DFKI-SLT/few-nerd",
+  "publisher": {
+    "name": "THUNLP Few-NERD (DFKI-SLT distribution)",
+    "type": "academic",
+    "url": "https://huggingface.co/DFKI-SLT"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Few-NERD — source dataset card",
+      "url": "https://huggingface.co/datasets/DFKI-SLT/few-nerd",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Few-NERD: A Few-shot Named Entity Recognition Dataset",
+      "url": "https://aclanthology.org/2021.acl-long.248/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Few-NERD: A Few-shot Named Entity Recognition Dataset",
+    "paper_url": "https://aclanthology.org/2021.acl-long.248/",
+    "authors": [
+      "Ning Ding",
+      "Guangwei Xu",
+      "Yulin Chen",
+      "Xiaobin Wang",
+      "Xu Han",
+      "Pengjun Xie",
+      "Hai-Tao Zheng",
+      "Zhiyuan Liu"
+    ],
+    "doi": "10.18653/v1/2021.acl-long.248"
+  },
+  "sample_count": {
+    "total": 188200,
+    "unit": "sentences",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pg19",
+  "slug": "pg19",
+  "name": "PG-19 Language Modeling Benchmark",
+  "description": "Long-form English books drawn from pre-1919 Project Gutenberg texts for evaluating long-range language models. Original texts may have jurisdiction-specific rights.",
+  "homepage_url": "https://huggingface.co/datasets/deepmind/pg19",
+  "publisher": {
+    "name": "Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/deepmind"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "language-modeling",
+    "long-context-reasoning"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "language-modeling",
+    "long-context-reasoning"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "The card declares Apache-2.0, but treatment as a license for all underlying Project Gutenberg books is not established; jurisdiction-specific copyright terms may apply. Dataset card declares apache-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "PG-19 Language Modeling Benchmark — source dataset card",
+      "url": "https://huggingface.co/datasets/deepmind/pg19",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Compressive Transformers for Long-Range Sequence Modelling",
+      "url": "https://arxiv.org/abs/1911.05507",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Compressive Transformers for Long-Range Sequence Modelling",
+    "paper_url": "https://arxiv.org/abs/1911.05507",
+    "authors": [
+      "Rae, Jack W.",
+      "Potapenko, Anna",
+      "Jayakumar, Siddhant M.",
+      "Lillicrap, Timothy P."
+    ]
+  }
+}

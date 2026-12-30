@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "recoreact",
+  "slug": "recoreact",
+  "name": "RecoReact",
+  "description": "Multi-turn user-assistant interactions in recommendation tasks, including natural-language requests, selections and feedback across news, travel and meal planning.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/RecoReact",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "recommendation",
+    "text-ranking"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "recommendation",
+    "text-ranking"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Community Data License Agreement — Permissive 2.0",
+    "spdx_id": "CDLA-Permissive-2.0",
+    "url": "https://cdla.dev/permissive-2-0/",
+    "commercial_use": "allowed",
+    "notes": "Card declares CDLA-Permissive-2.0. Review consent, privacy and original source terms before reuse. Dataset card declares cdla-permissive-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "RecoReact — source dataset card",
+      "url": "https://huggingface.co/datasets/microsoft/RecoReact",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. Additional original-source verification is absent or inconclusive. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 1785,
+    "unit": "interactions",
+    "status": "verified"
+  }
+}

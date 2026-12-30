@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "facts-grounding-public",
+  "slug": "facts-grounding-public",
+  "name": "FACTS Grounding 1.0 Public Examples",
+  "description": "The public portion of a human-created grounded-generation benchmark: requests paired with documents and instructions to answer using the supplied context.",
+  "homepage_url": "https://huggingface.co/datasets/google/FACTS-grounding-public",
+  "publisher": {
+    "name": "Google Research / Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "factuality-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "factuality-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "FACTS Grounding 1.0 Public Examples — source dataset card",
+      "url": "https://huggingface.co/datasets/google/FACTS-grounding-public",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Dataset technical report",
+      "url": "https://storage.googleapis.com/deepmind-media/FACTS/FACTS_grounding_paper.pdf",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 860,
+    "unit": "public examples",
+    "status": "verified"
+  }
+}

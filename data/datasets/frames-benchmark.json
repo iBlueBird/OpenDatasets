@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "frames-benchmark",
+  "slug": "frames-benchmark",
+  "name": "FRAMES: Factuality, Retrieval and Reasoning Measurement Set",
+  "description": "Multi-hop questions requiring evidence from multiple Wikipedia articles, with gold answers, relevant articles and reasoning labels for retrieval-augmented generation assessment.",
+  "homepage_url": "https://huggingface.co/datasets/google/frames-benchmark",
+  "publisher": {
+    "name": "Google Research / Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "text-retrieval"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "text-retrieval"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares apache-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "FRAMES: Factuality, Retrieval and Reasoning Measurement Set — source dataset card",
+      "url": "https://huggingface.co/datasets/google/frames-benchmark",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2409.12941",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation",
+    "paper_url": "https://arxiv.org/abs/2409.12941",
+    "authors": [
+      "Krishna, Satyapriya",
+      "Krishna, Kalpesh",
+      "Mohananey, Anhad",
+      "Schwarcz, Steven",
+      "Stambler, Adam",
+      "Upadhyay, Shyam",
+      "Faruqui, Manaal"
+    ]
+  },
+  "sample_count": {
+    "total": 824,
+    "unit": "questions",
+    "status": "verified"
+  }
+}

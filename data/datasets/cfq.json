@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "cfq",
+  "slug": "cfq",
+  "name": "Compositional Freebase Questions (CFQ)",
+  "description": "Natural-language questions paired with Freebase SPARQL queries to measure compositional generalization of semantic parsers.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/cfq",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "semantic-parsing",
+    "question-answering"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "semantic-parsing",
+    "question-answering"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "The Hub card tag declares CC BY 4.0 but the licensing section lacks details; Freebase source and annotations need review. Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Compositional Freebase Questions (CFQ) — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/cfq",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Measuring Compositional Generalization: A Comprehensive Method on Realistic Data",
+      "url": "https://arxiv.org/abs/1912.09713",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Measuring Compositional Generalization: A Comprehensive Method on Realistic Data",
+    "paper_url": "https://arxiv.org/abs/1912.09713",
+    "authors": [
+      "Keysers, Daniel",
+      "Schärli, Nathanael",
+      "Scales, Nathan",
+      "Buisman, Hylke",
+      "Furrer, Daniel",
+      "Kashubin, Sergii",
+      "Momchev, Nikola",
+      "Sinopalnikov, Danila",
+      "Stafiniak, Lukasz",
+      "Tihon, Tibor",
+      "Tsarkov, Dmitry",
+      "Wang, Xiao",
+      "van Zee, Marc",
+      "Bousquet, Olivier"
+    ]
+  }
+}

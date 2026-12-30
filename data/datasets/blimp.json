@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "blimp",
+  "slug": "blimp",
+  "name": "BLiMP: Benchmark of Linguistic Minimal Pairs",
+  "description": "Automatically generated English minimal sentence pairs covering grammatical contrasts in syntax, morphology and semantics.",
+  "homepage_url": "https://huggingface.co/datasets/nyu-mll/blimp",
+  "publisher": {
+    "name": "NYU Machine Learning for Language (Hub distribution)",
+    "type": "academic",
+    "url": "https://huggingface.co/nyu-mll"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "linguistic-acceptability",
+    "language-model-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "linguistic-acceptability",
+    "language-model-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "BLiMP: Benchmark of Linguistic Minimal Pairs — source dataset card",
+      "url": "https://huggingface.co/datasets/nyu-mll/blimp",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "BLiMP: The Benchmark of Linguistic Minimal Pairs for English",
+      "url": "https://arxiv.org/abs/1912.00582",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Original paper had corrections; use the corrected arXiv version."
+  },
+  "citation": {
+    "paper_title": "BLiMP: The Benchmark of Linguistic Minimal Pairs for English",
+    "paper_url": "https://arxiv.org/abs/1912.00582",
+    "authors": [
+      "Warstadt, Alex",
+      "Parrish, Alicia",
+      "Liu, Haokun",
+      "Mohananey, Anhad",
+      "Peng, Wei",
+      "Wang, Sheng-Fu",
+      "Bowman, Samuel R."
+    ]
+  },
+  "sample_count": {
+    "total": 67000,
+    "unit": "minimal pairs",
+    "status": "verified"
+  }
+}

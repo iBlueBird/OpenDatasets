@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "id": "lcfo",
+  "slug": "lcfo",
+  "name": "LCFO Long-form Summarization",
+  "description": "Long English texts from ten domains with expert-written summaries at different compression ratios. Most original documents require reconstruction from their sources.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/LCFO",
+  "publisher": {
+    "name": "Meta AI / Facebook Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "summarization",
+    "text-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "summarization",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "LCFO Long-form Summarization — source dataset card",
+      "url": "https://huggingface.co/datasets/facebook/LCFO",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "LCFO: Long Context and Long Form Output Dataset and Benchmarking",
+      "url": "https://arxiv.org/abs/2412.08268",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "LCFO: Long Context and Long Form Output Dataset and Benchmarking",
+    "paper_url": "https://arxiv.org/abs/2412.08268",
+    "authors": [
+      "Costa-jussà, Marta R.",
+      "Andrews, Pierre",
+      "Meglioli, Mariano Coria",
+      "Chen, Joy",
+      "Chuang, Joe",
+      "Dale, David",
+      "Ropers, Christophe",
+      "Mourachko, Alexandre",
+      "Sánchez, Eduardo",
+      "Schwenk, Holger",
+      "Tran, Tuan",
+      "Turkatenko, Arina",
+      "Wood, Carleigh"
+    ]
+  },
+  "sample_count": {
+    "total": 251,
+    "unit": "documents",
+    "status": "verified"
+  }
+}

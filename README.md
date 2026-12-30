@@ -219,7 +219,7 @@ Pages deployment; local production-build usage is documented in the API guide.
   bookmarks, and version-aware JSON/CSV/BibTeX metadata exports.
 - [Recommendation evaluation](docs/quality/phase7-recommendations.md): evidence-based
   explanations and exact ranking parity with more efficient build-time generation.
-- [Research collections](docs/research-collections.md): eight curated topics
+- [Research collections](docs/research-collections.md): nine curated topics
   from existing verified metadata records, with methodological caveats.
 
 These features do not assert scientific validity, sample independence, or unrestricted

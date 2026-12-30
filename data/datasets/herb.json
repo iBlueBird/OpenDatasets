@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "herb",
+  "slug": "herb",
+  "name": "HERB Deep Search Benchmark",
+  "description": "Synthetic enterprise workflow documents and multi-hop research questions with known answers, designed to evaluate deep search and long-context reasoning.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/HERB",
+  "publisher": {
+    "name": "Salesforce AI Research",
+    "type": "industry",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-retrieval",
+    "question-answering"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "text-retrieval",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "HERB Deep Search Benchmark — source dataset card",
+      "url": "https://huggingface.co/datasets/Salesforce/HERB",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Benchmarking Deep Search over Heterogeneous Enterprise Data",
+      "url": "https://arxiv.org/abs/2506.23139",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Benchmarking Deep Search over Heterogeneous Enterprise Data",
+    "paper_url": "https://arxiv.org/abs/2506.23139",
+    "authors": [
+      "Choubey, Prafulla Kumar",
+      "Peng, Xiangyu",
+      "Bhagavath, Shilpa",
+      "Huang, Kung-Hsiang",
+      "Xiong, Caiming",
+      "Wu, Chien-Sheng"
+    ]
+  }
+}

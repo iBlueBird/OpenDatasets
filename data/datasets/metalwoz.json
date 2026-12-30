@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "id": "metalwoz",
+  "slug": "metalwoz",
+  "name": "MetaLWOz",
+  "description": "Cross-domain Wizard-of-Oz dialogues collected for evaluating fast adaptation of goal-oriented conversation systems.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/meta_woz",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "task-oriented-dialogue",
+    "dialogue-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "task-oriented-dialogue",
+    "dialogue-generation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "Microsoft Research Data License Agreement (scope unresolved)",
+    "commercial_use": "unknown",
+    "notes": "The card refers to a Microsoft Research Data License Agreement, not a standard open license; review the original terms. Dataset card declares other. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "MetaLWOz — source dataset card",
+      "url": "https://huggingface.co/datasets/microsoft/meta_woz",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://www.microsoft.com/en-us/research/project/metalwoz/",
+      "type": "official_website"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "timedial",
+  "slug": "timedial",
+  "name": "TimeDial",
+  "description": "A multiple-choice cloze challenge derived from DailyDialog for temporal commonsense reasoning in conversations.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/time_dial",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "temporal-reasoning",
+    "text-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "temporal-reasoning",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "TimeDial — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/time_dial",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "TIMEDIAL: Temporal Commonsense Reasoning in Dialog",
+      "url": "https://arxiv.org/abs/2106.04571",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Derived from DailyDialog; distinguish challenge annotations from the source conversations."
+  },
+  "citation": {
+    "paper_title": "TIMEDIAL: Temporal Commonsense Reasoning in Dialog",
+    "paper_url": "https://arxiv.org/abs/2106.04571",
+    "authors": [
+      "Qin, Lianhui",
+      "Gupta, Aditya",
+      "Upadhyay, Shyam",
+      "He, Luheng",
+      "Choi, Yejin",
+      "Faruqui, Manaal"
+    ]
+  }
+}

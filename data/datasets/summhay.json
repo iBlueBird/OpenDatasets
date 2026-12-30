@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "summhay",
+  "slug": "summhay",
+  "name": "Summary of a Haystack (SummHay)",
+  "description": "News and conversation document bundles with annotated thematic insights and source identifiers for evaluating long-context summarization.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/summary-of-a-haystack",
+  "publisher": {
+    "name": "Salesforce AI Research",
+    "type": "industry",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "summarization",
+    "long-context-reasoning"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "summarization",
+    "long-context-reasoning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares apache-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Summary of a Haystack (SummHay) — source dataset card",
+      "url": "https://huggingface.co/datasets/Salesforce/summary-of-a-haystack",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Summary of a Haystack: A Challenge to Long-Context LLMs and RAG Systems",
+      "url": "https://arxiv.org/abs/2407.01370",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Summary of a Haystack: A Challenge to Long-Context LLMs and RAG Systems",
+    "paper_url": "https://arxiv.org/abs/2407.01370",
+    "authors": [
+      "Laban, Philippe",
+      "Fabbri, Alexander R.",
+      "Xiong, Caiming",
+      "Wu, Chien-Sheng"
+    ]
+  },
+  "sample_count": {
+    "total": 10,
+    "unit": "document bundles",
+    "status": "verified"
+  }
+}

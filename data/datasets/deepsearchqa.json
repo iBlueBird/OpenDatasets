@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "deepsearchqa",
+  "slug": "deepsearchqa",
+  "name": "DeepSearchQA",
+  "description": "A multi-step factual information-seeking benchmark across 17 subject areas, with gold answers and answer-type annotations for evaluating research agents.",
+  "homepage_url": "https://huggingface.co/datasets/google/deepsearchqa",
+  "publisher": {
+    "name": "Google Research / Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "information-retrieval"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "information-retrieval"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares apache-2.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "DeepSearchQA — source dataset card",
+      "url": "https://huggingface.co/datasets/google/deepsearchqa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Dataset technical report",
+      "url": "https://storage.googleapis.com/deepmind-media/DeepSearchQA/DeepSearchQA_benchmark_paper.pdf",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 900,
+    "unit": "prompts",
+    "status": "verified"
+  }
+}

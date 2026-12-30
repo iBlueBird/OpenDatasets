@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "tweetner7",
+  "slug": "tweetner7",
+  "name": "TweetNER7",
+  "description": "Timestamped social-media NER examples with seven entity classes for measuring short-term temporal shifts; source platform terms apply.",
+  "homepage_url": "https://huggingface.co/datasets/tner/tweetner7",
+  "publisher": {
+    "name": "T-NER project (formatted distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/tner"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License not established from source card",
+    "commercial_use": "unknown",
+    "notes": "The release lists other license; tweet content remains subject to provider/platform terms. Dataset card declares other. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "TweetNER7 — source dataset card",
+      "url": "https://huggingface.co/datasets/tner/tweetner7",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Named Entity Recognition in Twitter: A Dataset and Analysis on Short-Term Temporal Shifts",
+      "url": "https://arxiv.org/abs/2210.03797",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Original card notes that tweet collection overlaps TweetTopic; do not pool without overlap checks."
+  },
+  "citation": {
+    "paper_title": "Named Entity Recognition in Twitter: A Dataset and Analysis on Short-Term Temporal Shifts",
+    "paper_url": "https://arxiv.org/abs/2210.03797",
+    "authors": [
+      "Ushio, Asahi",
+      "Neves, Leonardo",
+      "Silva, Vitor",
+      "Barbieri, Francesco",
+      "Camacho-Collados, Jose"
+    ]
+  }
+}

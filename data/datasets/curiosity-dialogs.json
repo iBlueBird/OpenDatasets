@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "curiosity-dialogs",
+  "slug": "curiosity-dialogs",
+  "name": "Curiosity Dialogs",
+  "description": "Human user-assistant dialogues about geographic topics with utterance-level acts, grounding to Wikipedia and user reactions.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/curiosity_dialogs",
+  "publisher": {
+    "name": "Meta AI / Facebook Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dialogue-generation",
+    "knowledge-grounded-dialogue"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "dialogue-generation",
+    "knowledge-grounded-dialogue"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Curiosity Dialogs — source dataset card",
+      "url": "https://huggingface.co/datasets/facebook/curiosity_dialogs",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Information Seeking in the Spirit of Learning: A Dataset for Conversational Curiosity",
+      "url": "https://aclanthology.org/2020.emnlp-main.655/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Information Seeking in the Spirit of Learning: A Dataset for Conversational Curiosity",
+    "paper_url": "https://aclanthology.org/2020.emnlp-main.655/",
+    "authors": [
+      "Pedro Rodriguez",
+      "Paul A. Crook",
+      "Seungwhan Moon",
+      "Stephen Wang"
+    ],
+    "doi": "10.18653/v1/2020.emnlp-main.655"
+  }
+}

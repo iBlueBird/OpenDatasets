@@ -25,7 +25,7 @@ def main():
     dist = args.dist.resolve()
     categories = json.loads((dist / "api/v1/categories.json").read_text())
     collections = json.loads((Path(__file__).resolve().parents[1] / "src/data/researchCollections.json").read_text())
-    assert len(categories) == 7 and len(collections) == 8
+    assert len(categories) == 7 and len(collections) == 9
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
 
@@ -60,7 +60,7 @@ def main():
                 group = page.get_by_role("list", name="Dataset categories")
                 curated = page.get_by_role("list", name="Research collections")
                 expect(group.get_by_role("link")).to_have_count(7)
-                expect(curated.get_by_role("link")).to_have_count(8)
+                expect(curated.get_by_role("link")).to_have_count(len(collections))
                 for category in categories:
                     link = group.locator(f'a[href="/OpenDatasets/datasets/{category["id"]}"]')
                     expect(link).to_contain_text(category["name"])
@@ -92,7 +92,7 @@ def main():
                     )
                 assert not errors, errors
                 scenarios += 1
-                print(f"PASS {scenarios}: {width}/{theme}: exact 7+8 cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog", flush=True)
+                print(f"PASS {scenarios}: {width}/{theme}: exact 7+9 cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog", flush=True)
 
                 # Optional count failure must not remove navigation or invent zero.
                 page.route("**/api/v1/categories.json?*", lambda route: route.fulfill(status=503, body="unavailable"))

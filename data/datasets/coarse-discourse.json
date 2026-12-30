@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "id": "coarse-discourse",
+  "slug": "coarse-discourse",
+  "name": "Coarse Discourse Corpus",
+  "description": "Reddit discussion threads with crowdsourced labels for discourse acts and relations between comments, supporting conversational discourse modelling.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/coarse_discourse",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "discourse-analysis",
+    "text-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "discourse-analysis",
+    "text-classification"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "The Hub tag declares CC BY 4.0; the licensing section lacks details and underlying Reddit post rights are separate. Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Coarse Discourse Corpus — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/coarse_discourse",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://github.com/google-research-datasets/coarse-discourse",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  }
+}

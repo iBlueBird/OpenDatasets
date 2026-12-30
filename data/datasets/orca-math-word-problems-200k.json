@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "orca-math-word-problems-200k",
+  "slug": "orca-math-word-problems-200k",
+  "name": "Orca-Math Word Problems 200K",
+  "description": "Grade-school mathematics word problems with model-generated answers, intended for training and study of small language-model reasoning.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/orca-math-word-problems-200k",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "mathematical-reasoning"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "mathematical-reasoning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares mit. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Orca-Math Word Problems 200K — source dataset card",
+      "url": "https://huggingface.co/datasets/microsoft/orca-math-word-problems-200k",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Orca-Math: Unlocking the potential of SLMs in Grade School Math",
+      "url": "https://arxiv.org/abs/2402.14830",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Orca-Math: Unlocking the potential of SLMs in Grade School Math",
+    "paper_url": "https://arxiv.org/abs/2402.14830",
+    "authors": [
+      "Mitra, Arindam",
+      "Khanpour, Hamed",
+      "Rosset, Corby",
+      "Awadallah, Ahmed"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "babi-qa",
+  "slug": "babi-qa",
+  "name": "bAbI Question Answering Tasks",
+  "description": "A set of generated textual QA tasks that probe elementary reading-comprehension skills including chaining facts and basic logical reasoning.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/babi_qa",
+  "publisher": {
+    "name": "Meta AI / Facebook Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 3.0 Unported",
+    "spdx_id": "CC-BY-3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-3.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "bAbI Question Answering Tasks — source dataset card",
+      "url": "https://huggingface.co/datasets/facebook/babi_qa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks",
+      "url": "https://arxiv.org/abs/1502.05698",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Towards AI-Complete Question Answering: A Set of Prerequisite Toy Tasks",
+    "paper_url": "https://arxiv.org/abs/1502.05698",
+    "authors": [
+      "Weston, Jason",
+      "Bordes, Antoine",
+      "Chopra, Sumit",
+      "Rush, Alexander M.",
+      "van Merriënboer, Bart",
+      "Joulin, Armand",
+      "Mikolov, Tomas"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wikiprofile",
+  "slug": "wikiprofile",
+  "name": "WikiProfile",
+  "description": "Wikipedia-derived facts paired with multiple question formulations to probe factual recall in completion and question-answering settings.",
+  "homepage_url": "https://huggingface.co/datasets/google/WikiProfile",
+  "publisher": {
+    "name": "Google Research / Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "factuality-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "factuality-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "WikiProfile — source dataset card",
+      "url": "https://huggingface.co/datasets/google/WikiProfile",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality",
+      "url": "https://arxiv.org/abs/2602.14080",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Empty Shelves or Lost Keys? Recall Is the Bottleneck for Parametric Factuality",
+    "paper_url": "https://arxiv.org/abs/2602.14080",
+    "authors": [
+      "Calderon, Nitay",
+      "Ben-David, Eyal",
+      "Gekhman, Zorik",
+      "Ofek, Eran",
+      "Yona, Gal"
+    ]
+  },
+  "sample_count": {
+    "total": 21500,
+    "unit": "question instances",
+    "status": "verified"
+  }
+}

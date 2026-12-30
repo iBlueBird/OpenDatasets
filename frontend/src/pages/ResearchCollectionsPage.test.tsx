@@ -29,7 +29,7 @@ describe('Research collections', () => {
   it('uses unique safe collection slugs and current, checked catalog records', () => {
     expect(new Set(researchCollections.map((c) => c.slug)).size).toBe(researchCollections.length)
     expect(researchCollections.map((c) => c.slug)).toEqual([
-      'computer-vision', 'medical-ai', 'bangla-nlp', 'multimodal-ai', 'climate-earth-observation',
+      'computer-vision', 'medical-ai', 'bangla-nlp', 'english-nlp', 'multimodal-ai', 'climate-earth-observation',
       'speech-audio', 'graph-learning', 'wearable-activity-recognition',
     ])
     for (const collection of researchCollections) {
@@ -58,8 +58,16 @@ describe('Research collections', () => {
     }
   })
 
+  it('includes only English-language NLP records in the English NLP list', () => {
+    const collection = researchCollections.find((c) => c.slug === 'english-nlp')!
+    for (const entry of resolveCollectionEntries(collection, catalog)) {
+      expect(entry.dataset?.modalities).toContain('nlp')
+      expect(entry.dataset?.languages).toContain('en')
+    }
+  })
+
   it('preserves curated memberships and separates new research areas by modality', () => {
-    const expected = { 'computer-vision': 8, 'medical-ai': 10, 'bangla-nlp': 10,
+    const expected = { 'computer-vision': 8, 'medical-ai': 10, 'bangla-nlp': 10, 'english-nlp': 12,
       'multimodal-ai': 9, 'climate-earth-observation': 9, 'speech-audio': 7,
       'graph-learning': 7, 'wearable-activity-recognition': 7 }
     const originalMembership = {
@@ -74,8 +82,8 @@ describe('Research collections', () => {
       expect(collection.entries.slice(0, entries.length).map((e) => e.datasetSlug)).toEqual(entries)
     }
     const allEntries = researchCollections.flatMap((c) => c.entries.map((e) => e.datasetSlug))
-    expect(allEntries.length).toBe(67)
-    expect(new Set(allEntries).size).toBe(67)
+    expect(allEntries.length).toBe(79)
+    expect(new Set(allEntries).size).toBe(79)
     for (const collection of researchCollections) {
       expect(collection.entries.length).toBe(expected[collection.slug as keyof typeof expected])
       const records = resolveCollectionEntries(collection, catalog)

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "google-wellformed-query",
+  "slug": "google-wellformed-query",
+  "name": "Google Query-wellformedness",
+  "description": "Web-derived queries from Paralex with multiple human judgements of grammatical well-formedness.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/google_wellformed_query",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification",
+    "linguistic-acceptability"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "text-classification",
+    "linguistic-acceptability"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Google Query-wellformedness — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/google_wellformed_query",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://github.com/google-research-datasets/query-wellformedness",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 25100,
+    "unit": "queries",
+    "status": "verified"
+  }
+}
