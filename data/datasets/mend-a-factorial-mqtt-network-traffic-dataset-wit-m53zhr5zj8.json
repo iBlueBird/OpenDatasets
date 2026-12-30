@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-a-factorial-mqtt-network-traffic-dataset-wit-m53zhr5zj8",
+  "slug": "mend-a-factorial-mqtt-network-traffic-dataset-wit-m53zhr5zj8",
+  "name": "A factorial MQTT network traffic dataset with multi-resolution observations and experimental ground truth for anomaly detection",
+  "description": "The dataset comprises three historical acquisitions and 108 prospective acquisitions, organized into 12 randomized blocks based on a $3\\times3$ factorial design.",
+  "homepage_url": "https://data.mendeley.com/datasets/m53zhr5zj8/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular",
+    "time-series"
+  ],
+  "tasks": [
+    "anomaly-detection"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "time-series",
+    "anomaly-detection",
+    "computer-science",
+    "computer-network",
+    "cybersecurity",
+    "data-mining",
+    "experimental-design"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/m53zhr5zj8/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/m53zhr5zj8.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "A factorial MQTT network traffic dataset with multi-resolution observations and experimental ground truth for anomaly detection",
+    "paper_url": "https://doi.org/10.17632/m53zhr5zj8.1",
+    "doi": "10.17632/m53zhr5zj8.1",
+    "authors": [
+      "García Sánchez, Kay",
+      "Canton-Enriquez, Daniel",
+      "Ramírez-Rosales, Selene",
+      "Pérez-Ramos, Jorge Luis",
+      "Herrera-Navarro, Ana Marcela",
+      "Jiménez-Hernández, Hugo"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

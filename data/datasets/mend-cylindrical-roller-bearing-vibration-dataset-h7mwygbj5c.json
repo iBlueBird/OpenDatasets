@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-cylindrical-roller-bearing-vibration-dataset-h7mwygbj5c",
+  "slug": "mend-cylindrical-roller-bearing-vibration-dataset-h7mwygbj5c",
+  "name": "Cylindrical Roller Bearing Vibration Dataset with Multiple Defect Orientations and Widths under Varying Speeds and Loads",
+  "description": "Data were collected under two load conditions, 0HP (no-load) and 1HP (loaded), and six rotational frequencies of 5, 7.5, 10, 12.5, 15, and 20 Hz.",
+  "homepage_url": "https://data.mendeley.com/datasets/h7mwygbj5c/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "fault-detection"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "fault-detection",
+    "machine-learning",
+    "rolling-element-bearing",
+    "vibration-analysis",
+    "vibration-condition-monitoring",
+    "fault-diagnosis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/h7mwygbj5c/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/h7mwygbj5c.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Cylindrical Roller Bearing Vibration Dataset with Multiple Defect Orientations and Widths under Varying Speeds and Loads",
+    "paper_url": "https://doi.org/10.17632/h7mwygbj5c.1",
+    "doi": "10.17632/h7mwygbj5c.1",
+    "authors": [
+      "Chen, Fu",
+      "Yan, Baokang",
+      "Tang, Yongliang",
+      "Xia, Daqi",
+      "Zhou, Tianyou"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

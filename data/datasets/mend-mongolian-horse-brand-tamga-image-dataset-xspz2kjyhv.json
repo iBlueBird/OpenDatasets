@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-mongolian-horse-brand-tamga-image-dataset-xspz2kjyhv",
+  "slug": "mend-mongolian-horse-brand-tamga-image-dataset-xspz2kjyhv",
+  "name": "Mongolian Horse Brand (Tamga) Image Dataset",
+  "description": "Mongolian Horse Brand (Tamga) Image Dataset. Files: MongolianHorseBrands_v1.zip contains images/ (1,786 PNG), metadata.csv (one row per image), groups.csv, semantic_classes.csv, diagrams/ (195 PNG), diagrams.csv and README.md (data dictionary).",
+  "homepage_url": "https://data.mendeley.com/datasets/xspz2kjyhv/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification",
+    "computer-vision",
+    "cultural-heritage",
+    "image-processing",
+    "pattern-recognition",
+    "anthropology-of-art"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/xspz2kjyhv/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/xspz2kjyhv.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Mongolian Horse Brand (Tamga) Image Dataset",
+    "paper_url": "https://doi.org/10.17632/xspz2kjyhv.1",
+    "doi": "10.17632/xspz2kjyhv.1",
+    "authors": [
+      "Perenleilkhundev, Gantuya",
+      "Batsuuri, Suvdaa",
+      "Rentsendorj, Elchinbat"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}
