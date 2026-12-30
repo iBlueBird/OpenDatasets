@@ -1,0 +1,94 @@
+/* Soft surfaces scoped to the two homepage discovery grids. The existing
+   slate palette and indigo/violet semantic accents are shared with the app. */
+.home-discovery {
+  --discovery-raised: var(--color-white);
+  --discovery-inset: var(--color-slate-100);
+  --discovery-edge: var(--color-slate-200);
+  --discovery-hover-edge: var(--color-slate-400);
+  --discovery-light: rgb(255 255 255 / 0.9);
+  --discovery-shadow: rgb(15 23 42 / 0.10);
+  --discovery-shadow-strong: rgb(15 23 42 / 0.17);
+  --discovery-inset-hover: var(--color-slate-50);
+  --discovery-focus: var(--color-indigo-700);
+}
+@media (prefers-color-scheme: dark) {
+  .home-discovery {
+    --discovery-raised: var(--color-slate-900);
+    --discovery-inset: var(--color-slate-950);
+    --discovery-edge: var(--color-slate-800);
+    --discovery-hover-edge: var(--color-slate-500);
+    --discovery-light: rgb(148 163 184 / 0.10);
+    --discovery-shadow: rgb(0 0 0 / 0.28);
+    --discovery-shadow-strong: rgb(0 0 0 / 0.44);
+    --discovery-inset-hover: var(--color-slate-900);
+    --discovery-focus: var(--color-indigo-300);
+  }
+}
+.home-discovery-card {
+  position: relative;
+  min-height: 44px;
+  border: 1px solid var(--discovery-edge);
+  border-radius: 12px;
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease, background-color 180ms ease;
+}
+.home-discovery-raised {
+  min-height: 108px;
+  background: var(--discovery-raised);
+  box-shadow: -2px -2px 5px var(--discovery-light),
+    3px 4px 9px var(--discovery-shadow);
+}
+.home-discovery-inset {
+  min-height: 66px;
+  background: var(--discovery-inset);
+  box-shadow: inset 2px 2px 5px var(--discovery-shadow),
+    inset -2px -2px 5px var(--discovery-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-discovery-raised:hover {
+    transform: translateY(-3px);
+    border-color: var(--discovery-hover-edge);
+    box-shadow: -2px -2px 5px var(--discovery-light),
+      4px 6px 13px var(--discovery-shadow-strong);
+  }
+  .home-discovery-inset:hover {
+    background: var(--discovery-inset-hover);
+    border-color: var(--discovery-hover-edge);
+  }
+  .home-discovery-card:hover .home-discovery-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.home-discovery-card:active {
+  transform: translateY(1px);
+  border-color: var(--discovery-hover-edge);
+  box-shadow: inset 2px 2px 5px var(--discovery-shadow);
+}
+.home-discovery-card:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--discovery-focus);
+  outline-offset: 3px;
+}
+.home-discovery-card:focus-visible .home-discovery-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-discovery-card {
+    transition: none;
+  }
+  .home-discovery-card:hover,
+  .home-discovery-card:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .home-discovery-card {
+    border-color: LinkText;
+    box-shadow: none;
+  }
+  .home-discovery-card:focus-visible {
+    outline-color: Highlight;
+  }
+}

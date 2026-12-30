@@ -334,6 +334,7 @@ jobs:
           set -o pipefail
           python3 frontend/benchmarks/phase5-smoke.py frontend/dist | tee "$RUNNER_TEMP/browser-validation/functional.txt"
           python3 frontend/benchmarks/phase7-research-smoke.py frontend/dist | tee "$RUNNER_TEMP/browser-validation/research.txt"
+          python3 frontend/benchmarks/home-discovery-smoke.py frontend/dist | tee "$RUNNER_TEMP/browser-validation/home-discovery.txt"
 
       - name: Retain browser validation evidence
         if: always() && hashFiles('requirements-browser.txt') != ''
