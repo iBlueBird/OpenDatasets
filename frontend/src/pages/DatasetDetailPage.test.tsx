@@ -495,4 +495,46 @@ describe('DatasetDetailPage (Task 21C Dataset ID Cleanup)', () => {
     expect(html).not.toContain('href="https://user:pass@example.com"')
     expect(html).not.toContain('href="https://example.org/a b"')
   })
+  it('puts the documented license, permissions, quantity qualifications and citation jump in the summary', () => {
+    const partial: DatasetMetadata = {
+      ...mockDataset,
+      license: { status: 'verified_non_commercial', name: 'Research only', commercial_use: 'forbidden' },
+      sample_count: { total: 2800, unit: 'participants', status: 'estimated' },
+      size: { amount: 150, unit: 'GB', status: 'unknown', file_formats: ['tar'] },
+    }
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}><Routes>
+        <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={partial} />} />
+      </Routes></MemoryRouter>,
+    )
+    expect(html).toContain('Dataset at a glance')
+    expect(html.indexOf('Dataset at a glance')).toBeLessThan(html.indexOf('Dataset Overview'))
+    expect(html).toContain('Research only')
+    expect(html).toContain('Not permitted')
+    expect(html).toContain('Under declared terms')
+    expect(html).toContain('2,800')
+    expect(html).toContain('participants')
+    expect(html).toContain('(estimated)')
+    expect(html).toContain('(unverified)')
+    expect(html).toContain('150')
+    expect(html).toContain('GB')
+    expect(html).toContain('href="#dataset-citation"')
+    expect(html).toContain('id="dataset-citation"')
+    expect(html).toContain('Metadata is not a quality audit')
+    expect(html).toContain('Formats: tar</p>')
+  })
+
+  it('keeps genuinely unknown facts unspecified and never turns missing data into zero', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/dataset/cifar-10']}><Routes>
+        <Route path="/dataset/:slug" element={<DatasetDetailPage initialDataset={mockDataset} />} />
+      </Routes></MemoryRouter>,
+    )
+    expect(html).toContain('Dataset at a glance')
+    expect(html).toContain('Check publisher terms')
+    expect(html).toContain('Not documented')
+    expect(html).not.toContain('>0 <')
+    expect(html).toContain('No additional splits, quantitative breakdown, file formats or size notes documented.')
+  })
+
 })
