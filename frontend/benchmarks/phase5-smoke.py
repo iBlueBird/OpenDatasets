@@ -48,7 +48,10 @@ def main():
                 browser = playwright.chromium.launch(**launch)
                 page = browser.new_page(viewport={"width": width, "height": height}, color_scheme="dark" if width == 360 else "light")
                 requests, errors = [], []
+                feedback_requests = []
                 page.on("request", lambda request: requests.append(urlparse(request.url).path))
+                page.on("request", lambda request: feedback_requests.append(request.url)
+                        if urlparse(request.url).hostname == "docs.google.com" else None)
                 page.on("pageerror", lambda error: errors.append(str(error)))
 
                 def go(path):
@@ -119,9 +122,35 @@ def main():
                 assert any("/data/datasets/cifar-10.json" in path for path in requests), requests
                 overflow()
                 passed(f"{width}: canonical detail and related datasets without full catalog")
+                feedback = page.get_by_role("region", name="Was this dataset helpful?")
+                expect(feedback).to_be_visible()
+                for choice in ("Yes", "Partially", "No"):
+                    link = feedback.get_by_role("link", name=f"{choice} — open feedback form (new tab)", exact=True)
+                    expect(link).to_be_visible()
+                    href = urlparse(link.get_attribute("href"))
+                    assert href.scheme == "https" and href.hostname == "docs.google.com"
+                    assert href.path.endswith("/viewform") and parse_qs(href.query) == {
+                        "usp": ["pp_url"], "entry.1514874241": ["cifar-10"],
+                        "entry.1989408177": [choice],
+                    }
+                    expect(link).to_have_attribute("target", "_blank")
+                    expect(link).to_have_attribute("rel", "noopener noreferrer")
+                    assert link.bounding_box()["height"] >= 44
+                feedback.get_by_role("link", name="Yes — open feedback form (new tab)").focus()
+                expect(feedback.get_by_role("link", name="Yes — open feedback form (new tab)")).to_be_focused()
+                assert not feedback_requests, feedback_requests
+                overflow()
+                passed(f"{width}: feedback links, touch targets, keyboard focus, canonical ID and no automatic external request")
+
                 go("datasets/weatherbench2/")
                 expect(page.get_by_role("heading", name=re.compile("WeatherBench", re.I)).first).to_be_visible(timeout=60000)
                 expect(page.locator("link[rel=canonical]")).to_have_attribute("href", re.compile("/dataset/weatherbench-2/"))
+                alias_feedback = page.get_by_role("region", name="Was this dataset helpful?")
+                expect(alias_feedback).to_be_visible(timeout=60000)
+                alias_href = urlparse(alias_feedback.get_by_role("link", name="No — open feedback form (new tab)").get_attribute("href"))
+                canonical_id = next(record["id"] for record in catalog if record["slug"] == "weatherbench-2")
+                assert parse_qs(alias_href.query)["entry.1514874241"] == [canonical_id]
+                assert not feedback_requests
                 passed(f"{width}: historical alias and SEO")
                 go("compare/?datasets=cifar-10,mnist")
                 expect(page.get_by_role("region", name="Dataset comparison table")).to_be_visible(timeout=60000)

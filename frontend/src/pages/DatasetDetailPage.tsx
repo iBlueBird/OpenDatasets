@@ -34,6 +34,7 @@ import { computeRelatednessScore, getRelatedDatasets } from '../utils/relatedDat
 import { getDatasetRelationships, type DatasetRelationshipView } from '../utils/datasetRelationships'
 import { DatasetCard } from '../components/DatasetCard'
 import { DatasetQuickFacts } from '../components/DatasetQuickFacts'
+import { DatasetFeedback } from '../components/DatasetFeedback'
 import { VisionAuditGuidance } from '../components/VisionAuditGuidance'
 import { supportsAuditGuidance } from '../features/visionAudit'
 
@@ -953,6 +954,8 @@ export const DatasetDetailPage: React.FC<DatasetDetailPageProps> = ({
             </ul>
           </section>
         )}
+
+        <DatasetFeedback datasetId={dataset.id} />
 
         {/* Related Datasets Section */}
         <section
