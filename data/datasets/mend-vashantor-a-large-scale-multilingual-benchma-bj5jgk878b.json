@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-vashantor-a-large-scale-multilingual-benchma-bj5jgk878b",
+  "slug": "mend-vashantor-a-large-scale-multilingual-benchma-bj5jgk878b",
+  "name": "Vashantor: A Large-scale Multilingual Benchmark Dataset for Automated Translation of Bangla Regional Dialects to Bangla Language",
+  "description": "The Vashantor dataset consists of 32,500 sentences from different regions, including Chittagong, Noakhali, Sylhet, Barishal, and Mymensingh.",
+  "homepage_url": "https://data.mendeley.com/datasets/bj5jgk878b/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "machine-translation"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "nlp",
+    "machine-translation",
+    "natural-language-processing",
+    "dialect",
+    "bangladesh",
+    "deep-learning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/bj5jgk878b/2",
+      "type": "repository",
+      "notes": "Exact version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/bj5jgk878b.2",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Vashantor: A Large-scale Multilingual Benchmark Dataset for Automated Translation of Bangla Regional Dialects to Bangla Language",
+    "paper_url": "https://doi.org/10.17632/bj5jgk878b.2",
+    "doi": "10.17632/bj5jgk878b.2",
+    "authors": [
+      "Bin Moin, Mukaffi"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ],
+  "sample_count": {
+    "total": 32500,
+    "unit": "sentences",
+    "status": "verified"
+  }
+}
