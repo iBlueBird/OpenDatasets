@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-extended-mlit-dataset-for-the-2011-great-eas-5m3n2hjwkh",
+  "slug": "mend-extended-mlit-dataset-for-the-2011-great-eas-5m3n2hjwkh",
+  "name": "Extended MLIT dataset for the 2011 Great East Japan tsunami with inclusion of velocity information",
+  "description": "The dataset contains the variables used in the paper \"Machine learning and hydrodynamic proxies for enhanced rapid tsunami vulnerability assessment\" by Scorzini et al. (2024)",
+  "homepage_url": "https://data.mendeley.com/datasets/5m3n2hjwkh/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis",
+    "building",
+    "velocity",
+    "vulnerability",
+    "tsunami"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/5m3n2hjwkh/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/5m3n2hjwkh.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Extended MLIT dataset for the 2011 Great East Japan tsunami with inclusion of velocity information",
+    "paper_url": "https://doi.org/10.17632/5m3n2hjwkh.1",
+    "doi": "10.17632/5m3n2hjwkh.1",
+    "authors": [
+      "Scorzini, Anna Rita"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

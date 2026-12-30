@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-dataset-for-30-m-soil-organic-matter-mapping-rrs4prjm9r",
+  "slug": "mend-dataset-for-30-m-soil-organic-matter-mapping-rrs4prjm9r",
+  "name": "Dataset for 30 m Soil Organic Matter Mapping Using Long-Term Soil Erosion Dynamics in Northeast China",
+  "description": "This dataset contains the processed 30 m soil organic matter (SOM) inversion results for the black soil region of Northeast China.",
+  "homepage_url": "https://data.mendeley.com/datasets/rrs4prjm9r/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis",
+    "soil-science",
+    "remote-sensing",
+    "machine-learning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/rrs4prjm9r/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/rrs4prjm9r.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Dataset for 30 m Soil Organic Matter Mapping Using Long-Term Soil Erosion Dynamics in Northeast China",
+    "paper_url": "https://doi.org/10.17632/rrs4prjm9r.1",
+    "doi": "10.17632/rrs4prjm9r.1",
+    "authors": [
+      "Luo, Chong"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

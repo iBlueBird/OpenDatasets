@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-imageomics-phylo-fish",
+  "slug": "hf-imageomics-phylo-fish",
+  "name": "phylo-fish",
+  "description": "Publisher-hosted research dataset phylo-fish. The official card identifies its task categories as image classification, text to image, image to image; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/imageomics/phylo-fish",
+  "publisher": {
+    "name": "imageomics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/imageomics"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification",
+    "text-to-image",
+    "image-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "image-classification",
+    "text-to-image",
+    "image-to-image"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: imageomics/phylo-fish",
+      "url": "https://huggingface.co/datasets/imageomics/phylo-fish",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/imageomics/phylo-fish",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision fd8627ba9e838423dea4e22b04479d1d50cc2925"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  }
+}

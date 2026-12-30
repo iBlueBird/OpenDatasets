@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ghanaopenai-navigation-corpus-speech-full-ewe",
+  "slug": "hf-ghanaopenai-navigation-corpus-speech-full-ewe",
+  "name": "navigation-corpus-speech-full-ewe",
+  "description": "Publisher-hosted research dataset navigation-corpus-speech-full-ewe. The official card identifies its task categories as text to speech, automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/ghanaopenai/navigation-corpus-speech-full-ewe",
+  "publisher": {
+    "name": "ghanaopenai (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ghanaopenai"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ghanaopenai/navigation-corpus-speech-full-ewe",
+      "url": "https://huggingface.co/datasets/ghanaopenai/navigation-corpus-speech-full-ewe",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ghanaopenai/navigation-corpus-speech-full-ewe",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision ea200b5ceafaf96f0ba9f42f93af01fc2fac4cd6"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "ee",
+    "en"
+  ]
+}

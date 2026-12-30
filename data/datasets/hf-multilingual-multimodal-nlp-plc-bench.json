@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-multilingual-multimodal-nlp-plc-bench",
+  "slug": "hf-multilingual-multimodal-nlp-plc-bench",
+  "name": "PLC-Bench",
+  "description": "Publisher-hosted research dataset PLC-Bench. The official card identifies its task categories as text generation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/PLC-Bench",
+  "publisher": {
+    "name": "Multilingual-Multimodal-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Multilingual-Multimodal-NLP"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Multilingual-Multimodal-NLP/PLC-Bench",
+      "url": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/PLC-Bench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Multilingual-Multimodal-NLP/PLC-Bench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 48b8de26f5d5ece372630cf922e25b1a0f12a70f"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh",
+    "en"
+  ]
+}

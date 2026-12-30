@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-helsinki-nlp-eitb-parcc",
+  "slug": "hf-helsinki-nlp-eitb-parcc",
+  "name": "eitb parcc",
+  "description": "Publisher-hosted research dataset eitb parcc. The official card identifies its task categories as translation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Helsinki-NLP/eitb_parcc",
+  "publisher": {
+    "name": "Helsinki-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Helsinki-NLP"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "translation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "translation"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Helsinki-NLP/eitb_parcc",
+      "url": "https://huggingface.co/datasets/Helsinki-NLP/eitb_parcc",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Helsinki-NLP/eitb_parcc",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 66c341e3f80d286a58cc4632330f9bb75d6d343e"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "es",
+    "eu"
+  ]
+}

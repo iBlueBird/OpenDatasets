@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-kasys-multimodal-tip-of-the-tongue-retrieval-for-sci-d17d14c1",
+  "slug": "hf-kasys-multimodal-tip-of-the-tongue-retrieval-for-sci-d17d14c1",
+  "name": "multimodal-tip-of-the-tongue-retrieval-for-scientific-documents",
+  "description": "Publisher card summary: SciToT: Multimodal Tip-of-the-Tongue Retrieval for Scientific Papers This repository contains the scientific-paper corpus and generated artifacts for SciToT: Multimodal Tip-of-the-Tongue Retrieval for Scientific Papers. Declared task categories: visual document retrieval, text ranking, text retrieval.",
+  "homepage_url": "https://huggingface.co/datasets/kasys/multimodal-tip-of-the-tongue-retrieval-for-scientific-documents",
+  "publisher": {
+    "name": "kasys (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/kasys"
+  },
+  "modalities": [
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "visual-document-retrieval",
+    "text-ranking",
+    "text-retrieval"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "vision",
+    "multimodal",
+    "visual-document-retrieval",
+    "text-ranking",
+    "text-retrieval"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: kasys/multimodal-tip-of-the-tongue-retrieval-for-scientific-documents",
+      "url": "https://huggingface.co/datasets/kasys/multimodal-tip-of-the-tongue-retrieval-for-scientific-documents",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/kasys/multimodal-tip-of-the-tongue-retrieval-for-scientific-documents",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision f49afc891074dac2c635cc457d059ae1f88b9b38"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

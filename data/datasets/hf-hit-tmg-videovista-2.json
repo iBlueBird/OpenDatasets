@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-hit-tmg-videovista-2",
+  "slug": "hf-hit-tmg-videovista-2",
+  "name": "VideoVista-2",
+  "description": "Publisher card summary: VideoVista This repository contains VideoVista2, a versatile benchmark for multicultural, multilingual, and multidomain video comprehension. Declared task categories: video text to text.",
+  "homepage_url": "https://huggingface.co/datasets/HIT-TMG/VideoVista-2",
+  "publisher": {
+    "name": "HIT-TMG (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/HIT-TMG"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "video-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "video-text-to-text"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: HIT-TMG/VideoVista-2",
+      "url": "https://huggingface.co/datasets/HIT-TMG/VideoVista-2",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/HIT-TMG/VideoVista-2",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 0f305e437f7b70040a72bb7b25fb0985b8977b72"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh",
+    "en"
+  ]
+}

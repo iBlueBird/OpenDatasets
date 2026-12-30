@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-opendataarena-spark-234k",
+  "slug": "hf-opendataarena-spark-234k",
+  "name": "Spark-234K",
+  "description": "Publisher-hosted research dataset Spark-234K. The official card identifies its task categories as text generation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/OpenDataArena/Spark-234K",
+  "publisher": {
+    "name": "OpenDataArena (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/OpenDataArena"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: OpenDataArena/Spark-234K",
+      "url": "https://huggingface.co/datasets/OpenDataArena/Spark-234K",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/OpenDataArena/Spark-234K",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 9cbf7513c53bdb8d0074906d7db92edeb97aa706"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

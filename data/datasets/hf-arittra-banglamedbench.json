@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-arittra-banglamedbench",
+  "slug": "hf-arittra-banglamedbench",
+  "name": "BanglaMedBench",
+  "description": "Publisher-hosted research dataset BanglaMedBench. The official card identifies its task categories as multiple choice, question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Arittra/BanglaMedBench",
+  "publisher": {
+    "name": "Arittra (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Arittra"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "multiple-choice",
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "multiple-choice",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Arittra/BanglaMedBench",
+      "url": "https://huggingface.co/datasets/Arittra/BanglaMedBench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Arittra/BanglaMedBench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 66e9163d0640aff3096d447095e3b7f59134c04a"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ]
+}

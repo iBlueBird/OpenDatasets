@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-peruvian-cotton-annotated-dataset-of-gossypi-byyysjj462",
+  "slug": "mend-peruvian-cotton-annotated-dataset-of-gossypi-byyysjj462",
+  "name": "Peruvian-Cotton - Annotated Dataset of Gossypium barbadense Fruits in Peruvian Crops",
+  "description": "Out of these, 100 images were selected for manual annotation using LabelImg (v1.8.6), resulting in 3062 YOLO-format annotations corresponding to the class “cotton”.",
+  "homepage_url": "https://data.mendeley.com/datasets/byyysjj462/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-analysis",
+    "agriculture"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/byyysjj462/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/byyysjj462.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Peruvian-Cotton - Annotated Dataset of Gossypium barbadense Fruits in Peruvian Crops",
+    "paper_url": "https://doi.org/10.17632/byyysjj462.1",
+    "doi": "10.17632/byyysjj462.1",
+    "authors": [
+      "Ballena-Ruiz, Juan",
+      "Arcila-Diaz, Juan",
+      "Tuesta-Monteza, Victor A."
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

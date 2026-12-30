@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-soynade-research-bambara-speech-translation-data",
+  "slug": "hf-soynade-research-bambara-speech-translation-data",
+  "name": "Bambara-Speech-Translation-Data",
+  "description": "Publisher-hosted research dataset Bambara-Speech-Translation-Data. The official card identifies its task categories as automatic speech recognition, translation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/soynade-research/Bambara-Speech-Translation-Data",
+  "publisher": {
+    "name": "soynade-research (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/soynade-research"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition",
+    "translation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "automatic-speech-recognition",
+    "translation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: soynade-research/Bambara-Speech-Translation-Data",
+      "url": "https://huggingface.co/datasets/soynade-research/Bambara-Speech-Translation-Data",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/soynade-research/Bambara-Speech-Translation-Data",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 7bca934f0e701ff181522ec08d34afd6f640d13d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "bm",
+    "fr",
+    "en"
+  ]
+}

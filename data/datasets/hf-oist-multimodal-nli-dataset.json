@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-oist-multimodal-nli-dataset",
+  "slug": "hf-oist-multimodal-nli-dataset",
+  "name": "multimodal nli dataset",
+  "description": "Publisher-hosted research dataset multimodal nli dataset. The official card identifies its task categories as sentence similarity; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/oist/multimodal_nli_dataset",
+  "publisher": {
+    "name": "oist (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/oist"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentence-similarity"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "sentence-similarity"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: oist/multimodal_nli_dataset",
+      "url": "https://huggingface.co/datasets/oist/multimodal_nli_dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/oist/multimodal_nli_dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 040e6e3e2ee768914e0ed5b391410cf53c3f993f"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "ar",
+    "bg",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "ru",
+    "sw",
+    "th",
+    "tr",
+    "ur",
+    "vi",
+    "zh"
+  ]
+}

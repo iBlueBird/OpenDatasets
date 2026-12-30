@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-issai-uzbek-speech-corpus",
+  "slug": "hf-issai-uzbek-speech-corpus",
+  "name": "Uzbek Speech Corpus",
+  "description": "Publisher-hosted research dataset Uzbek Speech Corpus. The official card identifies its task categories as automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/issai/Uzbek_Speech_Corpus",
+  "publisher": {
+    "name": "issai (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/issai"
+  },
+  "modalities": [
+    "audio"
+  ],
+  "tasks": [
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: issai/Uzbek_Speech_Corpus",
+      "url": "https://huggingface.co/datasets/issai/Uzbek_Speech_Corpus",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/issai/Uzbek_Speech_Corpus",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 0a933fbff851094243c9a9d4c156d8edb0e449a7"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "uz"
+  ]
+}

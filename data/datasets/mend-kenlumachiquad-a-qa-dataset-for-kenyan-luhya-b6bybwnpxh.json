@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-kenlumachiquad-a-qa-dataset-for-kenyan-luhya-b6bybwnpxh",
+  "slug": "mend-kenlumachiquad-a-qa-dataset-for-kenyan-luhya-b6bybwnpxh",
+  "name": "KenLumachiQuAD - A QA dataset for Kenyan Luhya Lumarachi dialect",
+  "description": "This QA dataset is a gold standard dataset annotated by human annotators who are natives of the language.",
+  "homepage_url": "https://data.mendeley.com/datasets/b6bybwnpxh/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "nlp",
+    "question-answering",
+    "computer-science",
+    "machine-learning",
+    "information-extraction",
+    "language",
+    "low-resource-llm"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/b6bybwnpxh/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/b6bybwnpxh.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "KenLumachiQuAD - A QA dataset for Kenyan Luhya Lumarachi dialect",
+    "paper_url": "https://doi.org/10.17632/b6bybwnpxh.1",
+    "doi": "10.17632/b6bybwnpxh.1",
+    "authors": [
+      "Wanjawa, Barack"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  },
+  "languages": [
+    "luy"
+  ]
+}

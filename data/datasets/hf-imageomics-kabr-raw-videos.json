@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-imageomics-kabr-raw-videos",
+  "slug": "hf-imageomics-kabr-raw-videos",
+  "name": "KABR-raw-videos",
+  "description": "Publisher-hosted research dataset KABR-raw-videos. The official card identifies its task categories as video classification; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/imageomics/KABR-raw-videos",
+  "publisher": {
+    "name": "imageomics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/imageomics"
+  },
+  "modalities": [
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "video-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "vision",
+    "multimodal",
+    "video-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: imageomics/KABR-raw-videos",
+      "url": "https://huggingface.co/datasets/imageomics/KABR-raw-videos",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/imageomics/KABR-raw-videos",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision a652caca3fbb37c47a29f7a971d7569e77effe05"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
