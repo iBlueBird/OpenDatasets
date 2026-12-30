@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-allenai-robotdlss-molmospaces",
+  "slug": "hf-allenai-robotdlss-molmospaces",
+  "name": "RobotDLSS-MolmoSpaces",
+  "description": "Publisher-hosted research dataset RobotDLSS-MolmoSpaces. The official card identifies its task categories as robotics; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/allenai/RobotDLSS-MolmoSpaces",
+  "publisher": {
+    "name": "allenai (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/allenai"
+  },
+  "modalities": [
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "robotics"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "vision",
+    "multimodal",
+    "robotics"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: allenai/RobotDLSS-MolmoSpaces",
+      "url": "https://huggingface.co/datasets/allenai/RobotDLSS-MolmoSpaces",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/allenai/RobotDLSS-MolmoSpaces",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision b1ded9d239ef1c28fbf3a35e155caa99d0412881"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

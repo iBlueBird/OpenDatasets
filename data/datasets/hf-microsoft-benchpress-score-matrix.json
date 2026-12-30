@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-microsoft-benchpress-score-matrix",
+  "slug": "hf-microsoft-benchpress-score-matrix",
+  "name": "benchpress-score-matrix",
+  "description": "Publisher card summary: BenchPress Score Matrix This dataset contains the public model-by-benchmark score matrix used by BenchPress. Declared task categories: tabular regression.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/benchpress-score-matrix",
+  "publisher": {
+    "name": "microsoft (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "tabular",
+    "nlp"
+  ],
+  "tasks": [
+    "tabular-regression"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "tabular",
+    "nlp",
+    "tabular-regression"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Community Data License Agreement Permissive 2.0",
+    "spdx_id": "CDLA-Permissive-2.0",
+    "url": "https://cdla.dev/permissive-2-0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: microsoft/benchpress-score-matrix",
+      "url": "https://huggingface.co/datasets/microsoft/benchpress-score-matrix",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/microsoft/benchpress-score-matrix",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision a8db5a84d1152b72517d5c315f71c8addb39825c"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

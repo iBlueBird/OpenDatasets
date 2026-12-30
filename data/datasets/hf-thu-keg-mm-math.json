@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-thu-keg-mm-math",
+  "slug": "hf-thu-keg-mm-math",
+  "name": "MM Math",
+  "description": "Publisher card summary: MM-MATH is annotated with fine-grained three-dimensional labels: difficulty, grade, and knowledge points. Declared task categories: text to image.",
+  "homepage_url": "https://huggingface.co/datasets/THU-KEG/MM_Math",
+  "publisher": {
+    "name": "THU-KEG (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/THU-KEG"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "text-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "text-to-image"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: THU-KEG/MM_Math",
+      "url": "https://huggingface.co/datasets/THU-KEG/MM_Math",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/THU-KEG/MM_Math",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 7d4cfaabd7597b3495f6ad14a242ec92fc0e0d4d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

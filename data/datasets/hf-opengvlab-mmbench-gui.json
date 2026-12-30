@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-opengvlab-mmbench-gui",
+  "slug": "hf-opengvlab-mmbench-gui",
+  "name": "MMBench-GUI",
+  "description": "Publisher-hosted research dataset MMBench-GUI. The official card identifies its task categories as image text to text; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/OpenGVLab/MMBench-GUI",
+  "publisher": {
+    "name": "OpenGVLab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/OpenGVLab"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "image-text-to-text"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: OpenGVLab/MMBench-GUI",
+      "url": "https://huggingface.co/datasets/OpenGVLab/MMBench-GUI",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/OpenGVLab/MMBench-GUI",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision e27757e3910e0d5995b811f916b509b4e34a4690"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  }
+}

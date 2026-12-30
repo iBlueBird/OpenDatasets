@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-m-a-p-writing-preference-bench",
+  "slug": "hf-m-a-p-writing-preference-bench",
+  "name": "Writing-Preference-Bench",
+  "description": "Publisher-hosted research dataset Writing-Preference-Bench. The official card identifies its task categories as question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/m-a-p/Writing-Preference-Bench",
+  "publisher": {
+    "name": "m-a-p (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/m-a-p"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: m-a-p/Writing-Preference-Bench",
+      "url": "https://huggingface.co/datasets/m-a-p/Writing-Preference-Bench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/m-a-p/Writing-Preference-Bench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 676d7114ce37ad5d8eff5b39f3648b855730bf77"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh",
+    "en"
+  ]
+}

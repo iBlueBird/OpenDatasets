@@ -17,6 +17,7 @@ Verifies:
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import subprocess
@@ -30,7 +31,7 @@ from scripts.detect_dataset_changes import (
     get_changed_files_between,
     is_valid_commit,
 )
-from scripts.run_dataset_audits import run_dataset_audits
+from scripts.run_dataset_audits import compress_json_reports, run_dataset_audits
 
 
 @pytest.fixture
@@ -380,3 +381,28 @@ def test_oversized_artifact_budget_enforcement(tmp_path: Path):
     assert within_budget is False
     remaining_files = list(audit_dir.glob("*"))
     assert len(remaining_files) == 0
+
+
+def test_audit_json_gzip_round_trip_and_markdown_preserved(tmp_path: Path):
+    payload = json.dumps({"findings": [{"notes": "বাংলা", "count": 2}] * 100}).encode()
+    for stem in ("metadata-quality", "semantic-duplicate"):
+        (tmp_path / f"{stem}-report.json").write_bytes(payload)
+        (tmp_path / f"{stem}-summary.md").write_text("# Findings\n", encoding="utf-8")
+    compress_json_reports(tmp_path)
+    for stem in ("metadata-quality", "semantic-duplicate"):
+        packed = tmp_path / f"{stem}-report.json.gz"
+        assert gzip.decompress(packed.read_bytes()) == payload
+        assert packed.stat().st_size < len(payload)
+        assert not (tmp_path / f"{stem}-report.json").exists()
+        assert (tmp_path / f"{stem}-summary.md").read_text(encoding="utf-8") == "# Findings\n"
+
+
+def test_audit_gzip_rejects_invalid_second_report_without_removing_original(tmp_path: Path):
+    first = tmp_path / "metadata-quality-report.json"
+    first.write_text('{"findings":[]}', encoding="utf-8")
+    second = tmp_path / "semantic-duplicate-report.json"
+    second.write_text("{invalid", encoding="utf-8")
+    with pytest.raises(ValueError):
+        compress_json_reports(tmp_path)
+    assert first.exists() and second.exists()
+    assert not list(tmp_path.glob("*.gz"))

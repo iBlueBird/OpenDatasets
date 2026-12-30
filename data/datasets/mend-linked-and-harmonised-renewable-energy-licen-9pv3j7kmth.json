@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-linked-and-harmonised-renewable-energy-licen-9pv3j7kmth",
+  "slug": "mend-linked-and-harmonised-renewable-energy-licen-9pv3j7kmth",
+  "name": "Linked and Harmonised Renewable Energy Licensing Dataset, Greece (1988–2026)",
+  "description": "The main analysis-ready table contains 5,096 records and 33 variables covering project identification, licensing status, technology, geographical location, capacity, dates and energy storage.",
+  "homepage_url": "https://data.mendeley.com/datasets/9pv3j7kmth/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis",
+    "wind-energy",
+    "energy-economics",
+    "photovoltaics",
+    "energy-application",
+    "energy-development"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/9pv3j7kmth/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/9pv3j7kmth.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Linked and Harmonised Renewable Energy Licensing Dataset, Greece (1988–2026)",
+    "paper_url": "https://doi.org/10.17632/9pv3j7kmth.1",
+    "doi": "10.17632/9pv3j7kmth.1",
+    "authors": [
+      "makrivelios, vagelis"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

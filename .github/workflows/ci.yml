@@ -121,7 +121,7 @@ jobs:
         if: always() && steps.dataset-changes.outputs.should_audit == 'true'
         run: |
           set +e
-          python3 scripts/run_dataset_audits.py --output-dir "$RUNNER_TEMP/audit-reports"
+          python3 scripts/run_dataset_audits.py --output-dir "$RUNNER_TEMP/audit-reports" --compress-json-reports
           AUDIT_EXIT_CODE=$?
           echo "exit_code=$AUDIT_EXIT_CODE" >> "$GITHUB_OUTPUT"
           exit $AUDIT_EXIT_CODE

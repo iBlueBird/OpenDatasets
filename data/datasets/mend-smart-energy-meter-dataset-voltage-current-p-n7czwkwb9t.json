@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-smart-energy-meter-dataset-voltage-current-p-n7czwkwb9t",
+  "slug": "mend-smart-energy-meter-dataset-voltage-current-p-n7czwkwb9t",
+  "name": "Smart Energy Meter Dataset: Voltage, Current, Power, Energy, Frequency and Power Factor Readings of Low-Power Loads Using ESP32 and PZEM-004T",
+  "description": "This dataset contains 6,263 timestamped electrical readings collected with a low-cost IoT smart energy meter.",
+  "homepage_url": "https://data.mendeley.com/datasets/n7czwkwb9t/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "sensor",
+    "time-series",
+    "tabular"
+  ],
+  "tasks": [
+    "energy-data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "tabular",
+    "energy-data-analysis",
+    "iot-sensor"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/n7czwkwb9t/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/n7czwkwb9t.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Smart Energy Meter Dataset: Voltage, Current, Power, Energy, Frequency and Power Factor Readings of Low-Power Loads Using ESP32 and PZEM-004T",
+    "paper_url": "https://doi.org/10.17632/n7czwkwb9t.1",
+    "doi": "10.17632/n7czwkwb9t.1",
+    "authors": [
+      "Hasan, Md Mehedi",
+      "Rashid, Maria",
+      "Ahmed, Fizar"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

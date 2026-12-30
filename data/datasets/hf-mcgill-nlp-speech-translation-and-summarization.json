@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-mcgill-nlp-speech-translation-and-summarization",
+  "slug": "hf-mcgill-nlp-speech-translation-and-summarization",
+  "name": "speech-translation-and-summarization",
+  "description": "Publisher card summary: English-Centric Multilingual Audio Dataset This dataset contains generated article and summary audio for English-centric multilingual directions. Declared task categories: automatic speech recognition, text to speech, translation.",
+  "homepage_url": "https://huggingface.co/datasets/McGill-NLP/speech-translation-and-summarization",
+  "publisher": {
+    "name": "McGill-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/McGill-NLP"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition",
+    "text-to-speech",
+    "translation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "automatic-speech-recognition",
+    "text-to-speech",
+    "translation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: McGill-NLP/speech-translation-and-summarization",
+      "url": "https://huggingface.co/datasets/McGill-NLP/speech-translation-and-summarization",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/McGill-NLP/speech-translation-and-summarization",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision b9441f9151deefaa560c76dfbe792bda9a7e988d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en",
+    "am",
+    "ar",
+    "bn",
+    "zh",
+    "fr",
+    "gu",
+    "hi",
+    "id",
+    "ja",
+    "ko",
+    "ky",
+    "fa",
+    "pt",
+    "pa",
+    "ru",
+    "si",
+    "es",
+    "sw",
+    "ta",
+    "te",
+    "th",
+    "tr",
+    "uk",
+    "vi"
+  ]
+}

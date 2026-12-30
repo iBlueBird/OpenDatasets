@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-clawbench",
+  "slug": "hf-tiger-lab-clawbench",
+  "name": "ClawBench",
+  "description": "Publisher-hosted research dataset ClawBench. The official card identifies its task categories as text generation, question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/ClawBench",
+  "publisher": {
+    "name": "TIGER-Lab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation",
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/ClawBench",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/ClawBench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/ClawBench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision cc146e2128724f47f2a7246f1a3057c643b22f70"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
