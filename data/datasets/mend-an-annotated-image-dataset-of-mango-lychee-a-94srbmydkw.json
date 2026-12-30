@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-an-annotated-image-dataset-of-mango-lychee-a-94srbmydkw",
+  "slug": "mend-an-annotated-image-dataset-of-mango-lychee-a-94srbmydkw",
+  "name": "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh",
+  "description": "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh. The final validated release contains 7,609 mango images, 5,445 lychee images, and 2,008 jackfruit images.",
+  "homepage_url": "https://data.mendeley.com/datasets/94srbmydkw/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification",
+    "crop-science",
+    "artificial-intelligence",
+    "computer-vision",
+    "agricultural-plant",
+    "agriculture"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/94srbmydkw/3",
+      "type": "repository",
+      "notes": "Exact version 3; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/94srbmydkw.3",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "An Annotated Image Dataset of Mango, Lychee, and Jackfruit Leaf Diseases from the Chittagong Hill Tracts of Bangladesh",
+    "paper_url": "https://doi.org/10.17632/94srbmydkw.3",
+    "doi": "10.17632/94srbmydkw.3",
+    "authors": [
+      "Uddin, Mohammad Jashim",
+      "Mahmud, Dr. Tanjim",
+      "Jewel, Salman Siddque",
+      "Shawon, Nokibul Absar",
+      "Tripura, Annah"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations."
+  }
+}
