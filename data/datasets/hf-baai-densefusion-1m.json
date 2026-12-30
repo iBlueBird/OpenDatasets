@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-baai-densefusion-1m",
+  "slug": "hf-baai-densefusion-1m",
+  "name": "DenseFusion-1M",
+  "description": "Dense image-text material for visual question answering and multimodal instruction learning.",
+  "homepage_url": "https://huggingface.co/datasets/BAAI/DenseFusion-1M",
+  "publisher": {
+    "name": "Beijing Academy of Artificial Intelligence",
+    "type": "academic",
+    "url": "https://huggingface.co/BAAI"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "question-answering",
+    "visual-question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: BAAI/DenseFusion-1M",
+      "url": "https://huggingface.co/datasets/BAAI/DenseFusion-1M",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/BAAI/DenseFusion-1M",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: b935d5ad34311e351bc2f3eb33667451e331e167"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

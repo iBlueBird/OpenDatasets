@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-microsoft-synthdocqa",
+  "slug": "hf-microsoft-synthdocqa",
+  "name": "SynthDocQA",
+  "description": "Document question-answer examples for evaluating document understanding systems.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/SynthDocQA",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "question-answering",
+    "document-question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "question-answering",
+    "document-question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Community Data License Agreement Permissive 2.0",
+    "spdx_id": "CDLA-Permissive-2.0",
+    "url": "https://cdla.dev/permissive-2-0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: microsoft/SynthDocQA",
+      "url": "https://huggingface.co/datasets/microsoft/SynthDocQA",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/microsoft/SynthDocQA",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: d7dc206a40e9f0371f32319a0fb5d1e18f433fc1"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

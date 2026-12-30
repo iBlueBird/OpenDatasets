@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-salesforce-gifteval",
+  "slug": "hf-salesforce-gifteval",
+  "name": "GIFT-Eval",
+  "description": "A benchmark suite for assessing time-series forecasting across different dataset domains.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/GiftEval",
+  "publisher": {
+    "name": "Salesforce AI Research",
+    "type": "industry",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-forecasting"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "time-series",
+    "time-series-forecasting"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Salesforce/GiftEval",
+      "url": "https://huggingface.co/datasets/Salesforce/GiftEval",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Salesforce/GiftEval",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: 30841734ac5cfddbd0c3bad6d09d2b6b32becbb0"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  }
+}

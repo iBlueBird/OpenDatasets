@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-stanford-crfm-air-bench-2024",
+  "slug": "hf-stanford-crfm-air-bench-2024",
+  "name": "AIRBench 2024",
+  "description": "A safety evaluation corpus aligned with documented AI governance and risk considerations.",
+  "homepage_url": "https://huggingface.co/datasets/stanford-crfm/air-bench-2024",
+  "publisher": {
+    "name": "Stanford CRFM",
+    "type": "academic",
+    "url": "https://huggingface.co/stanford-crfm"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: stanford-crfm/air-bench-2024",
+      "url": "https://huggingface.co/datasets/stanford-crfm/air-bench-2024",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/stanford-crfm/air-bench-2024",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: 976d9fbb0f52bce704dcbef5bd7a2652e65f2a21"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

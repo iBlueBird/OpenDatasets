@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-ai4bharat-indicifeval",
+  "slug": "hf-ai4bharat-indicifeval",
+  "name": "IndicIFEval",
+  "description": "Indic-language instruction-following evaluation material.",
+  "homepage_url": "https://huggingface.co/datasets/ai4bharat/IndicIFEval",
+  "publisher": {
+    "name": "AI4Bharat",
+    "type": "academic",
+    "url": "https://huggingface.co/ai4bharat"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ai4bharat/IndicIFEval",
+      "url": "https://huggingface.co/datasets/ai4bharat/IndicIFEval",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ai4bharat/IndicIFEval",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: fed97cb8bb6bc5cc3236352f4e4c3d16c4db28c9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "as",
+    "bn",
+    "gu",
+    "hi",
+    "kn",
+    "ml",
+    "mr",
+    "ne",
+    "or",
+    "pa",
+    "sa",
+    "ta",
+    "te",
+    "ur",
+    "en"
+  ]
+}
