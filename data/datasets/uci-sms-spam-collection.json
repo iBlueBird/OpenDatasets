@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-sms-spam-collection",
+  "slug": "uci-sms-spam-collection",
+  "name": "SMS Spam Collection",
+  "description": "Mobile text messages labeled as ordinary messages or spam for classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "uci",
+    "sms",
+    "spam-detection"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+      "type": "official_website",
+      "notes": "UCI record 228; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "SMS Spam Collection",
+      "url": "https://doi.org/10.24432/C5CC84",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "SMS Spam Collection",
+    "paper_url": "https://doi.org/10.24432/C5CC84",
+    "doi": "10.24432/C5CC84",
+    "authors": [
+      "Tiago Almeida, Jos Hidalgo"
+    ]
+  },
+  "dates": {
+    "published": "2011"
+  },
+  "sample_count": {
+    "total": 5574,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "languages": [
+    "en"
+  ]
+}

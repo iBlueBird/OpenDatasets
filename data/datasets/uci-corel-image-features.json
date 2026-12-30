@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-corel-image-features",
+  "slug": "uci-corel-image-features",
+  "name": "Corel Image Features",
+  "description": "Several feature-vector representations of a Corel image collection for image retrieval studies.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/119/corel+image+features",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "image-retrieval"
+  ],
+  "tags": [
+    "uci",
+    "image-features",
+    "color"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment. The catalog describes derived image features, not a license grant for the underlying Corel photographs."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/119/corel+image+features",
+      "type": "official_website",
+      "notes": "UCI record 119; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Corel Image Features",
+      "url": "https://doi.org/10.24432/C5K599",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Corel Image Features",
+    "paper_url": "https://doi.org/10.24432/C5K599",
+    "doi": "10.24432/C5K599",
+    "authors": [
+      "Ortega-Binderberger, Michael"
+    ]
+  },
+  "dates": {
+    "published": "1998"
+  },
+  "sample_count": {
+    "total": 68040,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-opinrank-review-dataset",
+  "slug": "uci-opinrank-review-dataset",
+  "name": "OpinRank Review Dataset",
+  "description": "Car and hotel reviews from Edmunds and Tripadvisor for studying consumer opinions.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/205/opinrank+review+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentiment-analysis"
+  ],
+  "tags": [
+    "uci",
+    "reviews",
+    "opinion-mining"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/205/opinrank+review+dataset",
+      "type": "official_website",
+      "notes": "UCI record 205; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "OpinRank Review Dataset",
+      "url": "https://doi.org/10.24432/C5QW4W",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "OpinRank Review Dataset",
+    "paper_url": "https://doi.org/10.24432/C5QW4W",
+    "doi": "10.24432/C5QW4W",
+    "authors": [
+      "Kavita Ganesan, ChengXiang Zhai"
+    ]
+  },
+  "dates": {
+    "published": "2011"
+  },
+  "languages": [
+    "en"
+  ]
+}

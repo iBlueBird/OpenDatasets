@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-record-linkage-comparison-patterns",
+  "slug": "uci-record-linkage-comparison-patterns",
+  "name": "Record Linkage Comparison Patterns",
+  "description": "Pairwise comparison patterns of personal records prepared for matching and nonmatching classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/210/record+linkage+comparison+patterns",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "record-linkage",
+    "entity-resolution"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/210/record+linkage+comparison+patterns",
+      "type": "official_website",
+      "notes": "UCI record 210; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Record Linkage Comparison Patterns",
+      "url": "https://doi.org/10.24432/C51K6B",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Record Linkage Comparison Patterns",
+    "paper_url": "https://doi.org/10.24432/C51K6B",
+    "doi": "10.24432/C51K6B",
+    "authors": [
+      "Irene Schmidtmann, Gael Hammer"
+    ]
+  },
+  "dates": {
+    "published": "2009"
+  },
+  "sample_count": {
+    "total": 5749132,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-musk-version-1",
+  "slug": "uci-musk-version-1",
+  "name": "Musk (Version 1)",
+  "description": "Molecular conformation attributes grouped by compounds labeled as musk or non-musk.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/74/musk+version+1",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "chemistry",
+    "multiple-instance-learning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/74/musk+version+1",
+      "type": "official_website",
+      "notes": "UCI record 74; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Musk (Version 1)",
+      "url": "https://doi.org/10.24432/C5ZK5B",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Musk (Version 1)",
+    "paper_url": "https://doi.org/10.24432/C5ZK5B",
+    "doi": "10.24432/C5ZK5B",
+    "authors": [
+      "David Chapman, Ajay Jain"
+    ]
+  },
+  "dates": {
+    "published": "1994"
+  },
+  "sample_count": {
+    "total": 476,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

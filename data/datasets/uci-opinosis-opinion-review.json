@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-opinosis-opinion-review",
+  "slug": "uci-opinosis-opinion-review",
+  "name": "Opinosis Opinion / Review",
+  "description": "Sentences grouped by product and service topics from user reviews for opinion analysis.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/191/opinosis+opinion+frasl+review",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "uci",
+    "reviews",
+    "opinion-mining"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/191/opinosis+opinion+frasl+review",
+      "type": "official_website",
+      "notes": "UCI record 191; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Opinosis Opinion / Review",
+      "url": "https://doi.org/10.24432/C5K607",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Opinosis Opinion / Review",
+    "paper_url": "https://doi.org/10.24432/C5K607",
+    "doi": "10.24432/C5K607",
+    "authors": [
+      "Ganesan, Kavita"
+    ]
+  },
+  "dates": {
+    "published": "2010"
+  },
+  "sample_count": {
+    "total": 51,
+    "unit": "topics",
+    "status": "verified"
+  },
+  "languages": [
+    "en"
+  ]
+}

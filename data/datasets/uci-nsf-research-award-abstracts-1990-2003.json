@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-nsf-research-award-abstracts-1990-2003",
+  "slug": "uci-nsf-research-award-abstracts-1990-2003",
+  "name": "NSF Research Award Abstracts 1990-2003",
+  "description": "National Science Foundation award abstracts and derived word representations from 1990 through 2003.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/134/nsf+research+award+abstracts+1990+2003",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-mining"
+  ],
+  "tags": [
+    "uci",
+    "scientific-text",
+    "research-funding"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/134/nsf+research+award+abstracts+1990+2003",
+      "type": "official_website",
+      "notes": "UCI record 134; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "NSF Research Award Abstracts 1990-2003",
+      "url": "https://doi.org/10.24432/C55C9N",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "NSF Research Award Abstracts 1990-2003",
+    "paper_url": "https://doi.org/10.24432/C55C9N",
+    "doi": "10.24432/C55C9N",
+    "authors": [
+      "Michael Pazzani, Amnon Meyers"
+    ]
+  },
+  "dates": {
+    "published": "2003"
+  },
+  "sample_count": {
+    "total": 129000,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "languages": [
+    "en"
+  ]
+}

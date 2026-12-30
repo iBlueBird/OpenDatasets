@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-defungi",
+  "slug": "uci-defungi",
+  "name": "DeFungi",
+  "description": "Microscopy images of fungal infections for distinguishing fungal image categories.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/773/defungi",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "medical-imaging",
+    "mycology"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/773/defungi",
+      "type": "official_website",
+      "notes": "UCI record 773; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "DeFungi: Direct Mycological Examination of Microscopic Fungi Images",
+      "url": "https://doi.org/10.48550/arxiv.2109.07322",
+      "type": "original_paper",
+      "notes": "Related publication or source dataset cited by UCI; not asserted to be the canonical DOI of the UCI distribution."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "DeFungi: Direct Mycological Examination of Microscopic Fungi Images",
+    "paper_url": "https://doi.org/10.48550/arxiv.2109.07322",
+    "doi": "10.48550/arxiv.2109.07322"
+  },
+  "sample_count": {
+    "total": 9114,
+    "unit": "images",
+    "status": "verified"
+  },
+  "provenance": {
+    "curation_notes": "Research metadata only; independent clinical validation, applicable data access conditions and ethics review have not been established."
+  }
+}

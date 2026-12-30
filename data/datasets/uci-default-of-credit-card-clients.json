@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-default-of-credit-card-clients",
+  "slug": "uci-default-of-credit-card-clients",
+  "name": "Default of Credit Card Clients",
+  "description": "Taiwanese credit card customer payment and account attributes for default-risk classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "finance",
+    "credit-risk"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+      "type": "official_website",
+      "notes": "UCI record 350; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Default of Credit Card Clients",
+      "url": "https://doi.org/10.24432/C55S3H",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Default of Credit Card Clients",
+    "paper_url": "https://doi.org/10.24432/C55S3H",
+    "doi": "10.24432/C55S3H",
+    "authors": [
+      "I-Cheng Yeh"
+    ]
+  },
+  "dates": {
+    "published": "2009"
+  },
+  "sample_count": {
+    "total": 30000,
+    "unit": "instances",
+    "status": "verified"
+  }
+}
