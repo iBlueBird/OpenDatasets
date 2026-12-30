@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "crd3",
+  "slug": "crd3",
+  "name": "Critical Role Dungeons and Dragons Dataset (CRD3)",
+  "description": "Transcribed role-playing game episodes aligned with written summaries, designed to study long dialogue and storytelling summarization.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/crd3",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dialogue-summarization",
+    "summarization"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "dialogue-summarization",
+    "summarization"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "The card declares CC BY-SA 4.0 corresponding to the Fandom wiki; rights to episode transcripts and underlying content are not independently established. Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Critical Role Dungeons and Dragons Dataset (CRD3) — source dataset card",
+      "url": "https://huggingface.co/datasets/microsoft/crd3",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Storytelling with Dialogue: A Critical Role Dungeons and Dragons Dataset",
+      "url": "https://aclanthology.org/2020.acl-main.459/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Storytelling with Dialogue: A Critical Role Dungeons and Dragons Dataset",
+    "paper_url": "https://aclanthology.org/2020.acl-main.459/",
+    "authors": [
+      "Revanth Rameshkumar",
+      "Peter Bailey"
+    ],
+    "doi": "10.18653/v1/2020.acl-main.459"
+  }
+}

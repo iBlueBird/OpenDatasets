@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wnut2017",
+  "slug": "wnut2017",
+  "name": "WNUT 2017 Emerging Entity Recognition",
+  "description": "Social-media text with six annotated emerging entity types, presented in a T-NER formatted release. Source platform terms apply.",
+  "homepage_url": "https://huggingface.co/datasets/tner/wnut2017",
+  "publisher": {
+    "name": "T-NER project (formatted distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/tner"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "named-entity-recognition",
+    "token-classification"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License not established from source card",
+    "commercial_use": "unknown",
+    "notes": "The formatted Hub release lists other license; underlying platform and original shared-task terms require separate review. Dataset card declares other. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "WNUT 2017 Emerging Entity Recognition — source dataset card",
+      "url": "https://huggingface.co/datasets/tner/wnut2017",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Results of the WNUT2017 Shared Task on Novel and Emerging Entity Recognition",
+      "url": "https://aclanthology.org/W17-4418/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Results of the WNUT2017 Shared Task on Novel and Emerging Entity Recognition",
+    "paper_url": "https://aclanthology.org/W17-4418/",
+    "authors": [
+      "Leon Derczynski",
+      "Eric Nichols",
+      "Marieke van Erp",
+      "Nut Limsopatham"
+    ],
+    "doi": "10.18653/v1/W17-4418"
+  },
+  "sample_count": {
+    "total": 4691,
+    "unit": "sentences",
+    "status": "verified",
+    "splits": {
+      "train": 2395,
+      "validation": 1009,
+      "test": 1287
+    },
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
+  }
+}

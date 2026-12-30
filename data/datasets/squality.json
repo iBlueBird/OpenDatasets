@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "squality",
+  "slug": "squality",
+  "name": "SQuALITY",
+  "description": "Long short stories linked to question-focused abstractive summaries with multiple human-written references per question.",
+  "homepage_url": "https://huggingface.co/datasets/GEM/squality",
+  "publisher": {
+    "name": "GEM Benchmark (curated distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/GEM"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "summarization",
+    "question-answering"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "summarization",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "SQuALITY — source dataset card",
+      "url": "https://huggingface.co/datasets/GEM/squality",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "SQuALITY: Building a Long-Document Summarization Dataset the Hard Way",
+      "url": "https://arxiv.org/abs/2205.11465",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "SQuALITY: Building a Long-Document Summarization Dataset the Hard Way",
+    "paper_url": "https://arxiv.org/abs/2205.11465",
+    "authors": [
+      "Wang, Alex",
+      "Pang, Richard Yuanzhe",
+      "Chen, Angelica",
+      "Phang, Jason",
+      "Bowman, Samuel R."
+    ]
+  }
+}

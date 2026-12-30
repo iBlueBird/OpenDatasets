@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "quartz",
+  "slug": "quartz",
+  "name": "QuaRTz",
+  "description": "Crowdsourced multiple-choice questions paired with textual descriptions of qualitative relationships, testing reasoning about direction of effects.",
+  "homepage_url": "https://huggingface.co/datasets/allenai/quartz",
+  "publisher": {
+    "name": "Allen Institute for AI",
+    "type": "academic",
+    "url": "https://huggingface.co/allenai"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "qualitative-reasoning"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "qualitative-reasoning"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "QuaRTz — source dataset card",
+      "url": "https://huggingface.co/datasets/allenai/quartz",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. Additional original-source verification is absent or inconclusive. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 3864,
+    "unit": "questions",
+    "status": "verified"
+  }
+}

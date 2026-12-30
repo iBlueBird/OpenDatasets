@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "poem-sentiment",
+  "slug": "poem-sentiment",
+  "name": "Poem Sentiment",
+  "description": "Sentiment labels for poetry verses drawn from Project Gutenberg, intended for sentiment research and studies of poetic language.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/poem_sentiment",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Poem Sentiment — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/poem_sentiment",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Investigating Societal Biases in a Poetry Composition System",
+      "url": "https://arxiv.org/abs/2011.02686",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Investigating Societal Biases in a Poetry Composition System",
+    "paper_url": "https://arxiv.org/abs/2011.02686",
+    "authors": [
+      "Sheng, Emily",
+      "Uthus, David"
+    ]
+  },
+  "sample_count": {
+    "total": 1101,
+    "unit": "examples",
+    "status": "verified",
+    "splits": {
+      "train": 892,
+      "validation": 105,
+      "test": 104
+    },
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
+  }
+}

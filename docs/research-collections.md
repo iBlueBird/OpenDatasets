@@ -68,3 +68,31 @@ and sitemap entries generated from the shared ordered manifest. Regression
 tests check live source-catalog membership, unique slugs and entries, matching
 language/modality scope, canonical links, rationale visibility, and handling
 of unavailable records.
+
+## English NLP expansion (2026-12-30)
+
+The English NLP collection adds 12 existing verified metadata records, bringing
+collection coverage to nine collections and 79 distinct records. All eight
+previous collection definitions and URLs remain unchanged. CoNLL-2003 also
+covers German, so use its English subset for English NLP comparisons.
+
+| Dataset | Research use | Source reviewed |
+| --- | --- | --- |
+| Sentiment Labelled Sentences | Binary sentiment across review domains | [UCI](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) |
+| CLINC150 | Intent classification and out-of-scope rejection | [Original repository](https://github.com/clinc/oos-eval) |
+| CoNLL-2003 | English named-entity recognition | [Original paper](https://aclanthology.org/W03-0419/) |
+| SNLI | Natural language inference | [Original paper](https://aclanthology.org/D15-1075/) |
+| SQuAD 2.0 | Extractive QA and abstention | [Official benchmark](https://rajpurkar.github.io/SQuAD-explorer/) |
+| HotpotQA | Multi-hop QA and supporting facts | [Official benchmark](https://hotpotqa.github.io/) |
+| SAMSum | Dialogue summarization | [Original paper](https://aclanthology.org/D19-5409/) |
+| MS MARCO | Passage ranking and retrieval | [Microsoft portal](https://microsoft.github.io/msmarco/) |
+| SciFact | Scientific claim and evidence verification | [Original repository](https://github.com/allenai/scifact) |
+| WikiText-103 | English language modeling | [Publisher dataset card](https://huggingface.co/datasets/Salesforce/wikitext) |
+| Spider | Cross-domain text-to-SQL | [Official benchmark](https://yale-lily.github.io/spider) |
+| HellaSwag | Commonsense sentence completion | [Official benchmark](https://rowanzellers.com/hellaswag/) |
+
+Selection and rationales were checked against recorded metadata and publisher
+documentation or original papers. CoNLL and SNLI project pages were unavailable
+in the web-check tool; original papers were accessible. This is not a new audit
+of raw files, current access permissions or model performance. Check source terms
+and record the dataset edition before use.

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "summedits",
+  "slug": "summedits",
+  "name": "SummEdits",
+  "description": "Reference documents paired with edited summaries labeled as factually consistent or inconsistent across ten domains.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/summedits",
+  "publisher": {
+    "name": "Salesforce AI Research",
+    "type": "industry",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "factuality-evaluation",
+    "summarization"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "factuality-evaluation",
+    "summarization"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "SummEdits — source dataset card",
+      "url": "https://huggingface.co/datasets/Salesforce/summedits",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://github.com/salesforce/factualNLG",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 6348,
+    "unit": "examples",
+    "status": "verified"
+  }
+}

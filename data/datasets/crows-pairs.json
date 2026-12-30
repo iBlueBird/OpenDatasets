@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "crows-pairs",
+  "slug": "crows-pairs",
+  "name": "CrowS-Pairs",
+  "description": "Contrastive sentence pairs intended to measure social stereotype preferences in masked language models; scores are benchmark-specific, not comprehensive fairness measures.",
+  "homepage_url": "https://huggingface.co/datasets/nyu-mll/crows_pairs",
+  "publisher": {
+    "name": "NYU Machine Learning for Language (Hub distribution)",
+    "type": "academic",
+    "url": "https://huggingface.co/nyu-mll"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "bias-evaluation",
+    "language-model-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "bias-evaluation",
+    "language-model-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "CrowS-Pairs — source dataset card",
+      "url": "https://huggingface.co/datasets/nyu-mll/crows_pairs",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "CrowS-Pairs: A Challenge Dataset for Measuring Social Biases in Masked Language Models",
+      "url": "https://aclanthology.org/2020.emnlp-main.154/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "CrowS-Pairs: A Challenge Dataset for Measuring Social Biases in Masked Language Models",
+    "paper_url": "https://aclanthology.org/2020.emnlp-main.154/",
+    "authors": [
+      "Nikita Nangia",
+      "Clara Vania",
+      "Rasika Bhalerao",
+      "Samuel R. Bowman"
+    ],
+    "doi": "10.18653/v1/2020.emnlp-main.154"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pes2o",
+  "slug": "pes2o",
+  "name": "peS2o: Pretraining Effectively on S2ORC",
+  "description": "A processed collection of open-access scholarly articles derived from Semantic Scholar Open Research Corpus for language-model pretraining. Underlying article rights still apply.",
+  "homepage_url": "https://huggingface.co/datasets/allenai/peS2o",
+  "publisher": {
+    "name": "Allen Institute for AI",
+    "type": "academic",
+    "url": "https://huggingface.co/allenai"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "language-modeling"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "language-modeling"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "ODC-By declaration applies to the curated compilation, not an independent grant for every source article. Dataset card declares odc-by. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "peS2o: Pretraining Effectively on S2ORC — source dataset card",
+      "url": "https://huggingface.co/datasets/allenai/peS2o",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://github.com/allenai/s2orc",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Derived from Semantic Scholar source material (S2ORC and S2AG)."
+  }
+}

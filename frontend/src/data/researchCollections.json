@@ -52,6 +52,26 @@
     ]
   },
   {
+    "slug": "english-nlp",
+    "title": "English NLP",
+    "description": "English-language benchmarks and corpora for classification, entity recognition, inference, question answering, retrieval, summarization and language modeling.",
+    "researchNotes": "Use the English subset for multilingual benchmarks (CoNLL-2003). Preserve published splits and split by source document, query group, or database schema where appropriate; check overlapping Wikipedia or review sources and potential pretraining contamination before pooling corpora. Evaluate each task with its prescribed metrics rather than averaging unlike scores. Record dataset versions and permissions; MS MARCO and SAMSum have non-commercial restrictions, and Reuters text has source-specific terms. Benchmark performance is task-specific evidence, not proof of general language ability.",
+    "entries": [
+      {"datasetSlug": "uci-sentiment-labelled-sentences", "rationale": "Compare binary sentiment baselines across product, movie and restaurant reviews; neutral examples are not represented."},
+      {"datasetSlug": "clinc150", "rationale": "Evaluate fine-grained intent classification and out-of-scope rejection on single-intent English queries."},
+      {"datasetSlug": "conll-2003", "rationale": "Use the English news subset for named-entity recognition and token-label evaluation; German is also available and Reuters terms apply."},
+      {"datasetSlug": "snli", "rationale": "Compare entailment, contradiction and neutral predictions on caption-derived English sentence pairs."},
+      {"datasetSlug": "squad-2", "rationale": "Study extractive reading comprehension and abstention when a passage does not support an answer."},
+      {"datasetSlug": "hotpotqa", "rationale": "Evaluate multi-hop question answering and retrieval of supporting facts from Wikipedia documents."},
+      {"datasetSlug": "samsum", "rationale": "Investigate how abstractive summaries capture human-written chat dialogues; non-commercial and no-derivatives terms are recorded."},
+      {"datasetSlug": "ms-marco", "rationale": "Compare passage ranking and retrieval on real search queries under non-commercial terms; select the appropriate release and task."},
+      {"datasetSlug": "scifact", "rationale": "Study scientific claim verification with evidence from research abstracts, reported separately from retrieval accuracy."},
+      {"datasetSlug": "wikitext-103", "rationale": "Compare language-modeling baselines on English Wikipedia articles; document tokenization before comparing perplexity."},
+      {"datasetSlug": "spider", "rationale": "Evaluate cross-domain text-to-SQL, keeping training and evaluation database schemas distinct."},
+      {"datasetSlug": "hellaswag", "rationale": "Measure multiple-choice sentence completion and commonsense reasoning; report the benchmark version and contamination caveats."}
+    ]
+  },
+  {
     "slug": "multimodal-ai",
     "title": "Multimodal AI & Reasoning",
     "description": "Image-language evaluation resources for visual grounding, document understanding, chart reasoning and general multimodal reasoning.",

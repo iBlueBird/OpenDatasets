@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gap-coreference",
+  "slug": "gap-coreference",
+  "name": "GAP Coreference Corpus",
+  "description": "An English Wikipedia corpus of ambiguous pronouns and candidate antecedents with coreference labels, designed to evaluate gender-related coreference behavior.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/gap",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "coreference-resolution",
+    "bias-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "coreference-resolution",
+    "bias-evaluation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License not established from source card",
+    "commercial_use": "unknown",
+    "notes": "The card does not specify a license. Wikipedia source terms must be reviewed. Dataset card declares unknown. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "GAP Coreference Corpus — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/gap",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Mind the GAP: A Balanced Corpus of Gendered Ambiguous Pronouns",
+      "url": "https://arxiv.org/abs/1810.05201",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Mind the GAP: A Balanced Corpus of Gendered Ambiguous Pronouns",
+    "paper_url": "https://arxiv.org/abs/1810.05201",
+    "authors": [
+      "Webster, Kellie",
+      "Recasens, Marta",
+      "Axelrod, Vera",
+      "Baldridge, Jason"
+    ]
+  },
+  "sample_count": {
+    "total": 8908,
+    "unit": "annotated pairs",
+    "status": "verified"
+  }
+}

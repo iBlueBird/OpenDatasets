@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "id": "viggo",
+  "slug": "viggo",
+  "name": "ViGGO",
+  "description": "Video-game meaning representations paired with conversationally phrased English descriptions for controlled generation experiments.",
+  "homepage_url": "https://huggingface.co/datasets/GEM/viggo",
+  "publisher": {
+    "name": "GEM Benchmark (curated distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/GEM"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "data-to-text",
+    "text-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "data-to-text",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "ViGGO — source dataset card",
+      "url": "https://huggingface.co/datasets/GEM/viggo",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. Additional original-source verification is absent or inconclusive. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  }
+}

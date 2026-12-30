@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "disfl-qa",
+  "slug": "disfl-qa",
+  "name": "Disfl-QA",
+  "description": "Disfluency annotations and rewritten questions built from SQuAD 2.0 development examples to evaluate comprehension of disfluent queries. Related to SQuAD, but a distinct annotated challenge set.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/disfl_qa",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "robustness-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "robustness-evaluation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Disfl-QA — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/disfl_qa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://github.com/google-research-datasets/disfl-qa",
+      "type": "repository"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Related to existing squad-2: new disfluency annotations on its development questions; not statistically independent."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "haluquestqa",
+  "slug": "haluquestqa",
+  "name": "HaluQuestQA",
+  "description": "Long-form question-answering responses with human span-level error annotations for evaluating hallucination detection.",
+  "homepage_url": "https://huggingface.co/datasets/UKPLab/HaluQuestQA",
+  "publisher": {
+    "name": "UKP Lab, TU Darmstadt",
+    "type": "academic",
+    "url": "https://huggingface.co/UKPLab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "hallucination-detection"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "hallucination-detection"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-sa-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "HaluQuestQA — source dataset card",
+      "url": "https://huggingface.co/datasets/UKPLab/HaluQuestQA",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Localizing and Mitigating Errors in Long-form Question Answering",
+      "url": "https://arxiv.org/abs/2407.11930",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Localizing and Mitigating Errors in Long-form Question Answering",
+    "paper_url": "https://arxiv.org/abs/2407.11930",
+    "authors": [
+      "Sachdeva, Rachneet",
+      "Song, Yixiao",
+      "Iyyer, Mohit",
+      "Gurevych, Iryna"
+    ]
+  }
+}

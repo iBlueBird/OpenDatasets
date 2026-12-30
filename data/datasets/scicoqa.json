@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "scicoqa",
+  "slug": "scicoqa",
+  "name": "SciCoQA",
+  "description": "Paper-code discrepancy examples designed to evaluate whether code faithfully implements scientific publications.",
+  "homepage_url": "https://huggingface.co/datasets/UKPLab/scicoqa",
+  "publisher": {
+    "name": "UKP Lab, TU Darmstadt",
+    "type": "academic",
+    "url": "https://huggingface.co/UKPLab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "scientific-reasoning",
+    "question-answering"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "scientific-reasoning",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "SciCoQA — source dataset card",
+      "url": "https://huggingface.co/datasets/UKPLab/scicoqa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "SciCoQA: Quality Assurance for Scientific Paper--Code Alignment",
+      "url": "https://arxiv.org/abs/2601.12910",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "SciCoQA: Quality Assurance for Scientific Paper--Code Alignment",
+    "paper_url": "https://arxiv.org/abs/2601.12910",
+    "authors": [
+      "Baumgärtner, Tim",
+      "Gurevych, Iryna"
+    ]
+  },
+  "sample_count": {
+    "total": 635,
+    "unit": "discrepancy examples",
+    "status": "verified",
+    "splits": {
+      "real": 92,
+      "synthetic": 543
+    },
+    "partition_completeness": "complete",
+    "partition_overlap": "disjoint"
+  }
+}

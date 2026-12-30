@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "repliqa",
+  "slug": "repliqa",
+  "name": "RepLiQA",
+  "description": "Human-created question-answer-context triples with realistic but fictional documents and entities intended to test use of supplied contextual evidence.",
+  "homepage_url": "https://huggingface.co/datasets/ServiceNow/repliqa",
+  "publisher": {
+    "name": "ServiceNow Research",
+    "type": "industry",
+    "url": "https://huggingface.co/ServiceNow"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "question-answering",
+    "reading-comprehension"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "RepLiQA — source dataset card",
+      "url": "https://huggingface.co/datasets/ServiceNow/repliqa",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "RepLiQA: A Question-Answering Dataset for Benchmarking LLMs on Unseen Reference Content",
+      "url": "https://arxiv.org/abs/2406.11811",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "RepLiQA: A Question-Answering Dataset for Benchmarking LLMs on Unseen Reference Content",
+    "paper_url": "https://arxiv.org/abs/2406.11811",
+    "authors": [
+      "Monteiro, Joao",
+      "Noel, Pierre-Andre",
+      "Marcotte, Etienne",
+      "Rajeswar, Sai",
+      "Zantedeschi, Valentina",
+      "Vazquez, David",
+      "Chapados, Nicolas",
+      "Pal, Christopher",
+      "Taslakian, Perouz"
+    ]
+  }
+}

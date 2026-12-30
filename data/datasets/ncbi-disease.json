@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "ncbi-disease",
+  "slug": "ncbi-disease",
+  "name": "NCBI Disease Corpus",
+  "description": "Disease mentions and normalized concept annotations in PubMed abstracts for biomedical named-entity recognition and concept normalization.",
+  "homepage_url": "https://huggingface.co/datasets/ncbi/ncbi_disease",
+  "publisher": {
+    "name": "National Center for Biotechnology Information (Hub distribution)",
+    "type": "government",
+    "url": "https://huggingface.co/ncbi"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "named-entity-recognition",
+    "entity-normalization"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "named-entity-recognition",
+    "entity-normalization"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License not established from source card",
+    "commercial_use": "unknown",
+    "notes": "The card has a US-government-work notice for annotations but the Hub license is unknown; PubMed abstracts have distinct rights. Dataset card declares unknown. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "NCBI Disease Corpus — source dataset card",
+      "url": "https://huggingface.co/datasets/ncbi/ncbi_disease",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Source-linked project documentation",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/Data/disease",
+      "type": "official_website"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "sample_count": {
+    "total": 793,
+    "unit": "abstracts",
+    "status": "verified"
+  }
+}

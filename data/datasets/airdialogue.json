@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "airdialogue",
+  "slug": "airdialogue",
+  "name": "AirDialogue",
+  "description": "Goal-oriented conversations between human booking agents and customers acting under generated travel constraints; supports evaluating task completion and dialogue policies.",
+  "homepage_url": "https://huggingface.co/datasets/google/air_dialogue",
+  "publisher": {
+    "name": "Google Research / Google DeepMind (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "task-oriented-dialogue",
+    "dialogue-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "task-oriented-dialogue",
+    "dialogue-generation"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "AirDialogue — source dataset card",
+      "url": "https://huggingface.co/datasets/google/air_dialogue",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "AirDialogue: An Environment for Goal-Oriented Dialogue Research",
+      "url": "https://aclanthology.org/D18-1419/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "AirDialogue: An Environment for Goal-Oriented Dialogue Research",
+    "paper_url": "https://aclanthology.org/D18-1419/",
+    "authors": [
+      "Wei Wei",
+      "Quoc Le",
+      "Andrew Dai",
+      "Jia Li"
+    ],
+    "doi": "10.18653/v1/D18-1419"
+  },
+  "sample_count": {
+    "total": 402038,
+    "unit": "conversations",
+    "status": "verified"
+  }
+}

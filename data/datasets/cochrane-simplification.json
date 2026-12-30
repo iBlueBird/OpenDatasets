@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "cochrane-simplification",
+  "slug": "cochrane-simplification",
+  "name": "Cochrane Paragraph-level Medical Text Simplification",
+  "description": "Technical and plain-language summaries from systematic reviews paired at paragraph level to study simplification of medical text.",
+  "homepage_url": "https://huggingface.co/datasets/GEM/cochrane-simplification",
+  "publisher": {
+    "name": "GEM Benchmark (curated distribution)",
+    "type": "community",
+    "url": "https://huggingface.co/GEM"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-simplification",
+    "text-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "text-simplification",
+    "text-generation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "GEM card declares CC BY 4.0 but the scope of rights to underlying Cochrane review texts is not independently established. Dataset card declares cc-by-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Cochrane Paragraph-level Medical Text Simplification — source dataset card",
+      "url": "https://huggingface.co/datasets/GEM/cochrane-simplification",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Paragraph-level Simplification of Medical Texts",
+      "url": "https://aclanthology.org/2021.naacl-main.395/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Paragraph-level Simplification of Medical Texts",
+    "paper_url": "https://aclanthology.org/2021.naacl-main.395/",
+    "authors": [
+      "Ashwin Devaraj",
+      "Iain Marshall",
+      "Byron C. Wallace",
+      "Junyi Jessy Li"
+    ],
+    "doi": "10.18653/v1/2021.naacl-main.395"
+  }
+}

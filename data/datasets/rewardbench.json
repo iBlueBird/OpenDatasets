@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rewardbench",
+  "slug": "rewardbench",
+  "name": "RewardBench",
+  "description": "Pairs of preferred and rejected responses grouped into evaluation categories to benchmark reward models, including chat, reasoning and safety.",
+  "homepage_url": "https://huggingface.co/datasets/allenai/reward-bench",
+  "publisher": {
+    "name": "Allen Institute for AI",
+    "type": "academic",
+    "url": "https://huggingface.co/allenai"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "reward-model-evaluation",
+    "preference-ranking"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "reward-model-evaluation",
+    "preference-ranking"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "ODC-By declaration is reported for the benchmark; underlying response/source terms may differ. Dataset card declares odc-by. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "RewardBench — source dataset card",
+      "url": "https://huggingface.co/datasets/allenai/reward-bench",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "RewardBench: Evaluating Reward Models for Language Modeling",
+      "url": "https://arxiv.org/abs/2403.13787",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "RewardBench: Evaluating Reward Models for Language Modeling",
+    "paper_url": "https://arxiv.org/abs/2403.13787",
+    "authors": [
+      "Lambert, Nathan",
+      "Pyatkin, Valentina",
+      "Morrison, Jacob",
+      "Miranda, LJ",
+      "Lin, Bill Yuchen",
+      "Chandu, Khyathi",
+      "Dziri, Nouha",
+      "Kumar, Sachin",
+      "Zick, Tom",
+      "Choi, Yejin",
+      "Smith, Noah A.",
+      "Hajishirzi, Hannaneh"
+    ]
+  }
+}

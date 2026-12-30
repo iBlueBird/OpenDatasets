@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "totto",
+  "slug": "totto",
+  "name": "ToTTo",
+  "description": "English controlled table-to-text generation benchmark using highlighted Wikipedia table cells as input and a sentence describing the selected information as output.",
+  "homepage_url": "https://huggingface.co/datasets/google-research-datasets/totto",
+  "publisher": {
+    "name": "Google Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/google-research-datasets"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "table-to-text",
+    "text-generation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "table-to-text",
+    "text-generation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "The Hub card tag declares CC BY-SA 3.0 but the licensing section lacks details; Wikipedia source and annotation rights need review. Dataset card declares cc-by-sa-3.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "ToTTo — source dataset card",
+      "url": "https://huggingface.co/datasets/google-research-datasets/totto",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "ToTTo: A Controlled Table-To-Text Generation Dataset",
+      "url": "https://arxiv.org/abs/2004.14373",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "ToTTo: A Controlled Table-To-Text Generation Dataset",
+    "paper_url": "https://arxiv.org/abs/2004.14373",
+    "authors": [
+      "Parikh, Ankur P.",
+      "Wang, Xuezhi",
+      "Gehrmann, Sebastian",
+      "Faruqui, Manaal",
+      "Dhingra, Bhuwan",
+      "Yang, Diyi",
+      "Das, Dipanjan"
+    ]
+  }
+}

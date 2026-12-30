@@ -37,6 +37,7 @@ const collectionIcons: Record<string, LucideIcon> = {
   'computer-vision': Image,
   'medical-ai': HeartPulse,
   'bangla-nlp': Languages,
+  'english-nlp': FileText,
   'multimodal-ai': BrainCircuit,
   'climate-earth-observation': Earth,
   'speech-audio': AudioLines,

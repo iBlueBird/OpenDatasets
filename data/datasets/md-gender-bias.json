@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "md-gender-bias",
+  "slug": "md-gender-bias",
+  "name": "Multi-Dimensional Gender Bias Classification",
+  "description": "A benchmark of annotated text datasets that distinguish gender aspects of speakers, addressees and people being discussed.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/md_gender_bias",
+  "publisher": {
+    "name": "Meta AI / Facebook Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification",
+    "bias-evaluation"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "text-classification",
+    "bias-evaluation"
+  ],
+  "license": {
+    "status": "unknown",
+    "name": "License scope not verified",
+    "commercial_use": "unknown",
+    "notes": "Card declares MIT across annotated data; individual underlying datasets may carry separate terms. Dataset card declares mit. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "Multi-Dimensional Gender Bias Classification — source dataset card",
+      "url": "https://huggingface.co/datasets/facebook/md_gender_bias",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Multi-Dimensional Gender Bias Classification",
+      "url": "https://aclanthology.org/2020.emnlp-main.23/",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "provisional",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Multi-Dimensional Gender Bias Classification",
+    "paper_url": "https://aclanthology.org/2020.emnlp-main.23/",
+    "authors": [
+      "Emily Dinan",
+      "Angela Fan",
+      "Ledell Wu",
+      "Jason Weston",
+      "Douwe Kiela",
+      "Adina Williams"
+    ],
+    "doi": "10.18653/v1/2020.emnlp-main.23"
+  }
+}

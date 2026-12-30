@@ -73,7 +73,7 @@ describe('HomePage (Task 45 Dynamic Catalog Statistics)', () => {
       expect(html).toContain(`href="/OpenDatasets/collections/${collection.slug}"`)
     }
   })
-  it('renders seven category and eight collection cards as separately labelled grids', () => {
+  it('renders seven category and nine collection cards as separately labelled grids', () => {
     const counts = Object.fromEntries(CATEGORIES.map((cat, index) => [cat.id, index * 100 + 1])) as HomeCategoryCounts
     const html = renderToString(
       <MemoryRouter>

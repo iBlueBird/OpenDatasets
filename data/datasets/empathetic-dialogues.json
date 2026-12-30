@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "empathetic-dialogues",
+  "slug": "empathetic-dialogues",
+  "name": "EmpatheticDialogues",
+  "description": "Human conversations grounded in emotional situations for researching empathetic response generation.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/empathetic_dialogues",
+  "publisher": {
+    "name": "Meta AI / Facebook Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "dialogue-generation",
+    "emotion-aware-dialogue"
+  ],
+  "tags": [
+    "english",
+    "nlp",
+    "benchmark",
+    "dialogue-generation",
+    "emotion-aware-dialogue"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "Dataset card declares cc-by-nc-4.0. Review original terms, upstream rights and access conditions; no raw data redistributed."
+  },
+  "source_references": [
+    {
+      "title": "EmpatheticDialogues — source dataset card",
+      "url": "https://huggingface.co/datasets/facebook/empathetic_dialogues",
+      "type": "dataset_card",
+      "notes": "Hub distribution; card and API metadata checked on 2026-12-30."
+    },
+    {
+      "title": "Towards Empathetic Open-domain Conversation Models: a New Benchmark and Dataset",
+      "url": "https://arxiv.org/abs/1811.00207",
+      "type": "original_paper"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Hub API declared English; source card and landing page reviewed and reachable. An additional source-linked reference was reachable. Verification is scoped to published metadata, not raw files, permissions, data quality, splits or scientific validity."
+  },
+  "languages": [
+    "en"
+  ],
+  "provenance": {
+    "curation_notes": "Description refers to the named Hub distribution; original source and collection terms may differ. No records or labels were independently inspected."
+  },
+  "citation": {
+    "paper_title": "Towards Empathetic Open-domain Conversation Models: a New Benchmark and Dataset",
+    "paper_url": "https://arxiv.org/abs/1811.00207",
+    "authors": [
+      "Rashkin, Hannah",
+      "Smith, Eric Michael",
+      "Li, Margaret",
+      "Boureau, Y-Lan"
+    ]
+  }
+}
