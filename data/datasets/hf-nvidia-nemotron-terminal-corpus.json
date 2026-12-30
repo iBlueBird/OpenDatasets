@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-nvidia-nemotron-terminal-corpus",
+  "slug": "hf-nvidia-nemotron-terminal-corpus",
+  "name": "Nemotron-Terminal-Corpus",
+  "description": "Publisher-hosted research dataset Nemotron-Terminal-Corpus. The official card identifies its task categories as question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus",
+  "publisher": {
+    "name": "nvidia (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/nvidia"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: nvidia/Nemotron-Terminal-Corpus",
+      "url": "https://huggingface.co/datasets/nvidia/Nemotron-Terminal-Corpus",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/nvidia/Nemotron-Terminal-Corpus",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 67a3e039a1b07079c04dcf9d0d03fc5798e24fd9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

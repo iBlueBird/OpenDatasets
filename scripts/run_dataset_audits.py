@@ -13,6 +13,7 @@ Ensures:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import subprocess
@@ -29,6 +30,32 @@ EXPECTED_DUPLICATE_FILES = [
     "semantic-duplicate-report.json",
     "semantic-duplicate-summary.md",
 ]
+
+MAX_UNCOMPRESSED_REPORT_BYTES = 16 * 1024 * 1024
+
+
+def compress_json_reports(output_dir: Path) -> None:
+    """Losslessly package the two validated audit reports for CI artifact storage.
+
+    Human-readable Markdown and the separate scientific-review artifact remain
+    unchanged. Check exact round trips before replacing either input report.
+    """
+    originals = [output_dir / EXPECTED_METADATA_FILES[0], output_dir / EXPECTED_DUPLICATE_FILES[0]]
+    packed: list[tuple[Path, bytes]] = []
+    for path in originals:
+        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= MAX_UNCOMPRESSED_REPORT_BYTES:
+            raise ValueError(f"Missing, unsafe or oversized audit report: {path.name}")
+        raw = path.read_bytes()
+        if not isinstance(json.loads(raw), dict):
+            raise ValueError(f"Audit report is not a JSON object: {path.name}")
+        compressed = gzip.compress(raw, mtime=0)
+        if gzip.decompress(compressed) != raw:
+            raise ValueError(f"Audit report compression integrity mismatch: {path.name}")
+        packed.append((path.with_suffix(".json.gz"), compressed))
+    for path, compressed in packed:
+        path.write_bytes(compressed)
+    for path in originals:
+        path.unlink()
 
 
 def run_dataset_audits(
@@ -186,6 +213,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=None,
         help="Directory containing dataset JSON records",
     )
+    parser.add_argument(
+        "--compress-json-reports",
+        action="store_true",
+        help="Store validated dataset audit JSON as lossless gzip files for bounded CI artifacts",
+    )
     args = parser.parse_args(argv)
 
     meta_exit, dup_exit, val_exit, val_errors = run_dataset_audits(
@@ -195,6 +227,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
 
     overall_exit = 1 if (meta_exit != 0 or dup_exit != 0 or val_exit != 0) else 0
+    if overall_exit == 0 and args.compress_json_reports:
+        try:
+            compress_json_reports(args.output_dir)
+            print("[OK] Audit JSON reports packaged with verified lossless round trips.")
+        except (OSError, ValueError) as err:
+            print(f"[ERROR] Failed to package audit reports: {err}", file=sys.stderr)
+            overall_exit = 1
 
     github_output = os.environ.get("GITHUB_OUTPUT")
     if github_output:

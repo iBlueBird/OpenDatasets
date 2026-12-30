@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-salesforce-apigen-mt-5k",
+  "slug": "hf-salesforce-apigen-mt-5k",
+  "name": "APIGen-MT-5k",
+  "description": "Publisher-hosted research dataset APIGen-MT-5k. The official card identifies its task categories as question answering, text generation, reinforcement learning; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/APIGen-MT-5k",
+  "publisher": {
+    "name": "Salesforce (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "text-generation",
+    "reinforcement-learning"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering",
+    "text-generation",
+    "reinforcement-learning"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Salesforce/APIGen-MT-5k",
+      "url": "https://huggingface.co/datasets/Salesforce/APIGen-MT-5k",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Salesforce/APIGen-MT-5k",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision abc4a517d67c541f85f6470cbd8fd3186b36830e"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

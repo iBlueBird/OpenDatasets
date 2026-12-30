@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-samsung-ncr-18650-20r-battery-cell-and-pack-dbxg33r2fs",
+  "slug": "mend-samsung-ncr-18650-20r-battery-cell-and-pack-dbxg33r2fs",
+  "name": "Samsung NCR 18650 20R battery cell and pack thermo-vibration testing dataset",
+  "description": "This dataset contains the open circuit voltage and internal resistance data measured for Samsung NCR 18650 20R battery cell at different SOC levels and temperatures.",
+  "homepage_url": "https://data.mendeley.com/datasets/dbxg33r2fs/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "battery-data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "battery-data-analysis",
+    "lithium-battery",
+    "mechanical-vibration",
+    "vibration-testing"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/dbxg33r2fs/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/dbxg33r2fs.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Samsung NCR 18650 20R battery cell and pack thermo-vibration testing dataset",
+    "paper_url": "https://doi.org/10.17632/dbxg33r2fs.1",
+    "doi": "10.17632/dbxg33r2fs.1",
+    "authors": [
+      "Li, Ran",
+      "Vargas, Oscar",
+      "He, Feiyang"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

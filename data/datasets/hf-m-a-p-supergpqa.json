@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-m-a-p-supergpqa",
+  "slug": "hf-m-a-p-supergpqa",
+  "name": "SuperGPQA",
+  "description": "Publisher card summary: This repository contains the data presented in SuperGPQA: Scaling LLM Evaluation across 285 Graduate Disciplines. Declared task categories: text2text generation.",
+  "homepage_url": "https://huggingface.co/datasets/m-a-p/SuperGPQA",
+  "publisher": {
+    "name": "m-a-p (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/m-a-p"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text2text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text2text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: m-a-p/SuperGPQA",
+      "url": "https://huggingface.co/datasets/m-a-p/SuperGPQA",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/m-a-p/SuperGPQA",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 4430d4458112c7d4497fdcf94d7cc223313d6acf"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

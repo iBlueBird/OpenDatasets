@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-editreward-data",
+  "slug": "hf-tiger-lab-editreward-data",
+  "name": "EditReward-Data",
+  "description": "Publisher card summary: EditReward-Data This repository contains EditReward-Data, a large-scale, high-fidelity human preference dataset for instruction-guided image editing. Declared task categories: image text to text.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/EditReward-Data",
+  "publisher": {
+    "name": "TIGER-Lab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-text-to-text"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/EditReward-Data",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/EditReward-Data",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/EditReward-Data",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 32910be2574e1da64e6aa3536da10c35a695f847"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

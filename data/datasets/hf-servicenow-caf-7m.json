@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-servicenow-caf-7m",
+  "slug": "hf-servicenow-caf-7m",
+  "name": "CAF 7M",
+  "description": "Publisher card summary: CAF-7M was created by augmenting time series data from autogluon/chronos_datasets with informative contexts generated using a quantized version of Llama3.3-70B-Instruct. Declared task categories: time series forecasting.",
+  "homepage_url": "https://huggingface.co/datasets/ServiceNow/CAF_7M",
+  "publisher": {
+    "name": "ServiceNow (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ServiceNow"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "time-series-forecasting"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "time-series-forecasting"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ServiceNow/CAF_7M",
+      "url": "https://huggingface.co/datasets/ServiceNow/CAF_7M",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ServiceNow/CAF_7M",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1ea13277164f06e161435c9e37f348328be61c03"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

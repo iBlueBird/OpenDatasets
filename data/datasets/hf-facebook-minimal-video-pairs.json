@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-facebook-minimal-video-pairs",
+  "slug": "hf-facebook-minimal-video-pairs",
+  "name": "minimal video pairs",
+  "description": "Publisher card summary: Minimal Video Pairs A shortcut-aware benchmark for spatio-temporal and intuitive physics video understanding (VideoQA) using minimally different video pairs. Declared task categories: question answering, video text to text.",
+  "homepage_url": "https://huggingface.co/datasets/facebook/minimal_video_pairs",
+  "publisher": {
+    "name": "facebook (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/facebook"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering",
+    "video-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering",
+    "video-text-to-text"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: facebook/minimal_video_pairs",
+      "url": "https://huggingface.co/datasets/facebook/minimal_video_pairs",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/facebook/minimal_video_pairs",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 335f313b2b1c42c955d5c53f4ca7e66ce70b96eb"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

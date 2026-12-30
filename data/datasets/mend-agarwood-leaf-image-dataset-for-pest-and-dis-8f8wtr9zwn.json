@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-agarwood-leaf-image-dataset-for-pest-and-dis-8f8wtr9zwn",
+  "slug": "mend-agarwood-leaf-image-dataset-for-pest-and-dis-8f8wtr9zwn",
+  "name": "Agarwood Leaf Image Dataset for Pest and Disease Analysis in Real-World Environment",
+  "description": "Among which, this repo contains 1,071 images of Spider and Webs, Scale Insects, Mealybugs, Flea Beetles, and Brown Clumps in 5 pest classes.",
+  "homepage_url": "https://data.mendeley.com/datasets/8f8wtr9zwn/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification",
+    "artificial-intelligence",
+    "image-processing",
+    "environmental-analysis",
+    "pesticide-toxicology",
+    "disease"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/8f8wtr9zwn/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/8f8wtr9zwn.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Agarwood Leaf Image Dataset for Pest and Disease Analysis in Real-World Environment",
+    "paper_url": "https://doi.org/10.17632/8f8wtr9zwn.2",
+    "doi": "10.17632/8f8wtr9zwn.2",
+    "authors": [
+      "Shafik, Wasswa",
+      "Sukri , Rahayu Sukmaria",
+      "Liyanage, Chandratialk De Silva",
+      "Zaini, Nurul Hazlina",
+      "Yu, Soon Boon",
+      "Amiruddin Ruslan, Mohammad",
+      "Haji Mohd Apong, Rosyzie Anna Awg",
+      "Tufail, Ali"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

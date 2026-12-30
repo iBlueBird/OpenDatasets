@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-nvidia-aerial-isac-srs-iq",
+  "slug": "hf-nvidia-aerial-isac-srs-iq",
+  "name": "aerial-isac-srs-iq",
+  "description": "Publisher-hosted research dataset aerial-isac-srs-iq. The official card identifies its task categories as object detection, time series forecasting; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq",
+  "publisher": {
+    "name": "nvidia (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/nvidia"
+  },
+  "modalities": [
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "object-detection",
+    "time-series-forecasting"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "vision",
+    "multimodal",
+    "object-detection",
+    "time-series-forecasting"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: nvidia/aerial-isac-srs-iq",
+      "url": "https://huggingface.co/datasets/nvidia/aerial-isac-srs-iq",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/nvidia/aerial-isac-srs-iq",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 5f575b892cad598732cf8ef2d75ed31fa6eded8b"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

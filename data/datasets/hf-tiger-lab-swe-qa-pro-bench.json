@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-swe-qa-pro-bench",
+  "slug": "hf-tiger-lab-swe-qa-pro-bench",
+  "name": "SWE-QA-Pro-Bench",
+  "description": "Publisher-hosted research dataset SWE-QA-Pro-Bench. The official card identifies its task categories as question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+  "publisher": {
+    "name": "TIGER-Lab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/SWE-QA-Pro-Bench",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/SWE-QA-Pro-Bench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 596892dac60b6f500f01a7dc2becb9f66593b7b7"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

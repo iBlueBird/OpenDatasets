@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-bytedance-vr-x-sft-rl",
+  "slug": "hf-bytedance-vr-x-sft-rl",
+  "name": "VR-X-SFT-RL",
+  "description": "Publisher card summary: VR-X: Visual Reasoning Benchmark for UniVR VR-X contains three independent data blocks: SFT data organized by capability. Declared task categories: visual question answering, robotics, image to image.",
+  "homepage_url": "https://huggingface.co/datasets/ByteDance/VR-X-SFT-RL",
+  "publisher": {
+    "name": "ByteDance (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ByteDance"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "visual-question-answering",
+    "robotics",
+    "image-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "visual-question-answering",
+    "robotics",
+    "image-to-image"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ByteDance/VR-X-SFT-RL",
+      "url": "https://huggingface.co/datasets/ByteDance/VR-X-SFT-RL",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ByteDance/VR-X-SFT-RL",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1721377ee63287f0bd205d98dccb2e2d4a7a6df7"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

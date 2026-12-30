@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-mcgill-nlp-globalnli",
+  "slug": "hf-mcgill-nlp-globalnli",
+  "name": "GlobalNLI",
+  "description": "Publisher-hosted research dataset GlobalNLI. The official card identifies its task categories as text classification; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/McGill-NLP/GlobalNLI",
+  "publisher": {
+    "name": "McGill-NLP (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/McGill-NLP"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: McGill-NLP/GlobalNLI",
+      "url": "https://huggingface.co/datasets/McGill-NLP/GlobalNLI",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/McGill-NLP/GlobalNLI",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 0fc992132d853da0378e66927cb7e0403674ca97"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "amh",
+    "ara",
+    "asm",
+    "aym",
+    "ben",
+    "bul",
+    "bzd",
+    "cat",
+    "cni",
+    "deu",
+    "ell",
+    "eng",
+    "ewe",
+    "fra",
+    "grn",
+    "guj",
+    "hau",
+    "hch",
+    "hin",
+    "ibo",
+    "ind",
+    "jpn",
+    "kan",
+    "kin",
+    "kor",
+    "lin",
+    "lug",
+    "mal",
+    "mar",
+    "mya",
+    "nah",
+    "ori",
+    "orm",
+    "oto",
+    "pan",
+    "pat",
+    "pol",
+    "por",
+    "quy",
+    "ron",
+    "rus",
+    "shp",
+    "sna",
+    "sot",
+    "spa",
+    "swa",
+    "tam",
+    "tar",
+    "tel",
+    "tha",
+    "tur",
+    "twi",
+    "urd",
+    "vie",
+    "wol",
+    "xho",
+    "yor",
+    "zho",
+    "zul"
+  ]
+}
