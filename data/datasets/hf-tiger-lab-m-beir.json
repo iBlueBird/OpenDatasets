@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-m-beir",
+  "slug": "hf-tiger-lab-m-beir",
+  "name": "M-BEIR",
+  "description": "Multimodal retrieval benchmark data supporting multiple retrieval input and output combinations.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/M-BEIR",
+  "publisher": {
+    "name": "TIGER Lab",
+    "type": "academic",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-retrieval",
+    "text-to-image",
+    "image-to-text",
+    "visual-question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-retrieval",
+    "text-to-image",
+    "image-to-text",
+    "visual-question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/M-BEIR",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/M-BEIR",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/M-BEIR",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: 023f7cc5425e15e3c93f6146f7295c28eae767dc"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

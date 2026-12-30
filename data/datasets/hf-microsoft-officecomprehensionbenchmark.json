@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-microsoft-officecomprehensionbenchmark",
+  "slug": "hf-microsoft-officecomprehensionbenchmark",
+  "name": "OfficeComprehensionBenchmark",
+  "description": "Office-document comprehension questions for evaluating language-model understanding.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/OfficeComprehensionBenchmark",
+  "publisher": {
+    "name": "Microsoft Research (Hub distribution)",
+    "type": "industry",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Community Data License Agreement Permissive 2.0",
+    "spdx_id": "CDLA-Permissive-2.0",
+    "url": "https://cdla.dev/permissive-2-0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: microsoft/OfficeComprehensionBenchmark",
+      "url": "https://huggingface.co/datasets/microsoft/OfficeComprehensionBenchmark",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/microsoft/OfficeComprehensionBenchmark",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: f0af07f52481e7b2ad7381fcbbfd6c7a5204841d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

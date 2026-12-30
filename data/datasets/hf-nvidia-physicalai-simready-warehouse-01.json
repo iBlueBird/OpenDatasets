@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-nvidia-physicalai-simready-warehouse-01",
+  "slug": "hf-nvidia-physicalai-simready-warehouse-01",
+  "name": "PhysicalAI SimReady Warehouse",
+  "description": "Simulated warehouse visual and scene assets for robotics, detection and segmentation research.",
+  "homepage_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01",
+  "publisher": {
+    "name": "NVIDIA",
+    "type": "industry",
+    "url": "https://huggingface.co/nvidia"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-segmentation",
+    "robotics",
+    "depth-estimation",
+    "object-detection",
+    "image-classification",
+    "image-feature-extraction"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-segmentation",
+    "robotics",
+    "depth-estimation",
+    "object-detection",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: nvidia/PhysicalAI-SimReady-Warehouse-01",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: c7fe115cb79c7ddbd0532630d7768b5736b0ecc4"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

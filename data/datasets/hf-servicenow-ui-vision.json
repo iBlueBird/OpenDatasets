@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-servicenow-ui-vision",
+  "slug": "hf-servicenow-ui-vision",
+  "name": "UI-Vision",
+  "description": "Desktop interface images and tasks for visual perception and GUI interaction evaluation.",
+  "homepage_url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+  "publisher": {
+    "name": "ServiceNow Research",
+    "type": "industry",
+    "url": "https://huggingface.co/ServiceNow"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "image-text-to-text"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ServiceNow/ui-vision",
+      "url": "https://huggingface.co/datasets/ServiceNow/ui-vision",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ServiceNow/ui-vision",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: 766c66aeffef16608d4916525902d9fb2598d7ce"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  }
+}

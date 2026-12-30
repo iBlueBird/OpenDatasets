@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-videofeedback2",
+  "slug": "hf-tiger-lab-videofeedback2",
+  "name": "VideoFeedback2",
+  "description": "Video examples with feedback or preference annotations for evaluating generated videos.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/VideoFeedback2",
+  "publisher": {
+    "name": "TIGER Lab",
+    "type": "academic",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/VideoFeedback2",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/VideoFeedback2",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/VideoFeedback2",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: 99b9935b00a205756c25b0555f2dcdc071281327"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

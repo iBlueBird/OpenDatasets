@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-baai-chinese-lips",
+  "slug": "hf-baai-chinese-lips",
+  "name": "Chinese-LiPS",
+  "description": "Chinese audiovisual speech material pairing lip imagery and presentation slides with language.",
+  "homepage_url": "https://huggingface.co/datasets/BAAI/Chinese-LiPS",
+  "publisher": {
+    "name": "Beijing Academy of Artificial Intelligence",
+    "type": "academic",
+    "url": "https://huggingface.co/BAAI"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "vision",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "vision",
+    "multimodal",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The official Hub card/API declares this repository license. Individual source material, access conditions and downstream rights may differ; review the original terms and attribution requirements, including privacy and research ethics."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: BAAI/Chinese-LiPS",
+      "url": "https://huggingface.co/datasets/BAAI/Chinese-LiPS",
+      "type": "dataset_card",
+      "notes": "Publisher-hosted public Hub repository; landing page responded HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/BAAI/Chinese-LiPS",
+      "type": "documentation",
+      "notes": "Exact repository ID, card license and metadata verified. Revision: db96948538811029011eee44602438a26710ecd9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Official dataset card description, public Hub API identity, declared license and landing URL checked. Raw files, sample-level overlap, participant consent, upstream rights and scientific performance were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Metadata represents this named Hub distribution rather than ownership of any upstream source assets. Research-only discovery information; not a quality or deployment-suitability endorsement."
+  },
+  "languages": [
+    "zh"
+  ]
+}
