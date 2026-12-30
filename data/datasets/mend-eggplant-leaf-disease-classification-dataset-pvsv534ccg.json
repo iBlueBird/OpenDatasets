@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-eggplant-leaf-disease-classification-dataset-pvsv534ccg",
+  "slug": "mend-eggplant-leaf-disease-classification-dataset-pvsv534ccg",
+  "name": "Eggplant Leaf Disease Classification Dataset",
+  "description": "Dataset Overview: It contains 2991 high-resolution images of eggplant leaves.",
+  "homepage_url": "https://data.mendeley.com/datasets/pvsv534ccg/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification",
+    "agriculture"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/pvsv534ccg/3",
+      "type": "repository",
+      "notes": "Exact version 3; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/pvsv534ccg.3",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Eggplant Leaf Disease Classification Dataset",
+    "paper_url": "https://doi.org/10.17632/pvsv534ccg.3",
+    "doi": "10.17632/pvsv534ccg.3",
+    "authors": [
+      "Rabbi, Rakibul Haque",
+      "Rachin, Nure Alam Siddiki",
+      "Tanvir, Lutfur Rahman"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations."
+  },
+  "sample_count": {
+    "total": 2991,
+    "unit": "images",
+    "status": "verified"
+  }
+}

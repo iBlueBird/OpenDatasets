@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-axial-ct-imaging-dataset-for-ai-powered-kidn-fwhytt5mzd",
+  "slug": "mend-axial-ct-imaging-dataset-for-ai-powered-kidn-fwhytt5mzd",
+  "name": "Axial CT Imaging Dataset for AI-Powered Kidney Stone Detection: A Resource for Deep Learning Research",
+  "description": "Axial kidney CT images grouped by presence or absence of stones; clinical research discovery only.",
+  "homepage_url": "https://data.mendeley.com/datasets/fwhytt5mzd/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-analysis",
+    "artificial-intelligence",
+    "computed-tomography-of-kidneys",
+    "kidney-stones-diagnosis",
+    "deep-learning",
+    "data-augmentation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/fwhytt5mzd/2",
+      "type": "repository",
+      "notes": "Exact version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/fwhytt5mzd.2",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Axial CT Imaging Dataset for AI-Powered Kidney Stone Detection: A Resource for Deep Learning Research",
+    "paper_url": "https://doi.org/10.17632/fwhytt5mzd.2",
+    "doi": "10.17632/fwhytt5mzd.2",
+    "authors": [
+      "Abdalla, Peshraw Ahmed",
+      "Mahmood, Bander Sidiq",
+      "Hama, Nawzad Rasul"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-a-dataset-for-detecting-and-localizing-ai-sy-9f869wsftk",
+  "slug": "mend-a-dataset-for-detecting-and-localizing-ai-sy-9f869wsftk",
+  "name": "A Dataset for Detecting and Localizing AI-Synthesized Regions in Colorectal Histopathology Images",
+  "description": "Synthetic region-localization examples based on CRC-VAL-HE-7K histopathology images. The source documents the underlying corpus and distinct AI-forensic annotation task.",
+  "homepage_url": "https://data.mendeley.com/datasets/9f869wsftk/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "object-detection",
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "object-detection",
+    "image-classification",
+    "deep-learning-image-reconstruction"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The version-specific Mendeley Data landing page and registered DataCite metadata declare CC BY 4.0. Review attribution, upstream source rights, privacy, consent and applicable use conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/9f869wsftk/1",
+      "type": "repository",
+      "notes": "Exact version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/9f869wsftk.1",
+      "type": "archive",
+      "notes": "Version-specific published dataset DOI; registered metadata source for title, authors, declaration and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched the registered DataCite dataset DOI to the repository version-specific citation DOI, successful landing page and explicit license declaration. Deposited metadata describes the collection; raw files, splits, labels, sample independence, upstream rights and scientific validity were not independently inspected."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "A Dataset for Detecting and Localizing AI-Synthesized Regions in Colorectal Histopathology Images",
+    "paper_url": "https://doi.org/10.17632/9f869wsftk.1",
+    "doi": "10.17632/9f869wsftk.1",
+    "authors": [
+      "Pathan, Mehzabin",
+      "Sonavane, Dr.Santosh"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository/depositor metadata and short factual source summary; metadata discovery only. Mendeley Data is the hosting repository, not a claim of authorship or ownership. Review the cited source for research protocol and limitations. Derived benchmark for synthetic-region localization from CRC-VAL-HE-7K; intended task is distinct from the source tissue-label benchmark."
+  }
+}
