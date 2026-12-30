@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-spoken-arabic-digit",
+  "slug": "uci-spoken-arabic-digit",
+  "name": "Spoken Arabic Digit",
+  "description": "MFCC time series derived from Arabic spoken digit recordings by male and female speakers.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/195/spoken+arabic+digit",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "audio",
+    "time-series"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "spoken-digits",
+    "speech-features"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/195/spoken+arabic+digit",
+      "type": "official_website",
+      "notes": "UCI record 195; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Spoken Arabic Digit",
+      "url": "https://doi.org/10.24432/C52C9Q",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Spoken Arabic Digit",
+    "paper_url": "https://doi.org/10.24432/C52C9Q",
+    "doi": "10.24432/C52C9Q",
+    "authors": [
+      "Mouldi Bedda, Nacereddine Hammami"
+    ]
+  },
+  "dates": {
+    "published": "2008"
+  },
+  "sample_count": {
+    "total": 8800,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

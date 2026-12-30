@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-vicon-physical-action-data-set",
+  "slug": "uci-vicon-physical-action-data-set",
+  "name": "Vicon Physical Action Data Set",
+  "description": "Motion-based observations of ten normal and ten aggressive actions performed by ten participants.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/214/vicon+physical+action+data+set",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series",
+    "3d"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "motion-capture",
+    "activity-recognition"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/214/vicon+physical+action+data+set",
+      "type": "official_website",
+      "notes": "UCI record 214; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Vicon Physical Action Data Set",
+      "url": "https://doi.org/10.24432/C5MG7Z",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Vicon Physical Action Data Set",
+    "paper_url": "https://doi.org/10.24432/C5MG7Z",
+    "doi": "10.24432/C5MG7Z",
+    "authors": [
+      "Theodoridis, Theo"
+    ]
+  },
+  "dates": {
+    "published": "2007"
+  },
+  "sample_count": {
+    "total": 3000,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "provenance": {
+    "curation_notes": "Distinct motion-capture modality; related EMG Physical Action Data Set is cataloged separately. Participant independence across the two datasets has not been established."
+  }
+}

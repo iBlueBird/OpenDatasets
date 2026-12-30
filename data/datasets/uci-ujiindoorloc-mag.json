@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-ujiindoorloc-mag",
+  "slug": "uci-ujiindoorloc-mag",
+  "name": "UJIIndoorLoc-Mag",
+  "description": "Indoor positioning measurements based on variations in Earth's magnetic field.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/343/ujiindoorloc+mag",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "classification",
+    "regression",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "indoor-localization",
+    "magnetometer"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/343/ujiindoorloc+mag",
+      "type": "official_website",
+      "notes": "UCI record 343; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "UJIIndoorLoc-Mag",
+      "url": "https://doi.org/10.24432/C5D311",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "UJIIndoorLoc-Mag",
+    "paper_url": "https://doi.org/10.24432/C5D311",
+    "doi": "10.24432/C5D311",
+    "authors": [
+      "Joaqun Torres-Sospedra, David Rambla"
+    ]
+  },
+  "dates": {
+    "published": "2015"
+  },
+  "sample_count": {
+    "total": 40000,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "provenance": {
+    "curation_notes": "Magnetometer-based indoor localization, distinct from Wi-Fi-based UJIIndoorLoc. Do not assume independent participants or sites."
+  }
+}

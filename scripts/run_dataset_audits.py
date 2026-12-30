@@ -7,6 +7,7 @@ Ensures:
 3. Diagnostic reports are preserved if one audit fails.
 4. Expected files exist and contain valid JSON.
 5. Exit code is non-zero if any audit fails or reports are corrupted/missing.
+6. Valid machine-readable reports are serialized compactly without losing evidence.
 """
 
 from __future__ import annotations
@@ -143,6 +144,13 @@ def run_dataset_audits(
             data = json.loads(content)
             if not isinstance(data, dict):
                 validation_errors.append(f"JSON report root is not an object: {json_file.name}")
+            elif json_file in (meta_json, dup_json):
+                # CI stores machine-readable JSON alongside a human-readable Markdown
+                # report. Remove only redundant serialization whitespace; preserve
+                # every finding and the existing artifact budget.
+                compact = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+                if len(compact.encode("utf-8")) < len(content.encode("utf-8")):
+                    json_file.write_text(compact, encoding="utf-8")
         except Exception as err:
             validation_errors.append(f"Invalid JSON syntax in {json_file.name}: {err}")
 

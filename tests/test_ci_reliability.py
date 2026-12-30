@@ -333,6 +333,30 @@ def test_audit_validation_detects_invalid_json(tmp_path: Path):
     assert any("Invalid JSON syntax" in e for e in val_errs)
 
 
+def test_audit_compacts_json_without_discarding_evidence(tmp_path: Path):
+    """Machine reports retain their complete parsed content under the artifact budget."""
+    output_dir = tmp_path / "audit-reports"
+    output_dir.mkdir()
+    payload = {
+        "findings": [{"severity": "review", "notes": ["বিস্তারিত", "  meaningful spaces  "], "count": 3}],
+        "counts": {"blocking": 0, "inconclusive": 1},
+    }
+    pretty = json.dumps(payload, indent=2) + "\n"
+    for stem in ("metadata-quality", "semantic-duplicate"):
+        (output_dir / f"{stem}-report.json").write_text(pretty, encoding="utf-8")
+        (output_dir / f"{stem}-summary.md").write_text("# Summary\n", encoding="utf-8")
+    with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, stdout="", stderr="")):
+        meta_exit, dup_exit, val_exit, errors = run_dataset_audits(
+            repo_root=Path("/dummy"), output_dir=output_dir, datasets_dir=tmp_path
+        )
+    assert (meta_exit, dup_exit, val_exit, errors) == (0, 0, 0, [])
+    for stem in ("metadata-quality", "semantic-duplicate"):
+        report = (output_dir / f"{stem}-report.json").read_text(encoding="utf-8")
+        assert json.loads(report) == payload
+        assert len(report.encode("utf-8")) < len(pretty.encode("utf-8"))
+        assert (output_dir / f"{stem}-summary.md").read_text(encoding="utf-8") == "# Summary\n"
+
+
 def test_oversized_artifact_budget_enforcement(tmp_path: Path):
     """Verify that oversized artifact output (> 2 MiB) is rejected and cleaned up."""
     audit_dir = tmp_path / "audit-reports"

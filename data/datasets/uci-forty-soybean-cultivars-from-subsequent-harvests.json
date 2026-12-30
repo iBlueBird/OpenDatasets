@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-forty-soybean-cultivars-from-subsequent-harvests",
+  "slug": "uci-forty-soybean-cultivars-from-subsequent-harvests",
+  "name": "Forty Soybean Cultivars from Subsequent Harvests",
+  "description": "Measurements from forty soybean cultivars across successive harvests for agricultural phenotyping research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/913/forty+soybean+cultivars+from+subsequent+harvests",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "regression",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "agriculture",
+    "soybean"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/913/forty+soybean+cultivars+from+subsequent+harvests",
+      "type": "official_website",
+      "notes": "UCI record 913; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Dataset: Forty soybean cultivars from subsequent harvests",
+      "url": "https://doi.org/10.46420/taes.e230005",
+      "type": "original_paper",
+      "notes": "Related publication or source dataset cited by UCI; not asserted to be the canonical DOI of the UCI distribution."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Dataset: Forty soybean cultivars from subsequent harvests",
+    "paper_url": "https://doi.org/10.46420/taes.e230005",
+    "doi": "10.46420/taes.e230005"
+  },
+  "sample_count": {
+    "total": 320,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

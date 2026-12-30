@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-us-census-data-1990",
+  "slug": "uci-us-census-data-1990",
+  "name": "US Census Data (1990)",
+  "description": "A one-percent sample of US 1990 census public-use person records for clustering research.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/116/us+census+data+1990",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "demographics",
+    "census"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/116/us+census+data+1990",
+      "type": "official_website",
+      "notes": "UCI record 116; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "US Census Data (1990)",
+      "url": "https://doi.org/10.24432/C5VP42",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "US Census Data (1990)",
+    "paper_url": "https://doi.org/10.24432/C5VP42",
+    "doi": "10.24432/C5VP42",
+    "authors": [
+      "Meek Meek, Thiesson Thiesson"
+    ]
+  },
+  "dates": {
+    "published": "2001"
+  },
+  "sample_count": {
+    "total": 2458285,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

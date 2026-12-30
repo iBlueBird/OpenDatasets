@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-phiusiil-phishing-url-website",
+  "slug": "uci-phiusiil-phishing-url-website",
+  "name": "PhiUSIIL Phishing URL (Website)",
+  "description": "Feature records of legitimate and phishing URLs for defensive website classification.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "cybersecurity",
+    "phishing"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+      "type": "official_website",
+      "notes": "UCI record 967; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning",
+      "url": "https://doi.org/10.1016/j.cose.2023.103545",
+      "type": "original_paper",
+      "notes": "Related publication or source dataset cited by UCI; not asserted to be the canonical DOI of the UCI distribution."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning",
+    "paper_url": "https://doi.org/10.1016/j.cose.2023.103545",
+    "doi": "10.1016/j.cose.2023.103545"
+  },
+  "sample_count": {
+    "total": 235795,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

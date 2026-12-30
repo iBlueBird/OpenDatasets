@@ -543,12 +543,13 @@ def main(argv: list[str] | None = None) -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     json_path = args.output_dir / "pr-scientific-review.json"
     md_path = args.output_dir / "pr-scientific-review.md"
-    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Keep all machine-readable evidence while avoiding redundant indentation.
+    json_path.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     md_path.write_text(md_text, encoding="utf-8")
 
     report["resource_usage"]["json_bytes"] = json_path.stat().st_size
     report["resource_usage"]["md_bytes"] = md_path.stat().st_size
-    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_path.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     if args.summary_file:
         with open(args.summary_file, "a", encoding="utf-8") as fp:

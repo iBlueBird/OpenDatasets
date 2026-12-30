@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-hiv-1-protease-cleavage",
+  "slug": "uci-hiv-1-protease-cleavage",
+  "name": "HIV-1 protease cleavage",
+  "description": "Eight-residue peptide sequences labeled by whether HIV-1 protease cleaves their central position.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/330/hiv+1+protease+cleavage",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "bioinformatics",
+    "proteins"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/330/hiv+1+protease+cleavage",
+      "type": "official_website",
+      "notes": "UCI record 330; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "HIV-1 protease cleavage",
+      "url": "https://doi.org/10.24432/C5H03P",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "HIV-1 protease cleavage",
+    "paper_url": "https://doi.org/10.24432/C5H03P",
+    "doi": "10.24432/C5H03P",
+    "authors": [
+      "Thorsteinn Rgnvaldsson"
+    ]
+  },
+  "dates": {
+    "published": "2015"
+  },
+  "sample_count": {
+    "total": 6590,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

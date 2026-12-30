@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-pioneer-1-mobile-robot-data",
+  "slug": "uci-pioneer-1-mobile-robot-data",
+  "name": "Pioneer-1 Mobile Robot Data",
+  "description": "Sensor readings from a Pioneer-1 mobile robot organized into sequences of robot experiences.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/135/pioneer+1+mobile+robot+data",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "uci",
+    "robotics",
+    "sensors"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/135/pioneer+1+mobile+robot+data",
+      "type": "official_website",
+      "notes": "UCI record 135; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Pioneer-1 Mobile Robot Data",
+      "url": "https://doi.org/10.24432/C5BS5T",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Pioneer-1 Mobile Robot Data",
+    "paper_url": "https://doi.org/10.24432/C5BS5T",
+    "doi": "10.24432/C5BS5T",
+    "authors": [
+      "Matthew Schmill, Paul Cohen"
+    ]
+  },
+  "dates": {
+    "published": "1999"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-water-quality-prediction",
+  "slug": "uci-water-quality-prediction",
+  "name": "Water Quality Prediction",
+  "description": "Spatiotemporal observations for next-day water pH forecasting.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/733/water+quality+prediction-1",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "water-quality",
+    "environment"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/733/water+quality+prediction-1",
+      "type": "official_website",
+      "notes": "UCI record 733; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Spatial Auto-regressive Dependency Interpretable Learning Based on Spatial Topological Constraints",
+      "url": "https://doi.org/10.1145/3339823",
+      "type": "original_paper",
+      "notes": "Related publication or source dataset cited by UCI; not asserted to be the canonical DOI of the UCI distribution."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Spatial Auto-regressive Dependency Interpretable Learning Based on Spatial Topological Constraints",
+    "paper_url": "https://doi.org/10.1145/3339823",
+    "doi": "10.1145/3339823"
+  },
+  "sample_count": {
+    "total": 705,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-dermatology",
+  "slug": "uci-dermatology",
+  "name": "Dermatology",
+  "description": "Clinical and histopathological attributes for distinguishing erythemato-squamous skin diseases.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "dermatology",
+    "diagnosis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The UCI landing page declares CC BY 4.0. Attribution is required; upstream rights, access conditions and applicable privacy or research ethics obligations require separate assessment."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset record",
+      "url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+      "type": "official_website",
+      "notes": "UCI record 33; official landing page and structured API metadata checked."
+    },
+    {
+      "title": "Dermatology",
+      "url": "https://doi.org/10.24432/C5FK5P",
+      "type": "archive",
+      "notes": "Dataset DOI registered to this UCI record."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "UCI landing page, source API metadata and DOI registry checked. The landing page explicitly states CC BY 4.0. This is published metadata verification only; raw files, counts, labels, splits, upstream permissions and scientific validity were not independently audited."
+  },
+  "citation": {
+    "paper_title": "Dermatology",
+    "paper_url": "https://doi.org/10.24432/C5FK5P",
+    "doi": "10.24432/C5FK5P",
+    "authors": [
+      "Nilsel Ilter, H. Guvenir"
+    ]
+  },
+  "dates": {
+    "published": "1998"
+  },
+  "sample_count": {
+    "total": 366,
+    "unit": "instances",
+    "status": "verified"
+  },
+  "provenance": {
+    "curation_notes": "Research metadata only; independent clinical validation, applicable data access conditions and ethics review have not been established."
+  }
+}
