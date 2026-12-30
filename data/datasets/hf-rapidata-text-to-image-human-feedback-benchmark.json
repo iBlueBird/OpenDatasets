@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-rapidata-text-to-image-human-feedback-benchmark",
+  "slug": "hf-rapidata-text-to-image-human-feedback-benchmark",
+  "name": "text-to-image-human-feedback-benchmark",
+  "description": "Publisher card summary: Built by Rapidata for Benchmark.ai and collected with the Rapidata Python SDK. Declared task categories: text to image.",
+  "homepage_url": "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark",
+  "publisher": {
+    "name": "Rapidata (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Rapidata"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "text-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "text-to-image"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Rapidata/text-to-image-human-feedback-benchmark",
+      "url": "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Rapidata/text-to-image-human-feedback-benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1fbf36fb97f6d9dbc8848d500ed88224dac1ffc9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

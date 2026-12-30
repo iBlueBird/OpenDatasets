@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-motorbike-accident-severity-analysis-dataset-rm8t8kmhpj",
+  "slug": "mend-motorbike-accident-severity-analysis-dataset-rm8t8kmhpj",
+  "name": "Motorbike Accident Severity Analysis Dataset",
+  "description": "The dataset was collected through field surveys and interviews with accident victims and bystanders at various accident sites across Bangladesh.",
+  "homepage_url": "https://data.mendeley.com/datasets/rm8t8kmhpj/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "regression"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "classification",
+    "regression",
+    "numerical-analysis",
+    "fuzzy-logic",
+    "variable-rules-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/rm8t8kmhpj/3",
+      "type": "repository",
+      "notes": "Version 3; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/rm8t8kmhpj.3",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Motorbike Accident Severity Analysis Dataset",
+    "paper_url": "https://doi.org/10.17632/rm8t8kmhpj.3",
+    "doi": "10.17632/rm8t8kmhpj.3",
+    "authors": [
+      "Matin, Md Mafiul Hasan"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

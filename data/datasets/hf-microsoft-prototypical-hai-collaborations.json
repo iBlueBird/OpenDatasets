@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-microsoft-prototypical-hai-collaborations",
+  "slug": "hf-microsoft-prototypical-hai-collaborations",
+  "name": "prototypical-hai-collaborations",
+  "description": "Publisher card summary: The dataset release only contains the public WildChat-1M dataset annotated with labels used for the analysis in the paper. Declared task categories: text classification, text generation.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/prototypical-hai-collaborations",
+  "publisher": {
+    "name": "microsoft (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification",
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: microsoft/prototypical-hai-collaborations",
+      "url": "https://huggingface.co/datasets/microsoft/prototypical-hai-collaborations",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/microsoft/prototypical-hai-collaborations",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 60b81a5b8f68a08d51ae76ad38ebd9edc8bae7b4"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

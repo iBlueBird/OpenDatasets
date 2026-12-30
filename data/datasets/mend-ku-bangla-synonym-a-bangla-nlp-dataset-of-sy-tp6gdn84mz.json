@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-ku-bangla-synonym-a-bangla-nlp-dataset-of-sy-tp6gdn84mz",
+  "slug": "mend-ku-bangla-synonym-a-bangla-nlp-dataset-of-sy-tp6gdn84mz",
+  "name": "KU-Bangla-Synonym: A Bangla NLP Dataset of Synonyms",
+  "description": "There are 3 XLSX format files available in this dataset, as follows: (i) synonyms bangla.XLSX: This file contains 2,379 samples and 2 columns.",
+  "homepage_url": "https://data.mendeley.com/datasets/tp6gdn84mz/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "machine-translation"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "nlp",
+    "machine-translation",
+    "instruction-tuned-llm"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/tp6gdn84mz/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/tp6gdn84mz.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Matched DataCite dataset registration and versioned repository landing page HTTP 200, exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "KU-Bangla-Synonym: A Bangla NLP Dataset of Synonyms",
+    "paper_url": "https://doi.org/10.17632/tp6gdn84mz.1",
+    "doi": "10.17632/tp6gdn84mz.1",
+    "authors": [
+      "Ahmed, Rana"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  },
+  "languages": [
+    "bn",
+    "en"
+  ]
+}

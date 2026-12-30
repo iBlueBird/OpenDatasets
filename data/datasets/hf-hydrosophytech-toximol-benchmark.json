@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-hydrosophytech-toximol-benchmark",
+  "slug": "hf-hydrosophytech-toximol-benchmark",
+  "name": "ToxiMol-benchmark",
+  "description": "Publisher card summary: Overview ToxiMol is the first comprehensive benchmark for molecular toxicity repair tailored to general-purpose Multimodal Large Language Models (MLLMs). Declared task categories: tabular classification, tabular regression.",
+  "homepage_url": "https://huggingface.co/datasets/HydroSophyTech/ToxiMol-benchmark",
+  "publisher": {
+    "name": "HydroSophyTech (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/HydroSophyTech"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "tabular-classification",
+    "tabular-regression"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "tabular-classification",
+    "tabular-regression"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: HydroSophyTech/ToxiMol-benchmark",
+      "url": "https://huggingface.co/datasets/HydroSophyTech/ToxiMol-benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/HydroSophyTech/ToxiMol-benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision dedfdb2f898c0d8f30b35b03d604159179655c5f"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

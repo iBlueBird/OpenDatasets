@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-salesforce-realusersim",
+  "slug": "hf-salesforce-realusersim",
+  "name": "RealUserSim",
+  "description": "Publisher-hosted research dataset RealUserSim. The official card identifies its task categories as text generation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Salesforce/RealUserSim",
+  "publisher": {
+    "name": "Salesforce (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Salesforce"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License 1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Salesforce/RealUserSim",
+      "url": "https://huggingface.co/datasets/Salesforce/RealUserSim",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Salesforce/RealUserSim",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision d1e6c8905cc927deb961c118599932aceb8775aa"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

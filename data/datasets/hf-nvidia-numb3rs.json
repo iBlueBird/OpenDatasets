@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-nvidia-numb3rs",
+  "slug": "hf-nvidia-numb3rs",
+  "name": "Numb3rs",
+  "description": "Publisher-hosted research dataset Numb3rs. The official card identifies its task categories as automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/nvidia/Numb3rs",
+  "publisher": {
+    "name": "nvidia (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/nvidia"
+  },
+  "modalities": [
+    "audio"
+  ],
+  "tasks": [
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: nvidia/Numb3rs",
+      "url": "https://huggingface.co/datasets/nvidia/Numb3rs",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/nvidia/Numb3rs",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 192908075e1bd293914cc7b508f4a183ba6ef2b8"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-servicenow-dr-cik",
+  "slug": "hf-servicenow-dr-cik",
+  "name": "Dr-CiK",
+  "description": "Publisher-hosted research dataset Dr-CiK. The official card identifies its task categories as time series forecasting, question answering; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/ServiceNow/Dr-CiK",
+  "publisher": {
+    "name": "ServiceNow (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ServiceNow"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "time-series-forecasting",
+    "question-answering"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "time-series-forecasting",
+    "question-answering"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ServiceNow/Dr-CiK",
+      "url": "https://huggingface.co/datasets/ServiceNow/Dr-CiK",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ServiceNow/Dr-CiK",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 00fbe820ff7a221e4aca71883219ef27f8223050"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

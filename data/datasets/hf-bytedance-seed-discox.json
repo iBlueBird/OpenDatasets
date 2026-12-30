@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-bytedance-seed-discox",
+  "slug": "hf-bytedance-seed-discox",
+  "name": "DiscoX",
+  "description": "Publisher card summary: DiscoX Translation Benchmark DiscoX is a benchmark for the evaluation of LLMs on discourse- and expert-level translation tasks. Declared task categories: translation.",
+  "homepage_url": "https://huggingface.co/datasets/ByteDance-Seed/DiscoX",
+  "publisher": {
+    "name": "ByteDance-Seed (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/ByteDance-Seed"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "translation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "translation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: ByteDance-Seed/DiscoX",
+      "url": "https://huggingface.co/datasets/ByteDance-Seed/DiscoX",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/ByteDance-Seed/DiscoX",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision f6d3d51d0c37ed9052ff65e78bf6cd55b815c2aa"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh",
+    "en"
+  ]
+}

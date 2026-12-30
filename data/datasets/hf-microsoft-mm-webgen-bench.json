@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-microsoft-mm-webgen-bench",
+  "slug": "hf-microsoft-mm-webgen-bench",
+  "name": "MM-WebGen-Bench",
+  "description": "Publisher card summary: MM-WebGen-Bench: A Benchmark for Multimodal Webpage Generation MM-WebGen-Bench is a multi-level evaluation benchmark for multimodal webpage generation, proposed in MM-WebAgent. Declared task categories: text generation.",
+  "homepage_url": "https://huggingface.co/datasets/microsoft/MM-WebGen-Bench",
+  "publisher": {
+    "name": "microsoft (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/microsoft"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-generation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: microsoft/MM-WebGen-Bench",
+      "url": "https://huggingface.co/datasets/microsoft/MM-WebGen-Bench",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/microsoft/MM-WebGen-Bench",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 537d4fd7c16b8b65253d1919a446e29d4fbe0852"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

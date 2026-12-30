@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-hanhuark-boilingbench-multimodal",
+  "slug": "hf-hanhuark-boilingbench-multimodal",
+  "name": "BoilingBench-Multimodal",
+  "description": "Publisher card summary: The family contains four multimodal pool-boiling datasets, one human-annotated image dataset, one hydrophone-only pool-boiling dataset, and one infrared immersion-cooling dataset. Declared task categories: tabular regression, tabular classification, image segmentation, time series forecasting.",
+  "homepage_url": "https://huggingface.co/datasets/hanhuark/BoilingBench-Multimodal",
+  "publisher": {
+    "name": "hanhuark (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/hanhuark"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "tabular-regression",
+    "tabular-classification",
+    "image-segmentation",
+    "time-series-forecasting"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "tabular-regression",
+    "tabular-classification",
+    "image-segmentation",
+    "time-series-forecasting"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: hanhuark/BoilingBench-Multimodal",
+      "url": "https://huggingface.co/datasets/hanhuark/BoilingBench-Multimodal",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/hanhuark/BoilingBench-Multimodal",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision e4d977db425e5a283c5f26b13b452a84868a5c5a"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-30",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
