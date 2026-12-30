@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-29T12:56:03Z",
-  "cursor_index": 45,
-  "total_targets": 112,
+  "last_run_at": "2026-12-30T12:08:01Z",
+  "cursor_index": 60,
+  "total_targets": 162,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
       "dataset_id": "3d-adam",
@@ -568,9 +568,9 @@
       "dataset_id": "docbank",
       "provider": "huggingface",
       "provider_id": "liminghao1630/DocBank",
-      "last_checked_at": "2026-12-29T12:56:03Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-30T12:08:01Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "783cc7351436c27c64e4f2910c667d50d8e53070",
@@ -586,7 +586,7 @@
       "dataset_id": "dolma",
       "provider": "huggingface",
       "provider_id": "allenai/dolma",
-      "last_checked_at": "2026-12-29T12:56:03Z",
+      "last_checked_at": "2026-12-30T12:08:01Z",
       "last_probe_outcome": "confirmed_change",
       "last_outcome": "confirmed_change",
       "changes": [
@@ -606,9 +606,9 @@
       "dataset_id": "esc-50",
       "provider": "huggingface",
       "provider_id": "ashraq/esc50",
-      "last_checked_at": "2026-12-29T12:56:03Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-30T12:08:01Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "e3e2a63ffff66b9a9735524551e3818e96af03ee",
@@ -624,7 +624,7 @@
       "dataset_id": "fineweb",
       "provider": "huggingface",
       "provider_id": "HuggingFaceFW/fineweb",
-      "last_checked_at": "2026-12-29T12:56:04Z",
+      "last_checked_at": "2026-12-30T12:08:02Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -634,7 +634,7 @@
       "dataset_id": "fineweb-2",
       "provider": "huggingface",
       "provider_id": "HuggingFaceFW/fineweb-2",
-      "last_checked_at": "2026-12-29T12:56:04Z",
+      "last_checked_at": "2026-12-30T12:08:03Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
@@ -644,9 +644,9 @@
       "dataset_id": "fleurs",
       "provider": "huggingface",
       "provider_id": "google/fleurs",
-      "last_checked_at": "2026-12-29T12:56:04Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-30T12:08:03Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
@@ -662,7 +662,7 @@
       "dataset_id": "fsdd",
       "provider": "zenodo",
       "provider_id": "1342401",
-      "last_checked_at": "2026-12-29T12:56:05Z",
+      "last_checked_at": "2026-12-30T12:08:04Z",
       "last_probe_outcome": "confirmed_change",
       "last_outcome": "confirmed_change",
       "changes": [
@@ -682,7 +682,7 @@
       "dataset_id": "fuss",
       "provider": "zenodo",
       "provider_id": "3710392",
-      "last_checked_at": "2026-12-29T12:56:05Z",
+      "last_checked_at": "2026-12-30T12:08:04Z",
       "last_probe_outcome": "confirmed_change",
       "last_outcome": "confirmed_change",
       "changes": [
@@ -702,9 +702,9 @@
       "dataset_id": "gaia",
       "provider": "huggingface",
       "provider_id": "gaia-benchmark/GAIA",
-      "last_checked_at": "2026-12-29T12:56:05Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-30T12:08:04Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "682dd723ee1e1697e00360edccf2366dc8418dd9",
@@ -720,9 +720,9 @@
       "dataset_id": "google-ifeval",
       "provider": "huggingface",
       "provider_id": "google/IFEval",
-      "last_checked_at": "2026-12-29T12:56:05Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-30T12:08:04Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
@@ -765,6 +765,96 @@
         "last_modified": "2024-12-18T21:06:57.000Z",
         "title": "HelpSteer2",
         "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "empathetic-dialogues::huggingface::facebook/empathetic_dialogues": {
+      "dataset_id": "empathetic-dialogues",
+      "provider": "huggingface",
+      "provider_id": "facebook/empathetic_dialogues",
+      "last_checked_at": "2026-12-30T12:08:01Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "9e2bcd65bc66b458e226f0eda6808bf7d831b3e0",
+        "last_modified": "2024-01-18T11:03:15.000Z",
+        "title": "EmpatheticDialogues",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "facts-grounding-public::huggingface::google/FACTS-grounding-public": {
+      "dataset_id": "facts-grounding-public",
+      "provider": "huggingface",
+      "provider_id": "google/FACTS-grounding-public",
+      "last_checked_at": "2026-12-30T12:08:02Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "11b6961370aa0ac73c91d58e35317e724b2ac765",
+        "last_modified": "2024-12-19T14:46:28.000Z",
+        "title": "FACTS Grounding Public Examples",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "few-nerd::huggingface::DFKI-SLT/few-nerd": {
+      "dataset_id": "few-nerd",
+      "provider": "huggingface",
+      "provider_id": "DFKI-SLT/few-nerd",
+      "last_checked_at": "2026-12-30T12:08:02Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "205f3e9c9f3577ea2561d43f2f62dc249ab92d5b",
+        "last_modified": "2025-10-20T10:25:30.000Z",
+        "title": "Few-NERD",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "frames-benchmark::huggingface::google/frames-benchmark": {
+      "dataset_id": "frames-benchmark",
+      "provider": "huggingface",
+      "provider_id": "google/frames-benchmark",
+      "last_checked_at": "2026-12-30T12:08:03Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "01448f9500f3a1d19d442c74b5c0f18b63bc7abc",
+        "last_modified": "2026-12-17T15:47:24.000Z",
+        "title": "Who are I or you",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "gap-coreference::huggingface::google-research-datasets/gap": {
+      "dataset_id": "gap-coreference",
+      "provider": "huggingface",
+      "provider_id": "google-research-datasets/gap",
+      "last_checked_at": "2026-12-30T12:08:04Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f27ccb0bf685fccf27ab07ae51df7e774e2ca854",
+        "last_modified": "2024-01-18T11:04:03.000Z",
+        "title": "GAP Benchmark Suite",
+        "license": "unknown",
         "doi": null,
         "disabled": false,
         "private": false
