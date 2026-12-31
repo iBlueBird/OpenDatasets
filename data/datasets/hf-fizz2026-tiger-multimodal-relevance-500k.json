@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-fizz2026-tiger-multimodal-relevance-500k",
+  "slug": "hf-fizz2026-tiger-multimodal-relevance-500k",
+  "name": "TIGER-Multimodal-Relevance-500K",
+  "description": "Publisher card summary: Each example includes both images as embedded original bytes, the item title, and a human relevance grade from 0 to 3. Declared task categories: image text to text.",
+  "homepage_url": "https://huggingface.co/datasets/fizz2026/TIGER-Multimodal-Relevance-500K",
+  "publisher": {
+    "name": "fizz2026 (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/fizz2026"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-text-to-text"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-text-to-text"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: fizz2026/TIGER-Multimodal-Relevance-500K",
+      "url": "https://huggingface.co/datasets/fizz2026/TIGER-Multimodal-Relevance-500K",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/fizz2026/TIGER-Multimodal-Relevance-500K",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision cee6a2877445e4631c6a60f071f023cbad35cd62"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "zh"
+  ]
+}

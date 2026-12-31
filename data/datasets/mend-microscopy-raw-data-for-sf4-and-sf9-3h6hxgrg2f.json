@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-microscopy-raw-data-for-sf4-and-sf9-3h6hxgrg2f",
+  "slug": "mend-microscopy-raw-data-for-sf4-and-sf9-3h6hxgrg2f",
+  "name": "Microscopy raw data for SF4 and SF9",
+  "description": "This dataset contains the original raw microscopy files used for Supplementary Figures 4 and 9.",
+  "homepage_url": "https://data.mendeley.com/datasets/3h6hxgrg2f/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/3h6hxgrg2f/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/3h6hxgrg2f.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Microscopy raw data for SF4 and SF9",
+    "paper_url": "https://doi.org/10.17632/3h6hxgrg2f.2",
+    "doi": "10.17632/3h6hxgrg2f.2",
+    "authors": [
+      "Kim, Yoona",
+      "Agius, Samuel"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

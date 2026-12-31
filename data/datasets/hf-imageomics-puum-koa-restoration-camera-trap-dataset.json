@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-imageomics-puum-koa-restoration-camera-trap-dataset",
+  "slug": "hf-imageomics-puum-koa-restoration-camera-trap-dataset",
+  "name": "PUUM-koa-restoration-camera-trap-dataset",
+  "description": "Publisher card summary: The dataset contains full and cropped images collected by camera trap. Declared task categories: image classification.",
+  "homepage_url": "https://huggingface.co/datasets/imageomics/PUUM-koa-restoration-camera-trap-dataset",
+  "publisher": {
+    "name": "imageomics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/imageomics"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: imageomics/PUUM-koa-restoration-camera-trap-dataset",
+      "url": "https://huggingface.co/datasets/imageomics/PUUM-koa-restoration-camera-trap-dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/imageomics/PUUM-koa-restoration-camera-trap-dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision ab26c1fe7fc248407610510a27e452c681804120"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

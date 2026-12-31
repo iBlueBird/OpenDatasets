@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-climatebert-environmental-claims",
+  "slug": "hf-climatebert-environmental-claims",
+  "name": "environmental claims",
+  "description": "Publisher card summary: Dataset Card for environmental_claims Dataset Summary We introduce an expert-annotated dataset for detecting real-world environmental claims made by listed companies. Declared task categories: text classification.",
+  "homepage_url": "https://huggingface.co/datasets/climatebert/environmental_claims",
+  "publisher": {
+    "name": "climatebert (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/climatebert"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: climatebert/environmental_claims",
+      "url": "https://huggingface.co/datasets/climatebert/environmental_claims",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/climatebert/environmental_claims",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 8982dbea4a595589b7ebe46b3d7eec6707eeea16"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

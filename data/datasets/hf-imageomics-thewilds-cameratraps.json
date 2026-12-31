@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-imageomics-thewilds-cameratraps",
+  "slug": "hf-imageomics-thewilds-cameratraps",
+  "name": "thewilds cameratraps",
+  "description": "Publisher card summary: Dataset Details This dataset was created to support wildlife monitoring research using camera traps. Declared task categories: image classification, object detection.",
+  "homepage_url": "https://huggingface.co/datasets/imageomics/thewilds_cameratraps",
+  "publisher": {
+    "name": "imageomics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/imageomics"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification",
+    "object-detection"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "image-classification",
+    "object-detection"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: imageomics/thewilds_cameratraps",
+      "url": "https://huggingface.co/datasets/imageomics/thewilds_cameratraps",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/imageomics/thewilds_cameratraps",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1e31519b3d0614eddb5541be02d4087b0ab13286"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

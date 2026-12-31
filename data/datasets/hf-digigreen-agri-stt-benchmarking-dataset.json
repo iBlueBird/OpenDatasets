@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-digigreen-agri-stt-benchmarking-dataset",
+  "slug": "hf-digigreen-agri-stt-benchmarking-dataset",
+  "name": "Agri STT Benchmarking Dataset",
+  "description": "Publisher-hosted research dataset Agri STT Benchmarking Dataset. The official card identifies its task categories as automatic speech recognition, audio classification; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/DigiGreen/Agri_STT_Benchmarking_Dataset",
+  "publisher": {
+    "name": "DigiGreen (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/DigiGreen"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition",
+    "audio-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "automatic-speech-recognition",
+    "audio-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: DigiGreen/Agri_STT_Benchmarking_Dataset",
+      "url": "https://huggingface.co/datasets/DigiGreen/Agri_STT_Benchmarking_Dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/DigiGreen/Agri_STT_Benchmarking_Dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 757749bb7a6284da8484af809eb5c10f147c6032"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "hi",
+    "te",
+    "or"
+  ]
+}
