@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-akahukas-rock-segmentation-dataset",
+  "slug": "hf-akahukas-rock-segmentation-dataset",
+  "name": "rock-segmentation-dataset",
+  "description": "Publisher-hosted research dataset rock-segmentation-dataset. The official card identifies its task categories as image segmentation; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/akahukas/rock-segmentation-dataset",
+  "publisher": {
+    "name": "akahukas (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/akahukas"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-segmentation"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-segmentation"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: akahukas/rock-segmentation-dataset",
+      "url": "https://huggingface.co/datasets/akahukas/rock-segmentation-dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/akahukas/rock-segmentation-dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision c5e0e1ed59c4f33e397a7ae9f2fded178e77433d"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-bdsl-49-a-comprehensive-dataset-of-bengali-s-k5yk4j8z8s",
+  "slug": "mend-bdsl-49-a-comprehensive-dataset-of-bengali-s-k5yk4j8z8s",
+  "name": "BDSL 49: A Comprehensive Dataset of Bengali Sign Language",
+  "description": "Each section contains 14,714 images separated into 49 classes, for a total of 29,428 images in the dataset.",
+  "homepage_url": "https://data.mendeley.com/datasets/k5yk4j8z8s/6",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/k5yk4j8z8s/6",
+      "type": "repository",
+      "notes": "Version 6; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/k5yk4j8z8s.6",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2023"
+  },
+  "citation": {
+    "paper_title": "BDSL 49: A Comprehensive Dataset of Bengali Sign Language",
+    "paper_url": "https://doi.org/10.17632/k5yk4j8z8s.6",
+    "doi": "10.17632/k5yk4j8z8s.6",
+    "authors": [
+      "Saqib Sizan Khan"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  },
+  "languages": [
+    "bn"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-imageomics-thewilds-bioacousticmonitors",
+  "slug": "hf-imageomics-thewilds-bioacousticmonitors",
+  "name": "thewilds bioacousticmonitors",
+  "description": "Publisher card summary: Dataset Card for The Wilds Bioacoustics Monitors This dataset contains passive acoustic recordings collected at The Wilds safari park in Ohio during Summer 2025. Declared task categories: audio classification.",
+  "homepage_url": "https://huggingface.co/datasets/imageomics/thewilds_bioacousticmonitors",
+  "publisher": {
+    "name": "imageomics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/imageomics"
+  },
+  "modalities": [
+    "audio"
+  ],
+  "tasks": [
+    "audio-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "audio-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: imageomics/thewilds_bioacousticmonitors",
+      "url": "https://huggingface.co/datasets/imageomics/thewilds_bioacousticmonitors",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/imageomics/thewilds_bioacousticmonitors",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision df7d1ed29f50380fbb25e30119e71d36bb5995fd"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
