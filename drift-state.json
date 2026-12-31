@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-30T12:08:01Z",
-  "cursor_index": 60,
-  "total_targets": 162,
+  "last_run_at": "2026-12-31T12:37:31Z",
+  "cursor_index": 75,
+  "total_targets": 449,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
       "dataset_id": "3d-adam",
@@ -738,9 +738,9 @@
       "dataset_id": "gsm8k",
       "provider": "huggingface",
       "provider_id": "openai/gsm8k",
-      "last_checked_at": "2026-12-29T12:56:05Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "740312add88f781978c0658806c59bc2815b9866",
@@ -756,9 +756,9 @@
       "dataset_id": "helpsteer2",
       "provider": "huggingface",
       "provider_id": "nvidia/HelpSteer2",
-      "last_checked_at": "2026-12-29T12:56:05Z",
-      "last_probe_outcome": "initial_observation",
-      "last_outcome": "initial_observation",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "no_change",
+      "last_outcome": "no_change",
       "changes": [],
       "snapshot": {
         "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
@@ -859,6 +859,232 @@
         "disabled": false,
         "private": false
       }
+    },
+    "google-wellformed-query::huggingface::google-research-datasets/google_wellformed_query": {
+      "dataset_id": "google-wellformed-query",
+      "provider": "huggingface",
+      "provider_id": "google-research-datasets/google_wellformed_query",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "287f895e19da0c028407dd0b6356efffc9401ecf",
+        "last_modified": "2024-01-18T11:04:23.000Z",
+        "title": "GoogleWellformedQuery",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "haluquestqa::huggingface::UKPLab/HaluQuestQA": {
+      "dataset_id": "haluquestqa",
+      "provider": "huggingface",
+      "provider_id": "UKPLab/HaluQuestQA",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "8175bd592aa78f2972b68cb646d50a3ed18f4476",
+        "last_modified": "2025-05-28T16:40:23.000Z",
+        "title": "HaluQuestQA",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hard2verify::huggingface::Salesforce/Hard2Verify": {
+      "dataset_id": "hard2verify",
+      "provider": "huggingface",
+      "provider_id": "Salesforce/Hard2Verify",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "8f1226246127de3775e92006435ec84781183079",
+        "last_modified": "2025-10-17T04:48:38.000Z",
+        "title": "Salesforce/Hard2Verify",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "herb::huggingface::Salesforce/HERB": {
+      "dataset_id": "herb",
+      "provider": "huggingface",
+      "provider_id": "Salesforce/HERB",
+      "last_checked_at": "2026-12-31T12:37:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "a00bca08f9118e482e6de9951fdcb654fbed5343",
+        "last_modified": "2025-07-01T03:55:51.000Z",
+        "title": "Salesforce/HERB",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-bhasha-abhijnaanam::huggingface::ai4bharat/Bhasha-Abhijnaanam": {
+      "dataset_id": "hf-ai4bharat-bhasha-abhijnaanam",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/Bhasha-Abhijnaanam",
+      "last_checked_at": "2026-12-31T12:37:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "c54a95d9b9d62c891a03bd5da60715df7176b097",
+        "last_modified": "2023-06-22T08:01:44.000Z",
+        "title": "Bhasha-Abhijnaanam",
+        "license": "cc0-1.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-indic-rag-suite::huggingface::ai4bharat/Indic-Rag-Suite": {
+      "dataset_id": "hf-ai4bharat-indic-rag-suite",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/Indic-Rag-Suite",
+      "last_checked_at": "2026-12-31T12:37:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "72117d48b08e19a8b42ca537e483d4bb7b97d3d3",
+        "last_modified": "2025-06-07T13:28:45.000Z",
+        "title": "Multilingual Indic RAG Suite",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-indiccontexteval::huggingface::ai4bharat/IndicContextEval": {
+      "dataset_id": "hf-ai4bharat-indiccontexteval",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/IndicContextEval",
+      "last_checked_at": "2026-12-31T12:37:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "d9c03758652771b6ac9dc98d06a5ba6e15c6bd5a",
+        "last_modified": "2026-06-19T14:26:05.000Z",
+        "title": "IndicContextEval",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-indicifeval::huggingface::ai4bharat/IndicIFEval": {
+      "dataset_id": "hf-ai4bharat-indicifeval",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/IndicIFEval",
+      "last_checked_at": "2026-12-31T12:37:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "fed97cb8bb6bc5cc3236352f4e4c3d16c4db28c9",
+        "last_modified": "2026-12-01T17:24:38.000Z",
+        "title": "ai4bharat/IndicIFEval",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-mango::huggingface::ai4bharat/MANGO": {
+      "dataset_id": "hf-ai4bharat-mango",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/MANGO",
+      "last_checked_at": "2026-12-31T12:37:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "4626e0c72c4d0aa70ce97be3755c0fbc3a2fd8cf",
+        "last_modified": "2025-05-13T17:21:18.000Z",
+        "title": "MANGO",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-pralekha::huggingface::ai4bharat/Pralekha": {
+      "dataset_id": "hf-ai4bharat-pralekha",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/Pralekha",
+      "last_checked_at": "2026-12-31T12:37:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "4c16a270141891dd5c3e98f6f4f207f11bd11236",
+        "last_modified": "2026-01-20T11:19:49.000Z",
+        "title": "Pralekha",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-ai4bharat-rural-women-bhojpuri::huggingface::ai4bharat/Rural_Women_Bhojpuri": {
+      "dataset_id": "hf-ai4bharat-rural-women-bhojpuri",
+      "provider": "huggingface",
+      "provider_id": "ai4bharat/Rural_Women_Bhojpuri",
+      "last_checked_at": "2026-12-31T12:37:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b8058d00de0bc4d89beeb568f6ca431848a9fe14",
+        "last_modified": "2025-06-15T06:16:27.000Z",
+        "title": "Rural Bhojpuri ASR Dataset",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-alexshpunt-explicit-edit-benchmark::huggingface::alexshpunt/explicit-edit-benchmark": {
+      "dataset_id": "hf-alexshpunt-explicit-edit-benchmark",
+      "provider": "huggingface",
+      "provider_id": "alexshpunt/explicit-edit-benchmark",
+      "last_checked_at": "2026-12-31T12:37:34Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b427ce53674d0d0c2e2f5defb6aef18fad706e73",
+        "last_modified": "2026-12-03T20:19:27.000Z",
+        "title": "Explicit Edit Benchmark",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-alibaba-multimodal-industrial-ai-industrybench-mipu::huggingface::alibaba-multimodal-industrial-ai/IndustryBench-MIPU": {
+      "dataset_id": "hf-alibaba-multimodal-industrial-ai-industrybench-mipu",
+      "provider": "huggingface",
+      "provider_id": "alibaba-multimodal-industrial-ai/IndustryBench-MIPU",
+      "last_checked_at": "2026-12-31T12:37:34Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
     }
   }
 }
