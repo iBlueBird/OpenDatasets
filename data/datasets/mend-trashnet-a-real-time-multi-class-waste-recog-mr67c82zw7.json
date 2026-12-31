@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-trashnet-a-real-time-multi-class-waste-recog-mr67c82zw7",
+  "slug": "mend-trashnet-a-real-time-multi-class-waste-recog-mr67c82zw7",
+  "name": "TrashNet++: A Real-Time Multi-Class Waste Recognition Dataset for Smart City and IoT Applications",
+  "description": "TrashNet++: A Real-Time Multi-Class Waste Recognition Dataset for Smart City and IoT Applications. It contains 2,600 high-resolution RGB images (with 8,320 objects) annotated and labeled into seven classes of wastes.",
+  "homepage_url": "https://data.mendeley.com/datasets/mr67c82zw7/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision",
+    "sensor"
+  ],
+  "tasks": [
+    "image-classification",
+    "classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "sensor",
+    "image-classification",
+    "classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/mr67c82zw7/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/mr67c82zw7.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "TrashNet++: A Real-Time Multi-Class Waste Recognition Dataset for Smart City and IoT Applications",
+    "paper_url": "https://doi.org/10.17632/mr67c82zw7.2",
+    "doi": "10.17632/mr67c82zw7.2",
+    "authors": [
+      "Noman, Abdullah AL",
+      "Mila, Nushrat Jahan",
+      "Johora, Fatema Tuj",
+      "Bijoy, Md Hasan Imam"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}
