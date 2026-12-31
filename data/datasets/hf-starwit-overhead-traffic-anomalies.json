@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-starwit-overhead-traffic-anomalies",
+  "slug": "hf-starwit-overhead-traffic-anomalies",
+  "name": "overhead-traffic-anomalies",
+  "description": "Publisher-hosted research dataset overhead-traffic-anomalies. The official card identifies its task categories as video classification, time series forecasting, object detection; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/starwit/overhead-traffic-anomalies",
+  "publisher": {
+    "name": "starwit (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/starwit"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "video-classification",
+    "time-series-forecasting",
+    "object-detection"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "video-classification",
+    "time-series-forecasting",
+    "object-detection"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: starwit/overhead-traffic-anomalies",
+      "url": "https://huggingface.co/datasets/starwit/overhead-traffic-anomalies",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/starwit/overhead-traffic-anomalies",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision a850526f75efb820361b552c1409c3dd0c78a75c"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

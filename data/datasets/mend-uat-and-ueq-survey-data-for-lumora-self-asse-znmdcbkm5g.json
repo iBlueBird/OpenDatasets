@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-uat-and-ueq-survey-data-for-lumora-self-asse-znmdcbkm5g",
+  "slug": "mend-uat-and-ueq-survey-data-for-lumora-self-asse-znmdcbkm5g",
+  "name": "UAT and UEQ Survey Data for Lumora Self-Assessment Learning System",
+  "description": "This dataset contains raw survey responses from User Acceptance Testing (UAT) and User Experience Questionnaire (UEQ) evaluations of Lumora, an intelligent self-assessment learning website.",
+  "homepage_url": "https://data.mendeley.com/datasets/znmdcbkm5g/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/znmdcbkm5g/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/znmdcbkm5g.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "UAT and UEQ Survey Data for Lumora Self-Assessment Learning System",
+    "paper_url": "https://doi.org/10.17632/znmdcbkm5g.2",
+    "doi": "10.17632/znmdcbkm5g.2",
+    "authors": [
+      "Marcellino, Hansen",
+      "Alauddin, Muhammad Syahril",
+      "Gosti, Bill",
+      "Adhin, Fawzil",
+      "Pangestu, Gusti"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}
