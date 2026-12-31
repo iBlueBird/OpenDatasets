@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-kennethdot-ghana-english-twi-code-switching-speech",
+  "slug": "hf-kennethdot-ghana-english-twi-code-switching-speech",
+  "name": "Ghana English-Twi Code-switching Speech",
+  "description": "Publisher-hosted research dataset Ghana English-Twi Code-switching Speech. The official card identifies its task categories as text to speech, automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Kennethdot/Ghana_English-Twi_Code-switching_Speech",
+  "publisher": {
+    "name": "Kennethdot (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Kennethdot"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Kennethdot/Ghana_English-Twi_Code-switching_Speech",
+      "url": "https://huggingface.co/datasets/Kennethdot/Ghana_English-Twi_Code-switching_Speech",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Kennethdot/Ghana_English-Twi_Code-switching_Speech",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision c7ef960a563c5e8c8ea2dc8060a26876eea07a08"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en",
+    "tw"
+  ]
+}

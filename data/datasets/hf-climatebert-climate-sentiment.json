@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-climatebert-climate-sentiment",
+  "slug": "hf-climatebert-climate-sentiment",
+  "name": "climate sentiment",
+  "description": "Publisher card summary: Dataset Card for climate_sentiment Dataset Summary We introduce an expert-annotated dataset for classifying climate-related sentiment of climate-related paragraphs in corporate disclosures. Declared task categories: text classification.",
+  "homepage_url": "https://huggingface.co/datasets/climatebert/climate_sentiment",
+  "publisher": {
+    "name": "climatebert (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/climatebert"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-classification"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+    "spdx_id": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: climatebert/climate_sentiment",
+      "url": "https://huggingface.co/datasets/climatebert/climate_sentiment",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/climatebert/climate_sentiment",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision f261b1fd1af11195db3bdfd809a37a85e0d9fbc2"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
