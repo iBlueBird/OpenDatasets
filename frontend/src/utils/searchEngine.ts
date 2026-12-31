@@ -456,6 +456,14 @@ export function searchSuggestions(datasets: DatasetMetadata[], query: string, li
   if (normalized.length < 2) return []
   const ranked = datasets.map(dataset => ({ dataset, score: searchRelevance(dataset, query) }))
     .filter(x => x.score > 0 && normalizeSearchText(x.dataset.name) !== normalized)
-    .sort((a,b) => b.score-a.score || a.dataset.name.localeCompare(b.dataset.name) || a.dataset.slug.localeCompare(b.dataset.slug))
+    .map(x => {
+      // For equal lexical scores, a typo in the leading name token is a
+      // better completion than the same typo match buried in a long title.
+      // Only autocomplete ordering changes; the search score is untouched.
+      const first = normalizeSearchText(x.dataset.name).split(' ')[0]
+      const leadingTypo = canTypo(normalized) && canTypo(first) && isOneEditApart(normalized, first)
+      return { ...x, leadingTypo: Number(leadingTypo) }
+    })
+    .sort((a,b) => b.score-a.score || b.leadingTypo-a.leadingTypo || a.dataset.name.localeCompare(b.dataset.name) || a.dataset.slug.localeCompare(b.dataset.slug))
   return [...new Set(ranked.map(x => x.dataset.name))].slice(0, Math.max(0, Math.min(10, limit)))
 }

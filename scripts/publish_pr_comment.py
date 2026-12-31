@@ -36,8 +36,8 @@ from scripts.pr_url_validator import validate_url_security  # noqa: E402
 
 STICKY_MARKER = "<!-- opendatasets-scientific-premerge-review -->"
 META_MARKER_RE = re.compile(r"<!-- opendatasets-review-meta:(\{[^>]+\}) -->")
-MAX_COMPRESSED_BYTES = 2 * 1024 * 1024  # 2 MiB
-MAX_ARTIFACT_BYTES = 2 * 1024 * 1024  # 2 MiB
+MAX_COMPRESSED_BYTES = 8 * 1024 * 1024  # 8 MiB
+MAX_ARTIFACT_BYTES = 8 * 1024 * 1024  # 8 MiB
 MAX_ARCHIVE_ENTRIES = 5
 MAX_COMMENT_CHARS = 60000
 MAX_JSON_DEPTH = 12

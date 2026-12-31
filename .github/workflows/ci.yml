@@ -20,9 +20,9 @@ jobs:
   python-validation:
     name: Python Metadata Validation
     runs-on: ubuntu-latest
-    # At 3,500 records the unchanged pytest suite reached the 30-minute job limit.
+    # At 5,000 records allow for the unchanged full suite and expanded dataset audits.
     # Allow the full suite and both dataset audits to complete; no checks are skipped.
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -129,11 +129,11 @@ jobs:
           exit $AUDIT_EXIT_CODE
         continue-on-error: true
 
-      - name: Enforce combined audit artifact budget (<= 2 MB)
+      - name: Enforce combined audit artifact budget (<= 8 MiB)
         id: audit-budget
         if: always() && steps.dataset-changes.outputs.should_audit == 'true'
         run: |
-          MAX_BYTES=2097152 # 2 MiB combined budget
+          MAX_BYTES=8388608 # 8 MiB combined budget
           AUDIT_DIR="$RUNNER_TEMP/audit-reports"
           REV_DIR="$RUNNER_TEMP/scientific-review"
           AUDIT_BYTES=0
@@ -170,7 +170,7 @@ jobs:
           COMBINED_BYTES=$((AUDIT_BYTES + REV_BYTES))
           echo "Combined artifact size: $COMBINED_BYTES bytes (audit=$AUDIT_BYTES, review=$REV_BYTES, budget=$MAX_BYTES bytes)"
           if [ "$COMBINED_BYTES" -gt "$MAX_BYTES" ]; then
-            echo "::error::Combined audit artifacts ($COMBINED_BYTES bytes) exceed 2 MiB budget ($MAX_BYTES bytes)."
+            echo "::error::Combined audit artifacts ($COMBINED_BYTES bytes) exceed 8 MiB budget ($MAX_BYTES bytes)."
             rm -rf "$AUDIT_DIR" "$REV_DIR"
             echo "within_budget=false" >> "$GITHUB_OUTPUT"
             exit 1
