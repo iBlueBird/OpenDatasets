@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-impact1337-moroccan-accent-coding-english-speech",
+  "slug": "hf-impact1337-moroccan-accent-coding-english-speech",
+  "name": "moroccan-accent-coding-english-speech",
+  "description": "Publisher-hosted research dataset moroccan-accent-coding-english-speech. The official card identifies its task categories as automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/Impact1337/moroccan-accent-coding-english-speech",
+  "publisher": {
+    "name": "Impact1337 (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Impact1337"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Impact1337/moroccan-accent-coding-english-speech",
+      "url": "https://huggingface.co/datasets/Impact1337/moroccan-accent-coding-english-speech",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Impact1337/moroccan-accent-coding-english-speech",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 57fec85c107b74080b2db492fa3fd160b0e47fea"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}
