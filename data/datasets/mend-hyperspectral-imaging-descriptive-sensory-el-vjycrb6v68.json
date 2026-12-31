@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-hyperspectral-imaging-descriptive-sensory-el-vjycrb6v68",
+  "slug": "mend-hyperspectral-imaging-descriptive-sensory-el-vjycrb6v68",
+  "name": "Hyperspectral imaging, descriptive sensory, electronic tongue, and physicochemical dataset of 198 pork belly samples, with analysis code",
+  "description": "198 pork belly samples were collected weekly over four weeks (batches 1-4), starting 31 March 2025, at a commercial slaughterhouse in Anseong, Republic of Korea.",
+  "homepage_url": "https://data.mendeley.com/datasets/vjycrb6v68/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-segmentation",
+    "image-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "vision",
+    "image-segmentation",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/vjycrb6v68/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/vjycrb6v68.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Hyperspectral imaging, descriptive sensory, electronic tongue, and physicochemical dataset of 198 pork belly samples, with analysis code",
+    "paper_url": "https://doi.org/10.17632/vjycrb6v68.1",
+    "doi": "10.17632/vjycrb6v68.1",
+    "authors": [
+      "Lee, Seokjun",
+      "Kim, Hye-Jin",
+      "Ju, Jeong Beom",
+      "Choi, Hyunsu",
+      "Kim, Dae Seung",
+      "Jung, Samooel",
+      "Lee, Dongheon",
+      "Jo, Cheorun"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

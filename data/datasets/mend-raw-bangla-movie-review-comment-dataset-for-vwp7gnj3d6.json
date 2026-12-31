@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-raw-bangla-movie-review-comment-dataset-for-vwp7gnj3d6",
+  "slug": "mend-raw-bangla-movie-review-comment-dataset-for-vwp7gnj3d6",
+  "name": "Raw Bangla Movie Review Comment Dataset for Sentiment Analysis and Natural Language Processing",
+  "description": "This dataset presents a collection of 5,000 raw Bangla (Bengali) movie review comments collected in 2026 from online platforms for research purposes.",
+  "homepage_url": "https://data.mendeley.com/datasets/vwp7gnj3d6/3",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "nlp",
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/vwp7gnj3d6/3",
+      "type": "repository",
+      "notes": "Version 3; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/vwp7gnj3d6.3",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Raw Bangla Movie Review Comment Dataset for Sentiment Analysis and Natural Language Processing",
+    "paper_url": "https://doi.org/10.17632/vwp7gnj3d6.3",
+    "doi": "10.17632/vwp7gnj3d6.3",
+    "authors": [
+      "Hossain, Sabbir",
+      "Islam, Humayet",
+      "Khan, Neha",
+      "Alam, Md. Monjarul",
+      "Uddin, M. Jalal",
+      "Islam, Md. Rakibul"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  },
+  "languages": [
+    "bn"
+  ]
+}

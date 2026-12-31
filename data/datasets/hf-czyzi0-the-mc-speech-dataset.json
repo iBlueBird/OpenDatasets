@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-czyzi0-the-mc-speech-dataset",
+  "slug": "hf-czyzi0-the-mc-speech-dataset",
+  "name": "the-mc-speech-dataset",
+  "description": "Publisher-hosted research dataset the-mc-speech-dataset. The official card identifies its task categories as text to speech, automatic speech recognition; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/czyzi0/the-mc-speech-dataset",
+  "publisher": {
+    "name": "czyzi0 (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/czyzi0"
+  },
+  "modalities": [
+    "audio",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "audio",
+    "nlp",
+    "multimodal",
+    "text-to-speech",
+    "automatic-speech-recognition"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: czyzi0/the-mc-speech-dataset",
+      "url": "https://huggingface.co/datasets/czyzi0/the-mc-speech-dataset",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/czyzi0/the-mc-speech-dataset",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision f963f8199cf8d4b4a0e828adc4d112f7b6bde04b"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "pl"
+  ]
+}

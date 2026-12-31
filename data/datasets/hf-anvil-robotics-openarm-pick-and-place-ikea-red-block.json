@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-anvil-robotics-openarm-pick-and-place-ikea-red-block",
+  "slug": "hf-anvil-robotics-openarm-pick-and-place-ikea-red-block",
+  "name": "openarm-pick-and-place-ikea-red-block",
+  "description": "Publisher card summary: openarm-pick-and-place-ikea-red-block Single-arm OpenArm dataset for pick-and-place of an IKEA red block, collected with Quest VR teleop (right arm only). Declared task categories: robotics.",
+  "homepage_url": "https://huggingface.co/datasets/anvil-robotics/openarm-pick-and-place-ikea-red-block",
+  "publisher": {
+    "name": "anvil-robotics (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/anvil-robotics"
+  },
+  "modalities": [
+    "tabular",
+    "time-series",
+    "vision"
+  ],
+  "tasks": [
+    "robotics"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "tabular",
+    "time-series",
+    "vision",
+    "robotics"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: anvil-robotics/openarm-pick-and-place-ikea-red-block",
+      "url": "https://huggingface.co/datasets/anvil-robotics/openarm-pick-and-place-ikea-red-block",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/anvil-robotics/openarm-pick-and-place-ikea-red-block",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1e79c38034872b73e29fc033654d0bb21705a879"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-onidra-a-clinically-annotated-survey-dataset-sg2whyws4h",
+  "slug": "mend-onidra-a-clinically-annotated-survey-dataset-sg2whyws4h",
+  "name": "Onidra: A Clinically Annotated Survey Dataset for Insomnia and Anxiety Assessment Based on ISI and HAM-A",
+  "description": "Considering their growing global prevalence, Onidra was developed as a large-scale clinically annotated dataset to support research on the integrated assessment of insomnia and anxiety.",
+  "homepage_url": "https://data.mendeley.com/datasets/sg2whyws4h/2",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/sg2whyws4h/2",
+      "type": "repository",
+      "notes": "Version 2; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/sg2whyws4h.2",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Onidra: A Clinically Annotated Survey Dataset for Insomnia and Anxiety Assessment Based on ISI and HAM-A",
+    "paper_url": "https://doi.org/10.17632/sg2whyws4h.2",
+    "doi": "10.17632/sg2whyws4h.2",
+    "authors": [
+      "Begum, Afsana",
+      "Khalib, Zahereel Ishwar Abdul",
+      "Mahmud, Imran",
+      "Piyas, Bibhas Roy Chowdhury",
+      "Mohiuddin, K.M.",
+      "Khan, Meher Durdana",
+      "Khanam, Bilkis",
+      "Dina, Farhana Kabir",
+      "Laboni, Farzana Akter",
+      "Iffat, Sajia",
+      "Islam, Shahrin",
+      "Hossen, Shazzad",
+      "Tisha, Fatama Jannat"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}
