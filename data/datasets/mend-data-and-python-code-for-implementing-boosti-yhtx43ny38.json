@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-data-and-python-code-for-implementing-boosti-yhtx43ny38",
+  "slug": "mend-data-and-python-code-for-implementing-boosti-yhtx43ny38",
+  "name": "Data and Python Code for Implementing Boosting Machines to Predict Local Buckling Strength of CFS Channels with Staggered Web Perforations",
+  "description": "ML paper-Copy1.ipynb — Reproducible Jupyter notebook: data loading, preprocessing, model training (e.g., XGBoost and baselines), metrics, and plots; includes DSM vs ML comparisons.",
+  "homepage_url": "https://data.mendeley.com/datasets/yhtx43ny38/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/yhtx43ny38/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/yhtx43ny38.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Data and Python Code for Implementing Boosting Machines to Predict Local Buckling Strength of CFS Channels with Staggered Web Perforations",
+    "paper_url": "https://doi.org/10.17632/yhtx43ny38.1",
+    "doi": "10.17632/yhtx43ny38.1",
+    "authors": [
+      "Simwanda, Lenganji",
+      "Perampalam, Gatheeshgar"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

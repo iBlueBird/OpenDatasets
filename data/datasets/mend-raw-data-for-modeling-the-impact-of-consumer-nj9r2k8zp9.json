@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-raw-data-for-modeling-the-impact-of-consumer-nj9r2k8zp9",
+  "slug": "mend-raw-data-for-modeling-the-impact-of-consumer-nj9r2k8zp9",
+  "name": "Raw data for modeling the impact of consumer satisfaction on attitude toward the brand, brand preference, and purchase intentions of dairy products.",
+  "description": "This data are collected via an online self-administered questionnaire from a sample of 195 Moroccan consumers of dairy products offered by the SAKIA brand.",
+  "homepage_url": "https://data.mendeley.com/datasets/nj9r2k8zp9/4",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/nj9r2k8zp9/4",
+      "type": "repository",
+      "notes": "Version 4; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/nj9r2k8zp9.4",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2020"
+  },
+  "citation": {
+    "paper_title": "Raw data for modeling the impact of consumer satisfaction on attitude toward the brand, brand preference, and purchase intentions of dairy products.",
+    "paper_url": "https://doi.org/10.17632/nj9r2k8zp9.4",
+    "doi": "10.17632/nj9r2k8zp9.4",
+    "authors": [
+      "Boubker, Omar"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

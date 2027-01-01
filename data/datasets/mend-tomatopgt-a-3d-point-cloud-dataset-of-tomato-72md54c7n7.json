@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-tomatopgt-a-3d-point-cloud-dataset-of-tomato-72md54c7n7",
+  "slug": "mend-tomatopgt-a-3d-point-cloud-dataset-of-tomato-72md54c7n7",
+  "name": "TomatoPGT: A 3D point cloud dataset of tomato plants for segmentation and plant-trait extraction",
+  "description": "For each plant and stage, 60–70 overlapping RGB images were acquired and reconstructed into metrically scaled 3D point clouds using structure-from-motion and multi-view stereo techniques.",
+  "homepage_url": "https://data.mendeley.com/datasets/72md54c7n7/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/72md54c7n7/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/72md54c7n7.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "TomatoPGT: A 3D point cloud dataset of tomato plants for segmentation and plant-trait extraction",
+    "paper_url": "https://doi.org/10.17632/72md54c7n7.1",
+    "doi": "10.17632/72md54c7n7.1",
+    "authors": [
+      "Nethala, Prasad",
+      "Um, Dugan",
+      "Mccoy, Samantha",
+      "Gibson, Seth",
+      "Bhandari, Mahendra",
+      "Lee, Kiju"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

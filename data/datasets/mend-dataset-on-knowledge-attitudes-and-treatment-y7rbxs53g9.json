@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-dataset-on-knowledge-attitudes-and-treatment-y7rbxs53g9",
+  "slug": "mend-dataset-on-knowledge-attitudes-and-treatment-y7rbxs53g9",
+  "name": "Dataset on knowledge, attitudes, and treatment experiences regarding GLP‑1‑based injectable therapies among adults interested in weight management",
+  "description": "The dataset also contains free‑text fields where participants could provide comments, suggestions, or brief descriptions of their personal weight‑loss experiences.",
+  "homepage_url": "https://data.mendeley.com/datasets/y7rbxs53g9/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/y7rbxs53g9/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/y7rbxs53g9.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Dataset on knowledge, attitudes, and treatment experiences regarding GLP‑1‑based injectable therapies among adults interested in weight management",
+    "paper_url": "https://doi.org/10.17632/y7rbxs53g9.1",
+    "doi": "10.17632/y7rbxs53g9.1",
+    "authors": [
+      "Esmaeel, Safya E.",
+      "Alanazi , Khfooq Salamah",
+      "Alanazi, Joori Badi Rasheed",
+      "Alshaheen, Hanan Mahmoud",
+      "Alenazi, Sarah Waleed",
+      "Hlil Alanazi, Maha Abdullatif",
+      "Al-Asmar Al-Anazi, Asma Atallah",
+      "Manzil Al-Anzi, Lina Mohammed",
+      "Alruwaili , Reem Abdullah B",
+      "Alanazi , Alaa Ali",
+      "Abu Alsel , Baraah",
+      "Fahmy, Eslam K.",
+      "Fawzy, Manal"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-tiger-lab-imagenworld",
+  "slug": "hf-tiger-lab-imagenworld",
+  "name": "ImagenWorld",
+  "description": "Publisher-hosted research dataset ImagenWorld. The official card identifies its task categories as image text to image, text to image; consult the linked card for data sources, collection details and evaluation protocols.",
+  "homepage_url": "https://huggingface.co/datasets/TIGER-Lab/ImagenWorld",
+  "publisher": {
+    "name": "TIGER-Lab (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/TIGER-Lab"
+  },
+  "modalities": [
+    "vision",
+    "nlp",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-text-to-image",
+    "text-to-image"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "vision",
+    "nlp",
+    "multimodal",
+    "image-text-to-image",
+    "text-to-image"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: TIGER-Lab/ImagenWorld",
+      "url": "https://huggingface.co/datasets/TIGER-Lab/ImagenWorld",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/TIGER-Lab/ImagenWorld",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 9865ea3a74b7ddcd7c303be323d19344bbb3322f"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "en"
+  ]
+}

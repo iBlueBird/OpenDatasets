@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mend-data-for-sanwei-doukou-decoction-and-related-2gn4zcg7nx",
+  "slug": "mend-data-for-sanwei-doukou-decoction-and-related-2gn4zcg7nx",
+  "name": "Data for: Sanwei Doukou Decoction and Related Formulas for Insomnia: A Scoping Review of Clinical and Nonclinical Research",
+  "description": "This dataset accompanies a scoping review of Sanwei Doukou Decoction (Sugemule-3; SG-3) and Sugemule-4 (SG-4) for insomnia.",
+  "homepage_url": "https://data.mendeley.com/datasets/2gn4zcg7nx/1",
+  "publisher": {
+    "name": "Mendeley Data",
+    "type": "unknown",
+    "url": "https://data.mendeley.com"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "mendeley-data",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Version-specific repository landing page and DataCite metadata declare CC BY 4.0. Review attribution, upstream rights, privacy, consent and applicable conditions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Mendeley Data versioned landing page",
+      "url": "https://data.mendeley.com/datasets/2gn4zcg7nx/1",
+      "type": "repository",
+      "notes": "Version 1; HTTP 200, matching citation DOI and CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.17632/2gn4zcg7nx.1",
+      "type": "archive",
+      "notes": "Published, version-specific dataset DOI; registered title, authors, rights and deposited description."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Matched DataCite dataset registration and versioned repository landing-page HTTP 200 evidence (live or retained from the preceding source-review batch), exact citation DOI, and CC BY 4.0 declaration. Raw files, sample counts, overlap, labels, splits, upstream rights, and scientific validity were not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Data for: Sanwei Doukou Decoction and Related Formulas for Insomnia: A Scoping Review of Clinical and Nonclinical Research",
+    "paper_url": "https://doi.org/10.17632/2gn4zcg7nx.1",
+    "doi": "10.17632/2gn4zcg7nx.1",
+    "authors": [
+      "徐, 志远",
+      "nancuo, Suo",
+      "Sun, Ziyan",
+      "Li, Shuxin",
+      "Zhou, Zejia",
+      "Dengdeng, Suonan",
+      "Huang, Feng",
+      "Zhu, Xiaoyi",
+      "Hou, Sinan",
+      "Zhang, Chunjiao",
+      "Wang, Zhangyu",
+      "Guo, Qi",
+      "Dhondrup, Rinchen",
+      "Yang, Yuhong",
+      "Duojie, Renzeng"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Mendeley Data is the repository, not a claim of ownership or authorship. See the deposit for acquisition, annotations, and limitations."
+  }
+}

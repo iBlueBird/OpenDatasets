@@ -11,7 +11,7 @@
 Phase 5 introduces two complementary, security-isolated automation pipelines:
 
 1. **Pre-Merge Scientific PR Review (`CI` + `Scientific PR Review Comment Publisher`)**:
-   - **Unprivileged Evaluation (`ci.yml`)**: Runs on `pull_request` with `permissions: contents: read` and `persist-credentials: false`. Executes immutable change detection, schema/ratchet validation, bounded URL validation, authoritative DOI verification, and incremental semantic duplicate screening. Produces bounded JSON and Markdown artifacts (`<= 2 MiB`, 7-day retention).
+   - **Unprivileged Evaluation (`ci.yml`)**: Runs on `pull_request` with `permissions: contents: read` and `persist-credentials: false`. Executes immutable change detection, schema/ratchet validation, bounded URL validation, authoritative DOI verification, and incremental semantic duplicate screening. Produces bounded JSON and Markdown artifacts (`<= 8 MiB`, 7-day retention).
    - **Trusted Comment Publication (`pr-review-comment.yml`)**: Runs on `workflow_run` (`workflows: ["CI"]`, `types: [completed]`) using **only trusted default-branch (`main`) code**. Downloads the untrusted audit artifact, validates workflow run identity, repository identity, PR association, and head SHA via the GitHub API, prevents stale runs from overwriting newer reviews, sanitizes Markdown, and updates a single sticky PR comment.
 
 2. **Scheduled Metadata Drift Monitor (`metadata-drift-monitor.yml`)**:
@@ -83,7 +83,7 @@ Implemented in `scripts/pr_duplicate_screener.py`:
 Implemented in `scripts/publish_pr_comment.py` and `.github/workflows/pr-review-comment.yml`:
 - PR evaluation runs unprivileged (`contents: read`, no `pull_request_target`, no secret exposure).
 - Comment publication runs in a separate `workflow_run` job checking out **only** `main`, serialized per PR (`cancel-in-progress: false`), verifying workflow `path` (`.github/workflows/ci.yml`), workflow `name`, repository `id` and `full_name`, `event == 'pull_request'`, `status == 'completed'`, and fork-safe PR association.
-- **Pre-Extraction Archive Validation:** Inspects artifact metadata via GitHub API before downloading, enforces `<= 2 MiB` compressed and uncompressed limits, rejects unexpected files, path traversal, symlinks, duplicate entries, and decompression bombs.
+- **Pre-Extraction Archive Validation:** Inspects artifact metadata via GitHub API before downloading, enforces `<= 8 MiB` compressed and uncompressed limits, rejects unexpected files, path traversal, symlinks, duplicate entries, and decompression bombs.
 - **Trusted Template Rendering:** Untrusted Markdown from the artifact is **never** published directly. Instead, `pr-scientific-review.json` is validated against a strict bounded schema and rendered using a trusted default-branch template with escaped fields, neutralized `@mentions`/HTML/links/images/headings, and an explicit disclaimer that automated findings are not independent scientific certification.
 - **Stale Run & Race Protection:** Verifies `pr.state == 'open'` and `workflow_run.head_sha == pr.head.sha` both at start and immediately before `PATCH`/`POST` comment mutation, updating only the `github-actions[bot]`-owned sticky comment (`<!-- opendatasets-scientific-premerge-review -->`).
 
@@ -95,7 +95,7 @@ Implemented in `scripts/detect_metadata_drift.py` and `scripts/publish_drift_iss
 - Supports **Hugging Face** (`/api/datasets/{repo_id}`) and **Zenodo** (`/api/records/{id}`).
 - Uses deterministic rotating batches (`batch_size=15` nightly at `04:30 UTC`, `max_runtime=300s`, `concurrency=3`, host rate-limiting) persisted in `drift-state.json` on `monitoring-state` via 3-way conflict-reconciled pushes (`sync_drift_state_push`) that preserve `state.json` from `source-link-monitor.yml`.
 - Distinguishes `initial_observation` from `confirmed_change` and preserves unresolved findings across transient `temporarily_unavailable` / `rate_limited` / `inconclusive` probes.
-- **Global Budgets:** URL checks capped at `max_urls=50`, `max_total_requests=120`, `max_runtime=60s`; DOI checks capped at `max_dois=25`, `max_total_requests=75`, `max_runtime=45s`; combined CI audit + review artifacts strictly `<= 2 MiB` with 7-day retention; default pytest `<= 30s`. Note: socket connect/read timeouts (`8.0s`) are per-operation and streaming bodies are capped at `64 KiB` (not hard OS-level `SIGALRM` interrupts).
+- **Global Budgets:** URL checks capped at `max_urls=50`, `max_total_requests=120`, `max_runtime=60s`; DOI checks capped at `max_dois=25`, `max_total_requests=75`, `max_runtime=45s`; combined CI audit + review artifacts strictly `<= 8 MiB` with 7-day retention; default pytest `<= 30s`. Note: socket connect/read timeouts (`8.0s`) are per-operation and streaming bodies are capped at `64 KiB` (not hard OS-level `SIGALRM` interrupts).
 
 ---
 

@@ -11,7 +11,7 @@ Verifies:
 8. Audit command failures capture actual exit codes and preserve diagnostic reports.
 9. Missing expected report files are detected by validation.
 10. Invalid JSON reports are detected by validation.
-11. Oversized artifact output (> 2 MiB) is rejected and cleaned up.
+11. Oversized artifact output (> 8 MiB) is rejected and cleaned up.
 12. Workflow dispatch explicitly triggers audit.
 """
 
@@ -358,29 +358,35 @@ def test_audit_compacts_json_without_discarding_evidence(tmp_path: Path):
         assert (output_dir / f"{stem}-summary.md").read_text(encoding="utf-8") == "# Summary\n"
 
 
-def test_oversized_artifact_budget_enforcement(tmp_path: Path):
-    """Verify that oversized artifact output (> 2 MiB) is rejected and cleaned up."""
+@pytest.mark.parametrize("event", ["push", "pull_request"])
+@pytest.mark.parametrize("size,expected", [(8 * 1024 * 1024, 0), (8 * 1024 * 1024 + 1, 1)])
+def test_oversized_artifact_budget_enforcement(tmp_path: Path, size: int, expected: int, event: str):
+    """Exercise the actual workflow budget step at and above its finite limit."""
+    workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml").read_text()
+    step = workflow.split("id: audit-budget", 1)[1].split("      - name:", 1)[0]
+    script = step.split("run: |\n", 1)[1]
+    script = "\n".join(line[10:] for line in script.splitlines())
+    script = script.replace("${{ github.event_name }}", event)
     audit_dir = tmp_path / "audit-reports"
     audit_dir.mkdir()
-
-    # Create 2.5 MiB dummy report
-    big_file = audit_dir / "oversized-report.json"
-    big_file.write_bytes(b"0" * (2 * 1024 * 1024 + 500 * 1024))
-
-    max_bytes = 2097152  # 2 MiB
-    total_bytes = sum(f.stat().st_size for f in audit_dir.rglob("*") if f.is_file())
-    assert total_bytes > max_bytes
-
-    # Simulate budget enforcement logic
-    within_budget = total_bytes <= max_bytes
-    if not within_budget:
-        for f in list(audit_dir.rglob("*")):
-            if f.is_file():
-                f.unlink()
-
-    assert within_budget is False
-    remaining_files = list(audit_dir.glob("*"))
-    assert len(remaining_files) == 0
+    report = audit_dir / "report.json"
+    if event == "pull_request":
+        review = tmp_path / "scientific-review"
+        review.mkdir()
+        (review / "pr-scientific-review.json").write_bytes(b"{}")
+        (review / "pr-scientific-review.md").write_bytes(b"# Review")
+        size -= 10  # Both review files count toward the combined budget.
+    report.write_bytes(b"0" * size)
+    output = tmp_path / "output"
+    result = subprocess.run(
+        ["bash", "-e", "-c", script],
+        env={**os.environ, "RUNNER_TEMP": str(tmp_path), "GITHUB_OUTPUT": str(output)},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == expected, result.stdout + result.stderr
+    assert output.read_text().strip() == f"within_budget={'false' if expected else 'true'}"
+    assert report.exists() == (expected == 0)
 
 
 def test_audit_json_gzip_round_trip_and_markdown_preserved(tmp_path: Path):

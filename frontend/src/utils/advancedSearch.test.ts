@@ -81,6 +81,18 @@ describe('Phase 4 lexical search',()=>{
     expect(searchSuggestions(catalog,'cifar',1)).toHaveLength(1)
     expect(searchSuggestions(catalog,'CIFAR-10 Images')).not.toContain('CIFAR-10 Images')
   })
+  it('prefers a leading dataset name over an incidental title token for tied typo suggestions',()=>{
+    const primary = record('imagenet-1k', { name: 'ImageNet (ILSVRC 2012)' })
+    const incidental = record('transfer-learning-skin-cancer', {
+      name: 'Dataset and Code for Transfer Learning Approaches for EfficientNetV2 B0 and ImageNet skin cancer classification in convolutional neural network',
+    })
+    const examples = [incidental, primary]
+    prepareSearchCatalog(examples, 'imagnet')
+    // The lexical result score remains unchanged; only autocomplete ties differ.
+    expect(computeSearchRelevance(primary, 'imagnet')).toBe(computeSearchRelevance(incidental, 'imagnet'))
+    expect(searchSuggestions(examples, 'imagnet')).toEqual([primary.name, incidental.name])
+    expect(searchSuggestions(examples, 'imagenet')).toEqual([primary.name, incidental.name])
+  })
   it('warms in bounded slices and finishes an incomplete index when a query arrives',()=>{
     const large = Array.from({length:100},(_,i)=>record('mock-'+i))
     expect(warmSearchCatalog(large)).toBe(false)

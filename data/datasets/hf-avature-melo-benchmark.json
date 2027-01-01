@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-avature-melo-benchmark",
+  "slug": "hf-avature-melo-benchmark",
+  "name": "MELO-Benchmark",
+  "description": "Publisher card summary: MELO Benchmark This dataset contains the Multilingual Entity Linking of Occupations (MELO) Benchmark for easy loading with the HuggingFace datasets library. Declared task categories: text retrieval, sentence similarity.",
+  "homepage_url": "https://huggingface.co/datasets/Avature/MELO-Benchmark",
+  "publisher": {
+    "name": "Avature (Hugging Face publisher)",
+    "type": "unknown",
+    "url": "https://huggingface.co/Avature"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "text-retrieval",
+    "sentence-similarity"
+  ],
+  "tags": [
+    "hugging-face",
+    "research",
+    "nlp",
+    "text-retrieval",
+    "sentence-similarity"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://opensource.org/license/mit/",
+    "commercial_use": "allowed",
+    "notes": "The publisher-hosted card/API declares this repository license. Review original source material, attribution, access conditions and upstream rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Hugging Face dataset card: Avature/MELO-Benchmark",
+      "url": "https://huggingface.co/datasets/Avature/MELO-Benchmark",
+      "type": "dataset_card",
+      "notes": "Publisher repository; checked public landing page HTTP 200."
+    },
+    {
+      "title": "Hugging Face dataset API metadata",
+      "url": "https://huggingface.co/api/datasets/Avature/MELO-Benchmark",
+      "type": "documentation",
+      "notes": "Exact repository identity and declared license verified; revision 1a497e84d738727d1f6a74a9e532b2353c14dae9"
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2026-12-31",
+    "notes": "Publisher card/API identity, declared modality/task and license, and public landing page checked. Raw examples, upstream rights, consent, sample-level overlap, and scientific performance not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata for the named Hub distribution. Not a claim of ownership, raw data validation, or suitability for deployment."
+  },
+  "languages": [
+    "bg",
+    "cs",
+    "da",
+    "de",
+    "en",
+    "es",
+    "et",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "lt",
+    "lv",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sl",
+    "sv"
+  ]
+}
