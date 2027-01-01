@@ -9,6 +9,8 @@ Thank you for helping make dataset information easier to discover and check.
 - Report a reproducible UI bug or propose an improvement.
 - Improve documentation or help with an open roadmap issue.
 
+For a guided first contribution, see [starter tasks](docs/community/starter-tasks.md) or the [বাংলা নির্দেশিকা](docs/community/contributing-bn.md).
+
 Search existing issues and catalog entries before starting. For larger changes, discuss the approach in an issue first.
 
 ## First contribution (no coding required)
