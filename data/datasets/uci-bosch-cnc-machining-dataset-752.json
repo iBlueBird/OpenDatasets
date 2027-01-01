@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-bosch-cnc-machining-dataset-752",
+  "slug": "uci-bosch-cnc-machining-dataset-752",
+  "name": "Bosch CNC Machining Dataset",
+  "description": "Industrial milling-machine vibration recordings gathered from three machines; the original repository provides process labels and tri-axial accelerometer time-series.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/752/bosch+cnc+machining+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "sensor",
+    "time-series",
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "clustering"
+  ],
+  "tags": [
+    "uci",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "tabular"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared by the authoritative dataset source; inspect attribution and upstream restrictions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset landing page",
+      "url": "https://archive.ics.uci.edu/dataset/752/bosch+cnc+machining+dataset",
+      "type": "official_website",
+      "notes": "Repository dataset identity and metadata."
+    },
+    {
+      "title": "Original Bosch research dataset and data licensing",
+      "url": "https://github.com/boschresearch/CNC_Machining",
+      "type": "repository",
+      "notes": "Original repository explicitly declares CC BY 4.0 for data, separate BSD-3-Clause for code."
+    },
+    {
+      "title": "Verified original publication",
+      "url": "https://doi.org/10.1016/j.procir.2022.04.022",
+      "type": "original_paper",
+      "notes": "Paper DOI confirmed with Crossref; not a dataset DOI."
+    }
+  ],
+  "citation": {
+    "paper_title": "Smart Data Collection System for Brownfield CNC Milling Machines: A New Benchmark Dataset for Data-Driven Machine Monitoring",
+    "paper_url": "https://doi.org/10.1016/j.procir.2022.04.022",
+    "doi": "10.1016/j.procir.2022.04.022",
+    "authors": [
+      "Mohamed-Ali Tnani",
+      "Michael Feil",
+      "Klaus Diepold"
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "UCI metadata, original Bosch repository CC BY 4.0 data license and matching Crossref paper DOI/title. Raw data were not downloaded. Source metadata, not scientific validity, annotation accuracy, splits or raw file integrity."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata only. UCI is the discovery repository, not a claim of data ownership. Instance total reported by UCI; files not independently counted."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "sample_count": {
+    "total": 2700,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-untangling-the-web-how-spider-trai-10-5061-dryad-59zw3r2m4",
+  "slug": "dryad-untangling-the-web-how-spider-trai-10-5061-dryad-59zw3r2m4",
+  "name": "Untangling the web: How spider traits link with management practices in agroecosystems",
+  "description": "This dataset accompanies the manuscript \"Untangling the Web: How Spider Traits Link with Management Practices in Agroecosystems\" .",
+  "homepage_url": "https://doi.org/10.5061/dryad.59zw3r2m4",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.59zw3r2m4",
+      "type": "repository",
+      "notes": "Version 2, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.59zw3r2m4",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Untangling the web: How spider traits link with management practices in agroecosystems",
+    "paper_url": "https://doi.org/10.5061/dryad.59zw3r2m4",
+    "doi": "10.5061/dryad.59zw3r2m4",
+    "authors": [
+      "Maura Ganz",
+      "Gilles Blandenier"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

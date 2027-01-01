@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-challenger-usa-space-shuttle-o-ring-92",
+  "slug": "uci-challenger-usa-space-shuttle-o-ring-92",
+  "name": "Challenger USA Space Shuttle O-Ring",
+  "description": "Historical NASA Space Shuttle engineering reliability observations, used as a small benchmark for regression and uncertainty analysis.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/92/challenger+usa+space+shuttle+o+ring",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "research-dataset",
+    "tabular"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared by the authoritative dataset source; inspect attribution and upstream restrictions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset landing page",
+      "url": "https://archive.ics.uci.edu/dataset/92/challenger+usa+space+shuttle+o+ring",
+      "type": "official_website",
+      "notes": "Repository dataset identity and metadata."
+    },
+    {
+      "title": "DataCite dataset identifier",
+      "url": "https://doi.org/10.24432/c5pw2t",
+      "type": "archive",
+      "notes": "Exact registered dataset identity. Registry does not supply a rights declaration; license checked at the authoritative UCI source."
+    }
+  ],
+  "citation": {
+    "paper_title": "Challenger USA Space Shuttle O-Ring",
+    "paper_url": "https://doi.org/10.24432/c5pw2t",
+    "doi": "10.24432/c5pw2t",
+    "authors": [
+      "David Draper"
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official UCI dataset metadata and landing page declare CC BY 4.0; DataCite confirms exact dataset identity and title (registry rights unspecified). Raw data not audited. Source metadata, not scientific validity, annotation accuracy, splits or raw file integrity."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata only. UCI is the discovery repository, not a claim of data ownership. Instance total reported by UCI; files not independently counted."
+  },
+  "dates": {
+    "published": "1993"
+  },
+  "sample_count": {
+    "total": 23,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

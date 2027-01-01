@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-traits-mediate-niches-an-10-5061-dryad-tmpg4f50b",
+  "slug": "dryad-data-from-traits-mediate-niches-an-10-5061-dryad-tmpg4f50b",
+  "name": "Data from: Traits mediate niches and co-occurrences of forest beetles in ways that differ among bioclimatic regions",
+  "description": "Methods We complied capture records of 468 wood-living beetle species from the three regions, along with nine morphological and ecological traits.",
+  "homepage_url": "https://doi.org/10.5061/dryad.tmpg4f50b",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.tmpg4f50b",
+      "type": "repository",
+      "notes": "Version 5, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.tmpg4f50b",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "citation": {
+    "paper_title": "Data from: Traits mediate niches and co-occurrences of forest beetles in ways that differ among bioclimatic regions",
+    "paper_url": "https://doi.org/10.5061/dryad.tmpg4f50b",
+    "doi": "10.5061/dryad.tmpg4f50b",
+    "authors": [
+      "Ryan C. Burner",
+      "Jörg G. Stephan",
+      "Lukas Drag",
+      "Tone Birkemoe",
+      "Jörg Muller",
+      "Tord Snäll",
+      "Otso Ovaskainen",
+      "Mária Potterf",
+      "Juha Siitonen",
+      "Olav Skarpaas",
+      "Inken Doerfler",
+      "Martin M. Gossner",
+      "Peter Schall",
+      "Wolfgang W. Weisser",
+      "Anne Sverdrup-Thygeson"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-inflow-and-meteorological-data-of-10-5061-dryad-w9ghx3fpj",
+  "slug": "dryad-inflow-and-meteorological-data-of-10-5061-dryad-w9ghx3fpj",
+  "name": "Inflow and meteorological data of the planned Longyangxia hydro–PV-wind power plant",
+  "description": "The monthly measured streamflow data recorded at Tangnaihe hydrological station were chosen to represent the monthly inflow data of the hydropower plant.",
+  "homepage_url": "https://doi.org/10.5061/dryad.w9ghx3fpj",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.w9ghx3fpj",
+      "type": "repository",
+      "notes": "Version 3, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.w9ghx3fpj",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2021"
+  },
+  "citation": {
+    "paper_title": "Inflow and meteorological data of the planned Longyangxia hydro–PV-wind power plant",
+    "paper_url": "https://doi.org/10.5061/dryad.w9ghx3fpj",
+    "doi": "10.5061/dryad.w9ghx3fpj",
+    "authors": [
+      "Bo Ming"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

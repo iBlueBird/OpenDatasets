@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-ship-borne-atmospheric-methane-measurements-durin-984843",
+  "slug": "pangaea-ship-borne-atmospheric-methane-measurements-durin-984843",
+  "name": "Ship-borne atmospheric methane measurements during MOSAiC Leg 4-5",
+  "description": "Minute-averaged atmospheric methane concentration and carbon isotope observations during MOSAiC ship-based measurement legs in summer and autumn 2020.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.984843",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.984843",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.984843",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Ship-borne atmospheric methane measurements during MOSAiC Leg 4-5",
+    "paper_url": "https://doi.org/10.1594/pangaea.984843",
+    "doi": "10.1594/pangaea.984843",
+    "authors": [
+      "Sellmaier, Amanda",
+      "Damm, Ellen",
+      "Sachs, Torsten",
+      "Pätzold, Falk",
+      "Nomura, Daiki",
+      "Rex, Markus"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-does-perspective-matter-a-10-5061-dryad-1hg2n56",
+  "slug": "dryad-data-from-does-perspective-matter-a-10-5061-dryad-1hg2n56",
+  "name": "Data from: Does perspective matter? A case study comparing Eulerian and Lagrangian estimates of common murre (Uria aalge) distributions",
+  "description": "Location data can be collected using surveys within a predetermined frame of reference (i.e., Eulerian sampling) or from animal-borne tracking devices (i.e., Lagrangian sampling).",
+  "homepage_url": "https://doi.org/10.5061/dryad.1hg2n56",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.1hg2n56",
+      "type": "repository",
+      "notes": "Version 1, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.1hg2n56",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2020"
+  },
+  "citation": {
+    "paper_title": "Data from: Does perspective matter? A case study comparing Eulerian and Lagrangian estimates of common murre (Uria aalge) distributions",
+    "paper_url": "https://doi.org/10.5061/dryad.1hg2n56",
+    "doi": "10.5061/dryad.1hg2n56",
+    "authors": [
+      "Elizabeth M. Phillips",
+      "John K. Horne",
+      "Jeannette E. Zamon",
+      "Jonathan J. Felis",
+      "Josh Adams"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

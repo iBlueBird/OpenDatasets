@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-drivers-of-amphibian-population-dy-10-5061-dryad-573n5tb46",
+  "slug": "dryad-drivers-of-amphibian-population-dy-10-5061-dryad-573n5tb46",
+  "name": "Drivers of amphibian population dynamics and asynchrony at local and regional scales",
+  "description": "Few previous studies have investigated how density-dependent processes and population-specific responses to weather variation influence spatial synchrony at both local and regional scales.",
+  "homepage_url": "https://doi.org/10.5061/dryad.573n5tb46",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.573n5tb46",
+      "type": "repository",
+      "notes": "Version 2, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.573n5tb46",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2020"
+  },
+  "citation": {
+    "paper_title": "Drivers of amphibian population dynamics and asynchrony at local and regional scales",
+    "paper_url": "https://doi.org/10.5061/dryad.573n5tb46",
+    "doi": "10.5061/dryad.573n5tb46",
+    "authors": [
+      "Hugo Cayuela",
+      "Richard A. Griffiths",
+      "Nurul Zakaria",
+      "Jan W. Arntzen",
+      "Pauline Priol",
+      "Jean-Paul Léna",
+      "Aurélien Besnard",
+      "Pierre Joly"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

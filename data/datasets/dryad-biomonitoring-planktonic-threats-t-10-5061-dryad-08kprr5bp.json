@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-biomonitoring-planktonic-threats-t-10-5061-dryad-08kprr5bp",
+  "slug": "dryad-biomonitoring-planktonic-threats-t-10-5061-dryad-08kprr5bp",
+  "name": "Biomonitoring planktonic threats to salmon aquaculture: morphological and eDNA metabarcoding data",
+  "description": "We undertook longitudinal evaluation at two marine aquaculture facilities on the west coast of Scotland using daily data collected during the 2021 growing season (March-October).",
+  "homepage_url": "https://doi.org/10.5061/dryad.08kprr5bp",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.08kprr5bp",
+      "type": "repository",
+      "notes": "Version 4, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.08kprr5bp",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Biomonitoring planktonic threats to salmon aquaculture: morphological and eDNA metabarcoding data",
+    "paper_url": "https://doi.org/10.5061/dryad.08kprr5bp",
+    "doi": "10.5061/dryad.08kprr5bp",
+    "authors": [
+      "María Algueró-Muñiz",
+      "Sofie Spatharis",
+      "Martin Llewellyn"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}
