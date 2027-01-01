@@ -52,13 +52,19 @@
       "title": "DexYCB: A Benchmark for Capturing Hand Grasping of Objects (CVPR 2021 / arXiv:2104.04631)",
       "url": "https://arxiv.org/abs/2104.04631",
       "type": "original_paper"
+    },
+    {
+      "title": "Publication citation metadata: DexYCB: A Benchmark for Capturing Hand Grasping of Objects",
+      "url": "https://ieeexplore.ieee.org/abstract/document/9578786",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Curation Team",
     "verified_date": "2026-11-12",
-    "notes": "Verified against dex-ycb.github.io, NVlabs/dex-ycb-toolkit, and CVPR 2021 paper. Confirmed 582,000 frames over 1,000 sequences across 10 subjects, verified archive size of 119 GB, and CC BY-NC 4.0 license."
+    "notes": "Verified against dex-ycb.github.io, NVlabs/dex-ycb-toolkit, and CVPR 2021 paper. Confirmed 582,000 frames over 1,000 sequences across 10 subjects, verified archive size of 119 GB, and CC BY-NC 4.0 license. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "size": {
     "amount": 119.0,
@@ -82,8 +88,8 @@
   },
   "citation": {
     "paper_title": "DexYCB: A Benchmark for Capturing Hand Grasping of Objects",
-    "paper_url": "https://arxiv.org/abs/2104.04631",
-    "doi": "10.1109/CVPR42600.2021.01519",
+    "paper_url": "https://doi.org/10.1109/CVPR46437.2021.00893",
+    "doi": "10.1109/CVPR46437.2021.00893",
     "authors": [
       "Yu-Wei Chao",
       "Wei Yang",
@@ -94,9 +100,11 @@
       "Yashraj S. Narang",
       "Karl Van Wyk",
       "Umar Iqbal",
+      "Stan Birchfield",
+      "Jan Kautz",
       "Dieter Fox"
     ],
-    "bibtex": "@inproceedings{chao2021dexycb,\n  title={DexYCB: A Benchmark for Capturing Hand Grasping of Objects},\n  author={Chao, Yu-Wei and Yang, Wei and Xiang, Yu and Molchanov, Pavlo and Handa, Ankur and Tremblay, Jonathan and Narang, Yashraj S and Van Wyk, Karl and Iqbal, Umar and Fox, Dieter},\n  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2021},\n  doi={10.1109/CVPR42600.2021.01519}\n}"
+    "bibtex": "@inproceedings{chao2021dexycb,\n  title={DexYCB: A Benchmark for Capturing Hand Grasping of Objects},\n  author={Chao, Yu-Wei and Yang, Wei and Xiang, Yu and Molchanov, Pavlo and Handa, Ankur and Tremblay, Jonathan and Narang, Yashraj S and Van Wyk, Karl and Iqbal, Umar and Birchfield, Stan and Kautz, Jan and Fox, Dieter},\n  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2021},\n  doi={10.1109/CVPR46437.2021.00893}\n}"
   },
   "provenance": {
     "collection_method": "Synchronized capture across 8 calibrated RGB-D cameras surrounding seated human subjects performing naturalistic grasps on 20 YCB objects.",
