@@ -93,6 +93,42 @@ describe('Phase 4 lexical search',()=>{
     expect(searchSuggestions(examples, 'imagnet')).toEqual([primary.name, incidental.name])
     expect(searchSuggestions(examples, 'imagenet')).toEqual([primary.name, incidental.name])
   })
+  it('preserves full-sort autocomplete parity with duplicate names, ties and bounded limits',()=>{
+    const records = [
+      ...Array.from({length: 36}, (_, i) => record('fixture-'+i, {
+        name: 'Dataset ' + (i % 18),
+        description: i % 2 === 0 ? 'Image classification' : '',
+        tasks: i > 18 ? ['classification', 'dataset'] : ['dataset'],
+      })),
+      record('im-1', {name: 'ImageNet (primary)'}),
+      record('im-2', {name: 'Dataset for ImageNet analysis'}),
+      record('dataset', {name: 'Dataset'}),
+      record('bn-1', {name: 'বাংলা গবেষণা'}),
+    ].reverse()
+    // Reference implementation: sort every positive result before deduplication.
+    const reference = (items: DatasetMetadata[], query: string, limit: number) => {
+      const normalized = normalizeSearchText(query.slice(0,240))
+      if (normalized.length < 2) return []
+      const typo = (value: string) => value.length >= 5 && value.length <= 48 && /^[a-z]+$/.test(value)
+      const ranked = items.map(dataset => ({ dataset, score: computeSearchRelevance(dataset,query) }))
+        .filter(x=>x.score>0 && normalizeSearchText(x.dataset.name)!==normalized)
+        .map(x=>{
+          const first=normalizeSearchText(x.dataset.name).split(' ')[0]
+          return {...x, leadingTypo:Number(typo(normalized)&&typo(first)&&isOneEditApart(normalized,first))}
+        })
+        .sort((a,b)=>b.score-a.score || b.leadingTypo-a.leadingTypo
+          || a.dataset.name.localeCompare(b.dataset.name) || a.dataset.slug.localeCompare(b.dataset.slug))
+      return [...new Set(ranked.map(x=>x.dataset.name))].slice(0,Math.max(0,Math.min(10,limit)))
+    }
+    for (const items of [records, [...records].reverse()]) {
+      for (const query of ['dataset','classification','imagnet','বাংলা','***','d']) {
+        prepareSearchCatalog(items,query)
+        for(const limit of [0,1,2,6,10,12,2.9,NaN]) {
+          expect(searchSuggestions(items,query,limit)).toEqual(reference(items,query,limit))
+        }
+      }
+    }
+  })
   it('warms in bounded slices and finishes an incomplete index when a query arrives',()=>{
     const large = Array.from({length:100},(_,i)=>record('mock-'+i))
     expect(warmSearchCatalog(large)).toBe(false)
