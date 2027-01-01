@@ -26,12 +26,12 @@
     "stanford"
   ],
   "license": {
-    "status": "verified_open",
-    "name": "Creative Commons Attribution 4.0 International",
-    "spdx_id": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "commercial_use": "allowed",
-    "notes": "Dataset released under CC-BY-4.0 license."
+    "status": "verified_non_commercial",
+    "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+    "spdx_id": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "commercial_use": "forbidden",
+    "notes": "The exact Zenodo distribution (DOI 10.5281/zenodo.4660670) declares CC BY-NC 4.0 in its record API and DataCite registered rights. Public access is not commercial permission; check terms of any other distribution separately."
   },
   "source_references": [
     {
@@ -51,13 +51,19 @@
       "url": "https://doi.org/10.1109/LSP.2014.2379648",
       "type": "original_paper",
       "notes": "Published in IEEE Signal Processing Letters."
+    },
+    {
+      "title": "DAPS dataset DOI registered metadata and rights",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.4660670",
+      "type": "documentation",
+      "notes": "Exact dataset DOI, with CC BY-NC 4.0 rights; the IEEE paper DOI is distinct."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-25",
-    "notes": "Verified against IEEE Signal Processing Letters publication (DOI: 10.1109/LSP.2014.2379648) and Zenodo record (DOI: 10.5281/zenodo.4660670)."
+    "notes": "Verified against IEEE Signal Processing Letters publication (DOI: 10.1109/LSP.2014.2379648) and Zenodo record (DOI: 10.5281/zenodo.4660670). License rechecked 2027-01-01 against the Zenodo record API and DataCite registration; other fields were not revalidated."
   },
   "size": {
     "amount": 13.5,
