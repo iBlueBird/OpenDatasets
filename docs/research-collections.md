@@ -96,3 +96,33 @@ documentation or original papers. CoNLL and SNLI project pages were unavailable
 in the web-check tool; original papers were accessible. This is not a new audit
 of raw files, current access permissions or model performance. Check source terms
 and record the dataset edition before use.
+
+## Bangladesh & South Asia expansion (2027-01-01)
+
+Eleven existing records add a tenth collection, for 90 distinct selections in
+total. The nine previous definitions, their order, all canonical dataset records,
+and their URLs remain unchanged. Locations below are stated by the source
+documentation, not inferred from uploader names or affiliations. Some canonical
+records lack geographic facets; this editorial collection does not modify them.
+
+| Dataset | Source-reviewed geographic scope | Declared license | Research caveat |
+| --- | --- | --- | --- |
+| [BanglaRegionalTextCorpus](https://data.mendeley.com/datasets/92r62h4k5k/4) | Rangpur, Barisal, Narail and Khulna dialects, Bangladesh; aligned standard Bangla/English | CC BY 4.0 | Group translations and common source material |
+| [JaalTaka](https://data.mendeley.com/datasets/2m7wk5cy4c/2) | Images of Bangladeshi banknotes | CC BY 4.0 | Group images of the same physical note |
+| [MangoLeafBD](https://data.mendeley.com/datasets/hxsnvwty3r/1) | Mango leaves collected at four orchards in Bangladesh | CC BY-NC 3.0 | Non-commercial; separate augmented copies and related leaves |
+| [Bangladesh rainfall](https://data.mendeley.com/datasets/8ms3b33tmw/1) | Hourly Open-Meteo-derived data covering Bangladesh, 2022–2023 | CC BY 4.0 | Chronological holdout; verify timestamp/forecast availability and upstream terms |
+| [ICRISAT district data](https://data.mendeley.com/datasets/ywp3y5j9vv/1) | 560 districts in 20 Indian states, 1990–2015 | CC BY 4.0 | Unbalanced district panel; spatial and temporal splits |
+| [Cyclone-associated rice field images](https://data.mendeley.com/datasets/sbdty226f5/1) | Vijayawada area, India | CC BY 4.0 | No stress labels or matched pre-event/control images; no causal attribution |
+| [Vaccine carrier thermal data](https://data.mendeley.com/datasets/j277dvs69g/1) | 24 health posts in Nepal | CC BY 4.0 | Group repeated temperature readings by site/round |
+| [Tibial shaft X-rays](https://data.mendeley.com/datasets/wnj7cydgtd/1) | Kalmunai Ashraf Memorial Hospital, Sri Lanka | CC BY 4.0 | Raw/annotated and related views; separate patients, check privacy |
+| [Maternal Health Risk](https://archive.ics.uci.edu/dataset/863/maternal%2Bheal) | Facility-collected clinical measurements in Bangladesh | CC BY 4.0 | Group patients and collection sites where identifiable; no clinical readiness claim |
+| [Heart Failure Clinical Records](https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records) ([original study](https://doi.org/10.1186/s12911-020-1023-5)) | Faisalabad hospital cohort, Pakistan | CC BY 4.0 | Do not use observed follow-up duration at death as a baseline predictor |
+| [Distracted-driving survey](https://data.mendeley.com/datasets/b9ntj8tn8c/1) | Self-reported driver behaviour, Pakistan | CC BY 4.0 | Non-probability sampling; not objective crash-risk data |
+
+All eleven version-specific repository pages or original source records were
+reviewed on 2027-01-01. All selected catalog records have metadata verification
+status verified and matching declared license identifiers. The collection spans
+five countries; it is not a census of South Asia or a representative sample of
+its populations. Raw data, individual identities, full rights chains, actual
+download availability, empirical performance and external validity were not
+audited. Review source terms and applicable ethical requirements before reuse.
