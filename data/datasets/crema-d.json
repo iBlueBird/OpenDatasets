@@ -43,16 +43,22 @@
     },
     {
       "title": "CREMA-D: Crowd-sourced Emotional Multimodal Actors Dataset (IEEE TAFFC 2014)",
-      "url": "https://doi.org/10.1109/TAFFC.2014.2315612",
+      "url": "https://doi.org/10.1109/TAFFC.2014.2336244",
       "type": "original_paper",
       "notes": "Published in IEEE Transactions on Affective Computing 2014."
+    },
+    {
+      "title": "Publication citation metadata: CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25653738/",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against IEEE TAFFC 2014 paper and official GitHub repository."
+    "notes": "Verified against IEEE TAFFC 2014 paper and official GitHub repository. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "sample_count": {
     "status": "verified",
@@ -68,7 +74,7 @@
   },
   "citation": {
     "paper_title": "CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset",
-    "paper_url": "https://doi.org/10.1109/TAFFC.2014.2315612",
+    "paper_url": "https://doi.org/10.1109/TAFFC.2014.2336244",
     "authors": [
       "Houwei Cao",
       "David G. Cooper",
@@ -77,7 +83,7 @@
       "Ani Nenkova",
       "Ragini Verma"
     ],
-    "doi": "10.1109/TAFFC.2014.2315612",
-    "bibtex": "@article{cao2014crema,\n  title = {CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset},\n  author = {Cao, Houwei and Cooper, David G. and Keutmann, Michael K. and Gur, Ruben C. and Nenkova, Ani and Verma, Ragini},\n  journal = {IEEE Transactions on Affective Computing},\n  volume = {5},\n  number = {4},\n  pages = {377--390},\n  year = {2014}\n}"
+    "doi": "10.1109/TAFFC.2014.2336244",
+    "bibtex": "@article{cao2014crema,\n  title = {CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset},\n  author = {Cao, Houwei and Cooper, David G. and Keutmann, Michael K. and Gur, Ruben C. and Nenkova, Ani and Verma, Ragini},\n  journal = {IEEE Transactions on Affective Computing},\n  volume = {5},\n  number = {4},\n  pages = {377--390},\n  year = {2014},\n  doi = {10.1109/TAFFC.2014.2336244}\n}"
   }
 }
