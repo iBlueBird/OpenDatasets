@@ -8,7 +8,7 @@ Find, compare, and cite research datasets using source-linked metadata. OpenData
 
 OpenDatasets is an academic, open-source initiative by [BlueBird](https://github.com/iBlueBird) built for researchers, machine learning engineers, data scientists, and students. The platform provides clean, standardized dataset metadata across multiple modalities with documented access terms and authoritative citations.
 
-The catalog currently provides **1,400 curated research dataset metadata records** across seven research categories. Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
+As of 1 January 2027, the catalog contains **5,000 curated research dataset metadata records** across seven overlapping research categories. See the [live API manifest](https://ibluebird.github.io/OpenDatasets/api/v1/manifest.json) for the current catalog version and count. Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
 
 > **Note on Data Hosting**: OpenDatasets catalogs structured metadata and links to original publishers and papers. It does not host or redistribute the underlying binary data files.
 
@@ -23,6 +23,8 @@ The catalog currently provides **1,400 curated research dataset metadata records
 3. Save a research shortlist locally and export metadata with its catalog version. See [research workflows](docs/research-adoption.md) for reproducible examples.
 4. For authorized local image collections, optionally use [VisionAudit](https://github.com/iBlueBird/VisionAudit). It is a separate tool, not a requirement or a quality certification.
 5. Found an incorrect claim or missing dataset? [Contribute evidence](CONTRIBUTING.md), even without writing code.
+
+New contributors: [good first contributions](docs/community/starter-tasks.md) · [বাংলায় অবদান রাখার নির্দেশিকা](docs/community/contributing-bn.md) · [open issues](https://github.com/iBlueBird/OpenDatasets/issues). You can help without downloading datasets or writing code.
 
 For developers: [static API v1](docs/api.md) · [Python SDK and CLI](docs/sdk-cli.md) (source installation; publication pending).
 For researchers: [citation and archival guidance](docs/research-adoption.md#citing-the-catalog-and-source-datasets).
@@ -79,6 +81,10 @@ Automated offline checks enforce:
 - Deterministic synchronization between `data/datasets/*.json` and `frontend/public/data/catalog.json`.
 
 > **Verification Limitations**: Automated offline checks validate schema syntax and cited metadata. They do **not** inspect raw binary data files, measure labeling bias or accuracy, confirm live external mirror availability, or guarantee fitness for a particular application. Dataset licenses and access conditions remain strictly under each publisher's original terms; users must review them prior to downloading or using underlying data.
+
+### Current quality baseline
+
+The [5,000-record quality baseline](docs/quality/2027-01-01-5000-quality-baseline.md) records documentation coverage, open evidence gaps and a bounded source review. Help resolve an individual issue with verifiable evidence rather than optimizing for catalog size.
 
 ### Historical Audit Documentation
 Earlier audits and verification manifests are preserved in `docs/`:

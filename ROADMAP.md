@@ -40,6 +40,18 @@ This roadmap clearly separates delivered and verified features from planned futu
 
 ## 2. Planned & Future Milestones
 
+### Next priorities after the 5,000-record milestone
+
+1. Refresh the [metadata quality baseline](docs/quality/2027-01-01-5000-quality-baseline.md) and address evidence-backed license, source and coverage gaps.
+2. Prioritize verified geographic and language coverage for Bangladesh and South Asia before adding a regional collection or new records in bulk.
+3. Make small contributor tasks easy to discover; reuse the existing issues, suggestion form and research workspace.
+4. Measure the real 5,000-record catalog on low-resource browsers and mitigate documented cold-search and recommendation-generation limits before substantially expanding again.
+5. Complete SDK release readiness separately; publishing requires maintainer approval.
+
+Do not add embeddings, user tracking, external services or raw dataset downloads without
+demonstrated benefits, privacy and licensing review, and a focused proposal. Existing
+search, recommendations, named shortlists and static API already support the core workflow.
+
 ### Metadata Depth & Automation
 - [x] **Metadata snapshot changelog and selected curated relationships**: Compare canonical metadata snapshots and distinguish documented versions, subsets, extensions and benchmark families. Upstream version history remains partial.
 - [ ] **Metadata verification backlog**: Resolve outstanding DOI retrieval, source availability and evidence gaps. See the [metadata backlog](docs/quality/metadata-backlog.md).
