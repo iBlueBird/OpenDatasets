@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "last_run_at": "2026-12-31T12:37:31Z",
-  "cursor_index": 75,
-  "total_targets": 449,
+  "last_run_at": "2027-01-01T13:04:18Z",
+  "cursor_index": 90,
+  "total_targets": 499,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
       "dataset_id": "3d-adam",
@@ -1080,11 +1080,265 @@
       "dataset_id": "hf-alibaba-multimodal-industrial-ai-industrybench-mipu",
       "provider": "huggingface",
       "provider_id": "alibaba-multimodal-industrial-ai/IndustryBench-MIPU",
-      "last_checked_at": "2026-12-31T12:37:34Z",
+      "last_checked_at": "2027-01-01T13:04:18Z",
       "last_probe_outcome": "inconclusive",
       "last_outcome": "inconclusive",
       "changes": [],
       "snapshot": null
+    },
+    "hf-alibaba-multimodal-industrial-ai-pure::huggingface::alibaba-multimodal-industrial-ai/PURE": {
+      "dataset_id": "hf-alibaba-multimodal-industrial-ai-pure",
+      "provider": "huggingface",
+      "provider_id": "alibaba-multimodal-industrial-ai/PURE",
+      "last_checked_at": "2027-01-01T13:04:18Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b592ed60c3f743a87b2a2252b9e756ed4162c18c",
+        "last_modified": "2026-11-18T07:06:19.000Z",
+        "title": "PURE",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-fetchman-data::huggingface::allenai/fetchman-data": {
+      "dataset_id": "hf-allenai-fetchman-data",
+      "provider": "huggingface",
+      "provider_id": "allenai/fetchman-data",
+      "last_checked_at": "2027-01-01T13:04:18Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "5fad94b515809b01ddd971f7a093a92cc2733843",
+        "last_modified": "2026-10-02T01:38:08.000Z",
+        "title": "allenai/fetchman-data",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-href::huggingface::allenai/href": {
+      "dataset_id": "hf-allenai-href",
+      "provider": "huggingface",
+      "provider_id": "allenai/href",
+      "last_checked_at": "2027-01-01T13:04:19Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "5936d529d103a0b6060cea2b46b58d8581c30b8d",
+        "last_modified": "2025-07-24T04:20:28.000Z",
+        "title": "allenai/href",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-novelty-judge-bench::huggingface::allenai/novelty-judge-bench": {
+      "dataset_id": "hf-allenai-novelty-judge-bench",
+      "provider": "huggingface",
+      "provider_id": "allenai/novelty-judge-bench",
+      "last_checked_at": "2027-01-01T13:04:19Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "fe201e9638efbf8562413de2d3f50f9b661910c4",
+        "last_modified": "2026-10-23T07:40:29.000Z",
+        "title": "Novelty Judge Bench",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-prescience::huggingface::allenai/prescience": {
+      "dataset_id": "hf-allenai-prescience",
+      "provider": "huggingface",
+      "provider_id": "allenai/prescience",
+      "last_checked_at": "2027-01-01T13:04:19Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "a6cbe3237468567f0dca6fc2834f4684c9463858",
+        "last_modified": "2026-02-25T02:42:04.000Z",
+        "title": "allenai/prescience",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-prism::huggingface::allenai/PRISM": {
+      "dataset_id": "hf-allenai-prism",
+      "provider": "huggingface",
+      "provider_id": "allenai/PRISM",
+      "last_checked_at": "2027-01-01T13:04:19Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "34cfb7f6d98e019a2251cdc40c8079fbf0cccba1",
+        "last_modified": "2025-06-07T19:19:33.000Z",
+        "title": "allenai/PRISM",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-allenai-robotdlss-molmospaces::huggingface::allenai/RobotDLSS-MolmoSpaces": {
+      "dataset_id": "hf-allenai-robotdlss-molmospaces",
+      "provider": "huggingface",
+      "provider_id": "allenai/RobotDLSS-MolmoSpaces",
+      "last_checked_at": "2027-01-01T13:04:20Z",
+      "last_probe_outcome": "confirmed_change",
+      "last_outcome": "confirmed_change",
+      "changes": [
+        "License differs: local='ODC-By-1.0', remote='odc-by'"
+      ],
+      "snapshot": {
+        "revision": "b1ded9d239ef1c28fbf3a35e155caa99d0412881",
+        "last_modified": "2026-12-10T01:44:59.000Z",
+        "title": "RobotDLSS-MolmoSpaces",
+        "license": "odc-by",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-andrematte-dam-segmentation::huggingface::andrematte/dam-segmentation": {
+      "dataset_id": "hf-andrematte-dam-segmentation",
+      "provider": "huggingface",
+      "provider_id": "andrematte/dam-segmentation",
+      "last_checked_at": "2027-01-01T13:04:20Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "f1a4f005f824d1f84b8c6462bd872477930dc554",
+        "last_modified": "2024-10-23T19:40:05.000Z",
+        "title": "Dam Segmentation Dataset",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-anvil-robotics-openarm-pick-and-place-ikea-red-block::huggingface::anvil-robotics/openarm-pick-and-place-ikea-red-block": {
+      "dataset_id": "hf-anvil-robotics-openarm-pick-and-place-ikea-red-block",
+      "provider": "huggingface",
+      "provider_id": "anvil-robotics/openarm-pick-and-place-ikea-red-block",
+      "last_checked_at": "2027-01-01T13:04:20Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1e79c38034872b73e29fc033654d0bb21705a879",
+        "last_modified": "2026-06-12T10:13:23.000Z",
+        "title": "anvil-robotics/openarm-pick-and-place-ikea-red-block",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-apple-clara-multi-stage::huggingface::apple/CLaRa_multi_stage": {
+      "dataset_id": "hf-apple-clara-multi-stage",
+      "provider": "huggingface",
+      "provider_id": "apple/CLaRa_multi_stage",
+      "last_checked_at": "2027-01-01T13:04:21Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "261f6a08abd78f7731e05335f0eb6a7ddaf4746f",
+        "last_modified": "2025-12-16T19:34:29.000Z",
+        "title": "apple/CLaRa_multi_stage",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-appledora-dori-benchmark::huggingface::appledora/DORI-Benchmark": {
+      "dataset_id": "hf-appledora-dori-benchmark",
+      "provider": "huggingface",
+      "provider_id": "appledora/DORI-Benchmark",
+      "last_checked_at": "2027-01-01T13:04:21Z",
+      "last_probe_outcome": "inconclusive",
+      "last_outcome": "inconclusive",
+      "changes": [],
+      "snapshot": null
+    },
+    "hf-aridhasan-banglamultihate::huggingface::aridhasan/BanglaMultiHate": {
+      "dataset_id": "hf-aridhasan-banglamultihate",
+      "provider": "huggingface",
+      "provider_id": "aridhasan/BanglaMultiHate",
+      "last_checked_at": "2027-01-01T13:04:21Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "5540b6a46aa100025f3888f3531e4832a733627b",
+        "last_modified": "2026-04-14T23:49:33.000Z",
+        "title": "BanglaMultiHate: Multi-task Bangla Hate-speech Dataset",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-arittra-banglamedbench::huggingface::Arittra/BanglaMedBench": {
+      "dataset_id": "hf-arittra-banglamedbench",
+      "provider": "huggingface",
+      "provider_id": "Arittra/BanglaMedBench",
+      "last_checked_at": "2027-01-01T13:04:22Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "66e9163d0640aff3096d447095e3b7f59134c04a",
+        "last_modified": "2026-11-02T04:15:46.000Z",
+        "title": "BanglaMedBench-500: A Bangla Medical Question Answering Benchmark",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-aslp-lab-msu-benchmark::huggingface::ASLP-lab/MSU-Benchmark": {
+      "dataset_id": "hf-aslp-lab-msu-benchmark",
+      "provider": "huggingface",
+      "provider_id": "ASLP-lab/MSU-Benchmark",
+      "last_checked_at": "2027-01-01T13:04:22Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "2f3a07acd713a60cb105d8bb09d3c47867466802",
+        "last_modified": "2026-07-07T01:47:24.000Z",
+        "title": "MSU-Bench",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
     }
   }
 }
