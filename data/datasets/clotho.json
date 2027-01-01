@@ -26,12 +26,12 @@
     "freesound"
   ],
   "license": {
-    "status": "verified_open",
-    "name": "Creative Commons Attribution 4.0 International",
-    "spdx_id": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "commercial_use": "allowed",
-    "notes": "Distributed on Zenodo under Creative Commons Attribution 4.0 International."
+    "status": "verified_non_commercial",
+    "name": "Mixed Freesound audio licenses and Tampere University caption license",
+    "spdx_id": null,
+    "url": "https://zenodo.org/records/4783391",
+    "commercial_use": "forbidden",
+    "notes": "Audio and associated metadata have per-file Freesound licenses listed in the release CSV files. The publisher describes the caption license as mainly non-commercial with attribution; do not treat the combined audio-caption dataset as uniformly CC BY 4.0 or assume commercial reuse is permitted. Check each file and caption terms separately."
   },
   "source_references": [
     {
@@ -51,13 +51,19 @@
       "url": "https://doi.org/10.1109/ICASSP40776.2020.9052990",
       "type": "original_paper",
       "notes": "Published in Proceedings of IEEE ICASSP 2020, pages 736-740."
+    },
+    {
+      "title": "DCASE 2025 official audio retrieval task and Clotho v2.1 split scope",
+      "url": "https://dcase.community/challenge2025/task-language-based-audio-retrieval",
+      "type": "documentation",
+      "notes": "Documents 3839/1045/1045 public splits; these are not the entire reported corpus."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "VisionX25 Maintainers",
     "verified_date": "2026-11-17",
-    "notes": "Verified against Zenodo record 4783391 and ICASSP 2020 paper."
+    "notes": "Verified against Zenodo record 4783391 and ICASSP 2020 paper. On 2027-01-01 the v2.1 license and split scope were reviewed against the publisher and DCASE documentation. DCASE lists the three public development partitions as 3839/1045/1045 (5929 total); the separately described testing partition is not included here. The Zenodo description and some DCASE totals differ; exact full-corpus count and raw files were not reconciled."
   },
   "sample_count": {
     "total": 6974,
@@ -67,7 +73,8 @@
       "evaluation": 1045
     },
     "unit": "audio files",
-    "status": "verified"
+    "status": "verified",
+    "partition_completeness": "partial"
   },
   "languages": [
     "eng"

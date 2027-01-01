@@ -31,3 +31,13 @@ that any unresolved identifier is invalid or that underlying raw data was inspec
 - Source-specific citation/title mismatches, license/access conditions,
   annotation coverage, and published vs summed partition-count discrepancies
   remain in the [audit queue](phase7-metadata.md).
+
+
+## 2027-01-01 follow-up — 5,000-record baseline
+
+The [new quality baseline](2027-01-01-5000-quality-baseline.md) supersedes the
+historical record count for catalog-wide measurements. The Phase 7 DOI queue
+above remains open; no missing or inconclusive source is treated as invalid.
+The [rolling drift report #91](https://github.com/iBlueBird/OpenDatasets/issues/91)
+requires source-specific triage, and [research metadata #146](https://github.com/iBlueBird/OpenDatasets/issues/146)
+is the existing discussion for evidence-backed bias and generalization fields.

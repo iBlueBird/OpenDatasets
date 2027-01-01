@@ -52,13 +52,19 @@
       "url": "https://huggingface.co/datasets/ai4bharat/IndicNLG-Suite",
       "type": "dataset_card",
       "notes": "Hugging Face dataset collection."
+    },
+    {
+      "title": "Publication citation metadata: IndicNLG Benchmark: Multilingual Datasets for Diverse NLG Tasks in Indic Languages",
+      "url": "https://aclanthology.org/2022.emnlp-main.360/",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against Findings of EMNLP 2022 publication and official AI4Bharat repository."
+    "notes": "Verified against EMNLP 2022 main conference publication and official AI4Bharat repository. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "size": {
     "amount": 4.8,
@@ -107,19 +113,20 @@
     "published": "2022-12-07"
   },
   "citation": {
-    "paper_title": "IndicNLG Suite: Multilingual Datasets for Diverse NLG Tasks in Indic Languages",
-    "paper_url": "https://aclanthology.org/2022.findings-emnlp.592/",
+    "paper_title": "IndicNLG Benchmark: Multilingual Datasets for Diverse NLG Tasks in Indic Languages",
+    "paper_url": "https://doi.org/10.18653/v1/2022.emnlp-main.360",
     "authors": [
       "Aman Kumar",
       "Himani Shrotriya",
       "Prachi Sahu",
+      "Amogh Mishra",
       "Raj Dabre",
       "Ratish Puduppully",
       "Anoop Kunchukuttan",
       "Mitesh M. Khapra",
       "Pratyush Kumar"
     ],
-    "doi": "10.18653/v1/2022.findings-emnlp.592",
-    "bibtex": "@inproceedings{kumar-etal-2022-indicnlg,\n  title = {{I}ndic{NLG} Suite: Multilingual Datasets for Diverse {NLG} Tasks in {I}ndic Languages},\n  author = {Kumar, Aman and Shrotriya, Himani and Sahu, Prachi and Dabre, Raj and Puduppully, Ratish and Kunchukuttan, Anoop and Khapra, Mitesh M. and Kumar, Pratyush},\n  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2022},\n  year = {2022},\n  pages = {8008--8043},\n  doi = {10.18653/v1/2022.findings-emnlp.592}\n}"
+    "doi": "10.18653/v1/2022.emnlp-main.360",
+    "bibtex": "@inproceedings{kumar-etal-2022-indicnlg,\n  title = {{I}ndic{NLG} Benchmark: Multilingual Datasets for Diverse {NLG} Tasks in {I}ndic Languages},\n  author = {Kumar, Aman and Shrotriya, Himani and Sahu, Prachi and Mishra, Amogh and Dabre, Raj and Puduppully, Ratish and Kunchukuttan, Anoop and Khapra, Mitesh M. and Kumar, Pratyush},\n  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing},\n  year = {2022},\n  pages = {5363--5394},\n  doi = {10.18653/v1/2022.emnlp-main.360}\n}"
   }
 }

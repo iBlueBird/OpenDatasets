@@ -44,16 +44,22 @@
     },
     {
       "title": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech (IEEE SLT 2022)",
-      "url": "https://doi.org/10.1109/SLT54892.2023.10023140",
+      "url": "https://doi.org/10.1109/SLT54892.2023.10023141",
       "type": "original_paper",
       "notes": "Published in 2022 IEEE Spoken Language Technology Workshop (SLT)."
+    },
+    {
+      "title": "Publication citation metadata: FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech",
+      "url": "https://ieeexplore.ieee.org/document/10023141/",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against IEEE SLT publication and Google Research dataset release."
+    "notes": "Verified against IEEE SLT publication and Google Research dataset release. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "sample_count": {
     "status": "verified",
@@ -66,24 +72,20 @@
   },
   "citation": {
     "paper_title": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech",
-    "paper_url": "https://doi.org/10.1109/SLT54892.2023.10023140",
+    "paper_url": "https://doi.org/10.1109/SLT54892.2023.10023141",
     "authors": [
       "Alexis Conneau",
       "Min Ma",
       "Simran Khanuja",
       "Yu Zhang",
-      "Wei-Ning Hsu",
-      "Ye Jia",
-      "Colin Cherry",
-      "Thalles Silva",
-      "Yacine Hazami",
-      "Patrick von Platen",
-      "Anton Lozhkov",
+      "Vera Axelrod",
+      "Siddharth Dalmia",
+      "Jason Riesa",
       "Clara Rivera",
       "Ankur Bapna"
     ],
-    "doi": "10.1109/SLT54892.2023.10023140",
-    "bibtex": "@inproceedings{conneau2023fleurs,\n  title = {FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech},\n  author = {Conneau, Alexis and Ma, Min and Khanuja, Simran and Zhang, Yu and Hsu, Wei-Ning and Jia, Ye and Cherry, Colin and Silva, Thalles and Hazami, Yacine and von Platen, Patrick and Lozhkov, Anton and Rivera, Clara and Bapna, Ankur},\n  booktitle = {2022 IEEE Spoken Language Technology Workshop (SLT)},\n  pages = {798--805},\n  year = {2023}\n}"
+    "doi": "10.1109/SLT54892.2023.10023141",
+    "bibtex": "@inproceedings{conneau2023fleurs,\n  title = {FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech},\n  author = {Conneau, Alexis and Ma, Min and Khanuja, Simran and Zhang, Yu and Axelrod, Vera and Dalmia, Siddharth and Riesa, Jason and Rivera, Clara and Bapna, Ankur},\n  booktitle = {2022 IEEE Spoken Language Technology Workshop (SLT)},\n  pages = {798--805},\n  year = {2023},\n  doi = {10.1109/SLT54892.2023.10023141}\n}"
   },
   "languages": [
     "mul"

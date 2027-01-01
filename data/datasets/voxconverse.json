@@ -44,13 +44,19 @@
       "url": "https://arxiv.org/abs/2007.01216",
       "type": "original_paper",
       "notes": "Published in Interspeech 2020."
+    },
+    {
+      "title": "Publication citation metadata: Spot the Conversation: Speaker Diarisation in the Wild",
+      "url": "https://www.isca-archive.org/interspeech_2020/chung20_interspeech.html",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Core Team",
     "verified_date": "2026-11-24",
-    "notes": "Verified against Interspeech 2020 paper and Oxford VGG dataset page."
+    "notes": "Verified against Interspeech 2020 paper and Oxford VGG dataset page. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "size": {
     "amount": 28.0,
@@ -86,15 +92,15 @@
   },
   "citation": {
     "paper_title": "Spot the Conversation: Speaker Diarisation in the Wild",
-    "paper_url": "https://arxiv.org/abs/2007.01216",
+    "paper_url": "https://doi.org/10.21437/Interspeech.2020-2337",
     "authors": [
       "Joon Son Chung",
       "Jaesung Huh",
       "Arsha Nagrani",
-      "Seongkyun Yeo",
+      "Triantafyllos Afouras",
       "Andrew Zisserman"
     ],
-    "doi": "10.21437/Interspeech.2020-2139",
-    "bibtex": "@inproceedings{chung2020spot,\n  title = {Spot the Conversation: Speaker Diarisation in the Wild},\n  author = {Chung, Joon Son and Huh, Jaesung and Nagrani, Arsha and Yeo, Seongkyun and Zisserman, Andrew},\n  booktitle = {Proceedings of Interspeech 2020},\n  year = {2020},\n  pages = {185--189},\n  doi = {10.21437/Interspeech.2020-2139}\n}"
+    "doi": "10.21437/Interspeech.2020-2337",
+    "bibtex": "@inproceedings{chung2020spot,\n  title = {Spot the Conversation: Speaker Diarisation in the Wild},\n  author = {Chung, Joon Son and Huh, Jaesung and Nagrani, Arsha and Afouras, Triantafyllos and Zisserman, Andrew},\n  booktitle = {Proceedings of Interspeech 2020},\n  year = {2020},\n  pages = {299--303},\n  doi = {10.21437/Interspeech.2020-2337}\n}"
   }
 }
