@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -499,3 +500,32 @@ def test_csv_header_and_leading_control_formula_protection(artifacts):
     row["=EVIL()"] = "\ufeff@danger"
     parsed = next(csv.DictReader(io.StringIO(export_csv([row]))))
     assert parsed["'=EVIL()"] == "'\ufeff@danger"
+
+
+@pytest.mark.parametrize("wrong", [False, True])
+def test_gzip_catalog_keeps_manifest_checksum_and_offline_cache(artifacts, tmp_path, monkeypatch, wrong):
+    rows, paths = artifacts
+    client = Client(BASE, tmp_path)
+    raw = paths["data/catalog.json"]
+    if wrong:
+        # Same byte count and valid JSON, but not the manifest's SHA-256.
+        raw = raw.replace(b"Medical Images", b"Another Images")
+    wire = gzip.compress(raw, mtime=0)
+
+    def request(req, timeout):
+        path = req.full_url.removeprefix(BASE)
+        if path == "data/catalog.json":
+            assert "gzip" in req.get_header("Accept-encoding")
+            return _Response(wire, {"Content-Length": str(len(wire)), "Content-Encoding": "gzip"})
+        return _Response(paths[path])
+
+    monkeypatch.setattr(client._transport._opener, "open", request)
+    if wrong:
+        with pytest.raises(IntegrityError, match="Checksum or byte length mismatch"):
+            client.catalog()
+        assert client.cache_info()["files"] == 1
+    else:
+        assert client.catalog() == rows
+        offline = Client(BASE, tmp_path, offline=True)
+        monkeypatch.setattr(offline._transport, "get", lambda *args: pytest.fail("Offline network access"))
+        assert offline.catalog() == rows
