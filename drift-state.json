@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "last_run_at": "2027-01-01T13:04:18Z",
-  "cursor_index": 90,
-  "total_targets": 499,
+  "last_run_at": "2027-01-02T11:41:31Z",
+  "cursor_index": 105,
+  "total_targets": 539,
   "records": {
     "3d-adam::huggingface::pmchard/3D-ADAM": {
       "dataset_id": "3d-adam",
@@ -1335,6 +1335,276 @@
         "last_modified": "2026-07-07T01:47:24.000Z",
         "title": "MSU-Bench",
         "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-audiomemory-voxmembench::huggingface::AudioMemory/voxmembench": {
+      "dataset_id": "hf-audiomemory-voxmembench",
+      "provider": "huggingface",
+      "provider_id": "AudioMemory/voxmembench",
+      "last_checked_at": "2027-01-02T11:41:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b1345132ca4d10988b0bd2c9e0afc5c0a9efa3a6",
+        "last_modified": "2026-09-26T10:59:31.000Z",
+        "title": "VoxMem",
+        "license": "cc-by-nc-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-autonlab-timeseriesexam1::huggingface::AutonLab/TimeSeriesExam1": {
+      "dataset_id": "hf-autonlab-timeseriesexam1",
+      "provider": "huggingface",
+      "provider_id": "AutonLab/TimeSeriesExam1",
+      "last_checked_at": "2027-01-02T11:41:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "628f686757bb484d9b608b6855fb41f6a302ecda",
+        "last_modified": "2025-03-13T20:12:13.000Z",
+        "title": "timeseriesexam1",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-avature-melo-benchmark::huggingface::Avature/MELO-Benchmark": {
+      "dataset_id": "hf-avature-melo-benchmark",
+      "provider": "huggingface",
+      "provider_id": "Avature/MELO-Benchmark",
+      "last_checked_at": "2027-01-02T11:41:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "1a497e84d738727d1f6a74a9e532b2353c14dae9",
+        "last_modified": "2026-01-04T22:23:11.000Z",
+        "title": "Avature/MELO-Benchmark",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-chinese-lips::huggingface::BAAI/Chinese-LiPS": {
+      "dataset_id": "hf-baai-chinese-lips",
+      "provider": "huggingface",
+      "provider_id": "BAAI/Chinese-LiPS",
+      "last_checked_at": "2027-01-02T11:41:31Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "db96948538811029011eee44602438a26710ecd9",
+        "last_modified": "2025-11-18T16:41:01.000Z",
+        "title": "Chinese-LiPS",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-cmmu::huggingface::BAAI/CMMU": {
+      "dataset_id": "hf-baai-cmmu",
+      "provider": "huggingface",
+      "provider_id": "BAAI/CMMU",
+      "last_checked_at": "2027-01-02T11:41:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b3b65566fa083636713bca7b117e48c67720a074",
+        "last_modified": "2024-01-29T08:09:05.000Z",
+        "title": "CMMU",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-densefusion-1m::huggingface::BAAI/DenseFusion-1M": {
+      "dataset_id": "hf-baai-densefusion-1m",
+      "provider": "huggingface",
+      "provider_id": "BAAI/DenseFusion-1M",
+      "last_checked_at": "2027-01-02T11:41:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b935d5ad34311e351bc2f3eb33667451e331e167",
+        "last_modified": "2024-10-17T08:00:41.000Z",
+        "title": "DenseFusion-1M for comprehensive image descriptions",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-heir-dataset::huggingface::BAAI/HEIR-Dataset": {
+      "dataset_id": "hf-baai-heir-dataset",
+      "provider": "huggingface",
+      "provider_id": "BAAI/HEIR-Dataset",
+      "last_checked_at": "2027-01-02T11:41:32Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "a122c4a08c2ce8cdc63a328aa0961a303a61d210",
+        "last_modified": "2026-12-24T06:33:37.000Z",
+        "title": "HEIR: Dataset and Open-Source System for Adaptive Human-Robot Interaction",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-price::huggingface::BAAI/PRICE": {
+      "dataset_id": "hf-baai-price",
+      "provider": "huggingface",
+      "provider_id": "BAAI/PRICE",
+      "last_checked_at": "2027-01-02T11:41:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "20e506af1a894fbe142f68f4b6bd11dedcccacf6",
+        "last_modified": "2026-07-14T09:42:45.000Z",
+        "title": "PRICE",
+        "license": "apache-2.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-rome::huggingface::BAAI/ROME": {
+      "dataset_id": "hf-baai-rome",
+      "provider": "huggingface",
+      "provider_id": "BAAI/ROME",
+      "last_checked_at": "2027-01-02T11:41:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "823c93dc3ff153d2ea7285ea1f5a5f0b8c3a4e9f",
+        "last_modified": "2025-09-25T16:36:07.000Z",
+        "title": "ROME",
+        "license": "cc-by-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-seniortalk::huggingface::BAAI/SeniorTalk": {
+      "dataset_id": "hf-baai-seniortalk",
+      "provider": "huggingface",
+      "provider_id": "BAAI/SeniorTalk",
+      "last_checked_at": "2027-01-02T11:41:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "d1ddfa691c4b9f434a5e6abb5103e68e1c7280cb",
+        "last_modified": "2026-08-15T08:33:32.000Z",
+        "title": "SeniorTalk",
+        "license": "cc-by-nc-sa-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-baai-vtla-dataset::huggingface::BAAI/VTLA_DATASET": {
+      "dataset_id": "hf-baai-vtla-dataset",
+      "provider": "huggingface",
+      "provider_id": "BAAI/VTLA_DATASET",
+      "last_checked_at": "2027-01-02T11:41:33Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "e4555d66de5525bab762e001ce79586dccf99891",
+        "last_modified": "2026-12-17T09:03:15.000Z",
+        "title": "BAAI/VTLA_DATASET",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-bbyrnelab-multi-task-multi-modal-knowledge-retrieval-2e424c85::huggingface::BByrneLab/multi_task_multi_modal_knowledge_retrieval_benchmark_M2KR": {
+      "dataset_id": "hf-bbyrnelab-multi-task-multi-modal-knowledge-retrieval-2e424c85",
+      "provider": "huggingface",
+      "provider_id": "BByrneLab/multi_task_multi_modal_knowledge_retrieval_benchmark_M2KR",
+      "last_checked_at": "2027-01-02T11:41:34Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "d89303408f0b6a5df3955a7538cb73522d2b3488",
+        "last_modified": "2025-04-20T05:54:37.000Z",
+        "title": "M2KR",
+        "license": "mit",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-benji-fish-ethiopian-languages-speech-dataset::huggingface::Benji-fish/ethiopian-languages-speech-dataset": {
+      "dataset_id": "hf-benji-fish-ethiopian-languages-speech-dataset",
+      "provider": "huggingface",
+      "provider_id": "Benji-fish/ethiopian-languages-speech-dataset",
+      "last_checked_at": "2027-01-02T11:41:34Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "2768930d6ff24bb9c57d9dd06ff7a8c87a1824f3",
+        "last_modified": "2026-12-23T12:52:27.000Z",
+        "title": "Leyu Ethiopian Languages Speech Dataset",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-bmrayan-perception-not-reasoning::huggingface::bmrayan/perception-not-reasoning": {
+      "dataset_id": "hf-bmrayan-perception-not-reasoning",
+      "provider": "huggingface",
+      "provider_id": "bmrayan/perception-not-reasoning",
+      "last_checked_at": "2027-01-02T11:41:34Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "b6df918f37e07afc2ef8fe6d1ddc54d785686be8",
+        "last_modified": "2026-11-06T20:52:21.000Z",
+        "title": "Perception, Not Reasoning, Limits Visual Theory of Mind",
+        "license": "cc-by-4.0",
+        "doi": null,
+        "disabled": false,
+        "private": false
+      }
+    },
+    "hf-bond005-nerel-bench::huggingface::bond005/NEREL_bench": {
+      "dataset_id": "hf-bond005-nerel-bench",
+      "provider": "huggingface",
+      "provider_id": "bond005/NEREL_bench",
+      "last_checked_at": "2027-01-02T11:41:35Z",
+      "last_probe_outcome": "initial_observation",
+      "last_outcome": "initial_observation",
+      "changes": [],
+      "snapshot": {
+        "revision": "31f4fe362ba1432b2e6fec2bfee8cd79a9fb5a6e",
+        "last_modified": "2026-03-23T09:39:08.000Z",
+        "title": "NEREL-bench",
+        "license": "mit",
         "doi": null,
         "disabled": false,
         "private": false
