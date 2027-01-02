@@ -43,6 +43,11 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .validation_helpers import http_url_hostname
+else:
+    from validation_helpers import http_url_hostname
+
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (compatible; OpenDatasets-AuditBot/1.0; "
     "+https://github.com/iBlueBird/OpenDatasets; research-metadata-audit)"
@@ -738,6 +743,12 @@ PILOT_50_REPRESENTATIVE_URLS: list[dict[str, str]] = [
 ]
 
 
+def _is_kaggle_url(url: str) -> bool:
+    """Identify Kaggle by its actual hostname, including genuine subdomains."""
+    host = http_url_hostname(url)
+    return host == "kaggle.com" or host.endswith(".kaggle.com")
+
+
 def _enrich_single_result(res: CheckResult, url: str) -> CheckResult:
     """Enrich non-redirect check results with conclusiveness and recommended actions."""
     if res.classification == CLASSIFICATION_REACHABLE:
@@ -759,7 +770,7 @@ def _enrich_single_result(res: CheckResult, url: str) -> CheckResult:
         res.final_status_code = res.status_code
         res.redirect_chain = [url]
     elif res.classification == CLASSIFICATION_NOT_FOUND:
-        if "kaggle.com" in url:
+        if _is_kaggle_url(url):
             res.is_conclusive = False
             res.recommended_action = "HTTP 404 from Kaggle; check in an authorized browser before changing the link"
         else:
@@ -929,7 +940,7 @@ def run_live_pilot(
 
         error_type = "None"
         if check_res.classification == CLASSIFICATION_NOT_FOUND:
-            if "kaggle.com" in url:
+            if _is_kaggle_url(url):
                 error_type = f"HTTP {check_res.final_status_code or check_res.status_code} (access unverified)"
             else:
                 error_type = f"HTTP {check_res.final_status_code or check_res.status_code} Not Found"

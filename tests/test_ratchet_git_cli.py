@@ -369,7 +369,7 @@ def test_tampered_baseline_expansion_rejected(git_repo: dict[str, Any]) -> None:
     assert ret == 1
 
 
-def test_monotonic_pruning_on_resolved_violation(git_repo: dict[str, Any]) -> None:
+def test_monotonic_pruning_on_resolved_violation(git_repo: dict[str, Any], capsys: pytest.CaptureFixture[str]) -> None:
     """When a legacy violation is fixed, --update-baseline prunes it monotonically."""
     repo_dir = git_repo["repo_dir"]
     legacy_file = git_repo["data_dir"] / "dataset-legacy-violation.json"
@@ -396,6 +396,10 @@ def test_monotonic_pruning_on_resolved_violation(git_repo: dict[str, Any]) -> No
     b_data = json.loads(git_repo["baseline_path"].read_text(encoding="utf-8"))
     assert b_data["total_violations"] == 0
     assert len(b_data["violations"]) == 0
+    output = capsys.readouterr().out
+    assert "Previous violations:" not in output
+    assert "New violations total: 0" in output
+    assert "Pruned/resolved:" not in output
 
 
 def test_github_annotation_escaping_and_bounding() -> None:
@@ -879,3 +883,99 @@ def test_valid_custom_data_repository_is_discovered(tmp_path):
     catalog = repo / "data" / "datasets"
     catalog.mkdir(parents=True)
     assert resolve_validation_repo_root(None, catalog) == repo.resolve()
+
+
+@pytest.mark.parametrize("mode", ["--ratchet", "--update-baseline"])
+def test_invalid_git_ref_and_git_stderr_are_not_logged(git_repo, monkeypatch, capsys, mode):
+    """A mistaken sensitive argument or Git stderr must not reach CLI logs."""
+    marker = "private-marker-for-test-only"
+    real_run = subprocess.run
+
+    def mock_run(cmd, *args, **kwargs):
+        if isinstance(cmd, list) and cmd[:2] == ["git", "rev-parse"] and any(marker in arg for arg in cmd):
+            raise subprocess.CalledProcessError(128, cmd, stderr=f"diagnostic: {marker}")
+        if isinstance(cmd, list) and cmd[:2] == ["git", "fetch"]:
+            return subprocess.CompletedProcess(cmd, 128, stdout=b"", stderr=marker.encode())
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", mock_run)
+    result = main([
+        "--repo-root", str(git_repo["repo_dir"]),
+        "--data-dir", str(git_repo["data_dir"]),
+        "--schema", str(git_repo["schema_path"]),
+        "--baseline", str(git_repo["baseline_path"]),
+        "--trusted-base", marker, mode,
+    ])
+    output = capsys.readouterr()
+    combined = output.out + output.err
+    assert result == 1
+    assert marker not in combined
+    assert "Failed to resolve git ref" in combined
+
+
+@pytest.mark.parametrize("mode", ["--ratchet", "--update-baseline"])
+def test_malformed_trusted_baseline_reports_fields_without_payload(git_repo, capsys, mode):
+    """Even malformed historical input must fail closed without echoing its values."""
+    marker = "private-marker-for-test-only"
+    baseline_path = git_repo["baseline_path"]
+    data = json.loads(baseline_path.read_text(encoding="utf-8"))
+    data["schema_version"] = marker
+    data["violation_counts_by_rule"] = {marker: marker}
+    data["violations"][0]["fingerprint"] = marker
+    write_baseline_file(baseline_path, data)
+    run_git(git_repo["repo_dir"], "add", str(baseline_path))
+    run_git(git_repo["repo_dir"], "commit", "-m", "Test malformed historical authority")
+    result = main([
+        "--repo-root", str(git_repo["repo_dir"]),
+        "--data-dir", str(git_repo["data_dir"]),
+        "--schema", str(git_repo["schema_path"]),
+        "--baseline", str(baseline_path),
+        "--trusted-base", "HEAD", mode,
+    ])
+    output = capsys.readouterr()
+    combined = output.out + output.err
+    assert result == 1
+    assert marker not in combined
+    assert "schema_version" in combined
+    assert "violation_counts_by_rule" in combined
+    assert "fingerprint mismatch" in combined
+
+
+def test_update_baseline_missing_membership_does_not_echo_ref(git_repo, capsys):
+    ref = "test-private-ref"
+    repo_dir = git_repo["repo_dir"]
+    run_git(repo_dir, "branch", ref)
+    (git_repo["data_dir"] / "dataset-clean.json").unlink()
+    result = main([
+        "--repo-root", str(repo_dir),
+        "--data-dir", str(git_repo["data_dir"]),
+        "--schema", str(git_repo["schema_path"]),
+        "--baseline", str(git_repo["baseline_path"]),
+        "--trusted-base", ref, "--update-baseline",
+    ])
+    output = capsys.readouterr()
+    combined = output.out + output.err
+    assert result == 1
+    assert ref not in combined
+    assert "Missing 1 dataset file(s)." in combined
+
+
+@pytest.mark.parametrize("mode", ["--ratchet", "--update-baseline"])
+def test_duplicate_trusted_baseline_keys_are_counted_not_echoed(git_repo, capsys, mode):
+    marker = "private-marker-for-test-only"
+    baseline_path = git_repo["baseline_path"]
+    baseline_path.write_text(f'{{"{marker}": 1, "{marker}": 2}}', encoding="utf-8")
+    run_git(git_repo["repo_dir"], "add", str(baseline_path))
+    run_git(git_repo["repo_dir"], "commit", "-m", "Test duplicate JSON keys")
+    result = main([
+        "--repo-root", str(git_repo["repo_dir"]),
+        "--data-dir", str(git_repo["data_dir"]),
+        "--schema", str(git_repo["schema_path"]),
+        "--baseline", str(baseline_path),
+        "--trusted-base", "HEAD", mode,
+    ])
+    output = capsys.readouterr()
+    combined = output.out + output.err
+    assert result == 1
+    assert marker not in combined
+    assert "1 duplicate JSON key(s)" in combined
