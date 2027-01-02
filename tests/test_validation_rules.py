@@ -400,3 +400,57 @@ def test_lang_002_exempts_non_speech_audio(base_dataset: dict[str, Any]) -> None
     findings = check_language_rules(data, "test.json")
     lang_002 = [f for f in findings if f.rule_id == "LANG-002"]
     assert not lang_002
+
+
+@pytest.mark.parametrize("commercial_use", ["allowed", True])
+def test_subset_specific_nc_blocks_unconditional_commercial_use(base_dataset, commercial_use):
+    base_dataset["license"] = {
+        "name": "CC BY 4.0 / CC BY-NC 4.0 (subset-specific)",
+        "status": "custom_permissive",
+        "commercial_use": commercial_use,
+    }
+    findings = check_licensing_rules(base_dataset, "subset.json")
+    assert any(f.rule_id == "LIC-001" and f.blocks_validation for f in findings)
+
+
+@pytest.mark.parametrize("commercial_use", ["forbidden", "unknown"])
+def test_subset_specific_nc_allows_conservative_status(base_dataset, commercial_use):
+    base_dataset["license"] = {
+        "name": "CC BY 4.0 / CC BY-NC 4.0 (subset-specific)",
+        "status": "custom_permissive",
+        "commercial_use": commercial_use,
+    }
+    assert not check_licensing_rules(base_dataset, "subset.json")
+
+
+def test_dual_license_name_does_not_infer_restriction(base_dataset):
+    base_dataset["license"] = {
+        "name": "CC BY 4.0 OR CC BY-NC 4.0 (dual license)",
+        "status": "custom_permissive",
+        "commercial_use": "allowed",
+    }
+    assert not check_licensing_rules(base_dataset, "dual.json")
+
+
+def test_pure_nc_license_name_blocks_allowed(base_dataset):
+    base_dataset["license"] = {
+        "name": "Creative Commons Attribution-NonCommercial 4.0",
+        "status": "verified_non_commercial",
+        "commercial_use": "allowed",
+    }
+    assert any(f.rule_id == "LIC-001" for f in check_licensing_rules(base_dataset, "nc.json"))
+
+
+def test_medmnist_collection_metadata(validator):
+    record = json.loads((Path(__file__).resolve().parents[1] / "data/datasets/medmnist-v2.json").read_text())
+    validator.validate(record)
+    assert record["license"]["commercial_use"] == "forbidden"
+    assert "DermaMNIST" in record["license"]["notes"]
+    assert "Apache-2.0" in record["license"]["notes"]
+    assert not check_licensing_rules(record, "medmnist-v2.json")
+    assert record["citation"]["authors"] == [
+        "Jiancheng Yang", "Rui Shi", "Donglai Wei", "Zequan Liu", "Lin Zhao",
+        "Bilian Ke", "Hanspeter Pfister", "Bingbing Ni",
+    ]
+    assert record["sample_count"]["total"] == 707962 + 9996
+    assert sum(x["value"] for x in record["sample_count"]["breakdown"]) == record["sample_count"]["total"]
