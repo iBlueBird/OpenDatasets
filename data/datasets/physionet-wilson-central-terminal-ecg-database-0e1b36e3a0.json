@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-wilson-central-terminal-ecg-database-0e1b36e3a0",
+  "slug": "physionet-wilson-central-terminal-ecg-database-0e1b36e3a0",
+  "name": "Wilson Central Terminal ECG Database",
+  "description": "With our ECG device, the potentials of RA, LA, LL and six true unipolar leads are measured using the right leg as the reference point.",
+  "homepage_url": "https://physionet.org/content/wctecgdb/1.0.1/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License v1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/wctecgdb/1.0.1/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/f73z-an96",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Wilson Central Terminal ECG Database",
+    "paper_url": "https://doi.org/10.13026/f73z-an96",
+    "doi": "10.13026/f73z-an96",
+    "authors": [
+      "Moeinzadeh, Hossein",
+      "Gargiulo, Gaetano"
+    ]
+  },
+  "dates": {
+    "published": "2020"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-neurolithic-corpus-1e3b1edaa9",
+  "slug": "hf-neurolithic-corpus-1e3b1edaa9",
+  "name": "NeuroLithic corpus",
+  "description": "Annotated three-dimensional meshes of lithic artifacts from multiple archaeological sites and an experimental collection.",
+  "homepage_url": "https://huggingface.co/datasets/neurolithic/neurolithic-corpus",
+  "publisher": {
+    "name": "neurolithic",
+    "type": "unknown",
+    "url": "https://huggingface.co/neurolithic"
+  },
+  "modalities": [
+    "3d",
+    "vision"
+  ],
+  "tasks": [
+    "3d-shape-analysis"
+  ],
+  "tags": [
+    "hf",
+    "research-dataset",
+    "3d",
+    "vision",
+    "archaeology",
+    "3d-shape-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official revision-pinned dataset card",
+      "url": "https://huggingface.co/datasets/neurolithic/neurolithic-corpus/blob/269302f7f8e02e7aa3163a34a6b0bf676b56cdd8/README.md",
+      "type": "repository",
+      "notes": "Exact public repository identifier, pinned commit revision, explicit source open license and primary dataset content declaration."
+    },
+    {
+      "title": "Hugging Face public dataset registry record",
+      "url": "https://huggingface.co/api/datasets/neurolithic/neurolithic-corpus",
+      "type": "repository",
+      "notes": "Source registry identity, public access and explicit card license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public source registry metadata confirmed repository ID, revision and license; pinned dataset card independently declares the same license and source content. No distinct registered dataset DOI asserted. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  }
+}

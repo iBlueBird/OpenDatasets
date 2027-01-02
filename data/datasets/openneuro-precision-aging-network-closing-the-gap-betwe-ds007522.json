@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-precision-aging-network-closing-the-gap-betwe-ds007522",
+  "slug": "openneuro-precision-aging-network-closing-the-gap-betwe-ds007522",
+  "name": "Precision Aging Network: Closing the Gap Between Cognitive Healthspan and Human Lifespan",
+  "description": "Public BIDS snapshot of “Precision Aging Network: Closing the Gap Between Cognitive Healthspan and Human Lifespan” (ds007522, version 3.0.2) containing MRI. Source experimental task labels: rest.",
+  "homepage_url": "https://openneuro.org/datasets/ds007522/versions/3.0.2",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds007522/versions/3.0.2",
+      "type": "repository",
+      "notes": "Public latest snapshot 3.0.2; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds007522.v3.0.2",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Precision Aging Network: Closing the Gap Between Cognitive Healthspan and Human Lifespan",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds007522.v3.0.2",
+    "doi": "10.18112/openneuro.ds007522.v3.0.2",
+    "authors": [
+      "Carol A. Barnes",
+      "Matt J. Huentelman",
+      "Zhao Chen",
+      "Lee Ryan",
+      "Tatjana Rundek",
+      "Paul F. Worley",
+      "Meredith Hay",
+      "Nicholas J. Schork",
+      "Bonnie LaFleur",
+      "Roberta D. Brinton",
+      "David W. Coon",
+      "Ralph L. Sacco",
+      "James Lah",
+      "Marilyn Albert",
+      "Nan-Kuei Chen",
+      "Esther M. Sternberg",
+      "Johnny Ray Runyon"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-qsar-bioconcentration-classes-dataset-510",
+  "slug": "uci-qsar-bioconcentration-classes-dataset-510",
+  "name": "QSAR Bioconcentration classes dataset",
+  "description": "Dataset of manually-curated Bioconcentration factor (BCF, fish) and mechanistic classes for QSAR modeling.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/510/qsar+bioconcentration+classes+dataset",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification",
+    "regression"
+  ],
+  "tags": [
+    "uci",
+    "research-dataset",
+    "tabular",
+    "classification",
+    "regression"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Authoritative dataset landing explicitly declares CC BY 4.0. Check attribution, upstream rights, and applicable terms before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset source metadata",
+      "url": "https://archive.ics.uci.edu/dataset/510/qsar+bioconcentration+classes+dataset",
+      "type": "repository",
+      "notes": "Official dataset metadata, identity, task/characteristics and explicit CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.24432/c56s46",
+      "type": "archive",
+      "notes": "Exact registered dataset DOI, title and UCI landing identity; source license used if registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact source metadata and open license landing matched registered DataCite DOI, title and URL. Raw data, feature values, annotation accuracy, scientific quality and overlap not audited."
+  },
+  "citation": {
+    "paper_title": "QSAR Bioconcentration classes dataset",
+    "paper_url": "https://doi.org/10.24432/c56s46",
+    "doi": "10.24432/c56s46",
+    "authors": [
+      "Unknown"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository metadata only; UCI is the discovery repository, not a claim of ownership."
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

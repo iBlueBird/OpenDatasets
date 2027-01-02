@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-scientisst-move-annotated-wearable-multimod-0ae032f40f",
+  "slug": "physionet-scientisst-move-annotated-wearable-multimod-0ae032f40f",
+  "name": "ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments",
+  "description": "ScientiSST MOVE is a multimodal dataset recording natural everyday activities, including lifting a chair, greeting, gesticulating, walking and running.",
+  "homepage_url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/hyxq-r919",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "ScientISST MOVE: Annotated Wearable Multimodal Biosignals recorded during Everyday Life Activities in Naturalistic Environments",
+    "paper_url": "https://doi.org/10.13026/hyxq-r919",
+    "doi": "10.13026/hyxq-r919",
+    "authors": [
+      "Areias Saraiva, João",
+      "Abreu, Mariana",
+      "Carmo, Ana Sofia",
+      "Plácido da Silva, Hugo",
+      "Fred, Ana"
+    ]
+  },
+  "dates": {
+    "published": "2024"
+  }
+}

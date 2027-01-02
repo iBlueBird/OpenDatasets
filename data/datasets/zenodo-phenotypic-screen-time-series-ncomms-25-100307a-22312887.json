@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-phenotypic-screen-time-series-ncomms-25-100307a-22312887",
+  "slug": "zenodo-phenotypic-screen-time-series-ncomms-25-100307a-22312887",
+  "name": "Phenotypic Screen Time Series NCOMMS-25-100307A",
+  "description": "A compressed .tsv file ( TimeSeriesW_InChi.tsv.zst ) contains both the time series and InChi strings for screening compound structure identification.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.22312888",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "time-series",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/22312888",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.22312888",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.22312887",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Phenotypic Screen Time Series NCOMMS-25-100307A",
+    "paper_url": "https://doi.org/10.5281/zenodo.22312888",
+    "doi": "10.5281/zenodo.22312888",
+    "authors": [
+      "McCarroll, Matthew",
+      "Myers-Turnbull, Douglas",
+      "Helsell, Cole"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

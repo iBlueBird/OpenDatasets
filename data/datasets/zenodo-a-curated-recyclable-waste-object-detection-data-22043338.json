@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-a-curated-recyclable-waste-object-detection-data-22043338",
+  "slug": "zenodo-a-curated-recyclable-waste-object-detection-data-22043338",
+  "name": "A Curated Recyclable Waste Object Detection Dataset from Public Spaces in Southeastern Bangladesh",
+  "description": "This dataset comprises 2,842 high-resolution images (6,076 annotated object instances) collected across outdoor public spaces in southeastern Bangladesh.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.22043339",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "object-detection",
+    "image-classification"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "vision",
+    "object-detection",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/22043339",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.22043339",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.22043338",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "A Curated Recyclable Waste Object Detection Dataset from Public Spaces in Southeastern Bangladesh",
+    "paper_url": "https://doi.org/10.5281/zenodo.22043339",
+    "doi": "10.5281/zenodo.22043339",
+    "authors": [
+      "Mazumder, Shazzad Hossain"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

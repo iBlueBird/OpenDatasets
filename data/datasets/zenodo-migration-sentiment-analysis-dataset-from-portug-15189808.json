@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-migration-sentiment-analysis-dataset-from-portug-15189808",
+  "slug": "zenodo-migration-sentiment-analysis-dataset-from-portug-15189808",
+  "name": "Migration Sentiment Analysis Dataset from Portuguese Political Manifestos (2011, 2015, 2019)",
+  "description": "This dataset contains a collection of migration-related sentences extracted from Portuguese political party manifestos from the 2011, 2015, and 2019 legislative elections.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.15189809",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "nlp"
+  ],
+  "tasks": [
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "nlp",
+    "sentiment-analysis",
+    "text-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/15189809",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.15189809",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.15189808",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Migration Sentiment Analysis Dataset from Portuguese Political Manifestos (2011, 2015, 2019)",
+    "paper_url": "https://doi.org/10.5281/zenodo.15189809",
+    "doi": "10.5281/zenodo.15189809",
+    "authors": [
+      "Marino, Erik Bran",
+      "Vieira, Renata",
+      "Baleato, Suso",
+      "Ribeiro, Ana Sofia",
+      "Laken, Katarina"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  },
+  "languages": [
+    "pt"
+  ]
+}

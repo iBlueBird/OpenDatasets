@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-sodd-subaquatic-object-detection-dataset-10230327",
+  "slug": "zenodo-sodd-subaquatic-object-detection-dataset-10230327",
+  "name": "SODD – Subaquatic Object Detection Dataset",
+  "description": "The SODD dataset consists of 3168 images of underwater objects consistent with underwater installations, including the following categories: propeller, pipe, pipe_type2, net, red_fin, qr_codes.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.10230328",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "object-detection",
+    "image-classification"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "vision",
+    "object-detection",
+    "image-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/10230328",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.10230328",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.10230327",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2023"
+  },
+  "citation": {
+    "paper_title": "SODD – Subaquatic Object Detection Dataset",
+    "paper_url": "https://doi.org/10.5281/zenodo.10230328",
+    "doi": "10.5281/zenodo.10230328",
+    "authors": [
+      "Imam, Hafiz Muhammad Ahmad",
+      "Basso, Erlend Andreas",
+      "Hoff, Simon Andreas",
+      "Rexha, Hergys",
+      "Lafond, Sébastien",
+      "Iancu, Bogdan"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

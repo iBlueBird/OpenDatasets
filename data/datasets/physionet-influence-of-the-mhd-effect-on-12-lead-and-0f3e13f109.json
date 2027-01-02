@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-influence-of-the-mhd-effect-on-12-lead-and-0f3e13f109",
+  "slug": "physionet-influence-of-the-mhd-effect-on-12-lead-and-0f3e13f109",
+  "name": "Influence of the MHD effect on 12-lead and 3-lead ECGs recorded in 1T to 7T MRI scanners",
+  "description": "Annotated 12-lead and 3-lead ECG signals collected in MRI scanners with different magnetic field strengths to study magnetohydrodynamic effects.",
+  "homepage_url": "https://physionet.org/content/mhd-effect-ecg-mri/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "ecg"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License v1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/mhd-effect-ecg-mri/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/05td-jn37",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Influence of the MHD effect on 12-lead and 3-lead ECGs recorded in 1T to 7T MRI scanners",
+    "paper_url": "https://doi.org/10.13026/05td-jn37",
+    "doi": "10.13026/05td-jn37",
+    "authors": [
+      "Krug Passand, Johannes W"
+    ]
+  },
+  "dates": {
+    "published": "2021"
+  }
+}

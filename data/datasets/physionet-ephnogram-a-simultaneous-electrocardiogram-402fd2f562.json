@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-ephnogram-a-simultaneous-electrocardiogram-402fd2f562",
+  "slug": "physionet-ephnogram-a-simultaneous-electrocardiogram-402fd2f562",
+  "name": "EPHNOGRAM: A Simultaneous Electrocardiogram and Phonocardiogram Database",
+  "description": "This data is useful for simultaneous multi-modal analysis of ECG and PCG.",
+  "homepage_url": "https://physionet.org/content/ephnogram/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License v1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/ephnogram/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/tjtq-5911",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "EPHNOGRAM: A Simultaneous Electrocardiogram and Phonocardiogram Database",
+    "paper_url": "https://doi.org/10.13026/tjtq-5911",
+    "doi": "10.13026/tjtq-5911",
+    "authors": [
+      "Kazemnejad, Arsalan",
+      "Gordany, Peiman",
+      "Sameni, Reza"
+    ]
+  },
+  "dates": {
+    "published": "2021"
+  }
+}

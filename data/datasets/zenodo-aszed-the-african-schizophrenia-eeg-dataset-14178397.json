@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-aszed-the-african-schizophrenia-eeg-dataset-14178397",
+  "slug": "zenodo-aszed-the-african-schizophrenia-eeg-dataset-14178397",
+  "name": "ASZED - The African Schizophrenia EEG Dataset",
+  "description": "ASZED (African Schizophrenia EEG Dataset) is the first publicly available EEG dataset from African indigenous populations for schizophrenia studies.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.14178398",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "sensor-data-analysis"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "sensor-data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/14178398",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.14178398",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.14178397",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "ASZED - The African Schizophrenia EEG Dataset",
+    "paper_url": "https://doi.org/10.5281/zenodo.14178398",
+    "doi": "10.5281/zenodo.14178398",
+    "authors": [
+      "Mosaku, K.S.",
+      "Olateju, E. O.",
+      "Ayodele, K.P.",
+      "Akinsulore, A.",
+      "Ajiboye, P.O.",
+      "Ayorinde, A.",
+      "Agboola, O.",
+      "Obayiuwana, E.",
+      "Akinwale, O. B.",
+      "Oyekunle, W. A."
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

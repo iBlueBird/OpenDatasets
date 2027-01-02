@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-network-operator-kpis-time-series-dataset-8147767",
+  "slug": "zenodo-network-operator-kpis-time-series-dataset-8147767",
+  "name": "Network operator KPIs time series dataset",
+  "description": "This dataset contains the measurements of different key performance indicators (KPIs) of the usage of a network operator's infrastructure.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.8147768",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "time-series",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/8147768",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.8147768",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.8147767",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2023"
+  },
+  "citation": {
+    "paper_title": "Network operator KPIs time series dataset",
+    "paper_url": "https://doi.org/10.5281/zenodo.8147768",
+    "doi": "10.5281/zenodo.8147768",
+    "authors": [
+      "Fondo-Ferreiro, Pablo",
+      "Rodelgo-Lacruz, Miguel",
+      "González-Castaño, Francisco Javier",
+      "Gil-Castiñeira, Felipe",
+      "Candal-Ventureira, David"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

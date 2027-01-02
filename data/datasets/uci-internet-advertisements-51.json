@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-internet-advertisements-51",
+  "slug": "uci-internet-advertisements-51",
+  "name": "Internet Advertisements",
+  "description": "This dataset represents a set of possible advertisements on Internet pages.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/51/internet+advertisements",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "research-dataset",
+    "tabular",
+    "classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Authoritative dataset landing explicitly declares CC BY 4.0. Check attribution, upstream rights, and applicable terms before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset source metadata",
+      "url": "https://archive.ics.uci.edu/dataset/51/internet+advertisements",
+      "type": "repository",
+      "notes": "Official dataset metadata, identity, task/characteristics and explicit CC BY 4.0 declaration."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.24432/c5v011",
+      "type": "archive",
+      "notes": "Exact registered dataset DOI, title and UCI landing identity; source license used if registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact source metadata and open license landing matched registered DataCite DOI, title and URL. Raw data, feature values, annotation accuracy, scientific quality and overlap not audited."
+  },
+  "citation": {
+    "paper_title": "Internet Advertisements",
+    "paper_url": "https://doi.org/10.24432/c5v011",
+    "doi": "10.24432/c5v011",
+    "authors": [
+      "Kushmerick, Nicholas"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Repository metadata only; UCI is the discovery repository, not a claim of ownership."
+  },
+  "dates": {
+    "published": "1999"
+  }
+}

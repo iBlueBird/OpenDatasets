@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-disrupted-functional-connectivity-during-stro-ds008798",
+  "slug": "openneuro-disrupted-functional-connectivity-during-stro-ds008798",
+  "name": "Disrupted functional connectivity during stroke recovery revealed via bedside optical neuroimaging dataset",
+  "description": "Public BIDS snapshot of “Disrupted functional connectivity during stroke recovery revealed via bedside optical neuroimaging dataset” (ds008798, version 2.1.0) containing near-infrared spectroscopy. Source experimental task labels: REST002, REST004, REST001, REST003, REST005.",
+  "homepage_url": "https://openneuro.org/datasets/ds008798/versions/2.1.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "near-infrared-spectroscopy",
+    "sensor",
+    "time-series"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds008798/versions/2.1.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 2.1.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds008798.v2.1.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Disrupted functional connectivity during stroke recovery revealed via bedside optical neuroimaging dataset",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds008798.v2.1.0",
+    "doi": "10.18112/openneuro.ds008798.v2.1.0",
+    "authors": [
+      "Karla M. Bergonzi",
+      "Broc A. Burke",
+      "Morgan Fogarty",
+      "Arefeh Sherafati",
+      "Tracy M. Burns-Yocum",
+      "Silvina L. Ferradal",
+      "Ben Julian A. Palanca",
+      "Rajat Dhar",
+      "Gyanendra Kumar",
+      "Jin-Moo Lee",
+      "Adam T. Eggebrecht",
+      "Joseph P. Culver"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

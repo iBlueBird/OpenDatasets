@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-a-covid-19-survivors-and-close-contacts-eeg-d-ds009198",
+  "slug": "openneuro-a-covid-19-survivors-and-close-contacts-eeg-d-ds009198",
+  "name": "A COVID-19 survivors and close contacts EEG dataset",
+  "description": "Public BIDS snapshot of “A COVID-19 survivors and close contacts EEG dataset” (ds009198, version 1.0.0) containing EEG. Source experimental task labels: COVID.",
+  "homepage_url": "https://openneuro.org/datasets/ds009198/versions/1.0.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "eeg",
+    "sensor",
+    "time-series"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds009198/versions/1.0.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds009198.v1.0.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "A COVID-19 survivors and close contacts EEG dataset",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds009198.v1.0.0",
+    "doi": "10.18112/openneuro.ds009198.v1.0.0",
+    "authors": [
+      "Trinidad Virués-Alba (Cuban Centre for Neurosciences, Havana, Cuba)",
+      "Lidia Charroó-Ruiz (Cuban Centre for Neurosciences, Havana, Cuba,Centro Habana Community Mental Health Center, Havana, Cuba)",
+      "Yanely Acosta-Imás (Cuban Centre for Neurosciences, Havana, Cuba)",
+      "Laura Perez-Mayo (Cuban Centre for Neurosciences, Havana, Cuba)",
+      "Joel Gutiérrez-Gil (Institute of Neurology and Neurosurgical. Havana. Cuba)",
+      "Antonio Caballero-Moreno (Psychiatric Clinic Gali Garcia, National Hospital, Havana, Cuba)",
+      "Miguel Angel Alvarez (Institute of Neurology and Neurosurgery. Havana. Cuba)",
+      "Norge Santiesteban (Institute of Neurology and Neurosurgery. Havana. Cuba)",
+      "Javier Vicente Sánchez-Lopez (Institute of Neurology and Neurosurgery. Havana. Cuba)",
+      "Annette Valdés-Virués (Hermanos Ameijeiras Hospital, Havana, Cuba)",
+      "Elba Elvira Varona-Galindo (Centro Habana Community Mental Health Center, Havana, Cuba)",
+      "Elizabeth Méndez-Parra (Centro Habana Community Mental Health Center, Havana, Cuba)",
+      "Joviana Castro-Valiente (Centro Habana Community Mental Health Center, Havana, Cuba)",
+      "Leyanis Ramos-Hernández (Pediatric Hospital of Cerro, Havana, Cuba)",
+      "Mabel Whilby-Santiesteban (Pediatric Hospital of Cerro, Havana, Cuba)",
+      "Thelma Luz Carrillo-Alfonso (Pediatric Hospital of Cerro, Havana, Cuba)",
+      "Shahwar Yasir (The Clinical Hospital of Chengdu Brain Sciences Institute, University of Electronic Science and Technology of China, Chengdu, China)",
+      "Yu Kin (The Clinical Hospital of Chengdu Brain Sciences Institute, University of Electronic Science and Technology of China, Chengdu, China)",
+      "Peng Ren (The Clinical Hospital of Chengdu Brain Sciences Institute, University of Electronic Science and Technology of China, Chengdu, China)"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

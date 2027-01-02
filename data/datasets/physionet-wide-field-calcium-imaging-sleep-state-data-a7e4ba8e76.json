@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-wide-field-calcium-imaging-sleep-state-data-a7e4ba8e76",
+  "slug": "physionet-wide-field-calcium-imaging-sleep-state-data-a7e4ba8e76",
+  "name": "Wide-field calcium imaging sleep state database",
+  "description": "Wide-field calcium imaging recordings from mice during sleep and wake, with expert-scored sleep-state annotations and a brain atlas.",
+  "homepage_url": "https://physionet.org/content/calcium-imaging-sleep-state/1.0.1/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "vision",
+    "time-series"
+  ],
+  "tasks": [
+    "image-analysis",
+    "sleep-stage-classification"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "vision",
+    "time-series",
+    "calcium-imaging",
+    "sleep-stage-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/calcium-imaging-sleep-state/1.0.1/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/prp1-2d11",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Wide-field calcium imaging sleep state database",
+    "paper_url": "https://doi.org/10.13026/prp1-2d11",
+    "doi": "10.13026/prp1-2d11",
+    "authors": [
+      "Landsness, Eric",
+      "Zhang, Xiaohui",
+      "Chen, Wei",
+      "Miao, Hanyang",
+      "Tang, Michelle",
+      "Brier, Lindsey",
+      "Anastasio, Mark",
+      "Lee, Jin-Moo",
+      "Culver, Joseph"
+    ]
+  },
+  "dates": {
+    "published": "2022"
+  }
+}

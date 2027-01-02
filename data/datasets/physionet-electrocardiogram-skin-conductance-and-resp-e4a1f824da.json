@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-electrocardiogram-skin-conductance-and-resp-e4a1f824da",
+  "slug": "physionet-electrocardiogram-skin-conductance-and-resp-e4a1f824da",
+  "name": "Electrocardiogram, skin conductance and respiration from spider-fearful individuals watching spider video clips",
+  "description": "Biosignals were collected at the Saarland University (Germany) from July 2017 to July 2018, and there are 57 subjects in total.",
+  "homepage_url": "https://physionet.org/content/ecg-spider-clip/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Open Data Commons Attribution License v1.0",
+    "spdx_id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/ecg-spider-clip/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/sq6q-zg04",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Electrocardiogram, skin conductance and respiration from spider-fearful individuals watching spider video clips",
+    "paper_url": "https://doi.org/10.13026/sq6q-zg04",
+    "doi": "10.13026/sq6q-zg04",
+    "authors": [
+      "Ihmig, Frank R",
+      "Gogeascoechea, Antonio",
+      "Schäfer, Sarah",
+      "Lass-Hennemann, Johanna",
+      "Michael, Tanja"
+    ]
+  },
+  "dates": {
+    "published": "2020"
+  }
+}

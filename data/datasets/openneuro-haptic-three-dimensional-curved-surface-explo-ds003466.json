@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-haptic-three-dimensional-curved-surface-explo-ds003466",
+  "slug": "openneuro-haptic-three-dimensional-curved-surface-explo-ds003466",
+  "name": "Haptic three-dimensional curved surface exploration fMRI dataset",
+  "description": "Public BIDS snapshot of “Haptic three-dimensional curved surface exploration fMRI dataset” (ds003466, version 1.1.1) containing MRI. Source experimental task labels: motor, rest, Rest Localizer EPI.",
+  "homepage_url": "https://openneuro.org/datasets/ds003466/versions/1.1.1",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds003466/versions/1.1.1",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.1.1; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds003466.v1.1.1",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Haptic three-dimensional curved surface exploration fMRI dataset",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds003466.v1.1.1",
+    "doi": "10.18112/openneuro.ds003466.v1.1.1",
+    "authors": [
+      "Jiajia Yang",
+      "Peter J. Molfese",
+      "Yinghua Yu",
+      "Daniel A. Handwerker",
+      "Gang Chen",
+      "Paul A. Taylor",
+      "Yoshimichi Ejima",
+      "Jinglong Wu",
+      "Peter A. Bandettini"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2021"
+  }
+}

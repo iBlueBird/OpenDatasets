@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-hyperface-a-naturalistic-fmri-dataset-to-char-ds007329",
+  "slug": "openneuro-hyperface-a-naturalistic-fmri-dataset-to-char-ds007329",
+  "name": "hyperface: a naturalistic fMRI dataset to characterize human face processing",
+  "description": "Public BIDS snapshot of “hyperface: a naturalistic fMRI dataset to characterize human face processing” (ds007329, version 1.0.2) containing MRI. Source experimental task labels: Dynamic face localizer, Face visual memory task.",
+  "homepage_url": "https://openneuro.org/datasets/ds007329/versions/1.0.2",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds007329/versions/1.0.2",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.2; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds007329.v1.0.2",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "hyperface: a naturalistic fMRI dataset to characterize human face processing",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds007329.v1.0.2",
+    "doi": "10.18112/openneuro.ds007329.v1.0.2",
+    "authors": [
+      "Matteo Visconti di Oleggio Castello",
+      "Guo Jiahui",
+      "Ma Feilong",
+      "Manon de Villemejane",
+      "James V. Haxby",
+      "M. Ida Gobbini"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}
