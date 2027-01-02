@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-environmental-measurements-of-water-samples-durin-999158",
+  "slug": "pangaea-environmental-measurements-of-water-samples-durin-999158",
+  "name": "Environmental measurements of water samples during field campaign June-July 2023, Kangerlussuaq Fjord, SW Greenland",
+  "description": "Physicochemical and biological measurements from water samples at multiple depths and five stations in Kangerlussuaq Fjord, southwest Greenland, during June–July 2023.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.999158",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.999158",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.999158",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Environmental measurements of water samples during field campaign June-July 2023, Kangerlussuaq Fjord, SW Greenland",
+    "paper_url": "https://doi.org/10.1594/pangaea.999158",
+    "doi": "10.1594/pangaea.999158",
+    "authors": [
+      "Daugbjerg, Niels"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

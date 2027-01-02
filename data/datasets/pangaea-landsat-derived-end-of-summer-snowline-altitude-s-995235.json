@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-landsat-derived-end-of-summer-snowline-altitude-s-995235",
+  "slug": "pangaea-landsat-derived-end-of-summer-snowline-altitude-s-995235",
+  "name": "Landsat derived end-of-summer snowline altitude (SLA) dataset for glaciers in Ladakh region, Trans-Himalaya (1977–2019)",
+  "description": "Satellite-derived end-of-summer glacier snowline altitude observations across Ladakh and the Trans-Himalaya, covering four time periods between 1977 and 2019.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.995235",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.995235",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.995235",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Landsat derived end-of-summer snowline altitude (SLA) dataset for glaciers in Ladakh region, Trans-Himalaya (1977–2019)",
+    "paper_url": "https://doi.org/10.1594/pangaea.995235",
+    "doi": "10.1594/pangaea.995235",
+    "authors": [
+      "Soheb, Mohd",
+      "Coleman, Millie",
+      "Rea, Brice R",
+      "Spagnolo, Matteo",
+      "Bhardwaj, Anshuman",
+      "Singh, Shaktiman",
+      "Sam, Lydia",
+      "Ramanathan, Alagappan"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

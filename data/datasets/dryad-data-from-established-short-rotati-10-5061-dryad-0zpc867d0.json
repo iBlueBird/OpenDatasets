@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-established-short-rotati-10-5061-dryad-0zpc867d0",
+  "slug": "dryad-data-from-established-short-rotati-10-5061-dryad-0zpc867d0",
+  "name": "Data from: Established short-rotation willow ( Salix spp.) as an effective facilitator of native hardwood tree regeneration in New York State, USA",
+  "description": "Complementary plot data were also collected concerning the willow crop, understory vegetation, soils, and seed sources within 300 m of the plot.",
+  "homepage_url": "https://doi.org/10.5061/dryad.0zpc867d0",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.0zpc867d0",
+      "type": "repository",
+      "notes": "Version 5, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.0zpc867d0",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Data from: Established short-rotation willow ( Salix spp.) as an effective facilitator of native hardwood tree regeneration in New York State, USA",
+    "paper_url": "https://doi.org/10.5061/dryad.0zpc867d0",
+    "doi": "10.5061/dryad.0zpc867d0",
+    "authors": [
+      "Mark Eisenbies",
+      "Timothy Volk",
+      "Karl Hallen",
+      "Martin Dovciak",
+      "Jacob Whittaker",
+      "Andrew Vander Yacht"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

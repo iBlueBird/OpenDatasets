@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-hotspots-on-cold-mountai-10-5061-dryad-bvq83bkp6",
+  "slug": "dryad-data-from-hotspots-on-cold-mountai-10-5061-dryad-bvq83bkp6",
+  "name": "Data from: Hotspots on cold mountains: Hot flowers as pollinator refuges in mountain ecosystems",
+  "description": "Coverage: 375 images yielding 898 flowers (43 species, 18 families) and 125 on-flower insects; 107 surveys with 1,397 interactions (24 plant species represented).",
+  "homepage_url": "https://doi.org/10.5061/dryad.bvq83bkp6",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.bvq83bkp6",
+      "type": "repository",
+      "notes": "Version 2, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.bvq83bkp6",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "Data from: Hotspots on cold mountains: Hot flowers as pollinator refuges in mountain ecosystems",
+    "paper_url": "https://doi.org/10.5061/dryad.bvq83bkp6",
+    "doi": "10.5061/dryad.bvq83bkp6",
+    "authors": [
+      "Joshua Coates"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

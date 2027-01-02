@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-decma-1-main-data-set-for-shape-in-10-5061-dryad-m37pvmdjf",
+  "slug": "dryad-decma-1-main-data-set-for-shape-in-10-5061-dryad-m37pvmdjf",
+  "name": "DECMA-1 main data set for: Shape-independent fluidity in epithelial cell monolayers",
+  "description": "The laser ablation dataset consists of high-speed image sequences acquired at 1-second intervals following approximately 50 junction ablations for each treatment condition.",
+  "homepage_url": "https://doi.org/10.5061/dryad.m37pvmdjf",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.m37pvmdjf",
+      "type": "repository",
+      "notes": "Version 3, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.m37pvmdjf",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "DECMA-1 main data set for: Shape-independent fluidity in epithelial cell monolayers",
+    "paper_url": "https://doi.org/10.5061/dryad.m37pvmdjf",
+    "doi": "10.5061/dryad.m37pvmdjf",
+    "authors": [
+      "Pradip K. Bera",
+      "Anh Q. Nguyen",
+      "Molly McCord",
+      "Dapeng Bi",
+      "Jacob Notbohm"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

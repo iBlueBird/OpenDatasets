@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-remote-sensing-reflectance-measured-in-the-peruvi-946394",
+  "slug": "pangaea-remote-sensing-reflectance-measured-in-the-peruvi-946394",
+  "name": "Remote sensing reflectance measured in the Peruvian Coast and upwelling area during RV Sonne cruise SO243 from 12 to 19 October 2015",
+  "description": "Hyperspectral underwater remote-sensing reflectance measurements at 1 nm resolution in the Peruvian coastal upwelling region, October 2015.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.946394",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular",
+    "sensor"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "sensor",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.946394",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.946394",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "citation": {
+    "paper_title": "Remote sensing reflectance measured in the Peruvian Coast and upwelling area during RV Sonne cruise SO243 from 12 to 19 October 2015",
+    "paper_url": "https://doi.org/10.1594/pangaea.946394",
+    "doi": "10.1594/pangaea.946394",
+    "authors": [
+      "Bracher, Astrid",
+      "Röttgers, Rüdiger"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

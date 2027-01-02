@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "uci-labor-relations-56",
+  "slug": "uci-labor-relations-56",
+  "name": "Labor Relations",
+  "description": "Collective bargaining contract data from Collective Bargaining Review, with employment terms and contract outcome labels.",
+  "homepage_url": "https://archive.ics.uci.edu/dataset/56/labor+relations",
+  "publisher": {
+    "name": "UCI Machine Learning Repository",
+    "type": "academic",
+    "url": "https://archive.ics.uci.edu"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "classification"
+  ],
+  "tags": [
+    "uci",
+    "research-dataset",
+    "tabular"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "CC BY 4.0 declared by the authoritative dataset source; inspect attribution and upstream restrictions separately."
+  },
+  "source_references": [
+    {
+      "title": "Official UCI dataset landing page",
+      "url": "https://archive.ics.uci.edu/dataset/56/labor+relations",
+      "type": "official_website",
+      "notes": "Repository dataset identity and metadata."
+    },
+    {
+      "title": "DataCite dataset identifier",
+      "url": "https://doi.org/10.24432/c5cp4q",
+      "type": "archive",
+      "notes": "Exact registered dataset identity. Registry does not supply a rights declaration; license checked at the authoritative UCI source."
+    }
+  ],
+  "citation": {
+    "paper_title": "Labor Relations",
+    "paper_url": "https://doi.org/10.24432/c5cp4q",
+    "doi": "10.24432/c5cp4q"
+  },
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official UCI dataset metadata and landing page declare CC BY 4.0; DataCite confirms exact dataset identity and title (registry rights unspecified). Raw data not audited. Source metadata, not scientific validity, annotation accuracy, splits or raw file integrity."
+  },
+  "provenance": {
+    "curation_notes": "Catalog metadata only. UCI is the discovery repository, not a claim of data ownership. Instance total reported by UCI; files not independently counted."
+  },
+  "dates": {
+    "published": "1988"
+  },
+  "sample_count": {
+    "total": 57,
+    "unit": "instances",
+    "status": "verified"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-aircraft-sound-exposure-le-10-5061-dryad-3nd978g",
+  "slug": "dryad-data-from-aircraft-sound-exposure-le-10-5061-dryad-3nd978g",
+  "name": "Data from: Aircraft sound exposure leads to song frequency decline and elevated aggression in wild chiffchaffs",
+  "description": "The song recordings were made in between aircraft movements, when ambient sound levels were similar between airport and control populations.",
+  "homepage_url": "https://doi.org/10.5061/dryad.3nd978g",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "audio"
+  ],
+  "tasks": [
+    "audio-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "audio",
+    "audio-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.3nd978g",
+      "type": "repository",
+      "notes": "Version 2, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.3nd978g",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2019"
+  },
+  "citation": {
+    "paper_title": "Data from: Aircraft sound exposure leads to song frequency decline and elevated aggression in wild chiffchaffs",
+    "paper_url": "https://doi.org/10.5061/dryad.3nd978g",
+    "doi": "10.5061/dryad.3nd978g",
+    "authors": [
+      "Andrew D. Wolfenden",
+      "Hans Slabbekoorn",
+      "Karolina Kluk",
+      "Selvino De Kort"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

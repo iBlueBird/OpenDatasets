@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-convolutional-neural-network-training-dataset-and-964596",
+  "slug": "pangaea-convolutional-neural-network-training-dataset-and-964596",
+  "name": "Convolutional neural network training dataset and results of AWI-ICENet1 retracker",
+  "description": "Simulated radar waveforms and corresponding reference waveforms used to train the AWI-ICENet1 CNN retracker, with gridded monthly satellite elevation-change research outputs.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.964596",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "sensor",
+    "vision",
+    "time-series"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "sensor",
+    "vision",
+    "time-series",
+    "simulated-training-data"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.964596",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.964596",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Convolutional neural network training dataset and results of AWI-ICENet1 retracker",
+    "paper_url": "https://doi.org/10.1594/pangaea.964596",
+    "doi": "10.1594/pangaea.964596",
+    "authors": [
+      "Helm, Veit"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data. Training waveforms are simulated, with reference data and satellite-derived outputs; not an independently audited real-world training set."
+  }
+}

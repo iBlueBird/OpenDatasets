@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-a-database-of-morphological-physical-and-chemical-995660",
+  "slug": "pangaea-a-database-of-morphological-physical-and-chemical-995660",
+  "name": "A Database of morphological, physical and chemical properties, WRB classification, and root count for soil profiles from Central Ethiopia",
+  "description": "Field and laboratory measurements of soil profiles from maize and wheat farming systems in central Ethiopia, including physical, chemical, morphological and root-distribution observations.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.995660",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.995660",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.995660",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2026"
+  },
+  "citation": {
+    "paper_title": "A Database of morphological, physical and chemical properties, WRB classification, and root count for soil profiles from Central Ethiopia",
+    "paper_url": "https://doi.org/10.1594/pangaea.995660",
+    "doi": "10.1594/pangaea.995660",
+    "authors": [
+      "Redi, Musefa A",
+      "Leenaars, Johan G B",
+      "Mantel, Stephan",
+      "Heuvelink, Gerard B M"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

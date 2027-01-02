@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-annotated-images-capturing-fish-abundances-observ-946789",
+  "slug": "pangaea-annotated-images-capturing-fish-abundances-observ-946789",
+  "name": "Annotated images capturing fish abundances observed at the OBSEA cabled observatory from 2013 to 2014",
+  "description": "Underwater images from the OBSEA cabled observatory in 2013–2014 with visually identified fish taxa and abundance annotations.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.946789",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "vision",
+    "image-analysis",
+    "fish-abundance"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.946789",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.946789",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "citation": {
+    "paper_title": "Annotated images capturing fish abundances observed at the OBSEA cabled observatory from 2013 to 2014",
+    "paper_url": "https://doi.org/10.1594/pangaea.946789",
+    "doi": "10.1594/pangaea.946789",
+    "authors": [
+      "Francescangeli, Marco",
+      "Aguzzi, Jacopo",
+      "Marini, Simone",
+      "Martinez Padro, Enoc",
+      "Nogueras Cervera, Marc",
+      "Toma, Daniel Mihai",
+      "Carandell Widmer, Matias",
+      "Masmitjà Rusiñol, Ivan",
+      "Sarrià Gandul, David",
+      "Garcia-Benadí, Albert",
+      "Cadena Muñoz, Javier",
+      "Bghiel, Ikram",
+      "Artero Delgado, Carola",
+      "Vidal, Neus",
+      "Gomariz Castro, Spartacus",
+      "Olive Duran, Joaquim",
+      "Santamaria, Pep",
+      "Manuel Lazaro, Antonio",
+      "Del Rio, Joaquin"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

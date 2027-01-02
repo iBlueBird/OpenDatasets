@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-micro-seismic-and-image-dataset-acquired-at-matte-1320834",
+  "slug": "zenodo-micro-seismic-and-image-dataset-acquired-at-matte-1320834",
+  "name": "Micro-seismic and image dataset acquired at Matterhorn Hörnligrat, Switzerland",
+  "description": "This dataset contains annotated micro-seismic recordings and images acquired in the context of project X-Sense2 (financed by nano-tera.ch, ref. no.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.1320835",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "vision",
+    "sensor",
+    "time-series",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-analysis",
+    "time-series-analysis"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "vision",
+    "sensor",
+    "time-series",
+    "multimodal"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/1320835",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.1320835",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.1320834",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2018"
+  },
+  "citation": {
+    "paper_title": "Micro-seismic and image dataset acquired at Matterhorn Hörnligrat, Switzerland",
+    "paper_url": "https://doi.org/10.5281/zenodo.1320835",
+    "doi": "10.5281/zenodo.1320835",
+    "authors": [
+      "Meyer, Matthias",
+      "Weber, Samuel",
+      "Beutel, Jan",
+      "Gruber, Stephan",
+      "Gsell, Tonio",
+      "Hasler, Andreas",
+      "Vieli, Andreas"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

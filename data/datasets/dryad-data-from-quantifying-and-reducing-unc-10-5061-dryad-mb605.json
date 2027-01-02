@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-quantifying-and-reducing-unc-10-5061-dryad-mb605",
+  "slug": "dryad-data-from-quantifying-and-reducing-unc-10-5061-dryad-mb605",
+  "name": "Data from: Quantifying and reducing uncertainties in estimated soil CO2 fluxes with hierarchical data-model integration",
+  "description": "CO2 was collected from static chambers bi-weekly during five growing seasons, resulting in >12,000 samples and >3100 groups and associated fluxes.",
+  "homepage_url": "https://doi.org/10.5061/dryad.mb605",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "regression"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "regression"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.mb605",
+      "type": "repository",
+      "notes": "Version 1, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.mb605",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2017"
+  },
+  "citation": {
+    "paper_title": "Data from: Quantifying and reducing uncertainties in estimated soil CO2 fluxes with hierarchical data-model integration",
+    "paper_url": "https://doi.org/10.5061/dryad.mb605",
+    "doi": "10.5061/dryad.mb605",
+    "authors": [
+      "Kiona Ogle",
+      "Edmund Ryan",
+      "Fieke A. Dijkstra",
+      "Elise Pendall",
+      "Feike A. Dijkstra"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

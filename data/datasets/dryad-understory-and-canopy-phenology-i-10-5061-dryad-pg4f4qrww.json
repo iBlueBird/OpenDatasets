@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-understory-and-canopy-phenology-i-10-5061-dryad-pg4f4qrww",
+  "slug": "dryad-understory-and-canopy-phenology-i-10-5061-dryad-pg4f4qrww",
+  "name": "Understory and canopy phenology, I/Io, solar radiation, and temperature related to Trelease Woods, Urbana, IL, USA from 1995–2022",
+  "description": "Basal area data (data set 6) was collected by measuring all trees’ diameter at breast height (DBH) within the study area.",
+  "homepage_url": "https://doi.org/10.5061/dryad.pg4f4qrww",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.pg4f4qrww",
+      "type": "repository",
+      "notes": "Version 5, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.pg4f4qrww",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2024"
+  },
+  "citation": {
+    "paper_title": "Understory and canopy phenology, I/Io, solar radiation, and temperature related to Trelease Woods, Urbana, IL, USA from 1995–2022",
+    "paper_url": "https://doi.org/10.5061/dryad.pg4f4qrww",
+    "doi": "10.5061/dryad.pg4f4qrww",
+    "authors": [
+      "Carol Augspurger",
+      "Carl Salk"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-plio-pleistocene-coupled-benthic-stable-isotope-a-969149",
+  "slug": "pangaea-plio-pleistocene-coupled-benthic-stable-isotope-a-969149",
+  "name": "Plio-Pleistocene coupled benthic stable isotope and Mg/Ca measurements from Site 1209 in the Northwest Pacific",
+  "description": "Stable isotope and magnesium-to-calcium measurements from benthic foraminifera collected at IODP Site 1209 in the Northwest Pacific.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.969149",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "PANGAEA official dataset JSON-LD declares CC BY 4.0 with open access, matched to DataCite registered rights; verify source terms for specific reuse."
+  },
+  "source_references": [
+    {
+      "title": "PANGAEA official dataset landing and JSON-LD metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.969149",
+      "type": "repository",
+      "notes": "Source title, DOI, publicly accessible dataset and license confirmed from publisher JSON-LD."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.969149",
+      "type": "archive",
+      "notes": "Exact title and registered CC BY 4.0 rights match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official publisher JSON-LD and DataCite match DOI, dataset title, CC BY 4.0 license and public access. Raw data files, completeness, counts, scientific quality and actual overlap not independently audited."
+  },
+  "dates": {
+    "published": "2025"
+  },
+  "citation": {
+    "paper_title": "Plio-Pleistocene coupled benthic stable isotope and Mg/Ca measurements from Site 1209 in the Northwest Pacific",
+    "paper_url": "https://doi.org/10.1594/pangaea.969149",
+    "doi": "10.1594/pangaea.969149",
+    "authors": [
+      "de Graaf, Friso Marc",
+      "Ford, Heather L",
+      "Thornalley, David J R",
+      "Burls, Natalie J",
+      "Brown, Rachel Mary",
+      "Foster, Gavin L",
+      "Brierley, Chris M"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Independent catalog metadata referencing the original research deposit; PANGAEA is the data repository, not BlueBird-owned data."
+  }
+}

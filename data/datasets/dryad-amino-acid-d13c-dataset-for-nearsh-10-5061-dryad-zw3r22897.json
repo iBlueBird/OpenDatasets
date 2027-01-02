@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-amino-acid-d13c-dataset-for-nearsh-10-5061-dryad-zw3r22897",
+  "slug": "dryad-amino-acid-d13c-dataset-for-nearsh-10-5061-dryad-zw3r22897",
+  "name": "Amino acid d13C dataset for nearshore marine primary producers",
+  "description": "We analyzed 135 samples from 14 genera collected in Alaska, California, and Chile.",
+  "homepage_url": "https://doi.org/10.5061/dryad.zw3r22897",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "tabular",
+    "data-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.zw3r22897",
+      "type": "repository",
+      "notes": "Version 2, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.zw3r22897",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-01",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "citation": {
+    "paper_title": "Amino acid d13C dataset for nearshore marine primary producers",
+    "paper_url": "https://doi.org/10.5061/dryad.zw3r22897",
+    "doi": "10.5061/dryad.zw3r22897",
+    "authors": [
+      "Emma Elliott Smith",
+      "Michael Fox",
+      "Marilyn Fogel",
+      "Seth Newsome"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}
