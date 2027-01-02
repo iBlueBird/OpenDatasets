@@ -30,3 +30,14 @@ def test_publication_doi_and_citation_agree(dataset_id, doi, author_count):
     assert doi in citation["bibtex"]
     assert len(citation["authors"]) == author_count
     assert any(ref["type"] == "original_paper" for ref in record["source_references"])
+
+
+@pytest.mark.parametrize("dataset_id", ["cifar-10", "cifar-100"])
+def test_cifar_technical_report_has_sole_author(dataset_id):
+    """The report's author and the dataset contributors are distinct."""
+    record = json.loads((DATA / f"{dataset_id}.json").read_text(encoding="utf-8"))
+    citation = record["citation"]
+    assert citation["authors"] == ["Alex Krizhevsky"]
+    assert "author={Krizhevsky, Alex}" in citation["bibtex"].replace(" = ", "=")
+    assert "Vinod Nair" in record["description"]
+    assert "Geoffrey Hinton" in record["description"]
