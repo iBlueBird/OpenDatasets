@@ -30,7 +30,7 @@ describe('Research collections', () => {
     expect(new Set(researchCollections.map((c) => c.slug)).size).toBe(researchCollections.length)
     expect(researchCollections.map((c) => c.slug)).toEqual([
       'computer-vision', 'medical-ai', 'bangla-nlp', 'english-nlp', 'multimodal-ai', 'climate-earth-observation',
-      'speech-audio', 'graph-learning', 'wearable-activity-recognition',
+      'speech-audio', 'graph-learning', 'wearable-activity-recognition', 'bangladesh-south-asia',
     ])
     for (const collection of researchCollections) {
       expect(collection.slug).toMatch(/^[a-z0-9-]+$/)
@@ -69,7 +69,7 @@ describe('Research collections', () => {
   it('preserves curated memberships and separates new research areas by modality', () => {
     const expected = { 'computer-vision': 8, 'medical-ai': 10, 'bangla-nlp': 10, 'english-nlp': 12,
       'multimodal-ai': 9, 'climate-earth-observation': 9, 'speech-audio': 7,
-      'graph-learning': 7, 'wearable-activity-recognition': 7 }
+      'graph-learning': 7, 'wearable-activity-recognition': 7, 'bangladesh-south-asia': 11 }
     const originalMembership = {
       'computer-vision': ['pascal-voc', 'ms-coco', 'lvis', 'ade20k', 'cityscapes', 'bdd100k', 'mot17'],
       'medical-ai': ['medmnist-v2', 'brats-2021', 'nih-chestxray14', 'chexpert', 'isic-2018', 'uci-oct-color-fundus-healthy-eyes', 'early-stage-diabetes-bangladesh', 'uci-z-alizadeh-sani-cad'],
@@ -82,8 +82,8 @@ describe('Research collections', () => {
       expect(collection.entries.slice(0, entries.length).map((e) => e.datasetSlug)).toEqual(entries)
     }
     const allEntries = researchCollections.flatMap((c) => c.entries.map((e) => e.datasetSlug))
-    expect(allEntries.length).toBe(79)
-    expect(new Set(allEntries).size).toBe(79)
+    expect(allEntries.length).toBe(90)
+    expect(new Set(allEntries).size).toBe(90)
     for (const collection of researchCollections) {
       expect(collection.entries.length).toBe(expected[collection.slug as keyof typeof expected])
       const records = resolveCollectionEntries(collection, catalog)
@@ -97,6 +97,30 @@ describe('Research collections', () => {
         expect(records.every(({ dataset }) => dataset?.modalities.includes('sensor'))).toBe(true)
       }
     }
+  })
+
+  it('includes source-reviewed regional examples across modalities and flags restricted reuse', () => {
+    const collection = researchCollections.find((c) => c.slug === 'bangladesh-south-asia')!
+    expect(collection.entries.map((e) => e.datasetSlug)).toEqual([
+      'bangla-regional-text-corpus', 'jaaltaka', 'mangoleafbd',
+      'mend-a-collection-of-meteorological-dataset-used-8ms3b33tmw',
+      'mend-icrisat-district-level-data-heterogeneous-cl-ywp3y5j9vv',
+      'mend-field-rgb-image-dataset-of-cyclone-induced-s-sbdty226f5',
+      'mend-long-range-freeze-preventive-vaccine-carrier-j277dvs69g',
+      'sri-lankan-tibial-shaft-x-ray', 'maternal-health-risk-bangladesh',
+      'uci-heart-failure-clinical-records',
+      'mend-survey-dataset-on-theory-of-planned-behaviou-b9ntj8tn8c',
+    ])
+    const records = resolveCollectionEntries(collection, catalog)
+    expect(new Set(records.flatMap(({ dataset }) => dataset!.modalities))).toEqual(
+      new Set(['nlp', 'vision', 'time-series', 'tabular', 'sensor']),
+    )
+    expect(records.filter(({ dataset }) => dataset?.license.spdx_id === 'CC-BY-NC-3.0')
+      .map(({ datasetSlug }) => datasetSlug)).toEqual(['mangoleafbd'])
+    const html = detail(collection.slug)
+    expect(html).toContain('non-commercial license')
+    expect(html).toContain('No annotated stress labels')
+    expect(html).toContain('not exhaustive or nationally representative')
   })
 
   it('links to the index from navigation and Explore', () => {

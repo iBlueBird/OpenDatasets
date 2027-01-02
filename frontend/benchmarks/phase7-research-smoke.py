@@ -148,14 +148,14 @@ def main():
                 expect(page.get_by_role("heading", name="Research Collections", exact=True)).to_be_visible(timeout=60000)
                 for title in ("Computer Vision", "Medical AI", "Bangla NLP", "Multimodal AI & Reasoning",
                               "Climate & Earth Observation", "Speech & Audio", "Graph Learning",
-                              "Wearable & Activity Recognition", "English NLP"):
+                              "Wearable & Activity Recognition", "English NLP", "Bangladesh & South Asia"):
                     expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
                 page.get_by_role("link", name="Explore Speech & Audio collection").click()
                 expect(page.get_by_role("heading", name="Speech & Audio", exact=True)).to_be_visible(timeout=60000)
                 expect(page.get_by_role("heading", name="Research & evaluation considerations")).to_be_visible()
                 expect(page.locator('[data-testid^="dataset-card-"]')).to_have_count(7, timeout=60000)
                 overflow()
-                passed(f"{width}/{scheme}: all nine collections, speech collection link and seven entries")
+                passed(f"{width}/{scheme}: all ten collections, speech collection link and seven entries")
                 go("collections/")
                 page.get_by_role("link", name="Explore English NLP collection").click()
                 expect(page.get_by_role("heading", name="English NLP", exact=True)).to_be_visible(timeout=60000)
@@ -163,6 +163,14 @@ def main():
                 expect(page.locator('[data-testid^="dataset-card-"]')).to_have_count(12, timeout=60000)
                 overflow()
                 passed(f"{width}/{scheme}: English NLP link and twelve entries")
+                go("collections/")
+                page.get_by_role("link", name="Explore Bangladesh & South Asia collection").click()
+                expect(page.get_by_role("heading", name="Bangladesh & South Asia", exact=True)).to_be_visible(timeout=60000)
+                expect(page.get_by_role("heading", name="Research & evaluation considerations")).to_be_visible()
+                expect(page.locator('[data-testid^="dataset-card-"]')).to_have_count(11, timeout=60000)
+                expect(page.get_by_text("Consider orchard holdouts and the non-commercial license.", exact=False)).to_be_visible()
+                overflow()
+                passed(f"{width}/{scheme}: Bangladesh & South Asia route, eleven entries and non-commercial caveat")
                 assert not errors, errors
                 browser.close()
             browser = playwright.chromium.launch(**launch)
@@ -176,6 +184,11 @@ def main():
             assert page.locator("link[rel=canonical]").get_attribute("href").endswith("/collections/english-nlp/")
             assert page.locator('a[href="/OpenDatasets/dataset/squad-2/"]').count() == 1
             passed("English NLP collection crawlable with JavaScript disabled")
+            page.goto(base + "collections/bangladesh-south-asia/", wait_until="domcontentloaded")
+            expect(page.get_by_role("heading", name="Bangladesh & South Asia", exact=True)).to_be_visible()
+            assert page.locator("link[rel=canonical]").get_attribute("href").endswith("/collections/bangladesh-south-asia/")
+            assert page.locator('a[href="/OpenDatasets/dataset/mangoleafbd/"]').count() == 1
+            passed("Bangladesh & South Asia collection crawlable with JavaScript disabled")
             browser.close()
         server.shutdown()
     print(f"{len(checks)} Phase 7 research browser scenarios PASS", flush=True)

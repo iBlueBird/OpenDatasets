@@ -299,9 +299,9 @@ def test_research_collection_records_exist_in_source_catalog_and_routes(build):
                for path in (pages.REPO_ROOT / "data" / "datasets").glob("*.json")]
     indexed = {record["slug"]: record for record in records}
     collections = json.loads(pages.COLLECTIONS_PATH.read_text(encoding="utf-8"))
-    assert len(collections) == 9
-    assert sum(len(c["entries"]) for c in collections) == 79
-    assert len({entry["datasetSlug"] for c in collections for entry in c["entries"]}) == 79
+    assert len(collections) == 10
+    assert sum(len(c["entries"]) for c in collections) == 90
+    assert len({entry["datasetSlug"] for c in collections for entry in c["entries"]}) == 90
     pages.prepare_pages(build, records, collections)
     urls = sitemap(build)
     assert SITE + "collections/" in urls

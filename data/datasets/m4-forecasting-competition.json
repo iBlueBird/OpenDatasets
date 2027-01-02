@@ -42,16 +42,22 @@
     },
     {
       "title": "The M4 Competition: 100,000 time series and 61 forecasting methods (IJF 2020)",
-      "url": "https://doi.org/10.1016/j.ijforecast.2019.04.144",
+      "url": "https://doi.org/10.1016/j.ijforecast.2019.04.014",
       "type": "original_paper",
       "notes": "Published in International Journal of Forecasting 2020."
+    },
+    {
+      "title": "Publication citation metadata: The M4 Competition: 100,000 time series and 61 forecasting methods",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0169207019301128",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against International Journal of Forecasting paper and MOFC repository."
+    "notes": "Verified against International Journal of Forecasting paper and MOFC repository. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "sample_count": {
     "status": "verified",
@@ -64,13 +70,13 @@
   },
   "citation": {
     "paper_title": "The M4 Competition: 100,000 time series and 61 forecasting methods",
-    "paper_url": "https://doi.org/10.1016/j.ijforecast.2019.04.144",
+    "paper_url": "https://doi.org/10.1016/j.ijforecast.2019.04.014",
     "authors": [
       "Spyros Makridakis",
       "Evangelos Spiliotis",
       "Vassilios Assimakopoulos"
     ],
-    "doi": "10.1016/j.ijforecast.2019.04.144",
-    "bibtex": "@article{makridakis2020m4,\n  title = {The M4 Competition: 100,000 time series and 61 forecasting methods},\n  author = {Makridakis, Spyros and Spiliotis, Evangelos and Assimakopoulos, Vassilios},\n  journal = {International Journal of Forecasting},\n  volume = {36},\n  number = {1},\n  pages = {54--74},\n  year = {2020}\n}"
+    "doi": "10.1016/j.ijforecast.2019.04.014",
+    "bibtex": "@article{makridakis2020m4,\n  title = {The M4 Competition: 100,000 time series and 61 forecasting methods},\n  author = {Makridakis, Spyros and Spiliotis, Evangelos and Assimakopoulos, Vassilios},\n  journal = {International Journal of Forecasting},\n  volume = {36},\n  number = {1},\n  pages = {54--74},\n  year = {2020},\n  doi = {10.1016/j.ijforecast.2019.04.014}\n}"
   }
 }
