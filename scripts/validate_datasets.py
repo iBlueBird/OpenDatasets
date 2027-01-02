@@ -93,7 +93,7 @@ SEVERITY_INFORMATIONAL = "informational"
 BCP47_REGEX = re.compile(r"^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$")
 
 # Non-commercial license keywords
-NON_COMMERCIAL_PATTERNS = ("-nc", "nc-", "non-commercial")
+NON_COMMERCIAL_PATTERNS = ("-nc", "nc-", "non-commercial", "attribution-noncommercial")
 
 # Permissive license prefixes
 PERMISSIVE_SPDX_PREFIXES = (
@@ -478,7 +478,13 @@ def check_licensing_rules(data: dict[str, Any], file_path: str) -> list[Validati
     is_nc_spdx = any(p in spdx_lower for p in NON_COMMERCIAL_PATTERNS)
     is_mixed_or_conditional = any(kw in name_lower for kw in ["subset", "dual", "mixed", "except", "derivative", "/", "code and", "data and"])
     is_nc_name = (not is_mixed_or_conditional) and any(p in name_lower for p in NON_COMMERCIAL_PATTERNS)
-    is_non_commercial = is_nc_spdx or is_nc_name
+    # An explicitly subset-specific NC term is not an alternative (OR)
+    # license. It rules out an unconditional collection-wide permission.
+    # Other mixed/dual license descriptions still require source review.
+    is_nc_subset = "subset-specific" in name_lower and any(
+        p in name_lower for p in NON_COMMERCIAL_PATTERNS
+    )
+    is_non_commercial = is_nc_spdx or is_nc_name or is_nc_subset
 
     # LIC-001: Contradiction: non-commercial license with commercial_use allowed (Fatal Error)
     if is_non_commercial and (comm_use is True or comm_use == "allowed"):
