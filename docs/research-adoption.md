@@ -58,7 +58,8 @@ Association is not a proof that the files match the publisher's dataset.
 - If you used OpenDatasets for discovery, cite the separate software project
   via [CITATION.cff](../CITATION.cff). Cite the exact catalog content hash,
   source commit if known, and date accessed; retain the manifest and selected
-  records. Example (fill in observed values): BlueBird. *OpenDatasets*.
+  records. Example (fill in observed values): Md Naim Babu, BlueBird and
+  OpenDatasets contributors. *OpenDatasets*.
   GitHub repository. Catalog version: &lt;actual SHA-256&gt;; accessed
   &lt;date&gt;. https://github.com/iBlueBird/OpenDatasets.
 - If you used VisionAudit, cite that project and exact software commit/version

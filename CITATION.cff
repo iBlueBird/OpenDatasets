@@ -3,7 +3,10 @@ message: "If you used the OpenDatasets catalog or software, cite the project and
 title: OpenDatasets
 type: software
 authors:
+  - given-names: Md Naim
+    family-names: Babu
   - name: BlueBird
+  - name: OpenDatasets contributors
 repository-code: "https://github.com/iBlueBird/OpenDatasets"
 url: "https://ibluebird.github.io/OpenDatasets/"
 license: MIT
