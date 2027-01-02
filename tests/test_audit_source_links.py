@@ -491,3 +491,53 @@ def test_audit_url_with_embedded_credentials_is_not_requested():
         result = check_single_url("https://name:secret@example.org/dataset", retries=0)
     assert result.classification == CLASSIFICATION_FORBIDDEN
     opener.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "url,is_kaggle",
+    [
+        ("https://kaggle.com/data", True),
+        ("https://WWW.KAGGLE.COM:443/data", True),
+        ("https://sub.kaggle.com./data", True),
+        ("https://example.org/kaggle.com", False),
+        ("https://example.org/?source=kaggle.com", False),
+        ("https://example.org/#kaggle.com", False),
+        ("https://notkaggle.com/data", False),
+        ("https://kaggle.com.example.org/data", False),
+        ("https://kaggle.com@example.org/data", False),
+        ("https://name@kaggle.com/data", False),
+        ("https://kaggle.com:bad/data", False),
+        ("ftp://kaggle.com/data", False),
+        ("https://[kaggle.com/data", False),
+    ],
+)
+def test_kaggle_404_classification_uses_actual_http_hostname(monkeypatch, url, is_kaggle):
+    """Provider-specific exceptions cannot be triggered by non-host URL text."""
+    from scripts import audit_source_links as audit
+
+    def missing(check_url, *args, **kwargs):
+        return CheckResult(url=check_url, classification=CLASSIFICATION_NOT_FOUND, status_code=404)
+
+    monkeypatch.setattr(audit, "check_single_url", missing)
+    result = audit.check_url_live_detailed(url)
+    assert result.classification == CLASSIFICATION_NOT_FOUND
+    assert result.is_conclusive is not is_kaggle
+    assert ("Kaggle" in result.recommended_action) is is_kaggle
+
+
+def test_pilot_404_uses_same_provider_hostname_rule(monkeypatch, tmp_path):
+    from scripts import audit_source_links as audit
+
+    urls = ["https://www.kaggle.com/data", "https://example.org/kaggle.com"]
+    monkeypatch.setattr(audit, "PILOT_50_REPRESENTATIVE_URLS", [
+        {"url": u, "category": "test"} for u in urls
+    ])
+    monkeypatch.setattr(audit, "extract_dataset_urls", lambda _: [])
+    monkeypatch.setattr(
+        audit,
+        "check_single_url",
+        lambda u, *args, **kwargs: CheckResult(url=u, classification=CLASSIFICATION_NOT_FOUND, status_code=404),
+    )
+    rows, _ = audit.run_live_pilot(tmp_path, per_host_delay=0)
+    assert rows[0]["error_type"] == "HTTP 404 (access unverified)"
+    assert rows[1]["error_type"] == "HTTP 404 Not Found"

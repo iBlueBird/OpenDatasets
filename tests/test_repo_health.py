@@ -964,3 +964,25 @@ def test_category_reports_match_graph_audio_and_real_benchmark_rules():
     for item, expected in ((graph, "graph"), (audio, "audio-speech"), (nlp, "natural-language-processing")):
         assert derive_dataset_categories(item) == [expected]
         assert metrics["category_distribution"][expected] == 1
+
+
+def test_source_monitor_doi_count_requires_actual_resolver_hostname():
+    record = create_mock_dataset("d1", homepage_url="https://example.org/home")
+    urls = [
+        "https://doi.org/10.1000/1",
+        "http://DX.DOI.ORG:80/10.1000/2",
+        "https://doi.org./10.1000/3",
+        "https://example.org/doi.org",
+        "https://example.org/?source=doi.org",
+        "https://example.org/#doi.org",
+        "https://notdoi.org/10.1000/4",
+        "https://doi.org.example.org/10.1000/5",
+        "https://doi.org@example.org/10.1000/6",
+        "https://doi.org:bad/10.1000/7",
+        "https://[doi.org/10.1000/8",
+        "ftp://doi.org/10.1000/9",
+    ]
+    record["source_references"] = [{"url": u} for u in urls]
+    metrics, _ = collect_source_monitoring_metrics(Path("/nonexistent"), {"d1.json": record})
+    assert metrics["unique_doi_urls_count"] == 3
+    assert metrics["unique_urls_count"] >= 13

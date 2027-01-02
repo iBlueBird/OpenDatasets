@@ -202,6 +202,31 @@ def normalize_doi(doi: str) -> str:
     return cleaned.lower()
 
 
+def http_url_hostname(url: str) -> str:
+    """Extract the canonical host of a credential-free HTTP(S) URL.
+
+    Use for provider classification, not as a network authorization check.
+    Paths, query strings, fragments, and userinfo never determine the provider.
+    """
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url):
+        return ""
+    try:
+        parsed = urlparse(url)
+        if (
+            parsed.scheme not in {"http", "https"}
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.port == 0
+        ):
+            return ""
+        hostname = (parsed.hostname or "").removesuffix(".")
+        if not hostname or any(not part for part in hostname.split(".")):
+            return ""
+        return hostname
+    except ValueError:
+        return ""
+
+
 def normalize_url(url: str, preserve_paper_params: bool = True) -> str:
     """Safely canonicalize a URL for comparison.
 

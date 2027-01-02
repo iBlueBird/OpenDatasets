@@ -88,8 +88,10 @@ ENTITY_STEMS = (
 
 if __package__:
     from .discovery_categories import derive_dataset_categories
+    from .validation_helpers import http_url_hostname
 else:
     from discovery_categories import derive_dataset_categories
+    from validation_helpers import http_url_hostname
 
 
 NON_COMMERCIAL_SPDX_PATTERNS = ("-nc", "nc-", "non-commercial")
@@ -1302,7 +1304,7 @@ def collect_source_monitoring_metrics(repo_root: Path, records: dict[str, dict[s
                 all_urls.append(sref["url"].strip())
 
     for u in all_urls:
-        if "doi.org" in u.lower():
+        if http_url_hostname(u) in {"doi.org", "dx.doi.org"}:
             doi_urls.append(u)
         if u.startswith("http://"):
             http_urls.append(u)
