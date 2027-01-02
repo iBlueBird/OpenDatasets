@@ -41,7 +41,7 @@
       "title": "Learning Multiple Layers of Features from Tiny Images (Tech Report)",
       "url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
       "type": "original_paper",
-      "notes": "Original 2009 technical report detailing dataset construction and baseline benchmarks."
+      "notes": "Original 2009 technical report detailing dataset construction and baseline benchmarks. The title page names Alex Krizhevsky as the sole author; dataset contributor credits are distinct (citation checked 2027-01-02)."
     }
   ],
   "verification": {
@@ -77,11 +77,9 @@
     "paper_title": "Learning Multiple Layers of Features from Tiny Images",
     "paper_url": "https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf",
     "authors": [
-      "Alex Krizhevsky",
-      "Vinod Nair",
-      "Geoffrey Hinton"
+      "Alex Krizhevsky"
     ],
-    "bibtex": "@techreport{krizhevsky2009learning,\n  title={Learning Multiple Layers of Features from Tiny Images},\n  author={Krizhevsky, Alex and Nair, Vinod and Hinton, Geoffrey},\n  year={2009},\n  institution={University of Toronto}\n}"
+    "bibtex": "@techreport{krizhevsky2009learning,\n  title={Learning Multiple Layers of Features from Tiny Images},\n  author={Krizhevsky, Alex},\n  year={2009},\n  institution={University of Toronto}\n}"
   },
   "provenance": {
     "collection_method": "Subset of the 80 Million Tiny Images dataset, labeled by hired human workers.",
