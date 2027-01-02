@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-danish-19th-century-regional-floras-aycpsg",
+  "slug": "gbif-danish-19th-century-regional-floras-aycpsg",
+  "name": "Danish 19th Century Regional Floras",
+  "description": "Publisher-level registered dataset of species occurrence data: Danish 19th Century Regional Floras. Each flora mainly reports occurrences recorded by the author, but some floras do report older published and unpublished records from their study area.",
+  "homepage_url": "https://www.gbif.org/dataset/dc684783-0838-43ab-b719-80da1639fead",
+  "publisher": {
+    "name": "Department of Biology, University of Copenhagen",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/1649bf8c-d7e0-482a-9f1a-8292cd418c62"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/dc684783-0838-43ab-b719-80da1639fead",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/aycpsg",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 15,379 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Danish 19th Century Regional Floras",
+    "paper_url": "https://doi.org/10.15468/aycpsg",
+    "doi": "10.15468/aycpsg",
+    "authors": [
+      "Bruun, Hans Henrik",
+      "Nielsen, Tora Finderup"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2024"
+  }
+}

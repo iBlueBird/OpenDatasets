@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-zomerganzen-summering-geese-management-and-populatio-a5ubtp",
+  "slug": "gbif-zomerganzen-summering-geese-management-and-populatio-a5ubtp",
+  "name": "Zomerganzen - Summering geese management and population counts in Flanders, Belgium",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Zomerganzen - Summering geese management and population counts in Flanders, Belgium. The sampling protocol for the majority of the occurrences are simultaneous counts.",
+  "homepage_url": "https://www.gbif.org/dataset/2b2bf993-fc91-4d29-ae0b-9940b97e3232",
+  "publisher": {
+    "name": "Research Institute for Nature and Forest (INBO)",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/1cd669d0-80ea-11de-a9d0-f1765f95f18b"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/2b2bf993-fc91-4d29-ae0b-9940b97e3232",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/a5ubtp",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 26,224 indexed occurrence records and 4,831 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Zomerganzen - Summering geese management and population counts in Flanders, Belgium",
+    "paper_url": "https://doi.org/10.15468/a5ubtp",
+    "doi": "10.15468/a5ubtp",
+    "authors": [
+      "Sander Devisscher",
+      "Tim Adriaens",
+      "Dimitri Brosens",
+      "Frank Huysentruyt",
+      "Gerald Driessens",
+      "Peter Desmet"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

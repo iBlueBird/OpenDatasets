@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-fmri-data-for-multimodal-single-neuron-intrac-ds004798",
+  "slug": "openneuro-fmri-data-for-multimodal-single-neuron-intrac-ds004798",
+  "name": "fMRI data for: Multimodal single-neuron, intracranial EEG, and fMRI brain responses during movie watching in human patients",
+  "description": "Public BIDS snapshot of “fMRI data for: Multimodal single-neuron, intracranial EEG, and fMRI brain responses during movie watching in human patients” (ds004798, version 1.0.5) containing MRI. Source experimental task labels: unknown.",
+  "homepage_url": "https://openneuro.org/datasets/ds004798/versions/1.0.5",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds004798/versions/1.0.5",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.5; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds004798.v1.0.5",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "fMRI data for: Multimodal single-neuron, intracranial EEG, and fMRI brain responses during movie watching in human patients",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds004798.v1.0.5",
+    "doi": "10.18112/openneuro.ds004798.v1.0.5",
+    "authors": [
+      "Umit Keles",
+      "Julien Dubois",
+      "Kevin J. M. Le",
+      "J. Michael Tyszka",
+      "David A. Kahn",
+      "Chrystal M. Reed",
+      "Jeffrey M. Chung",
+      "Adam N. Mamelak",
+      "Ralph Adolphs",
+      "Ueli Rutishauser"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2024"
+  }
+}

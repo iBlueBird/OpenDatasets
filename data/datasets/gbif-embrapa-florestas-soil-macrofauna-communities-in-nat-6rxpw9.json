@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-embrapa-florestas-soil-macrofauna-communities-in-nat-6rxpw9",
+  "slug": "gbif-embrapa-florestas-soil-macrofauna-communities-in-nat-6rxpw9",
+  "name": "EMBRAPA FLORESTAS | Soil macrofauna communities in native Atlantic Forest fragments with different disturbance levels in Londrina, Paraná, Brazil",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: EMBRAPA FLORESTAS | Soil macrofauna communities in native Atlantic Forest fragments with different disturbance levels in Londrina, Paraná, Brazil. In each forest fragment, 25 samples were taken in a square grid of 5x5 samples, with 10 m between sampling points.",
+  "homepage_url": "https://www.gbif.org/dataset/db1b8346-ce2a-4bf1-836d-3c496dfae8cc",
+  "publisher": {
+    "name": "Embrapa Forestry",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/bcbe7ef4-5cc8-4197-bccc-1e279fb498a7"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/db1b8346-ce2a-4bf1-836d-3c496dfae8cc",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/6rxpw9",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 6,750 indexed occurrence records and 150 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "EMBRAPA FLORESTAS | Soil macrofauna communities in native Atlantic Forest fragments with different disturbance levels in Londrina, Paraná, Brazil",
+    "paper_url": "https://doi.org/10.15468/6rxpw9",
+    "doi": "10.15468/6rxpw9",
+    "authors": [
+      "Vanesca Korasaki",
+      "Amarildo Pasini",
+      "José Lopes",
+      "Cássio Y. Matsumura",
+      "Daiane H. Nunes",
+      "Lenita J. Oliveira",
+      "Quentin Gabriac",
+      "George Brown"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

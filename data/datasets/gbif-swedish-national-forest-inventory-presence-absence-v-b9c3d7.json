@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-swedish-national-forest-inventory-presence-absence-v-b9c3d7",
+  "slug": "gbif-swedish-national-forest-inventory-presence-absence-v-b9c3d7",
+  "name": "Swedish National Forest Inventory: Presence-absence vegetation data (1995-current)",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Swedish National Forest Inventory: Presence-absence vegetation data (1995-current). Data is collected across the whole of Sweden and statistics are published for all land use classes except urban land and sea and fresh water.",
+  "homepage_url": "https://www.gbif.org/dataset/d59ccafb-251e-46cf-9319-37b58d88e7c5",
+  "publisher": {
+    "name": "Swedish National Forest Inventory, Department of Forest Resource Management, SLU",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/45d6c628-0c75-42fe-bf4c-9e2f0f4e54c6"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/d59ccafb-251e-46cf-9319-37b58d88e7c5",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/b9c3d7",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 8,817,270 indexed occurrence records and 36,435 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Swedish National Forest Inventory: Presence-absence vegetation data (1995-current)",
+    "paper_url": "https://doi.org/10.15468/b9c3d7",
+    "doi": "10.15468/b9c3d7",
+    "authors": [
+      "Jonas Dahlgren"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}
