@@ -1,0 +1,254 @@
+{
+  "baselineCommit": "19ef62186a7550cf6cdc5e799508d3ec05baf36e",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "cpuModel": "AMD EPYC 7763 64-Core Processor",
+  "availableLogicalCpus": 9,
+  "records": 5000,
+  "queryCount": 30,
+  "repeats": 5,
+  "catalogSha256": "cff7f3d1ee93990e50d4bfb9064bc960de699142bc4452481489de75a0f0a8ae",
+  "rawBytes": 15166143,
+  "gzipBytes": 1800902,
+  "digestMatches": true,
+  "medians": {
+    "baseline": {
+      "coldMs": 848.9554149999999,
+      "coldIndexAndRankMs": 843.2072249999999,
+      "coldSuggestionMs": 6.079068000000007,
+      "coldCPUMs": 1110.885,
+      "coldHeapMiB": 42.19810485839844,
+      "warmMedianMs": 15.319008999999824,
+      "warmP95Ms": 198.91410100000007,
+      "broadSuggestionMedianMs": 18.36149100000057,
+      "broadSuggestionP95Ms": 51.453023999999914
+    },
+    "current": {
+      "coldMs": 689.809041,
+      "coldIndexAndRankMs": 686.688772,
+      "coldSuggestionMs": 4.607252000000017,
+      "coldCPUMs": 872.592,
+      "coldHeapMiB": 42.20667266845703,
+      "warmMedianMs": 16.820694000000003,
+      "warmP95Ms": 107.12245500000017,
+      "broadSuggestionMedianMs": 1.7545019999997749,
+      "broadSuggestionP95Ms": 14.963227000000188
+    }
+  },
+  "samples": {
+    "baseline": [
+      {
+        "mode": "baseline",
+        "coldMs": 965.845205,
+        "coldIndexAndRankMs": 959.7134480000001,
+        "coldSuggestionMs": 6.127377999999908,
+        "coldCPUMs": 1210.423,
+        "coldHeapMiB": 42.209503173828125,
+        "warmMedianMs": 17.054809000000205,
+        "warmP95Ms": 309.9047089999999,
+        "broadSuggestionMedianMs": 18.36149100000057,
+        "broadSuggestionP95Ms": 57.248617000000195,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "baseline",
+        "coldMs": 848.9554149999999,
+        "coldIndexAndRankMs": 843.2072249999999,
+        "coldSuggestionMs": 5.7459460000000036,
+        "coldCPUMs": 1047.441,
+        "coldHeapMiB": 42.19810485839844,
+        "warmMedianMs": 14.351985000000013,
+        "warmP95Ms": 128.04302099999995,
+        "broadSuggestionMedianMs": 21.33958799999982,
+        "broadSuggestionP95Ms": 51.453023999999914,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "baseline",
+        "coldMs": 1095.792539,
+        "coldIndexAndRankMs": 1089.898708,
+        "coldSuggestionMs": 5.891256999999996,
+        "coldCPUMs": 1491.844,
+        "coldHeapMiB": 41.82142639160156,
+        "warmMedianMs": 16.9350629999999,
+        "warmP95Ms": 215.36359800000037,
+        "broadSuggestionMedianMs": 24.442015999999967,
+        "broadSuggestionP95Ms": 51.01046099999985,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "baseline",
+        "coldMs": 713.065889,
+        "coldIndexAndRankMs": 706.983465,
+        "coldSuggestionMs": 6.079068000000007,
+        "coldCPUMs": 902.812,
+        "coldHeapMiB": 41.90101623535156,
+        "warmMedianMs": 15.319008999999824,
+        "warmP95Ms": 198.91410100000007,
+        "broadSuggestionMedianMs": 16.437253000000055,
+        "broadSuggestionP95Ms": 43.76688800000011,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "baseline",
+        "coldMs": 825.991893,
+        "coldIndexAndRankMs": 815.5710169999999,
+        "coldSuggestionMs": 10.417068999999856,
+        "coldCPUMs": 1110.885,
+        "coldHeapMiB": 42.19868469238281,
+        "warmMedianMs": 13.83774799999992,
+        "warmP95Ms": 177.2503740000002,
+        "broadSuggestionMedianMs": 12.53577099999984,
+        "broadSuggestionP95Ms": 75.45680999999968,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      }
+    ],
+    "current": [
+      {
+        "mode": "current",
+        "coldMs": 630.301819,
+        "coldIndexAndRankMs": 623.0616730000002,
+        "coldSuggestionMs": 7.237080999999989,
+        "coldCPUMs": 801.547,
+        "coldHeapMiB": 42.20667266845703,
+        "warmMedianMs": 15.238098000000036,
+        "warmP95Ms": 143.5023769999998,
+        "broadSuggestionMedianMs": 1.3762870000000476,
+        "broadSuggestionP95Ms": 15.770872000000054,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "current",
+        "coldMs": 827.81304,
+        "coldIndexAndRankMs": 822.024005,
+        "coldSuggestionMs": 5.786020000000008,
+        "coldCPUMs": 1013.949,
+        "coldHeapMiB": 42.20716094970703,
+        "warmMedianMs": 16.98004600000013,
+        "warmP95Ms": 90.09325999999965,
+        "broadSuggestionMedianMs": 1.7545019999997749,
+        "broadSuggestionP95Ms": 15.873802000000069,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "current",
+        "coldMs": 689.809041,
+        "coldIndexAndRankMs": 686.688772,
+        "coldSuggestionMs": 3.116662000000133,
+        "coldCPUMs": 872.592,
+        "coldHeapMiB": 42.212066650390625,
+        "warmMedianMs": 19.73193100000003,
+        "warmP95Ms": 107.12245500000017,
+        "broadSuggestionMedianMs": 2.2634649999999965,
+        "broadSuggestionP95Ms": 14.456029999999828,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "current",
+        "coldMs": 932.580015,
+        "coldIndexAndRankMs": 927.969306,
+        "coldSuggestionMs": 4.607252000000017,
+        "coldCPUMs": 1114.056,
+        "coldHeapMiB": 42.20587158203125,
+        "warmMedianMs": 16.820694000000003,
+        "warmP95Ms": 76.05346500000041,
+        "broadSuggestionMedianMs": 2.106796999999915,
+        "broadSuggestionP95Ms": 14.963227000000188,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      },
+      {
+        "mode": "current",
+        "coldMs": 603.4380239999999,
+        "coldIndexAndRankMs": 600.200226,
+        "coldSuggestionMs": 3.2321479999998246,
+        "coldCPUMs": 828.627,
+        "coldHeapMiB": 42.20231628417969,
+        "warmMedianMs": 14.860456000000113,
+        "warmP95Ms": 107.37258499999984,
+        "broadSuggestionMedianMs": 1.233180000000175,
+        "broadSuggestionP95Ms": 8.923269999999775,
+        "broadMatches": {
+          "dataset": 4133,
+          "data": 4341,
+          "research": 3767,
+          "machine learning": 976,
+          "image": 1362,
+          "classification": 1790
+        },
+        "digest": "d26e855f9a6e5cfbe22f8e319059c1860d7a98cb20fd5edc4ec77f21bda2c5dc"
+      }
+    ]
+  }
+}
