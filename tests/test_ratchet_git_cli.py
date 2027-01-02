@@ -397,9 +397,9 @@ def test_monotonic_pruning_on_resolved_violation(git_repo: dict[str, Any], capsy
     assert b_data["total_violations"] == 0
     assert len(b_data["violations"]) == 0
     output = capsys.readouterr().out
-    assert "Previous violations: 1" in output
+    assert "Previous violations:" not in output
     assert "New violations total: 0" in output
-    assert "Pruned/resolved: 1" in output
+    assert "Pruned/resolved:" not in output
 
 
 def test_github_annotation_escaping_and_bounding() -> None:

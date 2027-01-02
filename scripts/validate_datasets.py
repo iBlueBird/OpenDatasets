@@ -2738,15 +2738,12 @@ def main(argv: list[str] | None = None, _test_bootstrap_commit: str | None = Non
         updated_data["bootstrap_commit"] = BOOTSTRAP_COMMIT
         write_baseline_file(args.baseline, updated_data)
 
-        # Integrity validation proves one unique fingerprint per violation.
-        # Report the derived public count, not raw baseline field contents.
-        trusted_total = len(trusted_fps)
+        # The historical authority can be a private/local repository. Do not
+        # disclose its prior size or comparative counts in routine CI logs.
+        # The resulting baseline still contains its validated current count.
         updated_total = updated_data.get("total_violations", 0)
-        pruned_count = trusted_total - updated_total
         print(f"Updated legacy baseline at '{args.baseline}':")
-        print(f"  Previous violations: {trusted_total}")
         print(f"  New violations total: {updated_total}")
-        print(f"  Pruned/resolved: {pruned_count}")
         return 0
 
     # Handle standard validation
