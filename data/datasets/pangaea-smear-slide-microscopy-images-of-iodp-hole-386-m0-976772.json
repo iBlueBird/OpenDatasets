@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-smear-slide-microscopy-images-of-iodp-hole-386-m0-976772",
+  "slug": "pangaea-smear-slide-microscopy-images-of-iodp-hole-386-m0-976772",
+  "name": "Smear slide microscopy images of IODP Hole 386-M0082B",
+  "description": "Collection of smear slide microscopy images from the above given hole of International Ocean Discovery Program (IODP) Expedition 386 (Japan Trench Paleoseismology).",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.976772",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "vision",
+    "image-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official PANGAEA dataset metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.976772",
+      "type": "repository",
+      "notes": "Publisher JSON-LD matches title and dataset DOI, open license, public access and distribution metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.976772",
+      "type": "archive",
+      "notes": "Matching registered title and CC BY 4.0 declaration."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Publisher source JSON-LD verified exact DOI/title, CC BY 4.0 license, public availability and distribution metadata; DataCite registry matched title and rights. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Smear slide microscopy images of IODP Hole 386-M0082B",
+    "paper_url": "https://doi.org/10.1594/pangaea.976772",
+    "doi": "10.1594/pangaea.976772",
+    "authors": [
+      "Strasser, Michael",
+      "Ikehara, Ken",
+      "Everest, Jeremy D",
+      "Maeda, Lena",
+      "Hochmuth, Katharina",
+      "Grant, Hannah",
+      "Stewart, Margaret S",
+      "Sakurai, Noriaki",
+      "Yokoyama, Takahiro",
+      "Bao, Rui",
+      "Bellanova, Piero",
+      "Brunet, Morgane",
+      "Cai, Zhirong",
+      "Cattaneo, Antonio",
+      "Hsiung, Kan-Hsi",
+      "Huang, Jyh-Jaan Steven",
+      "Ishizawa, Tahashi",
+      "Itaki, Takuya",
+      "Jitsuno, Kana",
+      "Johnson, Joel E",
+      "Kanamatsu, Toshiya",
+      "Keep, Myra",
+      "Kioka, Arata",
+      "Kölling, Martin",
+      "Luo, Min",
+      "März, Christian",
+      "McHugh, Cecilia M G",
+      "Micallef, Aaron",
+      "Nagahashi, Yoshitaka",
+      "Pandey, Dhananjai K",
+      "Proust, Jean-Noël",
+      "Rasbury, Troy",
+      "Riedinger, Natascha",
+      "Satoguchi, Yasufumi",
+      "Sawyer, Derek E",
+      "Seibert, Chloé",
+      "Silver, Maxwell",
+      "Straub, Susanne M",
+      "Virtasalo, Joonas J",
+      "Wang, Yong Hong",
+      "Wu, Ting-Wei",
+      "Zellers, Sarah D"
+    ]
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "id": "dryad-data-from-magnetic-resonance-imaging-a-10-5061-dryad-rq2r7",
+  "slug": "dryad-data-from-magnetic-resonance-imaging-a-10-5061-dryad-rq2r7",
+  "name": "Data from: Magnetic resonance imaging and tensor-based morphometry in the MPTP non-human primate model of Parkinson’s disease",
+  "description": "To this end, ex vivo T2-weighted magnetic resonance images were acquired from control and 1-methyl-4 phenyl-1,2,3,6-tetrahydropyridine (MPTP)-treated marmosets.",
+  "homepage_url": "https://doi.org/10.5061/dryad.rq2r7",
+  "publisher": {
+    "name": "Dryad",
+    "type": "unknown",
+    "url": "https://datadryad.org"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "dryad",
+    "research-dataset",
+    "vision",
+    "image-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "Official public Dryad deposit metadata and matching DataCite DOI declare CC0 1.0. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Dryad public dataset metadata",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.rq2r7",
+      "type": "repository",
+      "notes": "Version 1, public deposit, CC0 and data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5061/dryad.rq2r7",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and CC0 license."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Dryad public published deposit metadata with CC0 and positive storage size matched exact DataCite DOI, title and CC0 license; raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2018"
+  },
+  "citation": {
+    "paper_title": "Data from: Magnetic resonance imaging and tensor-based morphometry in the MPTP non-human primate model of Parkinson’s disease",
+    "paper_url": "https://doi.org/10.5061/dryad.rq2r7",
+    "doi": "10.5061/dryad.rq2r7",
+    "authors": [
+      "Michel Modo",
+      "William R. Crum",
+      "Madeline Gerwig",
+      "Anthony C. Vernon",
+      "Priya Patel",
+      "Michael J. Jackson",
+      "Sarah Rose",
+      "Peter Jenner",
+      "Mahmoud M. Iravani"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Dryad is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

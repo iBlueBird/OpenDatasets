@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-respiratory-and-heart-rate-monitoring-datas-7aad664eff",
+  "slug": "physionet-respiratory-and-heart-rate-monitoring-datas-7aad664eff",
+  "name": "Respiratory and heart rate monitoring dataset from aeration study",
+  "description": "Subject demographic data was collected using a combination of measurements and a self-reported questionnaire.",
+  "homepage_url": "https://physionet.org/content/respiratory-heartrate-dataset/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/respiratory-heartrate-dataset/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/e4dt-f689",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Respiratory and heart rate monitoring dataset from aeration study",
+    "paper_url": "https://doi.org/10.13026/e4dt-f689",
+    "doi": "10.13026/e4dt-f689",
+    "authors": [
+      "Guy, Ella Frances Sophia",
+      "Flett, Isaac",
+      "Clifton, Jaimey Anne",
+      "Caljé-van der Klei, Trudy",
+      "Chen, Rongqing",
+      "Knopp, Jennifer",
+      "Moeller, Knut",
+      "Chase, James Geoffrey"
+    ]
+  },
+  "dates": {
+    "published": "2024"
+  }
+}

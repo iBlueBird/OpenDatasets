@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-cubiaad-a-cue-masked-bimodal-auditory-attenti-ds008892",
+  "slug": "openneuro-cubiaad-a-cue-masked-bimodal-auditory-attenti-ds008892",
+  "name": "CuBiAAD: A cue-masked bimodal auditory attention dataset based on EEG and fNIRS",
+  "description": "Public BIDS snapshot of “CuBiAAD: A cue-masked bimodal auditory attention dataset based on EEG and fNIRS” (ds008892, version 1.0.0) containing EEG, near-infrared spectroscopy. Source experimental task labels: auditory attention.",
+  "homepage_url": "https://openneuro.org/datasets/ds008892/versions/1.0.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series",
+    "multimodal"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "eeg",
+    "near-infrared-spectroscopy",
+    "sensor",
+    "time-series",
+    "multimodal"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds008892/versions/1.0.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds008892.v1.0.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "CuBiAAD: A cue-masked bimodal auditory attention dataset based on EEG and fNIRS",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds008892.v1.0.0",
+    "doi": "10.18112/openneuro.ds008892.v1.0.0",
+    "authors": [
+      "Keren Shi",
+      "Xue Yuan",
+      "Xu Liu",
+      "Ruiting Dai",
+      "Na Li",
+      "Junkai Feng",
+      "Yunfa Fu",
+      "Ning Jiang",
+      "Jiayuan He"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

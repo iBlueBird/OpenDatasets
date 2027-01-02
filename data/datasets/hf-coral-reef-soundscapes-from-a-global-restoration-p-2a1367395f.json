@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "id": "hf-coral-reef-soundscapes-from-a-global-restoration-p-2a1367395f",
+  "slug": "hf-coral-reef-soundscapes-from-a-global-restoration-p-2a1367395f",
+  "name": "Coral Reef Soundscapes from a Global Restoration Programme",
+  "description": "Raw: 1 min Audio clips collected from coral reef restoration sites around the world.",
+  "homepage_url": "https://huggingface.co/datasets/bens-bots/marrs-global-coral-reef-soundscapes",
+  "publisher": {
+    "name": "bens-bots",
+    "type": "unknown",
+    "url": "https://huggingface.co/bens-bots"
+  },
+  "modalities": [
+    "audio"
+  ],
+  "tasks": [
+    "audio-classification"
+  ],
+  "tags": [
+    "hf",
+    "research-dataset",
+    "audio",
+    "audio-classification"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official revision-pinned dataset card",
+      "url": "https://huggingface.co/datasets/bens-bots/marrs-global-coral-reef-soundscapes/blob/131a88fd0e94dca5bc4625c08be7e3bc59bbb591/README.md",
+      "type": "repository",
+      "notes": "Exact public repository identifier, pinned commit revision, explicit source open license and primary dataset content declaration."
+    },
+    {
+      "title": "Hugging Face public dataset registry record",
+      "url": "https://huggingface.co/api/datasets/bens-bots/marrs-global-coral-reef-soundscapes",
+      "type": "repository",
+      "notes": "Source registry identity, public access and explicit card license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public source registry metadata confirmed repository ID, revision and license; pinned dataset card independently declares the same license and source content. No distinct registered dataset DOI asserted. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "languages": [
+    "en"
+  ]
+}

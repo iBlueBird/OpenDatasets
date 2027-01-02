@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-in-situ-water-column-sensor-data-from-nui-dive-04-983459",
+  "slug": "pangaea-in-situ-water-column-sensor-data-from-nui-dive-04-983459",
+  "name": "In situ water column sensor data from NUI dive 046 at the Lucky B hydrothermal field, R/V Polarstern expedition PS137",
+  "description": "Specifically, the dataset contains temperature, salinity, turbidity, redox-potential, and relative methane concentrations. […]",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.983459",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official PANGAEA dataset metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.983459",
+      "type": "repository",
+      "notes": "Publisher JSON-LD matches title and dataset DOI, open license, public access and distribution metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.983459",
+      "type": "archive",
+      "notes": "Matching registered title and CC BY 4.0 declaration."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Publisher source JSON-LD verified exact DOI/title, CC BY 4.0 license, public availability and distribution metadata; DataCite registry matched title and rights. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "In situ water column sensor data from NUI dive 046 at the Lucky B hydrothermal field, R/V Polarstern expedition PS137",
+    "paper_url": "https://doi.org/10.1594/pangaea.983459",
+    "doi": "10.1594/pangaea.983459",
+    "authors": [
+      "German, Christopher R"
+    ]
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "zenodo-cape-hatteras-landsat8-rgb-images-and-labels-for-5895127",
+  "slug": "zenodo-cape-hatteras-landsat8-rgb-images-and-labels-for-5895127",
+  "name": "Cape Hatteras Landsat8 RGB Images and Labels for Image Segmentation using the program, Segmentation Zoo",
+  "description": "This is version 5.0 * Dataset consists of a time-series of Landsat-8 images of Cape Hatteras National Seashore, courtesy of the U.S.",
+  "homepage_url": "https://doi.org/10.5281/zenodo.8170543",
+  "publisher": {
+    "name": "Zenodo",
+    "type": "unknown",
+    "url": "https://zenodo.org"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-segmentation"
+  ],
+  "tags": [
+    "zenodo",
+    "research-dataset",
+    "vision",
+    "image-segmentation"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "Official open Zenodo record metadata and matching DataCite dataset DOI declare this license. Attribution norms, privacy, consent, upstream rights and other applicable conditions should be reviewed separately."
+  },
+  "source_references": [
+    {
+      "title": "Official Zenodo published dataset metadata",
+      "url": "https://zenodo.org/api/records/8170543",
+      "type": "repository",
+      "notes": "Open published versioned record, declared license and positive data storage metadata."
+    },
+    {
+      "title": "DataCite dataset DOI record",
+      "url": "https://doi.org/10.5281/zenodo.8170543",
+      "type": "archive",
+      "notes": "Matching registered dataset DOI, title and license."
+    },
+    {
+      "title": "Zenodo concept DOI",
+      "url": "https://doi.org/10.5281/zenodo.5895127",
+      "type": "archive",
+      "notes": "Concept identifier links associated dataset versions; one catalog record per concept."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official Zenodo public published open-record metadata and positive storage size matched exact DataCite dataset DOI, title and declared license. Raw files not audited. Sample counts, actual file contents, overlaps, splits, annotation accuracy and scientific validity not independently audited."
+  },
+  "dates": {
+    "published": "2022"
+  },
+  "citation": {
+    "paper_title": "Cape Hatteras Landsat8 RGB Images and Labels for Image Segmentation using the program, Segmentation Zoo",
+    "paper_url": "https://doi.org/10.5281/zenodo.8170543",
+    "doi": "10.5281/zenodo.8170543",
+    "authors": [
+      "Buscombe, Daniel"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Source metadata discovery only. Zenodo is the repository, not a claim of ownership or authorship. Consult source for methods and limitations."
+  }
+}

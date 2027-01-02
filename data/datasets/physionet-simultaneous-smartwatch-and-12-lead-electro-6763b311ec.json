@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-simultaneous-smartwatch-and-12-lead-electro-6763b311ec",
+  "slug": "physionet-simultaneous-smartwatch-and-12-lead-electro-6763b311ec",
+  "name": "Simultaneous smartwatch and 12-lead electrocardiograms from healthy adults at rest before and after exercise",
+  "description": "The 12-lead data comprise 64 recordings of 8-10 min, one before and one after exercise per participant.",
+  "homepage_url": "https://physionet.org/content/smartwatch-and-12-lead-ecg/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/smartwatch-and-12-lead-ecg/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/b402-y671",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Simultaneous smartwatch and 12-lead electrocardiograms from healthy adults at rest before and after exercise",
+    "paper_url": "https://doi.org/10.13026/b402-y671",
+    "doi": "10.13026/b402-y671",
+    "authors": [
+      "Puszkarski, Bartosz",
+      "Ghafour, Izabela",
+      "Petelczyc, Monika",
+      "Hryniów, Krzysztof",
+      "Buchner, Teodor",
+      "Iwanowski, Marcin"
+    ]
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

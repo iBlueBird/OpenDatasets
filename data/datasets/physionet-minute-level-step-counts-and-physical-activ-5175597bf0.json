@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-minute-level-step-counts-and-physical-activ-5175597bf0",
+  "slug": "physionet-minute-level-step-counts-and-physical-activ-5175597bf0",
+  "name": "Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014",
+  "description": "We applied five step counting algorithms and the ActiGraph Activity Count (AC) algorithm to the raw data to create a dataset of minute-level step counts.",
+  "homepage_url": "https://physionet.org/content/minute-level-step-count-nhanes/1.0.3/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/minute-level-step-count-nhanes/1.0.3/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/ram4-kc89",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014",
+    "paper_url": "https://doi.org/10.13026/ram4-kc89",
+    "doi": "10.13026/ram4-kc89",
+    "authors": [
+      "Koffman, Lily",
+      "Muschelli, John"
+    ]
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

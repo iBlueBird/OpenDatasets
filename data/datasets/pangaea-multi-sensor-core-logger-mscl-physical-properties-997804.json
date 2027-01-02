@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-multi-sensor-core-logger-mscl-physical-properties-997804",
+  "slug": "pangaea-multi-sensor-core-logger-mscl-physical-properties-997804",
+  "name": "Multi-sensor core logger (MSCL) physical properties of sediment core GeoB23710-1 offshore Montserrat, RV METEOR cruise M154/2",
+  "description": "The dataset includes wet bulk density, magnetic susceptibility and P-wave velocity, measured at nominal 1 cm intervals.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.997804",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "sensor",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official PANGAEA dataset metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.997804",
+      "type": "repository",
+      "notes": "Publisher JSON-LD matches title and dataset DOI, open license, public access and distribution metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.997804",
+      "type": "archive",
+      "notes": "Matching registered title and CC BY 4.0 declaration."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Publisher source JSON-LD verified exact DOI/title, CC BY 4.0 license, public availability and distribution metadata; DataCite registry matched title and rights. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Multi-sensor core logger (MSCL) physical properties of sediment core GeoB23710-1 offshore Montserrat, RV METEOR cruise M154/2",
+    "paper_url": "https://doi.org/10.1594/pangaea.997804",
+    "doi": "10.1594/pangaea.997804",
+    "authors": [
+      "Hanifah, Dina",
+      "Lukies, Vera",
+      "Bartzke, Gerhard",
+      "Büschler, Lina",
+      "Huhn, Katrin"
+    ]
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

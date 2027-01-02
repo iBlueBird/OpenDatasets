@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pangaea-current-meter-and-temperature-time-series-2018-20-930732",
+  "slug": "pangaea-current-meter-and-temperature-time-series-2018-20-930732",
+  "name": "Current meter and temperature time series (2018/2019) from mooring ET2 south of Azores",
+  "description": "Data set of Acoustic Doppler Current Profiler, current meter and temperature logger mooring that was deployed at position 30°29.36'N, 30°11.86'W, in 4530m water depth.",
+  "homepage_url": "https://doi.pangaea.de/10.1594/PANGAEA.930732",
+  "publisher": {
+    "name": "PANGAEA",
+    "type": "unknown",
+    "url": "https://www.pangaea.de/"
+  },
+  "modalities": [
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "pangaea",
+    "research-dataset",
+    "time-series",
+    "time-series-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official PANGAEA dataset metadata",
+      "url": "https://doi.pangaea.de/10.1594/PANGAEA.930732",
+      "type": "repository",
+      "notes": "Publisher JSON-LD matches title and dataset DOI, open license, public access and distribution metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.1594/pangaea.930732",
+      "type": "archive",
+      "notes": "Matching registered title and CC BY 4.0 declaration."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Publisher source JSON-LD verified exact DOI/title, CC BY 4.0 license, public availability and distribution metadata; DataCite registry matched title and rights. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Current meter and temperature time series (2018/2019) from mooring ET2 south of Azores",
+    "paper_url": "https://doi.org/10.1594/pangaea.930732",
+    "doi": "10.1594/pangaea.930732",
+    "authors": [
+      "Löb, Jonas",
+      "Köhler, Janna",
+      "Mertens, Christian",
+      "Walter, Maren",
+      "Rhein, Monika"
+    ]
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

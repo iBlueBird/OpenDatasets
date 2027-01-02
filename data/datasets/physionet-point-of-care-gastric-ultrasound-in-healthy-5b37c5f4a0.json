@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physionet-point-of-care-gastric-ultrasound-in-healthy-5b37c5f4a0",
+  "slug": "physionet-point-of-care-gastric-ultrasound-in-healthy-5b37c5f4a0",
+  "name": "Point-of-Care Gastric Ultrasound in Healthy Volunteers: Cine Loops and Still Images Across Four Controlled Gastric Content States",
+  "description": "Each of the eight state-position combinations yielded one still image and two five-second cine loops, giving 240 stills and 480 loops.",
+  "homepage_url": "https://physionet.org/content/gastric-ultrasound/1.0.0/",
+  "publisher": {
+    "name": "PhysioNet",
+    "type": "unknown",
+    "url": "https://physionet.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "physionet",
+    "research-dataset",
+    "vision",
+    "image-analysis"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official public source declares this license; review source terms, attribution, participant privacy, upstream and media rights separately."
+  },
+  "source_references": [
+    {
+      "title": "Official versioned PhysioNet dataset landing",
+      "url": "https://physionet.org/content/gastric-ultrasound/1.0.0/",
+      "type": "repository",
+      "notes": "Matching citation DOI and dataset title; explicit Open Access badge/terms and source license."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.13026/xpj0-mv11",
+      "type": "archive",
+      "notes": "Exact version-specific title, dataset identity and landing URL; source declares license where registry rights are unspecified."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Exact registered versioned dataset DOI/title and public PhysioNet landing matched; source access policy explicitly allows public access under declared license. No patient-level records or raw data accessed. Underlying data files, counts, annotation accuracy, splits, overlap and scientific validity were not independently audited."
+  },
+  "provenance": {
+    "curation_notes": "Catalog source metadata only; repository/publisher names do not imply BlueBird ownership or a clinical suitability endorsement."
+  },
+  "citation": {
+    "paper_title": "Point-of-Care Gastric Ultrasound in Healthy Volunteers: Cine Loops and Still Images Across Four Controlled Gastric Content States",
+    "paper_url": "https://doi.org/10.13026/xpj0-mv11",
+    "doi": "10.13026/xpj0-mv11",
+    "authors": [
+      "Singleton, Barry",
+      "Wall, Tom"
+    ]
+  },
+  "dates": {
+    "published": "2026"
+  }
+}
