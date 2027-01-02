@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-first-in-human-evaluation-of-11c-ps13-a-novel-ds004230",
+  "slug": "openneuro-first-in-human-evaluation-of-11c-ps13-a-novel-ds004230",
+  "name": "First-in-human evaluation of [11C]PS13, a novel PET radioligand, to quantify cyclooxygenase-1 in the brain",
+  "description": "Public BIDS snapshot of “First-in-human evaluation of [11C]PS13, a novel PET radioligand, to quantify cyclooxygenase-1 in the brain” (ds004230, version 3.0.0) containing PET, MRI.",
+  "homepage_url": "https://openneuro.org/datasets/ds004230/versions/3.0.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "pet",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds004230/versions/3.0.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 3.0.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds004230.v3.0.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "First-in-human evaluation of [11C]PS13, a novel PET radioligand, to quantify cyclooxygenase-1 in the brain",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds004230.v3.0.0",
+    "doi": "10.18112/openneuro.ds004230.v3.0.0",
+    "authors": [
+      "Min-Jeong Kim",
+      "Jae-Hoon Lee",
+      "Fernanda Juarez Anaya",
+      "Jinsoo Hong",
+      "William Miller",
+      "Sanjay Telu",
+      "Prachi Singh",
+      "Michelle Y Cortes",
+      "Katharine Henry",
+      "George L Tye",
+      "Michael P Frankland",
+      "Jose A Montero Santamaria",
+      "Jeih-San Liow",
+      "Sami S Zoghbi",
+      "Masahiro Fujita",
+      "Victor W Pike",
+      "Robert B Innis"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2024"
+  }
+}

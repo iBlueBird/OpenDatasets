@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-electrical-thermal-fingertapping-2015-ds005776",
+  "slug": "openneuro-electrical-thermal-fingertapping-2015-ds005776",
+  "name": "Electrical_Thermal_FingerTapping_2015",
+  "description": "Public BIDS snapshot of “Electrical_Thermal_FingerTapping_2015” (ds005776, version 1.0.1) containing near-infrared spectroscopy. Source experimental task labels: Imagery, Thermal, FingerTapping, Electrical, Resting.",
+  "homepage_url": "https://openneuro.org/datasets/ds005776/versions/1.0.1",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "sensor",
+    "time-series"
+  ],
+  "tasks": [
+    "time-series-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "near-infrared-spectroscopy",
+    "sensor",
+    "time-series"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds005776/versions/1.0.1",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.1; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds005776.v1.0.1",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Electrical_Thermal_FingerTapping_2015",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds005776.v1.0.1",
+    "doi": "10.18112/openneuro.ds005776.v1.0.1",
+    "authors": [
+      "Yücel, Meryem",
+      "Selb, Juliette",
+      "Aasted, Christopher",
+      "Petkov, Mihayl",
+      "Borsook, David",
+      "Boas, David",
+      "Becerra, Lino"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-bold-signal-changes-can-oppose-oxygen-metabol-ds004873",
+  "slug": "openneuro-bold-signal-changes-can-oppose-oxygen-metabol-ds004873",
+  "name": "BOLD signal changes can oppose oxygen metabolism across the human cortex",
+  "description": "Public BIDS snapshot of “BOLD signal changes can oppose oxygen metabolism across the human cortex” (ds004873, version 2.0.7) containing MRI. Source experimental task labels: all, localizer, longblock.",
+  "homepage_url": "https://openneuro.org/datasets/ds004873/versions/2.0.7",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds004873/versions/2.0.7",
+      "type": "repository",
+      "notes": "Public latest snapshot 2.0.7; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds004873.v2.0.7",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "BOLD signal changes can oppose oxygen metabolism across the human cortex",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds004873.v2.0.7",
+    "doi": "10.18112/openneuro.ds004873.v2.0.7",
+    "authors": [
+      "Samira Epp",
+      "Gabriel Castrillon",
+      "Beija Yuan",
+      "Jessica Andrews-Hanna",
+      "Christine Preibisch",
+      "Valentin Riedl"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

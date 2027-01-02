@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-large-scale-fmri-dataset-for-the-design-of-mo-ds005366",
+  "slug": "openneuro-large-scale-fmri-dataset-for-the-design-of-mo-ds005366",
+  "name": "Large-scale fMRI dataset for the design of motor-based Brain-Computer Interfaces",
+  "description": "Public BIDS snapshot of “Large-scale fMRI dataset for the design of motor-based Brain-Computer Interfaces” (ds005366, version 2.0.0) containing MRI. Source experimental task labels: Motor2Class, mansfield, Sensory2Class, Motor3Class, Mapping5Fingers.",
+  "homepage_url": "https://openneuro.org/datasets/ds005366/versions/2.0.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds005366/versions/2.0.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 2.0.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds005366.v2.0.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Large-scale fMRI dataset for the design of motor-based Brain-Computer Interfaces",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds005366.v2.0.0",
+    "doi": "10.18112/openneuro.ds005366.v2.0.0",
+    "authors": [
+      "Magnus S. Bom",
+      "Annette M.A. Brak",
+      "Mathijs A.H.L.L. Raemaekers",
+      "Nick F. Ramsey",
+      "Mariska J. Vansteensel",
+      "Mariana P. Branco"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

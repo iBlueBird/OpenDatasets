@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-vegetation-data-with-and-without-experimental-warmin-m8njzg",
+  "slug": "gbif-vegetation-data-with-and-without-experimental-warmin-m8njzg",
+  "name": "Vegetation data with and without experimental warming, alpine Finse 2000, 2004, 2011",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Vegetation data with and without experimental warming, alpine Finse 2000, 2004, 2011. Vegetation data with and without experimental warming, collected in Finse in 2000, 2004, 2011, under a project called “Experimental warming in alpine Dryas heath”.",
+  "homepage_url": "https://www.gbif.org/dataset/6bbcb71c-42e7-40e7-bd02-b66d4e9a5c6e",
+  "publisher": {
+    "name": "Norwegian University of Life Sciences",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/8256e897-3a17-4a2d-8bf8-54cf22b624bd"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/6bbcb71c-42e7-40e7-bd02-b66d4e9a5c6e",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/m8njzg",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 13,610 indexed occurrence records and 2,160 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Vegetation data with and without experimental warming, alpine Finse 2000, 2004, 2011",
+    "paper_url": "https://doi.org/10.15468/m8njzg",
+    "doi": "10.15468/m8njzg",
+    "authors": [
+      "Kari Klanderud",
+      "Siri Lie Olsen"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-plant-specimen-records-from-the-abu-botany-herbarium-w72eux",
+  "slug": "gbif-plant-specimen-records-from-the-abu-botany-herbarium-w72eux",
+  "name": "Plant Specimen Records from the ABU Botany Herbarium, Nigeria",
+  "description": "Publisher-level registered dataset of species occurrence data: Plant Specimen Records from the ABU Botany Herbarium, Nigeria. A dataset of plant specimen records from the ABU Botany Herbarium, Nigeria, including taxonomic, collection, locality, and geographic information.",
+  "homepage_url": "https://www.gbif.org/dataset/fbd81f5a-988e-4b3c-b74e-4712821091a4",
+  "publisher": {
+    "name": "Ahmadu Bello University",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/96c71c8f-af48-4313-ba1c-80cbf9315dda"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/fbd81f5a-988e-4b3c-b74e-4712821091a4",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/w72eux",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 116 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Plant Specimen Records from the ABU Botany Herbarium, Nigeria",
+    "paper_url": "https://doi.org/10.15468/w72eux",
+    "doi": "10.15468/w72eux",
+    "authors": [
+      "Yahuza Tanimu",
+      "Favour Joshua Esuh",
+      "Ramatu E. Aliyu",
+      "Wisdom S. Japhet",
+      "Hannatu Musa",
+      "Sunusi Namadi",
+      "George Yabo Sambo",
+      "Aminatu Adam Hussaini",
+      "Lois sunday Paul Bako",
+      "Jamila Ahmed",
+      "Bitrus Turaki Magaji",
+      "Adobe Joshua Kwanashie",
+      "Maryam Shehu Usman",
+      "Abdulkareem Abdullahi"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

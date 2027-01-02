@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-monitoring-of-insects-in-veteran-oaks-7km943",
+  "slug": "gbif-monitoring-of-insects-in-veteran-oaks-7km943",
+  "name": "Monitoring of insects in veteran oaks",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Monitoring of insects in veteran oaks. The identification events joins through its parentEvent with 3) a sampling_trap event, which designates a single trap in a single sampling event at a location.",
+  "homepage_url": "https://www.gbif.org/dataset/10c73e41-f84c-4458-884f-160db9fc341f",
+  "publisher": {
+    "name": "Norwegian Institute for Nature Research",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/46fec380-8e1d-11dd-8679-b8a03c50a862"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/10c73e41-f84c-4458-884f-160db9fc341f",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/7km943",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 9,332 indexed occurrence records and 2,852 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Monitoring of insects in veteran oaks",
+    "paper_url": "https://doi.org/10.15468/7km943",
+    "doi": "10.15468/7km943",
+    "authors": [
+      "Rannveig Jacobsen",
+      "Arne Endre Laugsand",
+      "Oddvar Hanssen"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

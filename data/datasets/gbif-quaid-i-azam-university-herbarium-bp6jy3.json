@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-quaid-i-azam-university-herbarium-bp6jy3",
+  "slug": "gbif-quaid-i-azam-university-herbarium-bp6jy3",
+  "name": "Quaid-i-Azam University Herbarium",
+  "description": "Publisher-level registered dataset of species occurrence data: Quaid-i-Azam University Herbarium. It is now the largest herbarium in Pakistan having over 180,000 specimens, collected from throughout Pakistan.",
+  "homepage_url": "https://www.gbif.org/dataset/6f40c8ec-2b95-47d5-9064-eda6a8ddf3fb",
+  "publisher": {
+    "name": "Herbarium of Pakistan (ISL) - QAU",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/c254a6f2-87d8-440c-9da9-8f9161f47e3d"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/6f40c8ec-2b95-47d5-9064-eda6a8ddf3fb",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/bp6jy3",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 36,175 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Quaid-i-Azam University Herbarium",
+    "paper_url": "https://doi.org/10.15468/bp6jy3",
+    "doi": "10.15468/bp6jy3",
+    "authors": [
+      "OpenHerbarium"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2020"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-depotentiation-of-emotional-reactivity-using-ds005530",
+  "slug": "openneuro-depotentiation-of-emotional-reactivity-using-ds005530",
+  "name": "Depotentiation of emotional reactivity using TMR during REM sleep",
+  "description": "Public BIDS snapshot of “Depotentiation of emotional reactivity using TMR during REM sleep” (ds005530, version 1.0.9) containing MRI, EEG, behavioral data. Source experimental task labels: sleep, arousal.",
+  "homepage_url": "https://openneuro.org/datasets/ds005530/versions/1.0.9",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision",
+    "sensor",
+    "time-series",
+    "tabular",
+    "multimodal"
+  ],
+  "tasks": [
+    "image-analysis",
+    "time-series-analysis",
+    "data-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "eeg",
+    "behavioral-data",
+    "vision",
+    "sensor",
+    "time-series"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds005530/versions/1.0.9",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.0.9; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds005530.v1.0.9",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Depotentiation of emotional reactivity using TMR during REM sleep",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds005530.v1.0.9",
+    "doi": "10.18112/openneuro.ds005530.v1.0.9",
+    "authors": [
+      "Viviana Greco",
+      "Tamas A. Foldes",
+      "Neil A. Harrison",
+      "Kevin Murphy",
+      "Marta Wawrzuta",
+      "Mahmoud E. A. Abdellahi",
+      "Penelope A. Lewis"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

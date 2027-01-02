@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-phytoplankton-of-gimbawa-dam-ikara-kaduna-state-nige-5uygws",
+  "slug": "gbif-phytoplankton-of-gimbawa-dam-ikara-kaduna-state-nige-5uygws",
+  "name": "Phytoplankton of Gimbawa dam, Ikara, Kaduna State, Nigeria",
+  "description": "Publisher-level registered dataset of species occurrence data: Phytoplankton of Gimbawa dam, Ikara, Kaduna State, Nigeria. This is a collection of data collected from Gimbawa reservoir in Gimbawa, Ikara Local Government of Kaduna State of Nigeria.",
+  "homepage_url": "https://www.gbif.org/dataset/848815d7-b171-4778-b5d7-61430602023e",
+  "publisher": {
+    "name": "Ahmadu Bello University",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/96c71c8f-af48-4313-ba1c-80cbf9315dda"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/848815d7-b171-4778-b5d7-61430602023e",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/5uygws",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 182 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Phytoplankton of Gimbawa dam, Ikara, Kaduna State, Nigeria",
+    "paper_url": "https://doi.org/10.15468/5uygws",
+    "doi": "10.15468/5uygws",
+    "authors": [
+      "Yahuza Tanimu",
+      "Bitrus Turaki Magaji",
+      "George Yabo Sambo",
+      "Sunusi Namadi",
+      "Wisdom S. Japhet",
+      "Hannatu Musa",
+      "Lois sunday Paul Bako",
+      "Aminatu Adam Hussaini",
+      "Adobe Joshua Kwanashie",
+      "Maryam Shehu Usman",
+      "Abdulkareem Abdullahi",
+      "Jamila Ahmed"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

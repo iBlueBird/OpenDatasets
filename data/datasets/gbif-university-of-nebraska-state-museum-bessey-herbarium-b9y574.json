@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-university-of-nebraska-state-museum-bessey-herbarium-b9y574",
+  "slug": "gbif-university-of-nebraska-state-museum-bessey-herbarium-b9y574",
+  "name": "University of Nebraska State Museum, Bessey Herbarium - Paleobotany",
+  "description": "Publisher-level registered dataset of species occurrence data: University of Nebraska State Museum, Bessey Herbarium - Paleobotany. The portal contains 8,872 specimen records, each linked to an image of its catalog record.",
+  "homepage_url": "https://www.gbif.org/dataset/e21ca1a4-c5ff-4c2f-ba76-49445f611d61",
+  "publisher": {
+    "name": "University of Nebraska State Museum",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/9b049850-d958-11da-9047-b8a03c50a862"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/e21ca1a4-c5ff-4c2f-ba76-49445f611d61",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/b9y574",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 8,872 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "University of Nebraska State Museum, Bessey Herbarium - Paleobotany",
+    "paper_url": "https://doi.org/10.15468/b9y574",
+    "doi": "10.15468/b9y574",
+    "authors": [
+      "PaleoData Portal"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

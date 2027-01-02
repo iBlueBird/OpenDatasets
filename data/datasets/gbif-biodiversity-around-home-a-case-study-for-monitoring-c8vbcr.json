@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-biodiversity-around-home-a-case-study-for-monitoring-c8vbcr",
+  "slug": "gbif-biodiversity-around-home-a-case-study-for-monitoring-c8vbcr",
+  "name": "Biodiversity around home: A case study for monitoring urban biodiversity at Barrackpore town, North 24 Parganas, West Bengal",
+  "description": "Publisher-level registered dataset of species occurrence data: Biodiversity around home: A case study for monitoring urban biodiversity at Barrackpore town, North 24 Parganas, West Bengal. As with any conservation efforts, the first step involves monitoring in order to assess the current situation and to track the biodiversity evolution.",
+  "homepage_url": "https://www.gbif.org/dataset/e7cd5566-ce5b-49a6-b514-53abb18c6cc5",
+  "publisher": {
+    "name": "Nature Mates-Nature Club",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/ba5d0858-075a-430b-b314-ff1debdfb6ec"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/e7cd5566-ce5b-49a6-b514-53abb18c6cc5",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/c8vbcr",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 240 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Biodiversity around home: A case study for monitoring urban biodiversity at Barrackpore town, North 24 Parganas, West Bengal",
+    "paper_url": "https://doi.org/10.15468/c8vbcr",
+    "doi": "10.15468/c8vbcr",
+    "authors": [
+      "Dey, Tanmoy Kumar",
+      "Chowdhury, Purab",
+      "Barman, Nandita",
+      "Roy, Arjan Basu",
+      "Barve, Vijay"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2023"
+  }
+}

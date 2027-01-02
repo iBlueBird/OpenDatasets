@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-new-york-state-museum-mycology-collection-8dy35f",
+  "slug": "gbif-new-york-state-museum-mycology-collection-8dy35f",
+  "name": "New York State Museum Mycology Collection",
+  "description": "Publisher-level registered dataset of species occurrence data: New York State Museum Mycology Collection. Requests for samples of type specimens for genetic and morphological analyses are considered on a case-by-case basis.",
+  "homepage_url": "https://www.gbif.org/dataset/20e2ba7f-c339-42e9-bc3c-0ca587b78311",
+  "publisher": {
+    "name": "New York State Museum (NYSM)",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/baa8ccb1-8d9d-4940-93a6-2241c8a04ba5"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/20e2ba7f-c339-42e9-bc3c-0ca587b78311",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/8dy35f",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 18,806 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "New York State Museum Mycology Collection",
+    "paper_url": "https://doi.org/10.15468/8dy35f",
+    "doi": "10.15468/8dy35f",
+    "authors": [
+      "Mycology Collections Portal"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}
