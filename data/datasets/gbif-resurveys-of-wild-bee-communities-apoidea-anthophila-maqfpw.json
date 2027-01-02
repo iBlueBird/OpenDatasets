@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-resurveys-of-wild-bee-communities-apoidea-anthophila-maqfpw",
+  "slug": "gbif-resurveys-of-wild-bee-communities-apoidea-anthophila-maqfpw",
+  "name": "Resurveys of Wild Bee Communities (Apoidea: Anthophila) on The Dome in Pownal, Vermont, USA",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Resurveys of Wild Bee Communities (Apoidea: Anthophila) on The Dome in Pownal, Vermont, USA. Native Bee Baseline and Effects Monitoring on the Green Mountain National Forest 2015.",
+  "homepage_url": "https://www.gbif.org/dataset/bb574d56-86aa-41f7-b37f-a4259c94dd9c",
+  "publisher": {
+    "name": "Vermont Center for Ecostudies",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/b6d09100-919d-4026-b35b-22be3dae7156"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/bb574d56-86aa-41f7-b37f-a4259c94dd9c",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/maqfpw",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 106 indexed occurrence records and 41 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Resurveys of Wild Bee Communities (Apoidea: Anthophila) on The Dome in Pownal, Vermont, USA",
+    "paper_url": "https://doi.org/10.15468/maqfpw",
+    "doi": "10.15468/maqfpw",
+    "authors": [
+      "Spencer Hardy",
+      "Nathaniel Sharp",
+      "Dave King",
+      "Joan Milam"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2023"
+  }
+}

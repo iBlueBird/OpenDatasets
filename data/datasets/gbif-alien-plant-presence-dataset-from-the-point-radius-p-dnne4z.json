@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-alien-plant-presence-dataset-from-the-point-radius-p-dnne4z",
+  "slug": "gbif-alien-plant-presence-dataset-from-the-point-radius-p-dnne4z",
+  "name": "Alien plant presence dataset from the point-radius plot surveys in 2010-2015 in Taiwan",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Alien plant presence dataset from the point-radius plot surveys in 2010-2015 in Taiwan. This dataset included 63,085 occurrence records of alien vascular plants from the field surveys of 4,879 sampling plots being conducted in 2010-2015 in Taiwan.",
+  "homepage_url": "https://www.gbif.org/dataset/e1f3be55-9f45-474c-8374-502b236e0ad0",
+  "publisher": {
+    "name": "Taiwan Forestry Research Institute",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/898ba450-1627-11df-bd84-b8a03c50a862"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/e1f3be55-9f45-474c-8374-502b236e0ad0",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/dnne4z",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 63,085 indexed occurrence records and 4,879 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Alien plant presence dataset from the point-radius plot surveys in 2010-2015 in Taiwan",
+    "paper_url": "https://doi.org/10.15468/dnne4z",
+    "doi": "10.15468/dnne4z",
+    "authors": [
+      "Yu-Huang Wang",
+      "Chun-Kuei Liao"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2020"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-biodiversity-occurrence-records-in-cheki-3-bunia-itu-rwpw3u",
+  "slug": "gbif-biodiversity-occurrence-records-in-cheki-3-bunia-itu-rwpw3u",
+  "name": "Biodiversity occurrence records in Cheki 3, Bunia, Ituri, DRC",
+  "description": "Publisher-level registered dataset of species occurrence data: Biodiversity occurrence records in Cheki 3, Bunia, Ituri, DRC. This dataset contains biodiversity occurrence records collected in Cheki 3, near Bunia, in Ituri Province, Democratic Republic of Congo.",
+  "homepage_url": "https://www.gbif.org/dataset/a3f36b0a-acc5-43b2-bea7-bde827eaebf4",
+  "publisher": {
+    "name": "ADE-CLIMATERRA RDC",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/69993366-2249-48af-a5ca-cf8456b8ebd9"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/a3f36b0a-acc5-43b2-bea7-bde827eaebf4",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/rwpw3u",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 131 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Biodiversity occurrence records in Cheki 3, Bunia, Ituri, DRC",
+    "paper_url": "https://doi.org/10.15468/rwpw3u",
+    "doi": "10.15468/rwpw3u",
+    "authors": [
+      "BAGALWA, Idriss BALEMBA",
+      "BACIGALE, Rodrigue"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

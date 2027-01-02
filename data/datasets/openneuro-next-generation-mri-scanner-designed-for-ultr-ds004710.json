@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "id": "openneuro-next-generation-mri-scanner-designed-for-ultr-ds004710",
+  "slug": "openneuro-next-generation-mri-scanner-designed-for-ultr-ds004710",
+  "name": "Next Generation MRI scanner designed for ultra-high resolution human brain imaging at 7-Tesla",
+  "description": "Public BIDS snapshot of “Next Generation MRI scanner designed for ultra-high resolution human brain imaging at 7-Tesla” (ds004710, version 1.1.0) containing MRI. Source experimental task labels: vis.",
+  "homepage_url": "https://openneuro.org/datasets/ds004710/versions/1.1.0",
+  "publisher": {
+    "name": "OpenNeuro",
+    "type": "unknown",
+    "url": "https://openneuro.org/"
+  },
+  "modalities": [
+    "vision"
+  ],
+  "tasks": [
+    "image-analysis"
+  ],
+  "tags": [
+    "openneuro",
+    "research-dataset",
+    "bids",
+    "neuroscience",
+    "mri",
+    "vision"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The exact public OpenNeuro snapshot explicitly declares CC0. The repository policy describes open dataset and metadata licensing; verify applicable ethics, privacy and third-party conditions before reuse."
+  },
+  "source_references": [
+    {
+      "title": "Official OpenNeuro versioned dataset landing",
+      "url": "https://openneuro.org/datasets/ds004710/versions/1.1.0",
+      "type": "repository",
+      "notes": "Public latest snapshot 1.1.0; exact DOI, title, CC0 and modality summary from official public GraphQL dataset metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.18112/openneuro.ds004710.v1.1.0",
+      "type": "archive",
+      "notes": "Exact version-specific DOI, title and landing URL matched; source supplies CC0 where the DOI registry omits rights."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Official public OpenNeuro snapshot title, dataset identifier, DOI, explicit CC0 and modality metadata matched exact DataCite registered DOI/title/landing URL. No participant-level records, raw scans, signals, sample counts, overlap, annotation accuracy or scientific/clinical quality independently audited."
+  },
+  "citation": {
+    "paper_title": "Next Generation MRI scanner designed for ultra-high resolution human brain imaging at 7-Tesla",
+    "paper_url": "https://doi.org/10.18112/openneuro.ds004710.v1.1.0",
+    "doi": "10.18112/openneuro.ds004710.v1.1.0",
+    "authors": [
+      "David A Feinberg",
+      "Alexander JS Beckett",
+      "An T VU"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Version-pinned source metadata only. OpenNeuro is the repository; original deposit authors retain appropriate attribution. This is not a clinical-use or raw-data-quality endorsement."
+  },
+  "dates": {
+    "published": "2023"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-a-multi-method-dataset-of-terrestrial-mammals-from-t-jwe5hw",
+  "slug": "gbif-a-multi-method-dataset-of-terrestrial-mammals-from-t-jwe5hw",
+  "name": "A multi-method dataset of terrestrial mammals from the Yaakunah K’aax private reserve, Yucatán, Mexico",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: A multi-method dataset of terrestrial mammals from the Yaakunah K’aax private reserve, Yucatán, Mexico. The dataset provides records of small-, medium-, and large-sized terrestrial mammals and was structured as sampling events linked to their corresponding occurrence records.",
+  "homepage_url": "https://www.gbif.org/dataset/421e1495-841c-42a2-be34-d36a26249120",
+  "publisher": {
+    "name": "Universidad Juárez AUtónoma de Tabasco",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/a7d4990f-47b0-48f5-a7ff-d58ce22d9061"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/421e1495-841c-42a2-be34-d36a26249120",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/jwe5hw",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 371 indexed occurrence records and 59 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "A multi-method dataset of terrestrial mammals from the Yaakunah K’aax private reserve, Yucatán, Mexico",
+    "paper_url": "https://doi.org/10.15468/jwe5hw",
+    "doi": "10.15468/jwe5hw",
+    "authors": [
+      "Mircea G Hidalgo-Mihart",
+      "Juan de Dios Valdéz-Leal",
+      "Coral J. Pacheco-Figueroa",
+      "Víctor Arroyo-Rodríguez"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

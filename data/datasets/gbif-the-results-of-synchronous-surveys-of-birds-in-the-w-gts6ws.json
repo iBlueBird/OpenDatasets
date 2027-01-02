@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-the-results-of-synchronous-surveys-of-birds-in-the-w-gts6ws",
+  "slug": "gbif-the-results-of-synchronous-surveys-of-birds-in-the-w-gts6ws",
+  "name": "The results of synchronous surveys of birds in the wetlands of the Azov-Black Sea region of Ukraine in August 2009",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: The results of synchronous surveys of birds in the wetlands of the Azov-Black Sea region of Ukraine in August 2009. The dataset contains data from the results of simultaneous census of birds in the wetlands of the Azov-Black Sea region in August 2009.",
+  "homepage_url": "https://www.gbif.org/dataset/2c752c59-427d-45b1-a1fe-999108b73d23",
+  "publisher": {
+    "name": "Azov-Black Sea Ornithological Station",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/2e31dce2-123d-4c3b-8773-8f5e050cc22c"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/2c752c59-427d-45b1-a1fe-999108b73d23",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/gts6ws",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 1,280 indexed occurrence records and 38 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "The results of synchronous surveys of birds in the wetlands of the Azov-Black Sea region of Ukraine in August 2009",
+    "paper_url": "https://doi.org/10.15468/gts6ws",
+    "doi": "10.15468/gts6ws",
+    "authors": [
+      "Yu. A. Andryushchenko",
+      "I. D. Belashkov",
+      "O. I. Bronskov",
+      "M. O. Bronskova",
+      "I. I. Buchasty",
+      "G. A. Buj",
+      "I. I. Chernichko",
+      "R. M. Chernichko",
+      "V. I. Chirniy",
+      "O. A. Diadicheva",
+      "V. I. Dolinniy",
+      "O. A. Formanyuk",
+      "V. S. Havrylenko",
+      "O. M. Haydash",
+      "I. P. Herzhyk",
+      "A. I. Korzyukov",
+      "V. N. Kucherenko",
+      "M. A. Listopadskiy",
+      "O. S. Mezinov",
+      "G. N. Molodan",
+      "G. G. Mosin",
+      "Yu. O. Moskalenko",
+      "P. S. Panchenko",
+      "Z. O. Petrovich",
+      "V. M. Popenko",
+      "K. O. Redinov",
+      "I. T. Rusev",
+      "V. D. Siokhin",
+      "V. P. Stojlovskij",
+      "S. I. Suchkov",
+      "M. V. Yakovlev",
+      "M. Ye. Zhmud"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2023"
+  }
+}
