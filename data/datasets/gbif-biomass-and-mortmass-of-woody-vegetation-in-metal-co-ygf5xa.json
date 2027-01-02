@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-biomass-and-mortmass-of-woody-vegetation-in-metal-co-ygf5xa",
+  "slug": "gbif-biomass-and-mortmass-of-woody-vegetation-in-metal-co-ygf5xa",
+  "name": "Biomass and mortmass of woody vegetation in metal-contaminated areas (Southern Urals, Russia)",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: Biomass and mortmass of woody vegetation in metal-contaminated areas (Southern Urals, Russia). For each sampling event, information on the presence or absence of woody vegetation species at the considered habitats is provided.",
+  "homepage_url": "https://www.gbif.org/dataset/61384edd-2d0a-437b-8cf0-ff4d2dfcc0da",
+  "publisher": {
+    "name": "Institute of Plant and Animal Ecology (IPAE)",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/23d95083-5f92-48f2-9556-27a5b0f2400d"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/61384edd-2d0a-437b-8cf0-ff4d2dfcc0da",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/ygf5xa",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 5,786 indexed occurrence records and 411 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "Biomass and mortmass of woody vegetation in metal-contaminated areas (Southern Urals, Russia)",
+    "paper_url": "https://doi.org/10.15468/ygf5xa",
+    "doi": "10.15468/ygf5xa",
+    "authors": [
+      "Igor Bergman",
+      "Alexey Nesterkov"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2021"
+  }
+}

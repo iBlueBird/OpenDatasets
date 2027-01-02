@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-edp-foz-tua-large-mammals-camera-trapping-ecological-klm9xm",
+  "slug": "gbif-edp-foz-tua-large-mammals-camera-trapping-ecological-klm9xm",
+  "name": "EDP Foz Tua Large Mammals (camera -trapping) - Ecological Monitoring Program [2011-2017]",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: EDP Foz Tua Large Mammals (camera -trapping) - Ecological Monitoring Program [2011-2017]. The presence of individuals and the species identification was recorded by direct observation of the photos taken with the cameras.",
+  "homepage_url": "https://www.gbif.org/dataset/9abba4c6-895e-409a-9b00-44463ac19e8c",
+  "publisher": {
+    "name": "EDP",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/e5150835-f502-424c-b470-24dd496b1b18"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/9abba4c6-895e-409a-9b00-44463ac19e8c",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/klm9xm",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 24,600 indexed occurrence records and 1,230 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "EDP Foz Tua Large Mammals (camera -trapping) - Ecological Monitoring Program [2011-2017]",
+    "paper_url": "https://doi.org/10.15468/klm9xm",
+    "doi": "10.15468/klm9xm",
+    "authors": [
+      "Hugo Costa",
+      "Nuno Salgueiro",
+      "Ana Teresa Marques",
+      "Helena Coelho",
+      "Catarina Ferreira",
+      "Emanuel Ribeiro",
+      "José Oliveira",
+      "Pedro Pereira",
+      "Rui Silva",
+      "Mário Ferreira",
+      "Ricardo Ramalho",
+      "Dárcio Sousa",
+      "Marco Caetano",
+      "Tiago Neves",
+      "Joana Magalhães",
+      "Fernanda Pereira",
+      "Mário Carmo",
+      "João Santos",
+      "Luís Rosa",
+      "António Ribeiro",
+      "Luís Queirós",
+      "Mafalda Moreira",
+      "Nuno Pinto"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2019"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-university-of-amsterdam-nl-benthos-monitoring-of-the-smncop",
+  "slug": "gbif-university-of-amsterdam-nl-benthos-monitoring-of-the-smncop",
+  "name": "University of Amsterdam (NL) – Benthos monitoring of the North Sea research database",
+  "description": "Publisher-level registered dataset of species occurrence data: University of Amsterdam (NL) – Benthos monitoring of the North Sea research database. Benthos monitoring data from the North Sea between 1990 and 2002.",
+  "homepage_url": "https://www.gbif.org/dataset/50361be0-d9cd-11de-b793-b8a03c50a862",
+  "publisher": {
+    "name": "University of Amsterdam / IBED",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/1f55bd0a-6ebe-49a1-8a9c-9258702b6f46"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/50361be0-d9cd-11de-b793-b8a03c50a862",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/smncop",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 29,691 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "University of Amsterdam (NL) – Benthos monitoring of the North Sea research database",
+    "paper_url": "https://doi.org/10.15468/smncop",
+    "doi": "10.15468/smncop",
+    "authors": [
+      "Mario de Kluijver"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2025"
+  }
+}

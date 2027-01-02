@@ -10,7 +10,7 @@ OpenDatasets is an academic, open-source initiative by [BlueBird](https://github
 
 **Founder and lead maintainer:** [Md Naim Babu](https://github.com/by-naim), working with the BlueBird community and open-source contributors. See [maintainer contact and governance](GOVERNANCE.md), [citation guidance](CITATION.cff), and [project attribution and branding](BRANDING.md).
 
-The catalog contains **6,000 curated research dataset metadata records** across seven overlapping research categories. See the [live API manifest](https://ibluebird.github.io/OpenDatasets/api/v1/manifest.json) for the current catalog version and count. Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
+The catalog contains **7,000 curated research dataset metadata records** across seven overlapping research categories. See the [live API manifest](https://ibluebird.github.io/OpenDatasets/api/v1/manifest.json) for the current catalog version and count. Users can explore records, search and filter facets, compare datasets side-by-side within categories, save datasets locally, and export academic citations.
 
 > **Note on Data Hosting**: OpenDatasets catalogs structured metadata and links to original publishers and papers. It does not host or redistribute the underlying binary data files.
 

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-university-of-arkansas-at-monticello-w6f6aa",
+  "slug": "gbif-university-of-arkansas-at-monticello-w6f6aa",
+  "name": "University of Arkansas at Monticello",
+  "description": "Publisher-level registered dataset of species occurrence data: University of Arkansas at Monticello. UAM is a small, regional herbarium in Southeast Arkansas, with over half of the specimens collected from Arkansas.",
+  "homepage_url": "https://www.gbif.org/dataset/cca05dd0-9f88-4d0a-b90a-d3f8f3a3f367",
+  "publisher": {
+    "name": "University of Arkansas at Monticello",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/bd57e3a4-e6db-4d48-b278-a7b8319ab746"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "species-occurrences"
+  ],
+  "license": {
+    "status": "public_domain",
+    "name": "Creative Commons Zero 1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/cca05dd0-9f88-4d0a-b90a-d3f8f3a3f367",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/w6f6aa",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 28,287 indexed occurrence records at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "University of Arkansas at Monticello",
+    "paper_url": "https://doi.org/10.15468/w6f6aa",
+    "doi": "10.15468/w6f6aa",
+    "authors": [
+      "SERNEC Portal"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2026"
+  }
+}

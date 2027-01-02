@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gbif-edp-baixo-sabor-bat-roosts-ecological-monitoring-pro-gugh5u",
+  "slug": "gbif-edp-baixo-sabor-bat-roosts-ecological-monitoring-pro-gugh5u",
+  "name": "EDP Baixo Sabor: Bat Roosts - Ecological Monitoring Program (PME) (2008-2014)",
+  "description": "Publisher-level registered dataset of sampling-event and associated occurrence data: EDP Baixo Sabor: Bat Roosts - Ecological Monitoring Program (PME) (2008-2014). The presence of individuals was recorded by direct observation, and all individuals were photographed whenever possible.",
+  "homepage_url": "https://www.gbif.org/dataset/4ec8729f-3d65-4974-a912-e409c2453c73",
+  "publisher": {
+    "name": "EDP",
+    "type": "unknown",
+    "url": "https://www.gbif.org/publisher/e5150835-f502-424c-b470-24dd496b1b18"
+  },
+  "modalities": [
+    "tabular"
+  ],
+  "tasks": [
+    "data-analysis",
+    "biodiversity-monitoring"
+  ],
+  "tags": [
+    "gbif",
+    "research-dataset",
+    "biodiversity",
+    "ecology",
+    "sampling-event"
+  ],
+  "license": {
+    "status": "verified_open",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx_id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial_use": "allowed",
+    "notes": "The official GBIF registry and registered dataset DOI agree on the open dataset license. Respect attribution, applicable law and any separate rights or restrictions on underlying media."
+  },
+  "source_references": [
+    {
+      "title": "Official GBIF registry dataset metadata",
+      "url": "https://api.gbif.org/v1/dataset/4ec8729f-3d65-4974-a912-e409c2453c73",
+      "type": "repository",
+      "notes": "Verified public source dataset identifier, title, deposited license, dataset type and positive indexed record count from GBIF registry search metadata."
+    },
+    {
+      "title": "DataCite registered dataset DOI",
+      "url": "https://doi.org/10.15468/gugh5u",
+      "type": "archive",
+      "notes": "Registered dataset DOI, title, linked GBIF dataset identity and license match."
+    }
+  ],
+  "verification": {
+    "status": "verified",
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Matched official GBIF public registry search metadata and DataCite dataset DOI, title, landing identity and license. Individual raw occurrence records, file contents, scientific quality, media rights and overlap were not independently audited. GBIF registry reported 29,412 indexed occurrence records and 1,548 sampling events at the 2027-01-02 review; counts are dynamic and not independently counted."
+  },
+  "citation": {
+    "paper_title": "EDP Baixo Sabor: Bat Roosts - Ecological Monitoring Program (PME) (2008-2014)",
+    "paper_url": "https://doi.org/10.15468/gugh5u",
+    "doi": "10.15468/gugh5u",
+    "authors": [
+      "Paulo Mota",
+      "José Vítor Vingada",
+      "Pedro Rodrigues",
+      "Nuno Garrido",
+      "Nuno Pinto",
+      "Virgínia Duro",
+      "Frederico Oliveira",
+      "Hugo Rebelo",
+      "Francisco Amorim",
+      "Vanessa Mata"
+    ]
+  },
+  "provenance": {
+    "curation_notes": "Publisher-level registered dataset indexed within the wider GBIF network, not a separate global occurrence aggregate. GBIF can contain overlapping occurrences from multiple publishers; independent raw-record disjointness is not claimed. Consult the source for geographic, temporal, sampling, and reuse conditions."
+  },
+  "dates": {
+    "published": "2020"
+  }
+}
