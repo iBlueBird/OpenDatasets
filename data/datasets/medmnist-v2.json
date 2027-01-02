@@ -3,7 +3,7 @@
   "id": "medmnist-v2",
   "slug": "medmnist-v2",
   "name": "MedMNIST v2: Large-Scale Lightweight Benchmark for Biomedical Image Classification",
-  "description": "MedMNIST v2 is a standardized collection of 18 lightweight biomedical benchmarks (12 2D and 6 3D datasets) comprising 708,069 pre-processed biomedical images across modalities including X-ray, CT, MRI, ultrasound, and pathology. Pre-processed into 28x28 (and 28x28x28) formats for rapid ML prototyping and educational benchmarking. Safeguard notice: Standardized educational and algorithmic benchmark; strictly not approved for clinical diagnostic utility or patient triage.",
+  "description": "MedMNIST v2 groups 12 two-dimensional and 6 three-dimensional biomedical classification benchmarks. The corrected v2.2 release contains 707,962 2D images and 9,996 3D volumes at 28x28 and 28x28x28 resolution, respectively. Tasks include binary, multiclass and multilabel classification and ordinal regression across X-ray, CT, OCT, ultrasound, microscopy and other imaging modalities. MedMNIST+ offers larger resolutions of the same benchmarks. Designed for research and education; not intended for clinical use.",
   "homepage_url": "https://medmnist.com/",
   "publisher": {
     "name": "MedMNIST Team (Shanghai Jiao Tong University)",
@@ -23,15 +23,18 @@
     "benchmark",
     "multi-task",
     "ct",
-    "mri",
     "x-ray",
-    "pathology"
+    "pathology",
+    "oct",
+    "ultrasound",
+    "microscopy"
   ],
   "license": {
     "status": "custom_permissive",
     "name": "Creative Commons Attribution 4.0 / CC BY-NC 4.0 (subset-specific)",
-    "commercial_use": "allowed",
-    "notes": "Code and 17 of 18 dataset subsets are licensed under CC BY 4.0. The DermaMNIST subset inherits CC BY-NC 4.0 from HAM10000; users intending commercial use must exclude DermaMNIST."
+    "commercial_use": "forbidden",
+    "notes": "Commercial use of the entire collection is not permitted under the distributed licenses: 17 subsets are CC BY 4.0, while DermaMNIST is CC BY-NC 4.0. Commercial use of the CC BY subsets is subject to their terms, including attribution; check underlying source terms. The code is separately Apache-2.0. Zenodo's collection-wide CC BY badge does not override the explicit DermaMNIST exception in the release description.",
+    "url": "https://medmnist.com/v2"
   },
   "source_references": [
     {
@@ -44,36 +47,74 @@
       "title": "MedMNIST GitHub Repository",
       "url": "https://github.com/MedMNIST/MedMNIST",
       "type": "repository",
-      "notes": "Code and standardized benchmark data access."
+      "notes": "Official code, subset metadata, and links to the Zenodo distribution."
     },
     {
       "title": "MedMNIST v2 - A large-scale lightweight benchmark (Scientific Data)",
       "url": "https://doi.org/10.1038/s41597-022-01721-8",
       "type": "original_paper",
       "notes": "Reference publication in Nature Scientific Data."
+    },
+    {
+      "title": "MedMNIST v2.0 original archive",
+      "url": "https://zenodo.org/records/5208230",
+      "type": "archive",
+      "notes": "First v2 release, 16 August 2021; superseded by corrected versions."
+    },
+    {
+      "title": "MedMNIST v2.2 corrected archive",
+      "url": "https://zenodo.org/records/10519195",
+      "type": "archive",
+      "notes": "Pinned 28-resolution v2.2 release; 12 January 2024. Release notes identify removal of blank samples and the DermaMNIST license exception."
+    },
+    {
+      "title": "MedMNIST+ v3.0 archive",
+      "url": "https://zenodo.org/records/10519652",
+      "type": "archive",
+      "notes": "16 January 2024 release adds resolution variants; not counted as independent samples."
+    },
+    {
+      "title": "Official subset metadata",
+      "url": "https://github.com/MedMNIST/MedMNIST/blob/805b74237fb5bd2db376fd94e50646b6a8905d9d/medmnist/info.py",
+      "type": "documentation",
+      "notes": "Per-subset sample counts, split counts, tasks and licenses; summed across 18 subsets for the corrected release."
     }
   ],
   "verification": {
     "status": "verified",
-    "verified_by": "OpenDatasets Core Team",
-    "verified_date": "2026-10-29",
-    "notes": "Verified against MedMNIST official portal and Nature Scientific Data publication (DOI: 10.1038/s41597-022-01721-8)."
+    "verified_by": "OpenDatasets AI-assisted source review",
+    "verified_date": "2027-01-02",
+    "notes": "Metadata rechecked on 2027-01-02 against the official portal, v2 paper, v2.0/v2.2/v3.0 Zenodo release descriptions and upstream subset metadata. Counts sum published subset entries, not unique patients or separately audited raw data."
   },
   "size": {
     "file_formats": [
       "npz"
     ],
-    "status": "unknown",
-    "notes": "708,069 biomedical images standardized to 28x28 (and 28x28x28) pixel arrays."
+    "status": "estimated",
+    "notes": "Rounded total of the 18 NPZ files listed in the v2.2 Zenodo archive; not decompressed size or the combined MedMNIST+ downloads.",
+    "amount": 705.8,
+    "unit": "MB"
   },
   "sample_count": {
-    "total": 708069,
-    "unit": "images",
-    "status": "verified"
+    "total": 717958,
+    "unit": "benchmark samples",
+    "status": "verified",
+    "breakdown": [
+      {
+        "label": "2D images (corrected release)",
+        "value": 707962,
+        "unit": "images"
+      },
+      {
+        "label": "3D volumes (corrected release)",
+        "value": 9996,
+        "unit": "volumes"
+      }
+    ]
   },
   "dates": {
-    "published": "2021-10-28",
-    "last_updated": "2023-01-16"
+    "published": "2021-08-16",
+    "last_updated": "2024-01-12"
   },
   "citation": {
     "paper_title": "MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification",
@@ -84,17 +125,15 @@
       "Donglai Wei",
       "Zequan Liu",
       "Lin Zhao",
-      "Bilic Ke",
-      "Pfalzer Andrea",
-      "Christian Freyschlag",
-      "Hermann Brenner",
+      "Bilian Ke",
+      "Hanspeter Pfister",
       "Bingbing Ni"
     ],
     "doi": "10.1038/s41597-022-01721-8",
-    "bibtex": "@article{yang2023medmnist,\n  title={MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification},\n  author={Yang, Jiancheng and Shi, Rui and Wei, Donglai and Liu, Zequan and Zhao, Lin and Ke, Bilic and Andrea, Pfalzer and Freyschlag, Christian and Brenner, Hermann and Ni, Bingbing},\n  journal={Scientific Data},\n  volume={10},\n  number={1},\n  pages={41},\n  year={2023},\n  publisher={Nature Publishing Group},\n  doi={10.1038/s41597-022-01721-8}\n}"
+    "bibtex": "@article{yang2023medmnist,\n  title={MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification},\n  author={Yang, Jiancheng and Shi, Rui and Wei, Donglai and Liu, Zequan and Zhao, Lin and Ke, Bilian and Pfister, Hanspeter and Ni, Bingbing},\n  journal={Scientific Data},\n  volume={10},\n  number={1},\n  pages={41},\n  year={2023},\n  publisher={Nature Publishing Group},\n  doi={10.1038/s41597-022-01721-8}\n}"
   },
   "provenance": {
     "collection_method": "Aggregated and standardized from established biomedical datasets across multiple imaging modalities.",
-    "curation_notes": "Comprises 12 2D and 6 3D biomedical subsets downsampled and standardized for benchmarking."
+    "curation_notes": "The 2023 paper reports 708,069 2D images and 9,998 3D volumes. v2.2 removed blank examples from five subsets; current official subset metadata sums to 707,962 and 9,996. The total counts benchmark entries, not unique individuals or independent source images; use the official split and source-specific citation for each subset. Larger resolution variants are not counted again."
   }
 }
