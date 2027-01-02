@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import time
+import zlib
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit
@@ -44,6 +45,12 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def _header_values(headers, name: str) -> list[str]:
+    # HTTPMessage.items() preserves repeated fields, unlike .get().
+    # This also works with mapping-based response fixtures.
+    return [value for key, value in headers.items() if key.lower() == name]
+
+
 class Transport:
     def __init__(self, base_url: str, timeout: float, retries: int) -> None:
         self.base_url = base_url
@@ -64,34 +71,76 @@ class Transport:
             deadline = time.monotonic() + self.timeout
             request = Request(self.base_url + path, headers={
                 "Accept": "application/json",
-                "Accept-Encoding": "identity",
+                "Accept-Encoding": "gzip, identity",
                 "User-Agent": "bluebird-opendatasets/0.1",
             })
             try:
                 with self._opener.open(request, timeout=self.timeout) as response:
                     if response.status != 200:
                         raise NetworkError(f"HTTP {response.status} for {path}")
-                    length = response.headers.get("Content-Length")
-                    if length is not None:
+                    encodings = _header_values(response.headers, "content-encoding")
+                    encoding = ",".join(encodings).strip(" \t").lower() if encodings else "identity"
+                    if encoding not in {"identity", "gzip"}:
+                        raise IntegrityError("Unsupported metadata content encoding")
+                    # Content-Length is the wire length, not the manifest's
+                    # decoded length. Allow bounded gzip framing/deflate overhead
+                    # even for very small or incompressible artifacts.
+                    wire_maximum = maximum
+                    if encoding == "gzip":
+                        wire_maximum += max(65536, maximum // 100)
+                    size = None
+                    for length in _header_values(response.headers, "content-length"):
+                        length = length.strip(" \t")
+                        # urllib's framing parser uses the first field. Only
+                        # allow individual decimal fields with the same value;
+                        # reject coalesced lists rather than read ambiguous framing.
+                        if not re.fullmatch(r"[0-9]+", length):
+                            raise IntegrityError("Invalid metadata Content-Length")
                         try:
-                            size = int(length)
+                            value = int(length)
                         except ValueError as exc:
                             raise IntegrityError("Invalid metadata Content-Length") from exc
-                        if size < 0 or size > maximum:
-                            raise IntegrityError(f"Response exceeds size limit for {path}")
-                    if response.headers.get("Content-Encoding", "identity").lower() != "identity":
-                        raise IntegrityError("Unsupported metadata content encoding")
+                        if size is not None and value != size:
+                            raise IntegrityError("Conflicting metadata Content-Length")
+                        size = value
+                    if size is not None and size > wire_maximum:
+                        raise IntegrityError(f"Response exceeds size limit for {path}")
                     chunks = bytearray()
+                    wire_size = 0
+                    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS) if encoding == "gzip" else None
                     read = getattr(response, "read1", response.read)
                     while True:
                         if time.monotonic() > deadline:
                             raise TimeoutError("Metadata response deadline exceeded")
-                        part = read(min(65536, maximum + 1 - len(chunks)))
+                        part = read(min(65536, wire_maximum + 1 - wire_size))
                         if not part:
                             break
-                        chunks.extend(part)
-                        if len(chunks) > maximum:
+                        wire_size += len(part)
+                        if wire_size > wire_maximum:
                             raise IntegrityError(f"Response exceeds size limit for {path}")
+                        if decoder is None:
+                            chunks.extend(part)
+                        else:
+                            # RFC 1952 permits multiple concatenated members.
+                            # Bound each inflate operation, including members
+                            # that decode to no data, and never flush unbounded.
+                            while part:
+                                if time.monotonic() > deadline:
+                                    raise TimeoutError("Metadata response deadline exceeded")
+                                if decoder.eof:
+                                    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                                try:
+                                    chunks.extend(decoder.decompress(part, maximum + 1 - len(chunks)))
+                                except zlib.error as exc:
+                                    raise IntegrityError(f"Malformed gzip metadata for {path}") from exc
+                                if len(chunks) > maximum:
+                                    raise IntegrityError(f"Response exceeds size limit for {path}")
+                                part = decoder.unused_data if decoder.eof else decoder.unconsumed_tail
+                    if decoder is not None:
+                        if not decoder.eof:
+                            raise IntegrityError(f"Truncated gzip metadata for {path}")
+                        if size is not None and wire_size != size:
+                            raise IntegrityError(f"Invalid gzip metadata Content-Length for {path}")
                     return bytes(chunks)
             except HTTPError as exc:
                 status = exc.code
