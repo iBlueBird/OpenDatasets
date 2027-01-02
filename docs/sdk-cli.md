@@ -137,6 +137,11 @@ except CitationUnavailableError:
 An online client fetches and pins a small manifest, then loads the required static artifacts. Call `refresh()` or construct a new online client to check for a new version.
 It uses bounded timeouts/retries, checks each referenced artifact's byte count
 and SHA-256 hash, and rejects incompatible/malformed API metadata.
+HTTP gzip compression is requested when available to reduce download time on slower links.
+Both the compressed transfer and the decoded artifact are size-bounded, and byte counts
+and checksums are verified against the decoded metadata. The per-attempt timeout and
+retry limits are unchanged. An identity-only server or an especially slow link may
+still require an explicitly longer `--timeout` (up to 120 seconds).
 The checks detect inconsistent responses and cache corruption; a checksum
 is **not** proof that a publisher's claims are correct or that a dataset is
 safe or permitted for a particular use.
