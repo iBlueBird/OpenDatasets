@@ -73,3 +73,14 @@ preserved observed output digests but failed the conservative performance
 adoption gate and were reverted. Neither production algorithm changed.
 Both issues remain open; controlled browser measurements, isolated
 repeated paired runs and full 25k snapshot generation are outstanding.
+
+### Real 5,000-record update (2027-01-01)
+
+The [real-catalog search evaluation](real-5000-search-performance.md) measures
+5,000 canonical records rather than synthetic repeats. Bounded top-k unique-name
+autocomplete preserves complete rank/score/suggestion parity across 30 queries
+and reduces broad cached-score selection latency; cold index/rank remains dominant
+and timings varied under shared-host contention. Both SCAL-01 and SCAL-02 remain
+open. The report also records actual CI timestamps and flags real-catalog audit
+work for profiling without reducing test or quality gates. Controlled browser
+latency measurements remain outstanding because local Chromium was unavailable.

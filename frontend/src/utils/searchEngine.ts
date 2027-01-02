@@ -453,17 +453,36 @@ export function matchesLexicalSearch(dataset: DatasetMetadata, query: string): b
 /** Names only; no external requests, raw markup or historic user queries. */
 export function searchSuggestions(datasets: DatasetMetadata[], query: string, limit = 6): string[] {
   const normalized = normalizeSearchText(query.slice(0, MAX_QUERY_CHARS))
-  if (normalized.length < 2) return []
-  const ranked = datasets.map(dataset => ({ dataset, score: searchRelevance(dataset, query) }))
-    .filter(x => x.score > 0 && normalizeSearchText(x.dataset.name) !== normalized)
-    .map(x => {
-      // For equal lexical scores, a typo in the leading name token is a
-      // better completion than the same typo match buried in a long title.
-      // Only autocomplete ordering changes; the search score is untouched.
-      const first = normalizeSearchText(x.dataset.name).split(' ')[0]
-      const leadingTypo = canTypo(normalized) && canTypo(first) && isOneEditApart(normalized, first)
-      return { ...x, leadingTypo: Number(leadingTypo) }
-    })
-    .sort((a,b) => b.score-a.score || b.leadingTypo-a.leadingTypo || a.dataset.name.localeCompare(b.dataset.name) || a.dataset.slug.localeCompare(b.dataset.slug))
-  return [...new Set(ranked.map(x => x.dataset.name))].slice(0, Math.max(0, Math.min(10, limit)))
+  const capacity = Math.trunc(Math.max(0, Math.min(10, limit)))
+  if (normalized.length < 2 || !(capacity > 0)) return []
+  // Retain only the best unique names (at most ten). This is equivalent to
+  // ranking all positive candidates, deduplicating by name, then slicing.
+  // Once a name falls below the bounded list it cannot re-enter unless a
+  // later record with the same name has a better rank.
+  interface Suggestion { dataset: DatasetMetadata; score: number; leadingTypo: number }
+  const best: Suggestion[] = []
+  const compare = (a: Suggestion, b: Suggestion) => b.score-a.score
+    || b.leadingTypo-a.leadingTypo || a.dataset.name.localeCompare(b.dataset.name)
+    || a.dataset.slug.localeCompare(b.dataset.slug)
+  const allowTypo = canTypo(normalized)
+  for (const dataset of datasets) {
+    const score = searchRelevance(dataset, query)
+    if (!(score > 0) || (best.length === capacity && score < best[capacity - 1].score)) continue
+    const name = normalizeSearchText(dataset.name)
+    if (name === normalized) continue
+    const first = name.split(' ')[0]
+    const candidate = { dataset, score, leadingTypo: Number(allowTypo && canTypo(first) && isOneEditApart(normalized, first)) }
+    const duplicate = best.findIndex(x => x.dataset.name === dataset.name)
+    if (duplicate !== -1) {
+      if (compare(candidate, best[duplicate]) >= 0) continue
+      best.splice(duplicate, 1)
+    }
+    let position = best.length
+    while (position > 0 && compare(candidate, best[position - 1]) < 0) position--
+    if (position < capacity) {
+      best.splice(position, 0, candidate)
+      if (best.length > capacity) best.pop()
+    }
+  }
+  return best.map(x => x.dataset.name)
 }

@@ -149,5 +149,24 @@
       {"datasetSlug": "recgym", "rationale": "Evaluate gym exercise recognition using inertial and body-capacitance sensors and participant-session splits."},
       {"datasetSlug": "uci-wearable-physiological-activity", "rationale": "Investigate activity classification with features derived from ECG, bioimpedance and skin conductance; avoid medical claims."}
     ]
+  },
+  {
+    "slug": "bangladesh-south-asia",
+    "title": "Bangladesh & South Asia",
+    "description": "Region-specific datasets for Bangla dialects, agriculture, weather, computer vision, public health and transport research across five South Asian countries.",
+    "researchNotes": "This is a selected, not exhaustive or nationally representative, collection. Source documentation identifies the collection locations or communities; publisher affiliation alone is not used as geographic evidence. Group related observations by speaker, physical object, patient or collection site when identifiers permit, and use chronological splits for weather and longitudinal data. Check sampling bias, external validity, attribution, non-commercial license restrictions, ethics and privacy before use. Metadata verification does not establish scientific quality, causal effects, clinical readiness, or guaranteed access.",
+    "entries": [
+      {"datasetSlug": "bangla-regional-text-corpus", "rationale": "Explore regional Bangla dialects from Rangpur, Barisal, Narail and Khulna with standard Bangla and English translations; group parallel versions and shared source material before splitting."},
+      {"datasetSlug": "jaaltaka", "rationale": "Develop image-classification methods using genuine and counterfeit Bangladeshi banknotes; separate multiple images of the same physical note when identifiers allow."},
+      {"datasetSlug": "mangoleafbd", "rationale": "Compare mango leaf disease classification in Bangladesh; related augmented images must not cross splits. Consider orchard holdouts and the non-commercial license."},
+      {"datasetSlug": "mend-a-collection-of-meteorological-dataset-used-8ms3b33tmw", "rationale": "Investigate short-term Bangladesh rainfall forecasting from Open-Meteo-derived 2022–2023 weather data; use chronological splits and check feature availability at forecast time and upstream terms."},
+      {"datasetSlug": "mend-icrisat-district-level-data-heterogeneous-cl-ywp3y5j9vv", "rationale": "Study district-level crop yield, climate and water-security associations in India; use spatial and chronological holdouts and account for unbalanced longitudinal coverage."},
+      {"datasetSlug": "mend-field-rgb-image-dataset-of-cyclone-induced-s-sbdty226f5", "rationale": "Explore rice field imagery collected after cyclones near Vijayawada, India. No annotated stress labels or pre-event/control images are provided; do not infer cyclone effects from the images alone."},
+      {"datasetSlug": "mend-long-range-freeze-preventive-vaccine-carrier-j277dvs69g", "rationale": "Investigate cold-chain thermal monitoring across 24 Nepalese health posts; separate sites and rounds to avoid leakage from repeated measurements."},
+      {"datasetSlug": "sri-lankan-tibial-shaft-x-ray", "rationale": "Study fracture detection from X-rays acquired at a hospital in Sri Lanka; group patients and related views, including raw and annotated copies, and check privacy and external validity."},
+      {"datasetSlug": "maternal-health-risk-bangladesh", "rationale": "Explore maternal risk-level classification using facility-collected Bangladesh clinical measurements; group patients or facilities when identifiable and avoid clinical deployment claims."},
+      {"datasetSlug": "uci-heart-failure-clinical-records", "rationale": "Study survival prediction in a Faisalabad, Pakistan hospital cohort; avoid treating observed follow-up duration at death as a predictor available at baseline."},
+      {"datasetSlug": "mend-survey-dataset-on-theory-of-planned-behaviou-b9ntj8tn8c", "rationale": "Investigate self-reported distracted-driving behaviour in Pakistan; convenience and snowball sampling limit population inference, and responses are not objective crash-risk measurements."}
+    ]
   }
 ]

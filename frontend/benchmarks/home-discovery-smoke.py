@@ -22,12 +22,13 @@ def main():
     parser.add_argument("dist", type=Path)
     parser.add_argument("--chromium")
     parser.add_argument("--before", type=Path)
+    parser.add_argument("--before-collection-count", type=int, help="Expected collection count in an older baseline build")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
     dist = args.dist.resolve()
     categories = json.loads((dist / "api/v1/categories.json").read_text())
     collections = json.loads((Path(__file__).resolve().parents[1] / "src/data/researchCollections.json").read_text())
-    assert len(categories) == 7 and len(collections) == 9
+    assert len(categories) == 7 and len(collections) == 10
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
 
@@ -171,7 +172,7 @@ def main():
                     )
                 assert not errors, errors
                 scenarios += 1
-                print(f"PASS {scenarios}: {width}/{theme}: exact 7+9 cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog, contrast ≥ {min(contrasts):.2f}:1, mosaic spans, motion", flush=True)
+                print(f"PASS {scenarios}: {width}/{theme}: exact {len(categories)}+{len(collections)} cards, counts, routes, keyboard focus, touch sizes, no overflow/full catalog, contrast ≥ {min(contrasts):.2f}:1, mosaic spans, motion", flush=True)
 
                 # Optional count failure must not remove navigation or invent zero.
                 page.route("**/api/v1/categories.json?*", lambda route: route.fulfill(status=503, body="unavailable"))
@@ -186,7 +187,9 @@ def main():
                     page.goto(f"http://127.0.0.1:{before_server.server_port}/OpenDatasets/", wait_until="domcontentloaded")
                     old = page.locator("section[aria-labelledby='home-discovery-heading']").locator("..")
                     expect(page.get_by_role("list", name="Dataset categories").get_by_role("link")).to_have_count(len(categories))
-                    expect(page.get_by_role("list", name="Research collections").get_by_role("link")).to_have_count(len(collections))
+                    expect(page.get_by_role("list", name="Research collections").get_by_role("link")).to_have_count(
+                        args.before_collection_count if args.before_collection_count is not None else len(collections)
+                    )
                     old.screenshot(path=str(args.screenshots / f"before-{width}-{theme}.png"), animations="disabled")
                 browser.close()
         # Validate actual prepared static routes for every link (not network fixtures).

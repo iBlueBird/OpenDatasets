@@ -10,6 +10,7 @@ import {
   Image,
   Languages,
   Layers,
+  MapPin,
   Network,
   Table,
   Volume2,
@@ -42,6 +43,7 @@ const collectionIcons: Record<string, LucideIcon> = {
   'speech-audio': AudioLines,
   'graph-learning': Network,
   'wearable-activity-recognition': Activity,
+  'bangladesh-south-asia': MapPin,
 }
 
 // The homepage intentionally foregrounds Computer Vision. This is a

@@ -43,16 +43,22 @@
     },
     {
       "title": "PTB-XL, a large publicly available electrocardiography dataset (Scientific Data 2020)",
-      "url": "https://doi.org/10.1038/s41597-020-0386-4",
+      "url": "https://doi.org/10.1038/s41597-020-0495-6",
       "type": "original_paper",
       "notes": "Published in Nature Scientific Data 2020."
+    },
+    {
+      "title": "Publication citation metadata: PTB-XL, a large publicly available electrocardiography dataset",
+      "url": "https://www.nature.com/articles/s41597-020-0495-6",
+      "type": "original_paper",
+      "notes": "Citation title, author list and paper DOI checked against official publication and Crossref on 2027-01-01."
     }
   ],
   "verification": {
     "status": "verified",
     "verified_by": "OpenDatasets Maintainers",
     "verified_date": "2026-11-02",
-    "notes": "Verified against Nature Scientific Data paper and PhysioNet repository."
+    "notes": "Verified against Nature Scientific Data paper and PhysioNet repository. Bibliographic fields rechecked against official publication and Crossref on 2027-01-01; other dataset attributes were not independently revalidated."
   },
   "sample_count": {
     "status": "verified",
@@ -65,7 +71,7 @@
   },
   "citation": {
     "paper_title": "PTB-XL, a large publicly available electrocardiography dataset",
-    "paper_url": "https://doi.org/10.1038/s41597-020-0386-4",
+    "paper_url": "https://doi.org/10.1038/s41597-020-0495-6",
     "authors": [
       "Patrick Wagner",
       "Nils Strodthoff",
@@ -75,7 +81,7 @@
       "Wojciech Samek",
       "Tobias Schaeffter"
     ],
-    "doi": "10.1038/s41597-020-0386-4",
-    "bibtex": "@article{wagner2020ptb,\n  title = {PTB-XL, a large publicly available electrocardiography dataset},\n  author = {Wagner, Patrick and Strodthoff, Nils and Bousseljot, Ralf-Dieter and Kreiseler, Dieter and Lunze, Fatima I. and Samek, Wojciech and Schaeffter, Tobias},\n  journal = {Scientific Data},\n  volume = {7},\n  number = {1},\n  pages = {154},\n  year = {2020}\n}"
+    "doi": "10.1038/s41597-020-0495-6",
+    "bibtex": "@article{wagner2020ptb,\n  title = {PTB-XL, a large publicly available electrocardiography dataset},\n  author = {Wagner, Patrick and Strodthoff, Nils and Bousseljot, Ralf-Dieter and Kreiseler, Dieter and Lunze, Fatima I. and Samek, Wojciech and Schaeffter, Tobias},\n  journal = {Scientific Data},\n  volume = {7},\n  number = {1},\n  pages = {154},\n  year = {2020},\n  doi = {10.1038/s41597-020-0495-6}\n}"
   }
 }
