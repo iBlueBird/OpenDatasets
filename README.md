@@ -26,7 +26,7 @@ The catalog contains **6,000 curated research dataset metadata records** across 
 4. For authorized local image collections, optionally use [VisionAudit](https://github.com/iBlueBird/VisionAudit). It is a separate tool, not a requirement or a quality certification.
 5. Found an incorrect claim or missing dataset? [Contribute evidence](CONTRIBUTING.md), even without writing code.
 
-New contributors: [good first contributions](docs/community/starter-tasks.md) · [বাংলায় অবদান রাখার নির্দেশিকা](docs/community/contributing-bn.md) · [open issues](https://github.com/iBlueBird/OpenDatasets/issues). You can help without downloading datasets or writing code.
+New contributors: [good first contributions](docs/community/starter-tasks.md) · [contributor quick-start](docs/community/contributing-quickstart.md) · [open issues](https://github.com/iBlueBird/OpenDatasets/issues). You can help without downloading datasets or writing code.
 
 For developers: [static API v1](docs/api.md) · [Python SDK and CLI](docs/sdk-cli.md) (source installation; publication pending).
 For researchers: [citation and archival guidance](docs/research-adoption.md#citing-the-catalog-and-source-datasets).
